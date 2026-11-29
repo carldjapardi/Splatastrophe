@@ -111,6 +111,30 @@ it('keeps the weak case intact and releases cells by tension or loss of support 
 });
 
 import { setMagnitude, proxyScenario, scenarioPga } from '../src/playground/quakeProxy';
+import { bridgeDamageAt, bridgeDamageStart } from '../src/playground/bridgeDamage';
+
+it('keeps the bridge whole under milder shaking and leaves a dropped section after the extreme case', () => {
+  try {
+    setMagnitude(7.5);
+    const mild = proxyScenario();
+    expect(bridgeDamageAt(4.8, bridgeDamageStart(mild.frames, mild.hz))).toEqual({ phase: 'sway', drop: 0, angle: 0 });
+    setMagnitude(8);
+    const strong = proxyScenario();
+    const first = bridgeDamageStart(strong.frames, strong.hz);
+    expect(bridgeDamageAt(0, first).drop).toBe(0);
+    const sag = bridgeDamageAt(first + .2, first);
+    const fall = bridgeDamageAt(first + .7, first);
+    const settled = bridgeDamageAt(4.8, first);
+    expect(sag.phase).toBe('sag');
+    expect(fall.phase).toBe('fall');
+    expect(settled.phase).toBe('settled');
+    expect(sag.drop).toBeGreaterThan(0);
+    expect(fall.drop).toBeGreaterThan(sag.drop);
+    expect(settled.drop).toBeGreaterThan(fall.drop);
+    expect(bridgeDamageAt(10, first)).toEqual(settled);
+  } finally { setMagnitude(6.5); }
+});
+
 it('increases reference-site loading and distinguishes intact and damaged scenarios', () => {
   try {
     setMagnitude(4);

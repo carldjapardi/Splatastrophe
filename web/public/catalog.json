@@ -148,9 +148,9 @@
       "id": "nara-temple",
       "name": "Tōdai-ji (Nara) · Preview",
       "fixture": "static-sog",
-      "description": "The south entrance comes from a scan. A north-facing roof slope shows tile detail from a rear photograph. Rear and side geometry follow the roof and wall dimensions inferred from the entrance scan.",
-      "attribution": "Great Buddha Hall scan by kazugoru, https://sketchfab.com/3d-models/78f7cfcf24264b1e8cc8c08fd080ba44 (CC BY 4.0). Rear reference by *_*, https://www.flickr.com/photos/o_0/13324436665/ (CC BY 2.0). Splatastrophe sampled the scan and inferred the missing exterior. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional photograph by Tamachatora, https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BB%8F%E6%AE%BF%E5%BE%8C%E3%82%8D%E5%A7%BF_-_panoramio.jpg (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0). Splatastrophe rectified the visible slate on the north slope of the upper roof from this photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
-      "asset": "models/nara-temple-surface-94efc2355d42.sog",
+      "description": "Ground and aerial photographs resolve the tile courses on both roof tiers. Some side and rear geometry still follows the entrance scan and inferred dimensions.",
+      "attribution": "Great Buddha Hall scan by kazugoru, https://sketchfab.com/3d-models/78f7cfcf24264b1e8cc8c08fd080ba44 (CC BY 4.0). Tile detail from photographs by Zairon, PlusMinus and Tamachatora, and aerial imagery adapted from GSI Tiles. The rear material reference is by *_*. Splatastrophe registered the photos and projected tile detail on the existing roof geometry. Adaptation CC BY-SA 4.0. Full sources and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "asset": "models/nara-temple-surface-6ce0b3109516.sog",
       "camera": {
         "target": [
           0,
@@ -167,8 +167,8 @@
       "id": "sather-tower",
       "name": "Sather Tower (Berkeley Campanile) · Preview",
       "fixture": "static-sog",
-      "description": "Four exterior photographs show the east, north, west and south faces of Berkeley’s Campanile. Laser measurements define its profile. Trees obscure parts of the lower shaft.",
-      "asset": "models/sather-tower-surface-40829d2c2a70.sog",
+      "description": "Four exterior photographs show the faces of Berkeley’s Campanile. Laser measurements define its profile. The marble spire’s color was corrected to remove the blue cast.",
+      "asset": "models/sather-tower-surface-c706bbb3b5a8.sog",
       "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Sather Tower photographs by BrokenSphere, Falcorian and Daniel L. Lu. Splatastrophe fitted the survey profile and rectified each photographed elevation. Adaptation CC BY-SA 4.0. Photo credits and licenses at https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
@@ -179,15 +179,16 @@
         "distance": 1.53,
         "yaw": 0.66,
         "pitch": 0.055,
-        "rotationX": 0
+        "rotationX": 0,
+        "eyeHeight": 0.018
       }
     },
     {
       "id": "golden-gate-bridge",
       "name": "Golden Gate Bridge · Preview",
       "fixture": "static-sog",
-      "description": "The road and north tower follow the laser survey. Surveyed outlines guide the lower shaft faces through a gap in the scan. The hangers follow the cable profile, and some south-tower steel uses symmetry.",
-      "asset": "models/golden-gate-bridge-surface-d6d7a6115618.sog",
+      "description": "The road and north tower follow the laser survey. The cleaned main span preserves the modeled hangers and open truss bays. Some south-tower steel uses symmetry.",
+      "asset": "models/golden-gate-bridge-surface-bfa401e5f0b7.sog",
       "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
@@ -205,8 +206,8 @@
       "id": "eiffel-tower",
       "name": "Eiffel Tower · Preview",
       "fixture": "static-sog",
-      "description": "A Paris photogrammetric scan supplies measured surfaces. An architectural model resolves thin lattice members. Photographs from the northwest and southeast add daylight color.",
-      "asset": "models/eiffel-tower-surface-9749e9607377.sog",
+      "description": "A Paris photogrammetric scan supplies measured surfaces. An architectural model resolves thin lattice members. The ironwork uses a consistent warm-brown palette around the tower.",
+      "asset": "models/eiffel-tower-surface-c2d9944903b1.sog",
       "attribution": "Eiffel Tower by Johnson Martin, https://sketchfab.com/3d-models/6830e60d2c1048f2a33e92679664f652. Paris photogrammetry by Brian Trepanier, https://sketchfab.com/3d-models/a68b9ffb898d4aa7a44505926a536ce3. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Splatastrophe sampled the lattice and mapped the scan’s color by height. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
@@ -217,7 +218,8 @@
         "distance": 1.55,
         "yaw": 0.65,
         "pitch": 0.1,
-        "rotationX": 0
+        "rotationX": 0,
+        "eyeHeight": 0.0054
       }
     },
     {

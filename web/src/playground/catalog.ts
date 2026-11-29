@@ -36,7 +36,7 @@ export interface BuildingEntry extends BuildingIdentity {
 export interface LandmarkEntry extends BuildingIdentity {
   fixture: 'static-sog';
   asset: string;
-  camera: OrbitCamera & { rotationX: number };
+  camera: OrbitCamera & { rotationX: number; eyeHeight?: number };
   motion?: LandmarkMotionSpec;
 }
 
@@ -76,6 +76,7 @@ export function parseCatalog(value: unknown): CatalogEntry[] {
         camera: {
           ...parseCamera(camera, [-1.4, 1.4], [.05, 100]),
           rotationX: bounded(camera.rotationX, 'camera.rotationX', -360, 360),
+          eyeHeight: camera.eyeHeight === undefined ? undefined : bounded(camera.eyeHeight, 'camera.eyeHeight', .0001, 1),
         },
         motion: motion && {
           base: point(motion.base, 'motion.base'),

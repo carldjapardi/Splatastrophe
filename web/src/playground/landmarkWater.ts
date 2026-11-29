@@ -1,7 +1,8 @@
 import { createCoastalSpray } from './coastalSpray';
+import { CoastalFoam } from './coastalFoam';
 import debrisShader from './waterDebris.glsl?raw';
 import { InundationDamage, exposureRows, heightBands, resistanceBands } from './inundationDamage';
-import { ADDRESS_CLAMP_TO_EDGE, FILTER_NEAREST, PIXELFORMAT_RGBA32F, Texture, BLEND_NORMAL, CULLFACE_NONE, Entity, Mesh, MeshInstance, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SEMANTIC_TEXCOORD1, ShaderMaterial, Vec3 } from 'playcanvas';
+import { ADDRESS_CLAMP_TO_EDGE, FILTER_NEAREST, PIXELFORMAT_RGBA32F, Texture, BLEND_NORMAL, CULLFACE_NONE, Entity, Mesh, MeshInstance, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SEMANTIC_TEXCOORD1, SEMANTIC_TEXCOORD2, ShaderMaterial, Vec3 } from 'playcanvas';
 import vertexGLSL from './coastalSurface.vert?raw';
 import fragmentGLSL from './coastalSurface.frag?raw';
 import type { Application, GSplatComponent } from 'playcanvas';
@@ -41,21 +42,25 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, 
   const spray = createCoastalSpray(app,spec,scale,halfWidth);
   const columns = 65;
   const rows = water.bed.length;
+  const foam = new CoastalFoam(rows);
   const positions = new Float32Array(rows * columns * 3);
   const coordinates = new Float32Array(rows * columns * 2);
   const hydraulics = new Float32Array(coordinates.length);
+  const aeration = new Float32Array(coordinates.length);
   const indices = new Uint16Array((rows - 1)*(columns - 1)*6);
   const mesh = new Mesh(app.graphicsDevice);
   mesh.clear(true, true);
   const material = new ShaderMaterial({
     uniqueName: 'Coastal runup', vertexGLSL, fragmentGLSL,
-    attributes: {vertex_position: SEMANTIC_POSITION, vertex_texCoord0: SEMANTIC_TEXCOORD0, vertex_texCoord1: SEMANTIC_TEXCOORD1},
+    attributes: {vertex_position: SEMANTIC_POSITION, vertex_texCoord0: SEMANTIC_TEXCOORD0,
+      vertex_texCoord1: SEMANTIC_TEXCOORD1, vertex_texCoord2: SEMANTIC_TEXCOORD2},
   });
   material.blendType = BLEND_NORMAL;
   material.depthWrite = true;
   material.cull = CULLFACE_NONE;
   material.setParameter('halfCoastWidth',halfWidth);
   material.setParameter('footprint',new Float32Array([spec.halfWidth/scale,spec.halfDepth/scale]));
+  material.setParameter('shoreline', shoreStation);
   material.update();
   const surface = new Entity('Idealized nearshore water');
   const anchor = new Vec3();
@@ -67,6 +72,9 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, 
     let count = 0, front = 0;
     for (let i = 0; i < rows; i++) {
       const h = water.depth[i], z = water.bed[i] + h;
+      const speed = h > .045 ? water.discharge[i] / h : 0;
+      const station = i * water.dx;
+      const breaking = foam.breaking[i];
       if (h > 0.025) {
         front = i;
       }
@@ -74,18 +82,19 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, 
         const k = i*columns + j;
         const cross = (j/(columns-1) - 0.5)*2*halfWidth;
         positions[3*k] = bx + scale * cross;
-        const station = i*water.dx;
         const crossWave = Math.sin(cross*.073 + .8*Math.sin(cross*.032)) + .5*Math.cos(cross*.143);
-        positions[3*k+1] = by + scale * (station - shoreStation + crossWave*1.6);
-        const speed = h>.045 ? water.discharge[i]/h : 0;
-        const chop = Math.min(.18*h,.075+.045*Math.abs(speed));
-        const surfaceRipple = .55*Math.sin(.45*cross+.63*station-.92*time+crossWave)
-          + .3*Math.sin(-.77*cross+.42*station-1.32*time) + .15*Math.sin(.31*cross-.83*station+.8*time);
+        positions[3*k+1] = by + scale * (station - shoreStation + crossWave * (1.2 + 1.2 * breaking));
+        const chop = Math.min(.16 * h, .07 + .065 * Math.abs(speed));
+        const surfaceRipple = .53 * Math.sin(.34 * cross + .58 * station - .95 * time + crossWave)
+          + .29 * Math.sin(-.52 * cross + .28 * station - 1.32 * time)
+          + .18 * Math.sin(.21 * cross - .65 * station + .83 * time);
         positions[3*k+2] = bz + scale * (z - shoreBed + chop*surfaceRipple);
         coordinates[2*k] = cross;
         coordinates[2*k+1] = station;
         hydraulics[2*k] = h;
         hydraulics[2*k+1] = speed;
+        aeration[2*k] = foam.coverage[i];
+        aeration[2*k+1] = breaking;
         if (i && j && (h > .015 || water.depth[i-1] > .015)) {
           const a = k-columns-1, b = k-columns, c = k-1;
           indices[count++] = a; indices[count++] = b; indices[count++] = k;
@@ -101,6 +110,7 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, 
     mesh.setPositions(positions);
     mesh.setUvs(0,coordinates);
     mesh.setUvs(1,hydraulics);
+    mesh.setUvs(2,aeration);
     material.setParameter('waterTime', time);
     mesh.setIndices(indices.subarray(0,count));
     mesh.update();
@@ -119,6 +129,7 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, 
       while (remaining > 1e-7) {
         const step=Math.min(.2,remaining);
         water.advance(step);
+          foam.advance(water,step);
         time+=step;
         remaining-=step;
         if (releaseMap) for (let row=0;row<exposureRows;row++) {
