@@ -53,9 +53,9 @@
       "id": "brandenburg-gate",
       "name": "Brandenburg Gate · Preview",
       "fixture": "static-sog",
-      "description": "The Quadriga, frieze and colonnade use the original scan and two registered photographs. The side pavilions fall outside the survey crop.",
-      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0) and Michael F. Mehnert (CC BY 3.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
-      "asset": "models/brandenburg-gate-surface-8b0f053cd46a.sog",
+      "description": "Terrestrial survey and registered photographs define the colonnade and horses. Berlin’s 2025 aerial survey supplies the sculpture’s plinth and eagle. The side pavilions lie outside this model.",
+      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0) and Michael F. Mehnert (CC BY 3.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surveyed geometry and color: 3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH, https://daten.berlin.de/datensaetze/3d-meshmodell-berlin.",
+      "asset": "models/brandenburg-gate-surface-b858385f39fa.sog",
       "camera": {
         "target": [
           -4.5,
@@ -186,8 +186,8 @@
       "id": "golden-gate-bridge",
       "name": "Golden Gate Bridge · Preview",
       "fixture": "static-sog",
-      "description": "The roadway follows measured laser cross-sections. Continuous truss rails and hangers follow the surveyed cable profile, with steel color from opposite shores. Sparse parts of the south tower use symmetry.",
-      "asset": "models/golden-gate-bridge-surface-1c50ac0c49f6.sog",
+      "description": "The road and north tower follow the laser survey. Surveyed outlines guide the lower shaft faces through a gap in the scan. The hangers follow the cable profile, and some south-tower steel uses symmetry.",
+      "asset": "models/golden-gate-bridge-surface-d6d7a6115618.sog",
       "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
@@ -195,7 +195,7 @@
           0,
           0.057
         ],
-        "distance": 1.03,
+        "distance": 1.17,
         "yaw": 1.2,
         "pitch": 0.32,
         "rotationX": 0

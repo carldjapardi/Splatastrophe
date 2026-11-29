@@ -275,6 +275,92 @@ def bridge(root, path):
         colors.append(np.broadcast_to(rgb, points.shape))
         radii.append(np.full(len(points), radius))
 
+    # The full-span 17.5 m crop clips the outer walls of the north footing
+    # and steel shafts. Recover dense local returns inside their surveyed
+    # bounds. Reserve one fifth of the raw rows for the coverage comparison.
+    footing = (
+        (long > 614.0) & (long < 635.6) & (abs(across) < 21.4) & (z > 3) & (z < 29)
+    )
+    shaft = (
+        (long > 617.0)
+        & (long < 633.2)
+        & (abs(across) > 9)
+        & (abs(across) < 18.5)
+        & (z >= 29)
+        & (z < 226)
+    )
+    eligible = np.flatnonzero(
+        (footing | shaft) & (data[:, 4] != 7) & (data[:, 4] != 18)
+    )
+    observed = eligible[eligible % 5 != 0]
+    raw = np.column_stack((long[observed], across[observed], z[observed]))
+    voxels = np.floor(raw / 0.32).astype(np.int32)
+    _, first = np.unique(voxels, axis=0, return_index=True)
+    sampled = raw[first]
+    d, neighbors = cKDTree(raw).query(sampled, k=12, workers=2)
+    # Twelve returns within 0.9 m constrain the tangent to measured material.
+    stable = d[:, -1] < 0.9
+    sampled = sampled[stable]
+    neighbors = neighbors[stable]
+    local = raw[neighbors]
+    delta = local - local.mean(axis=1, keepdims=True)
+    surface_normal = np.linalg.eigh(np.einsum("nki,nkj->nij", delta, delta))[1][:, :, 0]
+    for sign in (1, -1):
+        # The two foundations differ. Only the steel section participates in
+        # the existing opposite-tower symmetry completion.
+        target = sampled.copy()
+        target[:, 0] *= sign
+        nearest = tree.query(target, workers=2)[0]
+        keep_local = (nearest > 0.40) & ((sign == 1) | (sampled[:, 2] >= 29))
+        xyz = target[keep_local]
+        normal = surface_normal[keep_local].copy()
+        normal[:, 0] *= sign
+        material = np.tile([0.71, 0.255, 0.145], (len(xyz), 1))
+        material[xyz[:, 2] < 29] = [0.50, 0.49, 0.45]
+        positions.append(xyz)
+        directions.append(normal)
+        colors.append(material)
+        radii.append(np.full(len(xyz), 0.40))
+
+    # Under the road the east shaft loses all returns through a continuous
+    # height band. Trace only vertical faces independently observed at both
+    # ends of that shaft. Never span the opening between the two legs.
+    low = raw[(raw[:, 2] > 21.5) & (raw[:, 2] < 30)]
+    high = raw[(raw[:, 2] > 80) & (raw[:, 2] < 96)]
+    section = (
+        (sampled[:, 2] > 91)
+        & (sampled[:, 2] < 108)
+        & (np.abs(surface_normal[:, 2]) < 0.20)
+    )
+    outline, tangent = sampled[section], surface_normal[section]
+    _, indices = np.unique(np.floor(outline[:, :2] / 0.35), axis=0, return_index=True)
+    outline, tangent = outline[indices], tangent[indices]
+    dl, il = cKDTree(low[:, :2]).query(outline[:, :2])
+    dh, ih = cKDTree(high[:, :2]).query(outline[:, :2])
+    paired = (dl < 0.42) & (dh < 0.42)
+    bottom, top = low[il[paired]], high[ih[paired]]
+    tangent = tangent[paired]
+    levels = np.arange(27.0, 79.0, 0.38)
+    t = np.clip(
+        (levels[None, :] - bottom[:, 2:3]) / (top[:, 2:3] - bottom[:, 2:3]), 0, 1
+    )
+    xy = bottom[:, None, :2] + t[:, :, None] * (top - bottom)[:, None, :2]
+    uprights = np.dstack((xy, np.broadcast_to(levels, t.shape))).reshape(-1, 3)
+    faces = np.repeat(tangent, len(levels), axis=0)
+    existing = cKDTree(np.concatenate(positions))
+    for sign in (1, -1):
+        target = uprights.copy()
+        target[:, 0] *= sign
+        # Mirrored samples stop above the concrete on the opposite tower.
+        needed = (existing.query(target, workers=2)[0] > 0.45) & (target[:, 2] >= 29)
+        xyz = target[needed]
+        normal = faces[needed].copy()
+        normal[:, 0] *= sign
+        positions.append(xyz)
+        directions.append(normal)
+        colors.append(np.broadcast_to([0.71, 0.255, 0.145], xyz.shape))
+        radii.append(np.full(len(xyz), 0.39))
+
     # Deck depth and crown follow the survey. Underlay the observed road with a
     # continuous tangent surface, using the district's 27 m total deck width.
     x, y = np.meshgrid(np.arange(-988, 988.1, 0.60), np.arange(-13.5, 13.51, 0.42))

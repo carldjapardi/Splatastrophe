@@ -1,0 +1,214 @@
+{
+  "issue": 63,
+  "date": "2026-11-29",
+  "previous": "models/golden-gate-bridge-surface-1c50ac0c49f6.sog",
+  "asset": "models/golden-gate-bridge-surface-d6d7a6115618.sog",
+  "sha256": "d6d7a6115618647fe38510872550ea2cc6a6aa41b04204659fc7c755f8505688",
+  "bytes": 4420865,
+  "splats": 883579,
+  "additions": {
+    "north_measured_footing": 5378,
+    "north_measured_steel": 3780,
+    "south_steel_copied_from_measured_north": 3990,
+    "north_interpolated_shaft_faces": 9605,
+    "south_steel_copied_from_interpolated_north": 9580
+  },
+  "input": {
+    "file": "CA_SanFrancisco_1_B23.npy",
+    "sha256": "825659c4f8654c7274867b9bc9704c1b8be2545dfcf8de1da1a4ccbba7799b9a",
+    "source": "USGS 3DEP California San Francisco 2023 LiDAR, public domain; see 2026-11-29-catalog-detail.json."
+  },
+  "surface": "Raw north shaft and footing returns outside the previous broad crop are sampled at 0.32 m; each new sample requires 12 returns within 0.9 m. On shafts, rectilinear faces are interpolated only between lower and upper measured coordinates that are each within 0.42 m of the same observed vertical outline. No added steel sample falls inside the 18 m opening between legs. North-foundation geometry is not transferred south. South steel additions use the previously modeled tower symmetry.",
+  "comparison": "2026-11-29-bridge-tower-comparison.jpg",
+  "render": "Four zero-iteration Spirula Metal views of decoded SOG assets. 720 x 480, z-up, 2000 survey metres per model unit. Target and eye below are in survey metres in the exported north-west-up frame.",
+  "cameras": [
+    {
+      "eye": [
+        880,
+        220,
+        115
+      ],
+      "target": [
+        625,
+        0,
+        115
+      ],
+      "focal_px": 600
+    },
+    {
+      "eye": [
+        950,
+        15,
+        91
+      ],
+      "target": [
+        625,
+        0,
+        114
+      ],
+      "focal_px": 670
+    },
+    {
+      "eye": [
+        690,
+        -119,
+        26
+      ],
+      "target": [
+        625,
+        0,
+        30
+      ],
+      "focal_px": 650
+    },
+    {
+      "eye": [
+        110,
+        -250,
+        120
+      ],
+      "target": [
+        280,
+        0,
+        114
+      ],
+      "focal_px": 510
+    }
+  ],
+  "validation": "The 0.8 m check uses every fifth raw survey row (excluded from the additions), one probe per occupied 0.30 m cell with twelve neighboring training returns. The old baseline used the original survey, so this is source-support QA and not an independent reconstruction benchmark. Hanger continuity measures the modeled vertical centerlines between the road and interpolated main cables, not as-built cable-position accuracy.",
+  "coverage": {
+    "north_tower": {
+      "before": {
+        "north_footing": {
+          "probes": 4668,
+          "within_radius": 2554,
+          "radius_m": 0.8,
+          "p95_m": 6.2481401660575155,
+          "max_m": 10.931730781973632
+        },
+        "north_steel_below_deck": {
+          "probes": 1057,
+          "within_radius": 1017,
+          "radius_m": 0.8,
+          "p95_m": 0.6130350408354427,
+          "max_m": 5.962200864028475
+        },
+        "north_steel_deck_band": {
+          "probes": 1967,
+          "within_radius": 1830,
+          "radius_m": 0.8,
+          "p95_m": 0.931882042378094,
+          "max_m": 1.9406032329630543
+        },
+        "north_steel_above_deck": {
+          "probes": 9755,
+          "within_radius": 9649,
+          "radius_m": 0.8,
+          "p95_m": 0.43888870938771624,
+          "max_m": 1.8998367095987487
+        }
+      },
+      "after": {
+        "north_footing": {
+          "probes": 4668,
+          "within_radius": 4665,
+          "radius_m": 0.8,
+          "p95_m": 0.33301196003358896,
+          "max_m": 1.6890235011033683
+        },
+        "north_steel_below_deck": {
+          "probes": 1057,
+          "within_radius": 1057,
+          "radius_m": 0.8,
+          "p95_m": 0.3667072068821142,
+          "max_m": 0.5012085836023465
+        },
+        "north_steel_deck_band": {
+          "probes": 1967,
+          "within_radius": 1967,
+          "radius_m": 0.8,
+          "p95_m": 0.3524161626626681,
+          "max_m": 0.6092406678439614
+        },
+        "north_steel_above_deck": {
+          "probes": 9755,
+          "within_radius": 9754,
+          "radius_m": 0.8,
+          "p95_m": 0.3771924321785639,
+          "max_m": 0.9594841587876523
+        }
+      }
+    },
+    "hangers": {
+      "active_hanger_lines": 258,
+      "probes": 73276,
+      "within_radius": 73276,
+      "radius_m": 0.25,
+      "p95_m": 0.1915646962815991,
+      "max_m": 0.19999196984815626
+    }
+  },
+  "photo_transfer": {
+    "points": 883579,
+    "photo_colored": 222766,
+    "cameras": [
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Cleaning_oil_spill_in_San_Francisco_1.jpg",
+        "side": "Pacific",
+        "rms_control_pixels": 2.011,
+        "reference_width": 470,
+        "center": [
+          -1.4086258509682612,
+          0.3626022898729552,
+          0.008093075090589033
+        ],
+        "samples": 91289
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
+        "side": "Bay",
+        "rms_control_pixels": 1.488,
+        "reference_width": 440,
+        "center": [
+          1.9649585782989203,
+          -1.772312492570639,
+          9.754709234123161e-14
+        ],
+        "samples": 0
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_seen_from_the_Presidio_in_San_Francisco_28.jpg",
+        "side": "Presidio",
+        "rms_control_pixels": 1.34,
+        "reference_width": 470,
+        "center": [
+          -0.5496348274833878,
+          -0.2172866623473898,
+          2.759365897676788e-17
+        ],
+        "samples": 157520
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_09_2017_6174.jpg",
+        "side": "Fort Point",
+        "rms_control_pixels": 0.465,
+        "reference_width": 470,
+        "center": [
+          -0.5520654084340078,
+          -0.047234277858294614,
+          0.03358052403425487
+        ],
+        "samples": 32947
+      }
+    ]
+  },
+  "limits": "The scan does not observe a full 360-degree surface on both towers. The unobserved lower shaft strips and south symmetry are geometric approximations. The north concrete footing is partial. One photo camera passed control-point checks but supplied zero accepted steel colors.",
+  "reproduce": [
+    "python -m experiments.reconstruction.surface_landmarks.survey_landmarks bridge SURVEY_DIR seed.ply",
+    "python -m experiments.reconstruction.surface_landmarks.project_exterior_views bridge seed.ply PHOTOS_DIR bridge.ply",
+    "splat-transform v3.12.0 --gpu cpu --sog-version 2 bridge.ply bridge.sog",
+    "splat-transform --gpu cpu bridge.sog decoded.ply",
+    "python -m experiments.reconstruction.surface_landmarks.audit_bridge_towers SURVEY_DIR/CA_SanFrancisco_1_B23.npy baseline-decoded.ply decoded.ply bridge.ply"
+  ],
+  "compute": "Local CPU, Apple M4 Metal for QA; zero paid compute."
+}
