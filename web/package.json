@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
+    "build:surfaces": "npm run build && python3 ../experiments/reconstruction/surface_landmarks/stage_catalog.py dist ../outputs/landmark-surface-pilots",
     "test": "vitest run",
     "preview": "vite preview --host 0.0.0.0",
     "check": "npm test && npm run build"

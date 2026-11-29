@@ -1,0 +1,35 @@
+{
+  "basis_rows": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      -1,
+      0
+    ]
+  ],
+  "origin": [
+    0.0,
+    0.025000000000000133,
+    15.325
+  ],
+  "min": [
+    -8.0,
+    -4.675,
+    -3.825
+  ],
+  "max": [
+    8.0,
+    4.675,
+    3.825
+  ],
+  "source_crop": "experiments/reconstruction/2026-11-22-additional-landmarks.json \u2014 nara-temple browser crop in source units"
+}

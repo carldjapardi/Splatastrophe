@@ -1,0 +1,58 @@
+{
+  "date_local": "2026-11-28",
+  "issue": "https://github.com/carldjapardi/Splatastrophe/issues/63",
+  "source": {
+    "creator": "Fovea, from CyArk and University of Stuttgart IfP field capture in 2015",
+    "listing": "https://sketchfab.com/3d-models/brandenburg-gate-germany-1df210f3fec941768ceb50c375856c10",
+    "source_scan": "https://openheritage3d.org/project.php?id=d51v-fq77",
+    "release": "Objaverse 1.0 glbs/000-053/1df210f3fec941768ceb50c375856c10.glb",
+    "sha256": "9eef1a40c8a316d165f9fde4e570044ea73c9b014e0c6df9471398e4008e4cd4",
+    "derivative_listing_license": "CC BY 4.0 (embedded in GLB)",
+    "source_scan_license": "CC BY-NC-SA (listed separately by Open Heritage 3D)",
+    "camera_provenance": "Upstream mixed laser and photographic field capture. Camera registration and per-photo split are unavailable for this GLB."
+  },
+  "conversion": {
+    "rotation": "glTF Y-up to +Z by +90 degrees about X, after scene-node transforms",
+    "crop_min": [
+      -21.85,
+      -32,
+      -8.55
+    ],
+    "crop_max": [
+      12.9,
+      -10.31,
+      21.55
+    ],
+    "max_edge": 1.2,
+    "scale": "Native, uncalibrated scene units",
+    "triangles_kept": 525292,
+    "sampled_area_square_scene_units": 4675.63,
+    "splat_count": 500000,
+    "seed": 20261128,
+    "reproduce": [
+      "python -m experiments.reconstruction.surface_landmarks.sample_glb brandenburg.glb gate-surface.ply --min -21.85 -32 -8.55 --max 12.9 -10.31 21.55 --max-edge 1.2",
+      "splat-transform --gpu cpu --sog-version 2 gate-surface.ply gate-surface.sog"
+    ]
+  },
+  "artifacts": {
+    "ply": {
+      "name": "gate-surface.ply",
+      "sha256": "61e4f8666ce90892148f5cf1fa24e59af44490febcab918f4c70e5ccd672cdd7",
+      "bytes": 28000362
+    },
+    "sog": {
+      "name": "gate-surface.sog",
+      "sha256": "902647e2bafb6f01c48255cf3c0f4435fcbe4bd420738756528725d4bb538e32",
+      "bytes": 3397476
+    }
+  },
+  "review": {
+    "status": "Local comparison candidate only.",
+    "playback": "Chrome loaded the packed SOG, orbited from the initially framed face to the opposite face, applied Earthquake and reset.",
+    "limitations": [
+      "Central colonnade and Quadriga crop excludes the flanking pavilions.",
+      "A gap under the Quadriga is visible from the east.",
+      "The derivative and source listings have different license labels."
+    ]
+  }
+}
