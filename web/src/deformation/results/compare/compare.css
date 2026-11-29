@@ -1,0 +1,26 @@
+.compare-page { padding-block: clamp(1.4rem, 4vw, 2.75rem); }
+.compare-page h1 { max-width: none; margin: 0; font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.compare-page .lead { margin: .6rem 0 1.1rem; }
+.compare-controls { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem .8rem; margin-block: .85rem; }
+.compare-controls label { display: grid; gap: .2rem; font-size: .85rem; font-weight: 600; }
+.compare-controls select, .compare-controls button {
+  min-height: 2.5rem;
+  min-width: 0;
+  padding: .42rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.compare-controls button { cursor: pointer; }
+.compare-controls :is(button, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#stage { block-size: clamp(340px, 59vh, 700px); overflow: hidden; background: #141820; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+#load-status { color: var(--muted); font-size: .9rem; }
+@media (max-width: 440px) {
+  .compare-controls label { flex: 1 0 100%; }
+  .camera-controls { gap: .35rem; }
+  .camera-controls button { padding-inline: .45rem; font-size: .86rem; }
+}
