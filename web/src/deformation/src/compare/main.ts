@@ -48,7 +48,7 @@ const scenes: Record<string, Scene> = {
     variants: {
       surface: {
         label: 'Photo-textured surface splats',
-        file: 'results/models/clock-photo-surface.sog',
+        file: 'models/clock-photo-surface.sog',
         description: 'Thin Gaussians follow the dataset’s published photogrammetry mesh. Their color comes from 24 original drone photos. The lantern and base still have rough edges.',
       },
       parts: {
