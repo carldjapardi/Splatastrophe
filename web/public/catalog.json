@@ -152,6 +152,35 @@
       }
     },
     {
+      "id": "montreal-clock-tower",
+      "name": "Montréal Clock Tower",
+      "fixture": "static-sog",
+      "description": "The main tower shaft and lantern, reconstructed from drone photographs taken around the tower.",
+      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe reconstruction with foreground masking.",
+      "asset": "models/montreal-clock-tower.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.53
+        ],
+        "distance": 1.65,
+        "yaw": 0,
+        "pitch": 0.14,
+        "rotationX": 0
+      },
+      "motion": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "halfWidth": 0.13,
+        "halfDepth": 0.13,
+        "bounceHeight": 0.12
+      }
+    },
+    {
       "id": "synthetic-tower",
       "name": "Synthetic tower",
       "description": "A procedural placeholder for testing the playground. Bend uses a scripted curve; impact uses a separate rigid block stack.",

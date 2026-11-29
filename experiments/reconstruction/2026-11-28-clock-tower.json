@@ -1,0 +1,339 @@
+{
+  "scene": "Montreal Clock Tower, main shaft and lantern",
+  "dataset": {
+    "release": "Heritage3DMtl v3",
+    "uri": "https://doi.org/10.5281/zenodo.17063337",
+    "archive": "7-Clock-Tower.zip",
+    "archive_md5": "6518474555a4f02bd77a6845f65ba2a3",
+    "license": "CC-BY-4.0",
+    "camera_provenance": "Published AliceVision calibration and sparse points, converted to Nerfstudio OpenGL camera matrices",
+    "registered_source_cameras": 219,
+    "largest_source_camera_gap_degrees": 5.3498620423504235,
+    "photos": [
+      {
+        "name": "DJI_0641.JPG",
+        "output": "train_00_00.jpg",
+        "azimuth": 360.0,
+        "sector": 0,
+        "height": 0.2383312624480533
+      },
+      {
+        "name": "DJI_0748.JPG",
+        "output": "train_00_01.jpg",
+        "azimuth": 359.1201766757009,
+        "sector": 0,
+        "height": 0.6791767201359323
+      },
+      {
+        "name": "DJI_0640.JPG",
+        "output": "eval_00_02.jpg",
+        "azimuth": 356.64006061097945,
+        "sector": 0,
+        "height": 0.24009137444456452
+      },
+      {
+        "name": "DJI_0651.JPG",
+        "output": "train_01_00.jpg",
+        "azimuth": 30.83411068614399,
+        "sector": 1,
+        "height": 0.21151732745890717
+      },
+      {
+        "name": "DJI_0751.JPG",
+        "output": "train_01_01.jpg",
+        "azimuth": 31.981702134772394,
+        "sector": 1,
+        "height": 0.6683529182599898
+      },
+      {
+        "name": "DJI_0554.JPG",
+        "output": "eval_01_02.jpg",
+        "azimuth": 29.29099033378911,
+        "sector": 1,
+        "height": 0.08280703025164096
+      },
+      {
+        "name": "DJI_0652.JPG",
+        "output": "train_02_00.jpg",
+        "azimuth": 60.237280391994766,
+        "sector": 2,
+        "height": 0.30288262141353317
+      },
+      {
+        "name": "DJI_0562.JPG",
+        "output": "train_02_01.jpg",
+        "azimuth": 58.10421541860201,
+        "sector": 2,
+        "height": 0.11233034021708482
+      },
+      {
+        "name": "DJI_0563.JPG",
+        "output": "eval_02_02.jpg",
+        "azimuth": 62.36504848440966,
+        "sector": 2,
+        "height": 0.10669054111677687
+      },
+      {
+        "name": "DJI_0570.JPG",
+        "output": "train_03_00.jpg",
+        "azimuth": 92.3736007494668,
+        "sector": 3,
+        "height": 0.13420218511688634
+      },
+      {
+        "name": "DJI_0757.JPG",
+        "output": "train_03_01.jpg",
+        "azimuth": 87.08503414467603,
+        "sector": 3,
+        "height": 0.6340080594914252
+      },
+      {
+        "name": "DJI_0658.JPG",
+        "output": "eval_03_02.jpg",
+        "azimuth": 88.88429672449841,
+        "sector": 3,
+        "height": 0.27794637437450964
+      },
+      {
+        "name": "DJI_0577.JPG",
+        "output": "train_04_00.jpg",
+        "azimuth": 119.88761483031095,
+        "sector": 4,
+        "height": 0.10507843488906457
+      },
+      {
+        "name": "DJI_0665.JPG",
+        "output": "train_04_01.jpg",
+        "azimuth": 119.98120779145741,
+        "sector": 4,
+        "height": 0.251491259861404
+      },
+      {
+        "name": "DJI_0578.JPG",
+        "output": "eval_04_02.jpg",
+        "azimuth": 123.40170797884547,
+        "sector": 4,
+        "height": 0.10196336601543338
+      },
+      {
+        "name": "DJI_0670.JPG",
+        "output": "train_05_00.jpg",
+        "azimuth": 148.92398430057577,
+        "sector": 5,
+        "height": 0.23246071049990785
+      },
+      {
+        "name": "DJI_0765.JPG",
+        "output": "train_05_01.jpg",
+        "azimuth": 149.37889251838135,
+        "sector": 5,
+        "height": 0.5999492644843105
+      },
+      {
+        "name": "DJI_0584.JPG",
+        "output": "eval_05_02.jpg",
+        "azimuth": 151.56325433391586,
+        "sector": 5,
+        "height": 0.08647778721531685
+      },
+      {
+        "name": "DJI_0592.JPG",
+        "output": "train_06_00.jpg",
+        "azimuth": 181.12047018481366,
+        "sector": 6,
+        "height": 0.10959897050021924
+      },
+      {
+        "name": "DJI_0725.JPG",
+        "output": "train_06_01.jpg",
+        "azimuth": 178.68114966872662,
+        "sector": 6,
+        "height": 0.6015261759427151
+      },
+      {
+        "name": "DJI_0591.JPG",
+        "output": "eval_06_02.jpg",
+        "azimuth": 178.86047021393227,
+        "sector": 6,
+        "height": 0.10867657921994772
+      },
+      {
+        "name": "DJI_0601.JPG",
+        "output": "train_07_00.jpg",
+        "azimuth": 210.1298894454122,
+        "sector": 7,
+        "height": 0.12852977899331536
+      },
+      {
+        "name": "DJI_0705.JPG",
+        "output": "train_07_01.jpg",
+        "azimuth": 210.23137337986043,
+        "sector": 7,
+        "height": -0.11279224291746412
+      },
+      {
+        "name": "DJI_0683.JPG",
+        "output": "eval_07_02.jpg",
+        "azimuth": 208.6424214457236,
+        "sector": 7,
+        "height": 0.24890786161344247
+      },
+      {
+        "name": "DJI_0702.JPG",
+        "output": "train_08_00.jpg",
+        "azimuth": 240.06940813672446,
+        "sector": 8,
+        "height": -0.09065168800006718
+      },
+      {
+        "name": "DJI_0735.JPG",
+        "output": "train_08_01.jpg",
+        "azimuth": 238.6336223533272,
+        "sector": 8,
+        "height": 0.6376938207924235
+      },
+      {
+        "name": "DJI_0690.JPG",
+        "output": "eval_08_02.jpg",
+        "azimuth": 239.68009963418032,
+        "sector": 8,
+        "height": 0.2829043502007376
+      },
+      {
+        "name": "DJI_0618.JPG",
+        "output": "train_09_00.jpg",
+        "azimuth": 271.15647340719215,
+        "sector": 9,
+        "height": 0.20037273265037686
+      },
+      {
+        "name": "DJI_0738.JPG",
+        "output": "train_09_01.jpg",
+        "azimuth": 267.219870106695,
+        "sector": 9,
+        "height": 0.6587572411513193
+      },
+      {
+        "name": "DJI_0617.JPG",
+        "output": "eval_09_02.jpg",
+        "azimuth": 268.1890336499335,
+        "sector": 9,
+        "height": 0.1967166272889022
+      },
+      {
+        "name": "DJI_0625.JPG",
+        "output": "train_10_00.jpg",
+        "azimuth": 299.5189835364144,
+        "sector": 10,
+        "height": 0.2277725272867353
+      },
+      {
+        "name": "DJI_0742.JPG",
+        "output": "train_10_01.jpg",
+        "azimuth": 301.66205664345154,
+        "sector": 10,
+        "height": 0.6738656209482591
+      },
+      {
+        "name": "DJI_0626.JPG",
+        "output": "eval_10_02.jpg",
+        "azimuth": 303.5424059888202,
+        "sector": 10,
+        "height": 0.2311411008347261
+      },
+      {
+        "name": "DJI_0633.JPG",
+        "output": "train_11_00.jpg",
+        "azimuth": 329.19555077569305,
+        "sector": 11,
+        "height": 0.2443379252377638
+      },
+      {
+        "name": "DJI_0745.JPG",
+        "output": "train_11_01.jpg",
+        "azimuth": 329.53324166207886,
+        "sector": 11,
+        "height": 0.6803433594032945
+      },
+      {
+        "name": "DJI_0634.JPG",
+        "output": "eval_11_02.jpg",
+        "azimuth": 332.47889218879436,
+        "sector": 11,
+        "height": 0.24408384840666317
+      }
+    ],
+    "creators": [
+      "Rucha Shende",
+      "Sudhir Mudur",
+      "Tiberiu Popa",
+      "Kaustubha Mendhurwar"
+    ]
+  },
+  "browser_candidate": {
+    "renderer": "Spirula 2026.11.12",
+    "optimizer_steps": 1500,
+    "training_gpu": "Apple M4",
+    "image_long_edge_px": 1280,
+    "masks": "SAM 2.1 Hiera Tiny foreground with projected shaft box and a three-pixel dilation for training",
+    "export": "Crop to shaft and lantern, remove poorly supported splats, cap large scales, and compress to SOG v2 with PlayCanvas splat-transform 3.12.0",
+    "splats": 53127,
+    "asset_sha256": "d5901932102032fe615daa7dad9d5a1a7ee957649276c2875124976b09e7d35b",
+    "asset_bytes": 758314,
+    "coordinate_transform": {
+      "format": "splatastrophe-coordinate-transform",
+      "schemaVersion": 1,
+      "source": "Heritage3DMtl v3 Clock Tower, upstream AliceVision coordinates",
+      "target": "Splatastrophe Z-up with main shaft base at origin",
+      "unit": "uncalibrated SfM unit",
+      "matrix4x4ColumnVectors": [
+        [
+          0.9298120631370963,
+          -0.07392349181374666,
+          0.36053411017932757,
+          -0.3743026720818797
+        ],
+        [
+          -0.36802109587370363,
+          -0.19517259489644767,
+          0.909102926622341,
+          -1.2899683190670723
+        ],
+        [
+          0.0031623150783613636,
+          -0.9779790261347378,
+          -0.2086792375965925,
+          0.7325378852172089
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "height": 1.0188463525346028
+    },
+    "limitations": [
+      "The attached wall and plaza are outside this reconstruction.",
+      "Minor flecks remain near the tower base.",
+      "Scale is in uncalibrated SfM units."
+    ],
+    "local_browser_checks": [
+      "Loaded in the production playground build in headless Chrome",
+      "Dragged through to the rear and reset to the initial camera",
+      "Triggered and reset Bounce",
+      "Switched to Taj Mahal and back to Clock Tower"
+    ]
+  },
+  "ocf_comparison": {
+    "slurm_job": 39348,
+    "optimizer_steps": 4500,
+    "training_gpu": "NVIDIA RTX A6000",
+    "training_seconds": 165.796,
+    "held_out_photos": 12,
+    "full_image_psnr_db": 13.0671,
+    "full_image_ssim": 0.594561,
+    "policy": "Compare uncorrected rendered RGB against the held-out photos. Scores describe the OCF output before the browser crop."
+  }
+}
