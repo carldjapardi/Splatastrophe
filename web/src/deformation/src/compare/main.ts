@@ -1,7 +1,8 @@
 import { Application, Asset, Color, Entity, FILLMODE_NONE, RESOLUTION_AUTO, Vec3 } from 'playcanvas';
+import { palette as clockParts } from '../../../../../experiments/semantic_parts/clock-tower-annotations.json';
 
 type Point = [number, number, number];
-type Variant = { label: string; file: string; description: string };
+type Variant = { label: string; file: string; description: string; legend?: typeof clockParts };
 type Scene = {
   focus: Point;
   yaw: number;
@@ -50,6 +51,12 @@ const scenes: Record<string, Scene> = {
         file: 'results/models/clock-photo-surface.sog',
         description: 'Thin Gaussians follow the dataset’s published photogrammetry mesh. Their color comes from 24 original drone photos. The lantern and base still have rough edges.',
       },
+      parts: {
+        label: 'Visible part labels',
+        file: 'results/models/clock-part-labels.sog',
+        description: 'Five visible parts on the same 3D surface. Gray marks areas with limited or conflicting evidence.',
+        legend: clockParts,
+      },
       original: {
         label: 'Original playground export',
         file: 'results/models/clock-original.sog',
@@ -75,6 +82,7 @@ const stage = document.querySelector<HTMLElement>('#stage')!;
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
 const status = document.querySelector<HTMLElement>('#load-status')!;
 const note = document.querySelector<HTMLElement>('#variant-note')!;
+const legend = document.querySelector<HTMLUListElement>('#part-legend')!;
 const app = new Application(canvas, { graphicsDeviceOptions: { antialias: false } });
 app.graphicsDevice.maxPixelRatio = Math.min(window.devicePixelRatio, 2);
 app.setCanvasFillMode(FILLMODE_NONE);
@@ -129,6 +137,7 @@ async function loadVariant() {
   stage.setAttribute('aria-busy', 'true');
   status.textContent = `Loading ${variant.label}…`;
   note.textContent = '';
+  legend.hidden = true;
   let dispose: (() => void) | undefined;
   try {
     const response = await fetch(`${import.meta.env.BASE_URL}${variant.file}`, { signal });
@@ -165,6 +174,15 @@ async function loadVariant() {
     disposeDisplayed = () => { model.destroy(); releaseAsset(); };
     dispose = undefined;
     note.textContent = variant.description;
+    if (variant.legend) {
+      legend.replaceChildren(...variant.legend.map(part => {
+        const item = document.createElement('li');
+        item.style.setProperty('--part-color', `rgb(${part.color.join(' ')})`);
+        item.textContent = part.name;
+        return item;
+      }));
+      legend.hidden = false;
+    }
     status.textContent = `${variant.label} ready`;
   } catch (error) {
     if (!signal.aborted) {
@@ -177,11 +195,14 @@ async function loadVariant() {
   }
 }
 
-function selectScene() {
+function selectScene(initialVariant: string | null = null) {
   disposeDisplayed?.();
   disposeDisplayed = undefined;
   const variants = Object.entries(scenes[scenePicker.value].variants);
   variantPicker.replaceChildren(...variants.map(([key, variant]) => new Option(variant.label, key)));
+  if (initialVariant && variants.some(([key]) => key === initialVariant)) {
+    variantPicker.value = initialVariant;
+  }
   reset();
   void loadVariant();
 }
@@ -217,7 +238,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-yaw]').forEach(button => {
 document.querySelector('#reset')!.addEventListener('click', reset, events);
 document.querySelector('#closer')!.addEventListener('click', () => changeZoom(0.8), events);
 document.querySelector('#farther')!.addEventListener('click', () => changeZoom(1.25), events);
-scenePicker.addEventListener('change', selectScene, events);
+scenePicker.addEventListener('change', () => selectScene(), events);
 variantPicker.addEventListener('change', () => void loadVariant(), events);
 const observer = new ResizeObserver(() => {
   app.resizeCanvas(stage.clientWidth, stage.clientHeight);
@@ -233,7 +254,8 @@ window.addEventListener('pagehide', event => {
   app.destroy();
 }, { once: true });
 
-const requestedScene = new URLSearchParams(location.search).get('landmark');
+const parameters = new URLSearchParams(location.search);
+const requestedScene = parameters.get('landmark');
 if (requestedScene && Object.hasOwn(scenes, requestedScene)) scenePicker.value = requestedScene;
 app.start();
-selectScene();
+selectScene(parameters.get('variant'));

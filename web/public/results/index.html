@@ -23,7 +23,7 @@
         <p class="eyebrow">Reconstruction results</p>
         <h1 id="title">Brandenburg Gate</h1>
         <p class="lead">We trained Gaussian splats from photos taken at different angles. Masking out the sky and plaza revealed the gate’s silhouette, column openings, and rooftop sculpture.</p>
-        <p class="gallery-link"><a href="#astra-benchmark">Astra benchmark</a> · <a href="#full-orbit-pilots">Full-orbit pilots</a> · <a href="#gallery-title">See all ten camera angles</a> · <a href="#reichstag">Reichstag pilot</a></p>
+        <p class="gallery-link"><a href="#astra-benchmark">Astra benchmark</a> · <a href="#full-orbit-pilots">Full-orbit pilots</a> · <a href="#part-label-pilot">Part labels</a> · <a href="#gallery-title">See all ten camera angles</a> · <a href="#reichstag">Reichstag pilot</a></p>
         <dl class="facts">
           <div><dt>Training photos</dt><dd>96</dd></div>
           <div><dt>Training steps</dt><dd>12,000</dd></div>
@@ -117,6 +117,20 @@
 
       <h3>Next experiment</h3>
       <p>Choose a second landmark with sharp, overlapping photographs of its sides and rear. Fit a surface using only training photos and compare its photo-textured splats with the calibrated masked pipeline and Astra. Use the same split and camera paths for all three. Check foreground detail and stray background pixels by direction, then inspect close orbits for missing surfaces before adding the model to the playground.</p>
+    </section>
+    <section class="study" id="part-label-pilot" aria-labelledby="part-label-title">
+      <h2 id="part-label-title">Clock Tower part labels</h2>
+      <p>Codex proposed five visible parts and marked them on four views. SAM 2.1 refined the clock dial outlines. We then transferred the labels onto the 3D splats using the cameras and visibility checks. The colors stay attached as the tower rotates. <a href="compare/?landmark=montreal-clock-tower&amp;variant=parts">Orbit the labeled tower</a></p>
+      <figure>
+        <a href="assets/clock-part-labels.webp"><img src="assets/clock-part-labels.webp" width="880" height="816" loading="lazy" alt="Four Clock Tower views colored by roof, lantern, clock dials, shaft, base, and unassigned points"></a>
+        <figcaption>Four camera angles held back from label fusion. The roof is purple, lantern cyan, dials gold, shaft blue, and base coral. Gray splats remain unassigned.</figcaption>
+      </figure>
+      <p>The pilot labeled 288,805 of 300,000 splats. On four separate rendered views, 95.7–96.8% of the visible point labels agreed with approximate visual references. Dial overlap was 0.62–0.82, with the weakest overlap on an oblique view. The audit measures label transfer on one reconstructed tower. <a href="https://github.com/carldjapardi/Splatastrophe/issues/47">Pilot record and scope</a></p>
+
+      <h3>From visible parts to a collapse experiment</h3>
+      <p>The photos show the facing and ornament. The heritage record identifies reinforced concrete under a light masonry facing. A mechanical model also needs measured dimensions, mass, materials, connections, and the input motion. The part colors represent visible regions. <a href="https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=7469">Parks Canada heritage record</a></p>
+      <p>We selected a public EPFL and EUCENTRE shake-table test of a four-storey specimen with concrete and masonry walls. Its construction records and synchronized measurements let us compare simulated displacement and base shear with the experiment. The next test uses OpenSees on that specimen, with stronger shake runs reserved for evaluation. <a href="https://experiments.builtenvdata.eu/datasets/54/">Shake-table dataset</a> · <a href="https://www.nist.gov/programs-projects/collapse-assessment-buildings-under-seismic-loading">NIST collapse assessment workflow</a></p>
+      <p>As a solver check, OpenSees reproduced an elastic oscillator’s analytic period of 0.6283 seconds. The displacement error was 0.011% of peak reference displacement. This check used a synthetic oscillator with known mass and stiffness. <a href="https://github.com/carldjapardi/Splatastrophe/blob/main/experiments/structural_response/2026-11-28-opensees-smoke.json">Solver check results</a></p>
     </section>
     <section class="study" aria-labelledby="detail-title">
       <h2 id="detail-title">Sharper detail at full resolution</h2>

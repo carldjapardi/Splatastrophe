@@ -1,0 +1,14 @@
+{
+  "engine": "3.8.0",
+  "case": "Synthetic undamped single-degree-of-freedom elastic oscillator using SI units",
+  "steps": 1500,
+  "step_s": 0.002,
+  "mass_kg": 2.0,
+  "stiffness_n_per_m": 200.0,
+  "excitation_rad_s": 3.5,
+  "excitation_m_per_s2": 1.5,
+  "analytic_natural_period_s": 0.6283185307179586,
+  "solver_natural_period_s": 0.6283185307179586,
+  "displacement_rmse_m": 2.4228999992586117e-06,
+  "rmse_over_peak_reference": 0.00010517088151002135
+}

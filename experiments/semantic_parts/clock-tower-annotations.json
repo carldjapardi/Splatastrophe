@@ -1,0 +1,24 @@
+{
+  "asset": "Montréal Clock Tower photo-textured surface splats",
+  "annotation_method": "Codex proposed the visible-part names, dial boxes and approximate elevation cuts after inspecting the rendered views. SAM 2.1 refines the training dial boxes. The four audit views use visually drawn elliptical dial references and the recorded elevation cuts.",
+  "palette": [
+    { "id": "unknown", "name": "Unassigned", "color": [145, 149, 157] },
+    { "id": "roof", "name": "Roof and finial", "color": [173, 129, 239] },
+    { "id": "lantern", "name": "Lantern stage", "color": [67, 205, 209] },
+    { "id": "dial", "name": "Clock dials", "color": [252, 194, 69] },
+    { "id": "shaft", "name": "Tower shaft", "color": [90, 139, 235] },
+    { "id": "base", "name": "Visible base and plinth", "color": [240, 118, 104] }
+  ],
+  "training": {
+    "0": { "cuts": [145, 253, 791], "dial_boxes": [[293, 311, 359, 389], [384, 312, 420, 388]] },
+    "2": { "cuts": [145, 253, 787], "dial_boxes": [[291, 312, 361, 390], [381, 312, 420, 388]] },
+    "4": { "cuts": [144, 252, 784], "dial_boxes": [[303, 313, 377, 390], [397, 313, 432, 389]] },
+    "6": { "cuts": [145, 252, 786], "dial_boxes": [[304, 314, 377, 391], [397, 313, 432, 386]] }
+  },
+  "audit": {
+    "1": { "cuts": [144, 249, 791], "dial_boxes": [[290, 315, 307, 385], [332, 309, 397, 387]] },
+    "3": { "cuts": [146, 251, 788], "dial_boxes": [[301, 318, 319, 387], [342, 311, 410, 388]] },
+    "5": { "cuts": [144, 251, 786], "dial_boxes": [[317, 316, 334, 386], [354, 309, 423, 388]] },
+    "7": { "cuts": [144, 250, 789], "dial_boxes": [[298, 316, 316, 384], [342, 309, 411, 387]] }
+  }
+}
