@@ -273,6 +273,8 @@ The playground's Montréal Clock Tower entry loads those photo-textured surface 
 
 Westmount City Hall adds an eighth photo-derived playground entry. An OCF CPU job sampled 500,000 anisotropic splats from the Heritage3DMtl v3 Metashape mesh using its photo-derived vertex colors. Spatial cleanup removed a parked car and detached points. The 491,894-splat SOG was visually reviewed at eight close angles. The reconstruction retains a tree at one corner and part of the ground. Its upstream input split is unpublished, so it serves as a visual reference. [Source and export record](../experiments/reconstruction/westmount_surface/2026-11-28-westmount-surface.json) · [Release issue](https://github.com/carldjapardi/Splatastrophe/issues/56)
 
+The playground opens on Westmount City Hall and lists Montréal Clock Tower immediately after it. The Results page features both models and links directly to their playground entries using the catalog's stable building IDs. An absent or invalid building ID uses the first catalog entry. Brandenburg Gate remains selectable and its reconstruction study is linked from Results. [Visibility issue](https://github.com/carldjapardi/Splatastrophe/issues/58)
+
 For the next matched benchmark, reconstruct a second landmark with a surface estimated from training images only. Compare its photo-textured splats, a calibrated masked Gaussian fit, and Astra with the same train and evaluation split. Check foreground detail and background leakage from each direction, then inspect the close orbit before shipping a replacement.
 
 ### November 28, 2026 — Label visible parts and validate mechanics separately

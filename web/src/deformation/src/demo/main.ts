@@ -17,6 +17,7 @@ const attribution = required<HTMLElement>('attribution');
 const events = new AbortController();
 const options = { signal: events.signal };
 const loader = createSceneLoader<{ landmark: boolean; dispose(): void }>();
+const initialBuilding = new URLSearchParams(location.search).get('building');
 let sequence = 0;
 
 async function load() {
@@ -30,7 +31,7 @@ async function load() {
   document.body.dataset.ready = '0';
   document.querySelector('#stage')!.setAttribute('aria-busy', 'true');
   try {
-    const selectedId = select.value;
+    const selectedId = select.value || initialBuilding;
     const viewer = await loader.replace(async (signal) => {
       const entries = await loadCatalog(signal);
       signal.throwIfAborted();

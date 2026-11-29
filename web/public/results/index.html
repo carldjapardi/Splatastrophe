@@ -21,18 +21,17 @@
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
         <p class="eyebrow">Reconstruction results</p>
-        <h1 id="title">Brandenburg Gate</h1>
-        <p class="lead">We trained Gaussian splats from photos taken at different angles. Masking out the sky and plaza revealed the gate’s silhouette, column openings, and rooftop sculpture.</p>
-        <p class="gallery-link"><a href="#astra-benchmark">Astra benchmark</a> · <a href="#full-orbit-pilots">Full-orbit pilots</a> · <a href="#part-label-pilot">Part labels</a> · <a href="#gallery-title">See all ten camera angles</a> · <a href="#reichstag">Reichstag pilot</a></p>
-        <dl class="facts">
-          <div><dt>Training photos</dt><dd>96</dd></div>
-          <div><dt>Training steps</dt><dd>12,000</dd></div>
-          <div><dt>Exported splats</dt><dd>1.98 million</dd></div>
-        </dl>
+        <h1 id="title">Landmarks from every angle</h1>
+        <p class="lead">Drag to orbit Westmount City Hall or Montréal Clock Tower and inspect the front, rear, and sides.</p>
+        <div class="featured-models">
+          <a href="../?building=westmount-city-hall">Open Westmount City Hall</a>
+          <a href="../?building=montreal-clock-tower">Open Montréal Clock Tower</a>
+        </div>
+        <p class="gallery-link"><a href="#full-orbit-pilots">Full-orbit pilots</a> · <a href="#astra-benchmark">Astra benchmark</a> · <a href="#part-label-pilot">Part labels</a> · <a href="#brandenburg-gate">Brandenburg Gate study</a> · <a href="#reichstag">Reichstag pilot</a></p>
       </div>
       <figure class="hero-image">
-        <a href="assets/roof-detail.webp"><img src="assets/roof-detail.webp" alt="Low-angle render of Brandenburg Gate with the rooftop sculpture and stone relief against a dark background"></a>
-        <figcaption>Full-resolution Spirula Studio render from a held-out camera.</figcaption>
+        <a href="../?building=westmount-city-hall"><img src="assets/westmount-photo-orbit.webp" width="980" height="550" alt="Four orbit views of the Westmount City Hall Gaussian splats"></a>
+        <figcaption>Westmount City Hall from four sides.</figcaption>
       </figure>
     </section>
     <section class="study" id="astra-benchmark" aria-labelledby="astra-title">
@@ -110,10 +109,10 @@
           <figcaption>Photo-textured surface splats at the same camera</figcaption>
         </figure>
       </div>
-      <p>The clearest outline came from projecting the 24 original high-resolution photos onto the dataset’s published mesh and placing 300,000 thin Gaussians on that surface. The mesh was reconstructed upstream from the full capture. We used only the training photos for color and reviewed the surface version visually. It retains rough edges at the lantern and base. Select <strong>Montréal Clock Tower</strong> in the <a href="../">playground</a> to load this version. <a href="compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
+      <p>The clearest outline came from projecting the 24 original high-resolution photos onto the dataset’s published mesh and placing 300,000 thin Gaussians on that surface. The mesh was reconstructed upstream from the full capture. We used only the training photos for color and reviewed the surface version visually. It retains rough edges at the lantern and base. <a href="../?building=montreal-clock-tower">Orbit Montréal Clock Tower</a> · <a href="compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
 
       <h3 id="westmount">Westmount City Hall</h3>
-      <p>We sampled the published Metashape mesh into thin Gaussians using its photo-derived vertex colors. The front, rear, and both ends are visible, with a tree covering part of one corner. The source mesh was reconstructed upstream. We reviewed the packaged splats visually at eight angles. The earlier 4,500-step photo-only run had haze and incomplete walls. Select <strong>Westmount City Hall</strong> in the <a href="../">playground</a> to orbit the surface version. <a href="https://github.com/carldjapardi/Splatastrophe/issues/56">Experiment and export record</a></p>
+      <p>We sampled the published Metashape mesh into thin Gaussians using its photo-derived vertex colors. The front, rear, and both ends are visible, with a tree covering part of one corner. The source mesh was reconstructed upstream. We reviewed the packaged splats visually at eight angles. The earlier 4,500-step photo-only run had haze and incomplete walls. <a href="../?building=westmount-city-hall">Orbit Westmount City Hall</a> · <a href="https://github.com/carldjapardi/Splatastrophe/issues/56">Experiment and export record</a></p>
       <figure>
         <a href="assets/westmount-photo-orbit.webp"><img src="assets/westmount-photo-orbit.webp" width="980" height="550" loading="lazy" alt="Front, rear, and two side views of the Westmount City Hall Gaussian splats"></a>
         <figcaption>Four views of the browser asset. The central tower, rear bay, and both ends remain visible around the orbit.</figcaption>
@@ -138,6 +137,22 @@
       <p>The photos show the facing and ornament. The heritage record identifies reinforced concrete under a light masonry facing. A mechanical model also needs measured dimensions, mass, materials, connections, and the input motion. The part colors represent visible regions. <a href="https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=7469">Parks Canada heritage record</a></p>
       <p>We selected a public EPFL and EUCENTRE shake-table test of a four-storey specimen with concrete and masonry walls. Its construction records and synchronized measurements let us compare simulated displacement and base shear with the experiment. The next test uses OpenSees on that specimen, with stronger shake runs reserved for evaluation. <a href="https://experiments.builtenvdata.eu/datasets/54/">Shake-table dataset</a> · <a href="https://www.nist.gov/programs-projects/collapse-assessment-buildings-under-seismic-loading">NIST collapse assessment workflow</a></p>
       <p>As a solver check, OpenSees reproduced an elastic oscillator’s analytic period of 0.6283 seconds. The displacement error was 0.011% of peak reference displacement. This check used a synthetic oscillator with known mass and stiffness. <a href="https://github.com/carldjapardi/Splatastrophe/blob/main/experiments/structural_response/2026-11-28-opensees-smoke.json">Solver check results</a></p>
+    </section>
+    <section class="study next" id="brandenburg-gate" aria-labelledby="gate-study-title">
+      <div>
+        <h2 id="gate-study-title">Brandenburg Gate</h2>
+        <p>We trained Gaussian splats from photos taken at different angles. Masking out the sky and plaza revealed the gate’s silhouette, column openings, and rooftop sculpture.</p>
+        <dl class="facts">
+          <div><dt>Training photos</dt><dd>96</dd></div>
+          <div><dt>Training steps</dt><dd>12,000</dd></div>
+          <div><dt>Exported splats</dt><dd>1.98 million</dd></div>
+        </dl>
+        <p class="gallery-link"><a href="../?building=brandenburg-gate">Orbit Brandenburg Gate</a> · <a href="#gallery-title">See all ten held-out views</a></p>
+      </div>
+      <figure>
+        <a href="assets/roof-detail.webp"><img src="assets/roof-detail.webp" loading="lazy" alt="Low-angle render of Brandenburg Gate with the rooftop sculpture and stone relief against a dark background"></a>
+        <figcaption>Full-resolution Spirula Studio render from a held-out camera.</figcaption>
+      </figure>
     </section>
     <section class="study" aria-labelledby="detail-title">
       <h2 id="detail-title">Sharper detail at full resolution</h2>
