@@ -1,0 +1,123 @@
+{
+  "date_local": "2026-11-29",
+  "issue": 63,
+  "frame": "Existing catalog Z-up coordinates and November 28 camera presets. Scene units are uncalibrated.",
+  "exports": {
+    "taj-mahal": {
+      "sha256": "0b8671b46a10023ef2230fb3257bfb3af802bf978260140d8e92caff3052ea27",
+      "bytes": 5907163,
+      "splats": 920000
+    },
+    "trevi-fountain": {
+      "sha256": "e5f6354b478e5d8af1b84ebc71c85b66f5de87173dbb2baabcb59d5648caf898",
+      "bytes": 6032612,
+      "splats": 920000
+    }
+  },
+  "taj": {
+    "source": "MegaScenes 113/197 component 0. Dense source cloud and surface from OCF job 39361, recovered in 39363. See 2026-11-28-taj-surface.json.",
+    "training": "178 supplied calibrated views, including the original 96 dense reconstruction views and 82 additional training photographs. The earlier 21 evaluation images were excluded. Input photo names, SHA-256 and licensing are in web/public/results/assets/taj-detail-photo-credits.json. The original registration used the full collection.",
+    "surface": "1,250,000 mesh samples before infill, dense support radius 0.060, continuous platform inside surviving corner towers, photographed paving texture repeated from train_4_00, and matching intact shaft sections transferred into unsupported bands at two far corners. Platform layout and transferred bands are inferred.",
+    "training_masks": "96 existing SAM masks. On 82 extra views, supervision is bounded by a projected surface mask. Resize to a maximum of 1280 pixels.",
+    "fit": "Spirula Studio on local Apple M4, in-the-wild preset, 720 iterations in 85.412 seconds, 920000 splats, SH 0, means LR .000015 to .000003, scales LR .0005 to .0001, quats LR .0001, opacity LR .001, DC LR .006, min-renders-per-refine 5000. Transfer locally learned colors back to the fixed geometry to limit floaters. No paid compute job.",
+    "evaluation": "Identical 21 reserved photographs and camera parameters. Render each decoded SOG with zero optimizer iterations, scene-center none and eval-align 0. Compare RGB PSNR and local SSIM in the original SAM masks eroded by 9 pixels. Exterior leakage uses the mask dilated by 19 pixels and maximum channel above .09. Upstream camera estimation used the full capture.",
+    "fixed_surface_release": {
+      "production": {
+        "views": 21,
+        "foreground_psnr_db": 13.255383578149932,
+        "foreground_ssim": 0.31466441069330486,
+        "rendered_background_fraction": 0.0806694832588803,
+        "full_image_psnr_db": 6.2408,
+        "full_image_ssim": 0.15225
+      },
+      "regenerated": {
+        "views": 21,
+        "foreground_psnr_db": 13.494094836766392,
+        "foreground_ssim": 0.3685314499196552,
+        "rendered_background_fraction": 0.11573975686575497,
+        "full_image_psnr_db": 6.4034,
+        "full_image_ssim": 0.172957
+      }
+    },
+    "unconstrained_training_comparison": {
+      "views": 21,
+      "foreground_psnr_db": 13.66775054435584,
+      "foreground_ssim": 0.4045879691839218,
+      "rendered_background_fraction": 0.13039146397931364,
+      "full_image_psnr_db": 6.48821,
+      "full_image_ssim": 0.167754
+    },
+    "reproduce": [
+      "python -m experiments.reconstruction.surface_landmarks.detail_surfaces taj DENSE_SURFACE_DIRECTORY ORIGINAL_96_MASKED_VIEWS seed.ply",
+      "python -m experiments.reconstruction.surface_landmarks.stage_detail_training MEGASCENES_CAPTURE ORIGINAL_96_MASKED_VIEWS seed.ply experiments/reconstruction/surface_landmarks/taj-region.json train178",
+      "spirula train in-the-wild --data train178 --init-ply seed.ply --num-iterations 720 --scene-center none --cap-max 920000 --eval-mode filename --disable-viewer 1 --train-resolution-divisor 1 --sh-degree 0 --apply-loss-for-mask 1 --means-lr .000015 --means-lr-final .000003 --scales-lr .0005 --scales-lr-final .0001 --quats-lr .0001 --opacities-lr .001 --features-dc-lr .006 --min-renders-per-refine 5000 --output-dir-name fitted178",
+      "python -m experiments.reconstruction.surface_landmarks.transfer_taj_color seed.ply fitted178/step-000000720.ckpt/splat.ply taj-detail.ply"
+    ]
+  },
+  "trevi": {
+    "scan": "Same Miguel Bandera GLB, crop and native scene units as 2026-11-28-trevi-surface.json. Set maximum triangle edge to .85 and sample the original 1024px atlas at barycentric UVs. The reflective basin is approximated inside its surviving rim.",
+    "registered_photo": "Wilfredor, Fontaine Trevi - Rome cut version.jpg, CC0. Original 10940 x 6790. https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg",
+    "photo_sha256": "222efffc02af57003d371bb8bad06ec692075751040c411c2eb72932235a5cdd",
+    "calibration": "trevi-detail-camera.json. Robust projective fit on 37 hand-matched scan/photo points, median residual 3.52 px at width 720. Depth testing restricts color to visible surfaces. Texture uses a 4320px version. No independent camera was scored for Trevi.",
+    "reproduce": "python -m experiments.reconstruction.surface_landmarks.detail_surfaces trevi trevi-bandera.glb Fontaine_Trevi_-_Rome_cut_version.jpg trevi-detail.ply"
+  },
+  "coverage": {
+    "taj": {
+      "pixel_roi": [
+        [
+          578,
+          444
+        ],
+        [
+          142,
+          444
+        ],
+        [
+          119,
+          475
+        ],
+        [
+          601,
+          475
+        ]
+      ],
+      "pixels": 14720,
+      "covered_fraction": [
+        0.11216032608695652,
+        1.0
+      ]
+    },
+    "trevi": {
+      "pixel_roi": [
+        [
+          424,
+          386
+        ],
+        [
+          419,
+          369
+        ],
+        [
+          301,
+          369
+        ],
+        [
+          296,
+          386
+        ]
+      ],
+      "pixels": 2232,
+      "covered_fraction": [
+        0.30600358422939067,
+        0.992831541218638
+      ],
+      "reference_bandpass_correlation": [
+        0.5217061160530402,
+        0.9207235622409962
+      ],
+      "reference_pixels": 77918
+    }
+  },
+  "coverage_protocol": "Fractions are before and after. Use the recorded 720x480 first orbit view and fixed four-corner patches on the forward Taj deck and Trevi basin. Count pixels with at least one RGB channel above 18/255 against black. These local checks do not measure whole-scene completeness. For Trevi compare source image and projected nearest-visible colors on common covered façade pixels x=115..584, y=140..305 at width 720, Pearson correlation of grayscale Gaussian bands sigma 1 and 5 px. This tests transfer of the same photograph used for texture.",
+  "packing": "splat-transform 3.12.0 --gpu cpu --sog-version 2; 8 packed-model orbit views per landmark. Large inputs and checkpoints outside Git."
+}

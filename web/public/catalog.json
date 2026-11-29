@@ -72,9 +72,9 @@
       "id": "trevi-fountain",
       "name": "Trevi Fountain",
       "fixture": "static-sog",
-      "description": "Photo-colored mesh of the fountain and palace façade. The side views show gaps around the pool.",
-      "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan, CC BY 4.0. Sampled into Gaussians by Splatastrophe. https://creativecommons.org/licenses/by/4.0/",
-      "asset": "models/trevi-fountain-surface-ce51572c33bd.sog",
+      "description": "Photo-textured statuary, columns and arched windows. The reflective basin includes an inferred water surface. The scan has limited side and rear coverage.",
+      "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Additional façade and basin photograph by Wilfredor (CC0), https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg. Splatastrophe registered the photograph, sampled the scan and filled the basin.",
+      "asset": "models/trevi-fountain-surface-e5f6354b478e.sog",
       "camera": {
         "target": [
           0,
@@ -110,9 +110,9 @@
       "id": "taj-mahal",
       "name": "Taj Mahal",
       "fixture": "static-sog",
-      "description": "Photo-colored mesh from 96 calibrated photographs. The lower platform and parts of the minarets are incomplete.",
-      "attribution": "MegaScenes scene 113/197 component 0, Wikimedia Commons photographs under per-image licenses. Dense stereo and Gaussian conversion by Splatastrophe.",
-      "asset": "models/taj-mahal-surface-e8173361ecf5.sog",
+      "description": "Photographic detail on the arches and dome. The marble deck and missing portions of two minaret shafts are approximated from the surviving surfaces.",
+      "attribution": "MegaScenes 113/197 component 0 and Wikimedia Commons contributors. Splatastrophe reconstructed the surface, inferred the platform and portions of two minarets, and refined appearance on 178 calibrated photographs. Photo credits and licenses: https://splatastrophe.vercel.app/results/assets/taj-detail-photo-credits.json.",
+      "asset": "models/taj-mahal-surface-0b8671b46a10.sog",
       "camera": {
         "target": [
           0,
