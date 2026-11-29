@@ -1,0 +1,28 @@
+{
+  "issue": 63,
+  "exports": {
+    "reichstag": {
+      "points": 1450001,
+      "bytes": 8564689,
+      "sha256": "c67fc59c2b06e0a7f452efa6521ec99029876e62f73e00eb1e6c0ad634d07616"
+    },
+    "montreal-clock-tower": {
+      "points": 465590,
+      "bytes": 3696302,
+      "sha256": "f965d8e25ba9e7f3d1b5ce5ab5fd9729e478c212c9bd4fa4bbbf49bfc8e70a4f"
+    }
+  },
+  "reichstag": {
+    "survey": "June 2025 multi-perspective photographic mesh, Berlin Partner für Wirtschaft und Technologie GmbH. Tower, east and west elevations, dome and courtyard geometry all come from the survey. Native register via tile ECEF transforms, local ENU origin [13.37623,52.51858]. Upstream camera split unpublished. See reichstag-aerial-tiles.json and berlin_survey.py.",
+    "source": "https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
+    "tile_index": "reichstag-aerial-tiles.json",
+    "command": "python -m experiments.reconstruction.surface_landmarks.berlin_survey <tile-cache-dir> reichstag.ply",
+    "held_out": "Upstream source frames and split unpublished."
+  },
+  "montreal_clock_tower": {
+    "source": "https://doi.org/10.5281/zenodo.17063337",
+    "method": "continuous_surface.py on the 417532-point filled November 28 Clock Tower PLY. Retains the 24 photo textures in the original scan frame.",
+    "held_out": "Existing exterior orbit only; no new held-out photos used to assess the infill."
+  },
+  "compute": "Local CPU, no paid compute."
+}
