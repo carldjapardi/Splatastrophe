@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-11-28",
+  "issue": "https://github.com/carldjapardi/Splatastrophe/issues/56",
+  "scene": "Westmount City Hall, Qu\u00e9bec",
+  "source": {
+    "release": "Heritage3DMtl v3",
+    "reference": "https://zenodo.org/records/17063337",
+    "creators": [
+      "Rucha Shende",
+      "Sudhir Mudur",
+      "Tiberiu Popa",
+      "Kaustubha Mendhurwar"
+    ],
+    "license": "CC BY 4.0",
+    "archive": "6-Westmount-City-Hall.zip",
+    "archive_md5_verified": "4ac62fe7dc2d8eea672e5bdc6a4e1e64",
+    "mesh_member": "6-Westmount-City-Hall/7_metashape/mesh_metashape.obj",
+    "ground_fit_member": "6-Westmount-City-Hall/7_metashape/pointcloud_metashape.ply",
+    "geometry_and_color": "Original drone-photogrammetry mesh and interpolated upstream vertex colors. The dataset does not identify exact per-image participation in this Metashape export.",
+    "camera_provenance": "Dataset release contains 65 original drone photos that registered in the earlier independent COLMAP experiment. The orbit review uses synthetic Z-up cameras. No photographs were used as held-out references for the upstream surface."
+  },
+  "alignment": {
+    "source_up": [
+      -0.004638985221758499,
+      0.6707746922981904,
+      0.7416466759774363
+    ],
+    "source_plane_datum": [
+      0.020659657367336326,
+      -2.9872859367092204,
+      -3.3029133486891276
+    ],
+    "basis_rows": [
+      [
+        0.9999892398501657,
+        0.003111747367568831,
+        0.0034405249901900436
+      ],
+      [
+        0.0,
+        0.7416546562926634,
+        -0.6707819100120482
+      ],
+      [
+        -0.004638985221758499,
+        0.6707746922981904,
+        0.7416466759774363
+      ]
+    ],
+    "offset_after_rotation": [
+      1.1,
+      -5.2,
+      0
+    ],
+    "ground_fit_inliers": 16965,
+    "ground_fit_inlier_distance": 0.07,
+    "ground_fit_detail": "Best of 1600 seeded random point triplets on a 5000-point scoring sample, then SVD plane refinement over full-cloud inliers.",
+    "initial_crop_before_offset": {
+      "min": [
+        -3.7,
+        1.25,
+        0.018
+      ],
+      "max": [
+        1.5,
+        9.1,
+        3.05
+      ]
+    },
+    "unit": "uncalibrated Metashape/SfM unit"
+  },
+  "run": {
+    "ocf_job": 39360,
+    "resources": "2 CPU cores requested, no GPU",
+    "slurm_state": "COMPLETED",
+    "wall_seconds": 14,
+    "mesh_vertices": 2976794,
+    "mesh_triangles": 5947930,
+    "cropped_triangles": 5220118,
+    "area_sfm_units_squared": 78.86,
+    "seed": 20261128,
+    "initial_splats": 500000,
+    "car_crop": {
+      "x": [
+        -2.35,
+        -1.55
+      ],
+      "y": [
+        3.3,
+        3.88
+      ],
+      "z_max": 0.35,
+      "removed": 2914
+    },
+    "connected_component_filter": {
+      "voxel_size": 0.04,
+      "neighbor_count": 26,
+      "removed": 5192
+    },
+    "final_splats": 491894,
+    "splat_transform": "3.12.0, CPU, SOG v2"
+  },
+  "exports": {
+    "clean_ply": {
+      "filename": "westmount-city-hall.ply",
+      "ocf_relative_path": "splatastrophe-westmount-surface-20261128/westmount-city-hall.ply.gz",
+      "sha256_uncompressed": "6f898b0a1a5299e57c8827822826ff4183b1f643bb2df56a8d28db47bb9023d5",
+      "bytes_uncompressed": 27546426
+    },
+    "browser_sog": {
+      "path": "web/public/models/westmount-city-hall.sog",
+      "sha256": "baa9e95c367a3f805626cef67e694933bc0f7712609c1a149151d56e82788c66",
+      "bytes": 3501443
+    }
+  },
+  "review": {
+    "orbit_camera_file": "orbit-cameras.json",
+    "test": "Eight evenly spaced close orbit renders after SOG round-trip; synthetic camera frames only.",
+    "result": "Front, rear, both ends and roof remain legible. The car and detached crop specks were removed.",
+    "preview": "web/public/results/assets/westmount-photo-orbit.webp",
+    "limitations": [
+      "A tree occludes part of one corner.",
+      "Some captured ground and small surface roughness are visible.",
+      "No independently calibrated metric scale or held-out photo scores for the upstream geometry.",
+      "Static surface splats supply appearance for the existing playground actions."
+    ]
+  },
+  "reproduction": [
+    "g++ -O2 -std=c++20 crop_mesh.cpp -o crop_mesh",
+    "unzip -p 6-Westmount-City-Hall.zip 6-Westmount-City-Hall/7_metashape/mesh_metashape.obj | ./crop_mesh > triangles.bin",
+    "python sample_surface.py triangles.bin raw.ply",
+    "python clean_surface.py raw.ply westmount-city-hall.ply",
+    "splat-transform --gpu cpu --sog-version 2 westmount-city-hall.ply westmount-city-hall.sog"
+  ]
+}

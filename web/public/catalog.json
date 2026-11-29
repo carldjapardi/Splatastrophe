@@ -181,6 +181,31 @@
       }
     },
     {
+      "id": "westmount-city-hall",
+      "name": "Westmount City Hall",
+      "fixture": "static-sog",
+      "description": "Photo-colored Gaussian splats show the front, rear, and both ends of City Hall. A tree obscures part of one corner.",
+      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Westmount City Hall Metashape mesh from drone photographs (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled and cropped the photo-colored surface.",
+      "asset": "models/westmount-city-hall.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          1.12
+        ],
+        "distance": 11.6,
+        "yaw": 0.18,
+        "pitch": 0.21,
+        "rotationX": 0
+      },
+      "motion": {
+        "base": [0, 0, 0.02],
+        "halfWidth": 2.6,
+        "halfDepth": 3.9,
+        "bounceHeight": 0.3
+      }
+    },
+    {
       "id": "synthetic-tower",
       "name": "Synthetic tower",
       "description": "A procedural placeholder for testing the playground. Bend uses a scripted curve; impact uses a separate rigid block stack.",

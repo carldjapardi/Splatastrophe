@@ -81,7 +81,7 @@
     </section>
     <section class="study" id="full-orbit-pilots" aria-labelledby="full-orbit-title">
       <h2 id="full-orbit-title">What works for a full orbit?</h2>
-      <p>Our release target is 15 photo-derived landmarks. Seven are selectable in the playground as of November 28, 2026. We review the front, rear, sides, and close oblique views for each model, then verify loading and scene switching on the deployed site. <a href="https://github.com/carldjapardi/Splatastrophe/issues/43">Catalog and acceptance checks</a></p>
+      <p>Our release target is 15 photo-derived landmarks. Eight are selectable in the playground as of November 28, 2026. We review the front, rear, sides, and close oblique views for each model, then verify loading and scene switching on the deployed site. <a href="https://github.com/carldjapardi/Splatastrophe/issues/43">Catalog and acceptance checks</a></p>
       <p><a href="compare/">Compare the 3D reconstructions at a fixed camera angle</a></p>
 
       <h3>Taj Mahal · Foreground detail and haze</h3>
@@ -112,8 +112,12 @@
       </div>
       <p>The clearest outline came from projecting the 24 original high-resolution photos onto the dataset’s published mesh and placing 300,000 thin Gaussians on that surface. The mesh was reconstructed upstream from the full capture. We used only the training photos for color and reviewed the surface version visually. It retains rough edges at the lantern and base. Select <strong>Montréal Clock Tower</strong> in the <a href="../">playground</a> to load this version. <a href="compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
 
-      <h3>Westmount City Hall · Coverage and reconstruction quality</h3>
-      <p>Fresh camera registration recovered all 65 drone photos. An OCF job used 57 for training and eight for evaluation. It finished 4,500 steps in 56 seconds. Despite views around the building, the model still shows haze and incomplete walls. A crop using the sparse geometry reduced some haze and thinned intact surfaces. Westmount remains a research candidate. <a href="https://github.com/carldjapardi/Splatastrophe/issues/43#issuecomment-7248660069">First GPU batch</a></p>
+      <h3 id="westmount">Westmount City Hall</h3>
+      <p>We sampled the published Metashape mesh into thin Gaussians using its photo-derived vertex colors. The front, rear, and both ends are visible, with a tree covering part of one corner. The source mesh was reconstructed upstream. We reviewed the packaged splats visually at eight angles. The earlier 4,500-step photo-only run had haze and incomplete walls. Select <strong>Westmount City Hall</strong> in the <a href="../">playground</a> to orbit the surface version. <a href="https://github.com/carldjapardi/Splatastrophe/issues/56">Experiment and export record</a></p>
+      <figure>
+        <a href="assets/westmount-photo-orbit.webp"><img src="assets/westmount-photo-orbit.webp" width="980" height="550" loading="lazy" alt="Front, rear, and two side views of the Westmount City Hall Gaussian splats"></a>
+        <figcaption>Four views of the browser asset. The central tower, rear bay, and both ends remain visible around the orbit.</figcaption>
+      </figure>
 
       <h3>Next experiment</h3>
       <p>Choose a second landmark with sharp, overlapping photographs of its sides and rear. Fit a surface using only training photos and compare its photo-textured splats with the calibrated masked pipeline and Astra. Use the same split and camera paths for all three. Check foreground detail and stray background pixels by direction, then inspect close orbits for missing surfaces before adding the model to the playground.</p>

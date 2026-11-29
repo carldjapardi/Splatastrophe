@@ -271,6 +271,8 @@ For Clock Tower, pruning with a dense point-cloud prior reduced haze and removed
 
 The playground's Montréal Clock Tower entry loads those photo-textured surface splats. The comparison page uses the same SOG and retains the earlier masked run as a baseline. Promote sharper candidates from Results into the main selector after a close full-orbit review and a browser load, motion, and scene-switch check. Use the same landmark ID when replacing an asset and update its attribution and scope. [Catalog promotion issue](https://github.com/carldjapardi/Splatastrophe/issues/54)
 
+Westmount City Hall adds an eighth photo-derived playground entry. An OCF CPU job sampled 500,000 anisotropic splats from the Heritage3DMtl v3 Metashape mesh using its photo-derived vertex colors. Spatial cleanup removed a parked car and detached points. The 491,894-splat SOG was visually reviewed at eight close angles. The reconstruction retains a tree at one corner and part of the ground. Its upstream input split is unpublished, so it serves as a visual reference. [Source and export record](../experiments/reconstruction/westmount_surface/2026-11-28-westmount-surface.json) · [Release issue](https://github.com/carldjapardi/Splatastrophe/issues/56)
+
 For the next matched benchmark, reconstruct a second landmark with a surface estimated from training images only. Compare its photo-textured splats, a calibrated masked Gaussian fit, and Astra with the same train and evaluation split. Check foreground detail and background leakage from each direction, then inspect the close orbit before shipping a replacement.
 
 ### November 28, 2026 — Label visible parts and validate mechanics separately
