@@ -1,0 +1,1426 @@
+[
+  {
+    "filename": "train_0_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_Uttar_Pradesh_vi-17.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "23f9a9f4a5e4c60df74dddc7de15174e7c38981c2c751b4666a03344487b1949"
+  },
+  {
+    "filename": "train_0_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_Uttar_Pradesh_hs-17.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "20ed5f2d3183c569ae43870e2232562d9b404f341931565b7348aa7234b65833"
+  },
+  {
+    "filename": "train_0_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_Uttar_Pradesh_s-17.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "a9241a273afe5c59735b9748582bab5534e46726f45688bda8efa60d02fb521e"
+  },
+  {
+    "filename": "train_0_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_panoramio_(7).jpg",
+    "author": "Likhith N.P",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "2ff60573a2680782c6a90a182ddb1fc9385c62c1cc6e4929df24df058d550a5f"
+  },
+  {
+    "filename": "train_0_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Agra_02.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "bb2613f127df19dae795f2050ad1ab730fa8105c4ec6efd5d78dbb16b284af6e"
+  },
+  {
+    "filename": "train_0_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra_10.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "2dbbca060e4a9919f0829930b8f1614c55b5e88cb93dc64fb6b8ab2aa7a9a62f"
+  },
+  {
+    "filename": "train_0_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_India,_2013-03_(11551341305).jpg",
+    "author": "Edmund Gall",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "5b9f043cb03255840212531070894e40d3fc8073e89bcfaab16f450d50a4a3ef"
+  },
+  {
+    "filename": "train_0_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal-04.jpg",
+    "author": "This image was produced by me, David Castor (user:dcastor). The pictures I submit to the Wikipedia Project are released to the public domain. This gives you the right to use them in any way you like, without any kind of notification. This said, I would still appreciate to be mentioned as the originator whenever you think it complies well with your use of the picture. A message to me  about how it has been used would also be welcome. You are obviously not required to respond to these wishes of mine, just in a friendly manner encouraged to. (All my photos are placed in Category:Images by David Castor or a subcategory thereof.)",
+    "license": "Public domain",
+    "license_url": null,
+    "sha256": "9b0265377b4a03615932e9d86be78e15d953bb7fa78986091d1719618d205b81"
+  },
+  {
+    "filename": "train_0_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_panoramio_(5).jpg",
+    "author": "jokertrekker",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "3f73f5ed0ea827908f43f29fbe210fe5e7c98c7cdf9b25aaf1340564a903822b"
+  },
+  {
+    "filename": "train_0_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Exterior.jpg",
+    "author": "Suraj rajiv",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "b5b918e306e1d298e48d28472466b156cb9637b78a9902322fd36336619e215d"
+  },
+  {
+    "filename": "train_0_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_full_of_beauty.jpg",
+    "author": "Saptarshi Roy (SAP)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "141f571247d67c29e4192c3c7e9278cb3e620fd35427bffb55aea57633e1f896"
+  },
+  {
+    "filename": "train_0_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jai_Hind!.jpg",
+    "author": "Anibrata Maji",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "5ff4011ac91ec9dc7a68c563f805800b8fa6d802d09a5a6debd4bbfd8dc444a5"
+  },
+  {
+    "filename": "train_0_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_full.jpg",
+    "author": "Ajit Shukla",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "ff04a06a6ccc268367eefec7846706afd02ed9bca6431520b69217306d718a0b"
+  },
+  {
+    "filename": "train_0_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_winter.jpg",
+    "author": "Mayank.R8",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "50402ef801b4472b64cde8cd1da64055d1d0a0f0e2447b34c0208d48166a38f9"
+  },
+  {
+    "filename": "train_0_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agra_03-2016_06_Taj_Mahal_complex.jpg",
+    "author": "A.Savin",
+    "license": "FAL",
+    "license_url": "http://artlibre.org/licence/lal/en",
+    "sha256": "bfd5fcfa8e044c31d3d00c6236069e1eb0cc5ee81166ccfc716521ca6e87db21"
+  },
+  {
+    "filename": "train_0_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Exotic_Taj_Mahal..JPG",
+    "author": "Anand Prakash",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "a78c13f2a504d7905bca314d87a4598b63cf53c54a17926173c0e41d4259cedc"
+  },
+  {
+    "filename": "train_0_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_2018-01-02zzh.jpg",
+    "author": "Rabe!",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "68bcabbe4733ec3be9f93c5f14bbd3e307c22fe13fb48f2523736de88176458f"
+  },
+  {
+    "filename": "train_0_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mighty_Taj_Mahal,_India.jpg",
+    "author": "Asrar Ahmad Kichloo",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "28a37752374db00de66e82c5059275b591020d9474526b42e7af9d104cc55027"
+  },
+  {
+    "filename": "train_0_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:India_Trip_2009_390.jpg",
+    "author": "SidPatel17",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "4b35fe6638637c2c9d573e698e5ca09aae55e9259671a5f5d3dfa432788e9e3e"
+  },
+  {
+    "filename": "train_0_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aha_waah_taz.jpg",
+    "author": "Azey111",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "b7c42ce3d44da378b271b5375a776e9c33901934802f1443fc93acf834c072d5"
+  },
+  {
+    "filename": "train_0_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_South-eastern_View_-_Agra_2014-05-14_3946.JPG",
+    "author": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "2642981aff360dd5f3c2275b00f6f3dcc45e761ec557425e9dd46ece1495f994"
+  },
+  {
+    "filename": "train_0_24.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra_-_UP,_India.jpg",
+    "author": "Sidheeq",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "a400907c47e6a577cd814d7536a92e0afd6898adf0862882b916d2f2aca120f0"
+  },
+  {
+    "filename": "train_0_25.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Prateek_daniel43.jpg",
+    "author": "Prateek spider",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "a84416b83b00b34a49e31471e4a508cc70cb47d5bbc144f6f12500b8072aff99"
+  },
+  {
+    "filename": "train_1_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beauty_of_Taj_Mahal_can_only_felt_by_heart.jpg",
+    "author": "Bannuclicks",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d78ea8db1f64a1c57e5f6e5e3987f06761e656f9bdb4c9c8d24ba71037641750"
+  },
+  {
+    "filename": "train_1_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Crown_Palace.jpg",
+    "author": "Gauthampatel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d8e912a6307c5d01e1244e4430bc147b0e32b9cf1c72142f247f4b5895c52d38"
+  },
+  {
+    "filename": "train_1_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_mahal_agra_up.jpg",
+    "author": "Varunknn",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "45f136771936580e101209c5517603b8523f1f65373f00157c869f67e274322c"
+  },
+  {
+    "filename": "train_1_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_at_11.jpg",
+    "author": "Jathin306",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "828e8259e0192a1b931c9a850cad64f401eddbeb2559a78655479a5b78fd74f7"
+  },
+  {
+    "filename": "train_1_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Monument_taj1.jpg",
+    "author": "Xylan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "fa8d0eb274a1ac552a4a194ab21e2be96e70e956872f8d0f3c98724971552bf7"
+  },
+  {
+    "filename": "train_1_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj-mahal-free-download-HD-images_(1).jpg",
+    "author": "RAJ9012ONLINE",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "e76ff5e900e1c4c8821fbfa3e1fcf2321d9d8e657d9a90392b02d990a03acc8d"
+  },
+  {
+    "filename": "train_1_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_1-Agra.JPG",
+    "author": "CSreerup",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "6b7735bbcb58ec0957fe3d6583db4242a0e02d532f65c0d351de466cede1e8d6"
+  },
+  {
+    "filename": "train_1_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_06.jpg",
+    "author": "Kunal Arora",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "460aa415800d5bc35d84ee5cc53f5ec83a934efc7dd50098ed7d29bcb6466f85"
+  },
+  {
+    "filename": "train_1_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Through_the_trees_1.jpg",
+    "author": "Prateek1961",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "938f6fc267624350f6bd3cc672d1153259f1e6f82eee83b2e6a7124da25bf70f"
+  },
+  {
+    "filename": "train_1_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Front_Side.jpg",
+    "author": "pchandra191",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "3f2c9988b71efd1d21a1aa462ba1473e516dca4b82a1d0a468cf7e9235a83b6f"
+  },
+  {
+    "filename": "train_1_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Crownofpalaces.jpg",
+    "author": "Abhishekbisht29",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d56e3c32dfc3a83ce1ace868c80682d313443f6e727cf7e4243fb4eccff5d651"
+  },
+  {
+    "filename": "train_1_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fascinating_view_of_the_Taj_Mahal,_Agra,_India.jpg",
+    "author": "Agam1405",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "601af6c4f4ca793e4cd170b4aef64e58a85ed66fe5f6e1941283e1e44a2c5548"
+  },
+  {
+    "filename": "train_1_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_1-_Ultimate_Creation.JPG",
+    "author": "Jyotsnav",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "610d49dc26ad36a70dd165ff23b08d051757cb169cb1c03f767f5648ca3176b4"
+  },
+  {
+    "filename": "train_1_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_A_side_view.jpg",
+    "author": "Gopal Yadav",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "64abcdd9cb42d77ce7f7636fbbfa420d99d948914c3e21a8bc38c1eb994b4908"
+  },
+  {
+    "filename": "train_1_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agra-Taj_Mahal-46-Suedostseite-Moschee-2018-gje.jpg",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "5d04351608f81f1b48bfa57826ca2064575a8fb7bc1ca87b429e48b55a8d31c8"
+  },
+  {
+    "filename": "train_1_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Monument_of_Love.jpg",
+    "author": "Ashishpeela",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "ff7bb483bf99b252604411abe7f510099aaf288f7fe8a78783b081e4349789b3"
+  },
+  {
+    "filename": "train_1_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal-07.jpg",
+    "author": "This image was produced by me, David Castor (user:dcastor). The pictures I submit to the Wikipedia Project are released to the public domain. This gives you the right to use them in any way you like, without any kind of notification. This said, I would still appreciate to be mentioned as the originator whenever you think it complies well with your use of the picture. A message to me  about how it has been used would also be welcome. You are obviously not required to respond to these wishes of mine, just in a friendly manner encouraged to. (All my photos are placed in Category:Images by David Castor or a subcategory thereof.)",
+    "license": "Public domain",
+    "license_url": null,
+    "sha256": "44ced19ca78baf811c9fae545f2bb583fc3aeb36ebbadf05de354120f4dadf2f"
+  },
+  {
+    "filename": "train_1_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihaTaj_Mahalri_(307).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "354482b9a14bcc2780391f68fabd6bede553665edf22b30e6116fc2f860fe3a5"
+  },
+  {
+    "filename": "train_1_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_The_Ultimate_Creation_of_man.jpg",
+    "author": "Jyotsnav",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "be5e27453b760430f1ca7e698e86b4bb90af02529e46daa2f48c93ec16d7cbbe"
+  },
+  {
+    "filename": "train_1_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_taj-side.JPG",
+    "author": "Riddhesh khatu",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "d1d9c7eba483aaaca7f018b8f3bfc7ff4526a5b983f85e85492e555b7e2a2e5c"
+  },
+  {
+    "filename": "train_1_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_view_from_side_(drinking_water_side).jpg",
+    "author": "Meenakshi Sundaram",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "286c8172b0a70d1f7999dad9d0f64a2d48ae5e28dc9ad8d93931f1cd71753b1d"
+  },
+  {
+    "filename": "train_1_24.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Epic_Taj_Mahal.JPG",
+    "author": "Gurjot Singh",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "2d0ab01c8d5005f7de0fa9791f06d70049de6176d3d55f65f3a974420e2d2b8e"
+  },
+  {
+    "filename": "train_1_25.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Another_view_from_side.jpg",
+    "author": "Meenakshi Sundaram",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "186dda3cdd61de76d60ff0cfc5f8baa10b4e6266857723df7955983cbbc92481"
+  },
+  {
+    "filename": "train_2_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_ag01.jpg",
+    "author": "Anupamg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "bfc54d5437e36a7549ec0af6c821671fefe507139634fe53d83edfe0acd95ceb"
+  },
+  {
+    "filename": "train_2_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_east_view.jpg",
+    "author": "Anjisnu Raha",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "f437247a8903639428662aae284dd03c7296429619a14a4df441e3ed6ef99596"
+  },
+  {
+    "filename": "train_2_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TajMahalIndiaAgra.jpg",
+    "author": "Paasikivi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "0f8d153f6781a28376e7690d1403518c3f7cbc7fe434eda024866c9e256f298c"
+  },
+  {
+    "filename": "train_2_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_agra_33.JPG",
+    "author": "Mohasithan Karthikeyan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "cf88f694088165626f3b8c20e75b0e3c335632ce632d1f91028ae6e16bb0de2a"
+  },
+  {
+    "filename": "train_2_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj28.JPG",
+    "author": "27.anurag",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "ff07ac5be5838fcfb13d9379e17721bc9f70abce4b9f69ffef2a465766553e47"
+  },
+  {
+    "filename": "train_2_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_mahal,_agra.jpg",
+    "author": "Jonalex21",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "5c45b0ad00eb2309563cb8cacb69a7ada9ee2f6cf1ef32f87cc3f36fec3a1976"
+  },
+  {
+    "filename": "train_2_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_2013_3.JPG",
+    "author": "Arjuncm3",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "0b50748d0df8f8fc3e7fda3feb8648315b51581b11661fa909eac6b88cefcbd0"
+  },
+  {
+    "filename": "train_2_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:3-D_Taj.JPG",
+    "author": "Hdis2cool",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "9e0473efb883cac1f11eca1ae6568907c178f052ac1a30d7958a9312348dd4af"
+  },
+  {
+    "filename": "train_2_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_from_behind.JPG",
+    "author": "Arpita Roy08",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "493e3d38dcd2db1180f52381561c68e5216f3dcb7a0adc70bd73e88c129af7bc"
+  },
+  {
+    "filename": "train_2_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(4188506423).jpg",
+    "author": "Justin Morgan from Richmond, Virginia, USA",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "fa7baacc999f49bd2a06fe96c9cf200d119546c15b5203da0e4eb22f7ddffe49"
+  },
+  {
+    "filename": "train_2_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_-_A_poem_crafted_with_marbles.JPG",
+    "author": "Vaibhavdixit",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f0c036c74d240e2f8208d53d8c4b3a2ab112a62985b59556dc139b180959de1e"
+  },
+  {
+    "filename": "train_2_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_mahal_looks_like_jannat.JPG",
+    "author": "Muhammad arif khan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "c5e8f904c45657e1989d8de25b31f86399363f9a03a61f096949131505d53b49"
+  },
+  {
+    "filename": "train_2_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_against_the_setting_sun.JPG",
+    "author": "Anuraag",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "78a36d41b7c25fb5e9a62eb883c3e347f425a121cca4a490418566ae9bb5c5f0"
+  },
+  {
+    "filename": "train_2_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_10_(6639037289).jpg",
+    "author": "Sam Hawley",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "b24c35dbbe122d757721f07af94342e76b5ffca3e4b7a89e172f632151eb2a96"
+  },
+  {
+    "filename": "train_2_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_from_a_nearby_chamber.JPG",
+    "author": "Arpita Roy08",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "41a029b97690b40e46489428d23924a03c2fa20eb53cee27343de7887083c673"
+  },
+  {
+    "filename": "train_2_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal-_right_side_view_02.jpg",
+    "author": "Anshul Shukla",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "37aae0b148d94f2e168106e59a57ae86f7ea93d71e43ce413cc6b45fb87adbd9"
+  },
+  {
+    "filename": "train_2_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:THE_TAJ_MAHAL_front_view.JPG",
+    "author": "Naqeeb",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f986a7d7d5367f04c0f36ff3576bbc4bde86d94f1e1d5fa72b4adc1d48453e6b"
+  },
+  {
+    "filename": "train_2_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wah_Taj-1.jpg",
+    "author": "Debjyotiarr",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "a403f4ee87e0dda4231a043c0eaf54a1f6b0287263ba312c5ca9d54a9603c5ae"
+  },
+  {
+    "filename": "train_2_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj15.JPG",
+    "author": "27.anurag",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "c3b1dd3fcc907fbd68e71c44477b51d0ea2cb3aa1fa2a074fbbe520a9eaa427e"
+  },
+  {
+    "filename": "train_2_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agra-Taj_Mahal-44-Ostseite-2018-gje.jpg",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "0bb6077547bf5213f226e13c4e649dd1391b91ac17f44e7bc16bd89b6352aa72"
+  },
+  {
+    "filename": "train_2_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal-Agra.JPG",
+    "author": "CSreerup",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f3c75ae4e71528f75864998f2cbed042cb3df273cb0874566dea2fe6ebd36dce"
+  },
+  {
+    "filename": "train_2_24.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TajMahal5.JPG",
+    "author": "Pines.prarthna",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "4c8d0f3c1f54b8e6c2260728ba6202d6d5c08f7c05f2dcd998e5edd1f6cfbffa"
+  },
+  {
+    "filename": "train_2_25.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_East_Side.JPG",
+    "author": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "a48724508c73176fb858d70aeb0c2764259f9489cb537021da4ff9b370be6bb8"
+  },
+  {
+    "filename": "train_3_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj-mahal-3.jpg",
+    "author": "Honzasoukup",
+    "license": "Public domain",
+    "license_url": null,
+    "sha256": "10386f0bbf237601251bed20bb46872253ac065c8e9cf5a077c512bbffa36903"
+  },
+  {
+    "filename": "train_3_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_a_winter_morning,_UP.jpg",
+    "author": "Mukul Mhaskey",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "57dcc0a9333106b41cba186ba17d020789499793d68aaefc48661d4d6422a4df"
+  },
+  {
+    "filename": "train_3_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihari_(369).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "dd69cd7beb8fbceddc4ff61cbf2786325272a06b9e4799333017c34195fbd9a8"
+  },
+  {
+    "filename": "train_3_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ShahjahanTaj.jpg",
+    "author": "Rakami Art Studio",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "6939b2572457205e54dc595ef9a35f673d0c10e94b76a036d8c04d809e4c35e2"
+  },
+  {
+    "filename": "train_3_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_rare_angle_-_from_the_south_eastern_corner.JPG",
+    "author": "g.kaustav",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f34f3680e50f058deff6dcceb3178cff995e2fa7241b24e59943f41e72fb1269"
+  },
+  {
+    "filename": "train_3_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jannat-e-Shaan.jpg",
+    "author": "Debankan Banerjee",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "d606d5eb3d1f45f198b2dcb272b5351763d406e5f34474bbcd22e41e881f4092"
+  },
+  {
+    "filename": "train_3_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beautiful_and_wow.JPG",
+    "author": "Tanu842011",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f21aa072f834241651ce28b87fa4d606b01569fa17cc0b1599f58e7cbc1df663"
+  },
+  {
+    "filename": "train_3_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_2013_2.JPG",
+    "author": "Arjuncm3",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "0bf2600760b41b476e389ddcaf8c0870918f6c9c482c63ef5ebe9937e4d14757"
+  },
+  {
+    "filename": "train_3_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agra_tajmahal_prespective_view_7.jpg",
+    "author": "Swapnil.Karambelkar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "fa2befc7f595ed4b72f3e87bc049495588f24701dacbbdc4307695af6038a086"
+  },
+  {
+    "filename": "train_3_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_from_our_perspective.JPG",
+    "author": "Aniruddh",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "260b6ee4605bb2105fa6b44cb9737b1fe5e9a8be037ff698fb87c954b39cc676"
+  },
+  {
+    "filename": "train_3_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Where_the_heavens_bow_down_to_Love.JPG",
+    "author": "Chhavi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "d7d1656518b10918e50da87259d2c465cc387be4a90d7e41c7e09e068d2d3d55"
+  },
+  {
+    "filename": "train_3_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Rear_Side.jpg",
+    "author": "pchandra191",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "ff62953d04059005edb0efebda70c2f4ee3bea5aad671cd30602ed9d90e32fbc"
+  },
+  {
+    "filename": "train_3_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Side_View_Of_Taj_Mahal....jpg",
+    "author": "Sahil mahajan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "251b0f9532787b494b4e1eed73da9dfddd3ada72838fcf6c7ee6b2667ec77f57"
+  },
+  {
+    "filename": "train_3_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Best_view_of_the_great_Taj_Mahal,_Agra2.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "c7638ea7a3f13e38a8b4f7c2dd0101387f6c30af91a4d96695ed453d9229d210"
+  },
+  {
+    "filename": "train_3_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra21.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "1b2178f220414850bad1eae7c2841cd808f73f627a35ccf1836df63165c2fc8f"
+  },
+  {
+    "filename": "train_3_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chat_at_tajmahal01_6X4.jpg",
+    "author": "Neelanjan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "a19117cb8493af7b3d76de23f3869c168d191295f490c70fad4b3e799ab25931"
+  },
+  {
+    "filename": "train_3_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_1205.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "6d64369095568c0bbfcdf952ad7288dbf51c2b3c3b93cd82dd974bcf52b1cdd6"
+  },
+  {
+    "filename": "train_3_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra1.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "70f6ae5306a49f8b55c5ddcaf4c679eb26f71391f6dfa5768123e175d585d266"
+  },
+  {
+    "filename": "train_3_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra2.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "fef47f4a6e24ba8f2c1fe5ddc52aeeb9edbba009ce914b1ff7702c713e21ee5e"
+  },
+  {
+    "filename": "train_3_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_125.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "804fdaf8d52eacbaeaf8c71bbbeb436feea97b7bf8065287364edd4be7636cbf"
+  },
+  {
+    "filename": "train_3_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tajmahal_side_view_Mausoleum_in_Agra_9.jpg",
+    "author": "Swapnil.Karambelkar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "dc170c5e555bbac08578b91f11b1ee7f6712b920210127f9a4811cde5882d00b"
+  },
+  {
+    "filename": "train_4_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Northern_Portal_with_Minarets_-_Taj_Mahal_-_Agra_2014-05-14_3886-3897_Compress.JPG",
+    "author": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "4017d064b2c99ba590bbf38877b0a98bae19d8e195dcf5ae3b7d4ce2b68e61ff"
+  },
+  {
+    "filename": "train_4_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra17.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "7f1e90baf3342938da412907913132dd5edfc06b0c08cd1349fb569b97eccea4"
+  },
+  {
+    "filename": "train_4_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra16.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3213ca961ba35ea4f3831ce29073a6630edc903d114eab399fde95e9179a324c"
+  },
+  {
+    "filename": "train_4_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra19.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "5a19e7029201edbd12b262aefff6833fae6f7962ef8443d63dbad3f232b1eb2e"
+  },
+  {
+    "filename": "train_4_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_112.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "c67ba69f6430ec8d643c6b69318a85547642793b4d8dc29a494b13a5aeaccc0f"
+  },
+  {
+    "filename": "train_4_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_111.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "f76b5326c1045e3271d517da403ae51fffa2ee1868b39ce017689c410b7ca7c3"
+  },
+  {
+    "filename": "train_4_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_109.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "074c4aa2e84f9e2c8e400e5e937e723ba608448d2fd588e50cb9cd24d8cb4d64"
+  },
+  {
+    "filename": "train_4_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_view_4.jpg",
+    "author": "Athulvis",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "2ef7a234beb5ab31af1d7d4ae5283c81dacedd4c14c9668a2e3927b06456e32b"
+  },
+  {
+    "filename": "train_4_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra_-_Visit_During_WCI_2016_(43).jpg",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "1e750371eb4b4740fb6935e3b5887906858d25f6af04d07b10ff78e640d8dc32"
+  },
+  {
+    "filename": "train_4_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra_-_Visit_During_WCI_2016_(46).jpg",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "eaa9d3a621502fbc5dcb8c53d7cbea4185718681643923f38b6a2546f9ddc9d7"
+  },
+  {
+    "filename": "train_4_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra_73.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d28e3b4c14f52ba4688a923ab785b3969908425ba2215c70ff6955e15ddc7681"
+  },
+  {
+    "filename": "train_4_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_Uttar_Pradesh_s-81.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "155abcd73c0b698beda54e199e0433ca9d7184b89c8606cd5c6ac7ef217163cd"
+  },
+  {
+    "filename": "train_4_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_Uttar_Pradesh_hs-81.jpg",
+    "author": "Akshatha Inamdar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "51c05721f50749cd956b149398070ee091ceab964088a0061139311fbc53ba1c"
+  },
+  {
+    "filename": "train_4_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra_-_Visit_During_WCI_2016_(47).jpg",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "b9f42b4baa0ac3d64f70775f6b6c72ef4be63821c1549bc5a7a9fbae927db477"
+  },
+  {
+    "filename": "train_4_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Poetry_on_the_marble.JPG",
+    "author": "g.kaustav",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "21f91d7522c8056780d1854c171bcdd3f0b1e3e8b12a39f5aa56b5dcec651951"
+  },
+  {
+    "filename": "train_4_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_mahal_outer.jpg",
+    "author": "Luckysharma123",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "944cfe933f5428d5a26ccac6f7b143167a77df0acc75cad0c6f7929dd113d076"
+  },
+  {
+    "filename": "train_4_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:India_Taj_Mahal_Close_Up_(3951787975).jpg",
+    "author": "Steve Evans from Citizen of the World",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "523ccb8b570b5c370d30ba23f0471f1bbf810d080982309c5dafad6b37fdeb8f"
+  },
+  {
+    "filename": "train_4_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22591593353).jpg",
+    "author": "Gary Todd from Xinzheng, China",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "dcda1c9de9e3e37a66424a40388be70b49b1204cc26aee6384ae92b9cba165ab"
+  },
+  {
+    "filename": "train_4_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Inscription.jpg",
+    "author": "PrasIITR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "7dcfa80df778b372a9e97ca90e2067e5fd46bd5c1824a19113e49aa07b03b49c"
+  },
+  {
+    "filename": "train_4_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TAJ_MAHALIMG_20170925_115353.jpg",
+    "author": "Rejaul 2cool",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3f94a3d9d0b2d616810b46b8cbc097962f03964f616ecc48c186fa8abe4d4f5c"
+  },
+  {
+    "filename": "train_4_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-Agra_-Uttar_Pradesh_-04.jpg",
+    "author": "Noufal",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "1a3a464a70d34e113e9efb84d319f815fe9557db605ca93c3f66d21eaa7b272a"
+  },
+  {
+    "filename": "train_5_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TajAtDusk.jpg",
+    "author": "Arindambasu2",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "5e6e6787bbb79e462e68a1d4827f8c8930c214b0c38ee9e6ab20f83b8a6fb7e9"
+  },
+  {
+    "filename": "train_5_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Love_Surrounded_by_Dark_and_Dusty_Beasts..JPG",
+    "author": "Abhinavmnnit",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "0acf26aa759628b8c8507d4c5ffd46561909d2da22a90a66eae9edbc0c0be565"
+  },
+  {
+    "filename": "train_5_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra_views_from_around_(60).JPG",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "b7b242b42657ffb8255092dc4efc106a91120721a9e6cc0931515fda489c142d"
+  },
+  {
+    "filename": "train_5_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_with_different_backdrop.JPG",
+    "author": "Gautam4469",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "c4e062fb0a0410b1db9f50dcf8f548f16335528673f3a2d77a68f87658bdcd13"
+  },
+  {
+    "filename": "train_5_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra13.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "63b27a3835256b3e85242514fded43140b43628d349bc27c0d7682f6f516f46c"
+  },
+  {
+    "filename": "train_5_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra12.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "06869b629d60cc3b7de380d6bfd7df4cdc98999d2c87a18ffb60b5b4dac7fe7f"
+  },
+  {
+    "filename": "train_5_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_at_dusk.JPG",
+    "author": "Anuraag",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "9ac11a660c8883f71568524cf67ad05221cc8c91f38f8e0a93077189f1af2b82"
+  },
+  {
+    "filename": "train_5_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_on_a_sunny_day.jpg",
+    "author": "Amaninder",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "daa2fa8481bf9897a10c833b56240931c98491d5c7ca6274ca0f97760e8fbdf1"
+  },
+  {
+    "filename": "train_5_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra7.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "294975732bf50a12778046ee99955d6460b0395bf8831654bbcf4798b304dc32"
+  },
+  {
+    "filename": "train_5_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0636_6548.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3d15611eb7418f7e213ae1e4fb54c27f621a75332c04e47bdb3a42cebd005c3f"
+  },
+  {
+    "filename": "train_5_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra10.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "f5176ee1fdf83cbadcaafccd6fe6374a2625fee78e53b8ad0869ae84494e06ed"
+  },
+  {
+    "filename": "train_5_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal,_Agra11.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "0f18bafb031c6327036cf8235be42347f5392e85f0a1c3298ac5e03102a7b38e"
+  },
+  {
+    "filename": "train_5_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_116.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "cfabe3eac65607ac4d3b3449f06d70e991148ba491de673063f04bf45cafcc17"
+  },
+  {
+    "filename": "train_5_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_119.jpg",
+    "author": "Shahriar Amin Fahim247",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "2f52a50332ac848fda60a14e591864ffb3445b012ce44b3de40c6f6575b54b53"
+  },
+  {
+    "filename": "train_5_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal;_Ever_wonder_of_the_World.jpg",
+    "author": "Juvinjose",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "0d2095a61333270f6fa70635d0646c612aa3d1b613a65eca355e4fd1ea15e498"
+  },
+  {
+    "filename": "train_5_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:IMG_Taj_Mahal_002_by_Ray.jpg",
+    "author": "Ray Rathaur",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "eb38e95466376f4b36d455fab63f1cf3ea92a62c8bb2fe292645508f78749aee"
+  },
+  {
+    "filename": "train_5_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tajmahal_009.jpg",
+    "author": "Klsateeshvarma",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "fb5697fbb76234541ca155b192689ddd3485d24c19f885e8985f979f95c62c1e"
+  },
+  {
+    "filename": "train_5_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tajmahal_restoration.jpg",
+    "author": "ManojkumarPM",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "e84add8c0e55cb6c48505efc355615d6b046571ce30b715da569440bb2c3b1de"
+  },
+  {
+    "filename": "train_5_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tajmahal_002.jpg",
+    "author": "Klsateeshvarma",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d43f701d730a8b5a06b7d4cdf22dc9be3fcc6d6f51cf8a5265ab4e8fbe8ac941"
+  },
+  {
+    "filename": "train_5_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:IMG-20180129-WA0033.jpg",
+    "author": "Akashsharma32",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "5d363f37b94976bde6f429410697c9367ee12e2bd16aabccd9fae09213e04af6"
+  },
+  {
+    "filename": "train_5_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Tajmahal_in_Agra.01.jpg",
+    "author": "CAPTAIN RAJU",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "137847ebf3fe5222cec86ff0c63185b82d027f7ab2e8fb38a2f4debd943457e4"
+  },
+  {
+    "filename": "train_6_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TajMahal_01.JPG",
+    "author": "Mayur Singh Tomar",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f477f6021248c3aea1e8c04e6fe9023e7f7a3172dc69ddc1db3925e8a74b2f66"
+  },
+  {
+    "filename": "train_6_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_TAJ_MAHAL_in_the_evening_sun.jpg",
+    "author": "B.Ramana Kumar,",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "052cd7b4625245d1afc95dc810fa606c47067f21fa868b039f83883b3f0e8be8"
+  },
+  {
+    "filename": "train_6_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_mahal_.jpg",
+    "author": "Sunil12738",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "a951375e862487c0384ddf6f43331d808d970a7c77cde99396e5b2bb1600c306"
+  },
+  {
+    "filename": "train_6_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sacle_of_taj_mahal.JPG",
+    "author": "Anas Kuthbudeen",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "7f558ba6f47929847a1cb3bd4b1960108f8d62f6764da1a1cb38b1b00c177e46"
+  },
+  {
+    "filename": "train_6_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_amidst_clear_and_blue_sky,_Agra.jpg",
+    "author": "Pavithrah",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "e0cf0376826eb6cef76b0bcef05baafbbc37e5a5a829a9dec0a8dc0d5279a05e"
+  },
+  {
+    "filename": "train_6_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eternal_Beauty.JPG",
+    "author": "Ankushsharma2002",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "e1e5a7d3a94f368f462505ebd6c703ee34e7a709cbec0ef95c94e2ece7a5486d"
+  },
+  {
+    "filename": "train_6_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agra,_Taj_Mahal_(6261301578).jpg",
+    "author": "Arian Zwegers",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "63f35096cf58cbd65121c393da8727d87123d8bc6d22747ecfa6633dfbc5f72e"
+  },
+  {
+    "filename": "train_6_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_!.JPG",
+    "author": "Abelmontf",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f8933eaee342ecd98d37e76d581a4e51ae120cccbff3e5a130ef51b72d1eb52d"
+  },
+  {
+    "filename": "train_6_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TAJ_MAHAL_AGRA.JPG",
+    "author": "Manav",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "b0480148050ec02333457dcf9bedd72586d6797217b1c6e7ce770302c2294da2"
+  },
+  {
+    "filename": "train_6_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agra-Taj-Mahal-Mausoleum-architecture-Apr-2008-04.JPG",
+    "author": "Matthew Laird Acred",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "51c6d40754d6bfeed81c33a82724331320d2acbd2c7623a2d29b0c39dfe61dcf"
+  },
+  {
+    "filename": "train_6_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:PlankingTheTajMahal.jpg",
+    "author": "Mikejamesshaw",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "82b48c60517e66420e69ec37f1f301f70394b2142a809bee9c5891d05ba9211e"
+  },
+  {
+    "filename": "train_6_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj-_Golden_view_of_Elegant_Tomb.jpg",
+    "author": "Ashfaq.chisthi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "38159373e24a94e5f68c5254a34b7ecdb3e3b55cd3a0429ce406e39d5186f46f"
+  },
+  {
+    "filename": "train_6_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agra,_Taj_Mahal_(6309999127).jpg",
+    "author": "Arian Zwegers",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "212cd2bbe518044eacc9b825d4d9f71c09158327c4c5ab6704da5fae15af549b"
+  },
+  {
+    "filename": "train_6_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Monsoon_in_india.jpg",
+    "author": "Subhajit Dutta",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "c7729d413699066078118689b6f2b75f3017d86ed645b03307296a40ab1f5996"
+  },
+  {
+    "filename": "train_6_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:-_panoramio_(611).jpg",
+    "author": "Karan Thakur",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "ac5f670f1c4db7f2125ef946a59e2310ce12b08571aec21c9e3e5d472c3c9ac1"
+  },
+  {
+    "filename": "train_6_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_apr%C3%A8s_l%27orage.jpg",
+    "author": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "6a0c56151963912e91f5082f32fada3fdfdc4860ff40cdfffcee286e7bb2c334"
+  },
+  {
+    "filename": "train_6_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wah_Taj.jpg",
+    "author": "dola.das85",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "a5e04a6e0adddeafdcb229171f244ceed2ece0495390578248695b684bd1afc1"
+  },
+  {
+    "filename": "train_6_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihari_(336).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "6ff51d19258649ee556653dfa7985623291fe991f5249a3f7c2ecc9f90a725f4"
+  },
+  {
+    "filename": "train_6_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihari_(337).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "8b613836d89c9d2dee3372ccebc546186e46fdee26585ff820fd168606ea253f"
+  },
+  {
+    "filename": "train_6_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_Fog.jpg",
+    "author": "Niteshchakravarti",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "035e8879f6704fbf5662f7146664a76a22c823ccaf80eaae3e594844f27a353c"
+  },
+  {
+    "filename": "train_6_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihari_(352).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "97fcb75da4b210742c4144a1164695f29d0e0a4f8bbe360313646c2d6d16724f"
+  },
+  {
+    "filename": "train_6_24.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihari_(349).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "0c9a6a8738b412a6195342bc2a762176f7e07b08fa8526d81612c9e2087ebb91"
+  },
+  {
+    "filename": "train_6_25.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lovely_Taj.JPG",
+    "author": "Nilesh.shintre",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "87121464bd5ec90c3617edec826578c332f7d8305e74167ce773dc84c214bfcf"
+  },
+  {
+    "filename": "train_7_00.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_at_morning_from_south-east.jpg",
+    "author": "Dmitrij Rodionov",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "a2fe74d14aeb78695f66c6d263c8c0c02655262761ea66af13bd1e51e8eebe31"
+  },
+  {
+    "filename": "train_7_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Another_view_of_taj.jpg",
+    "author": "Mukesh 91",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "24a15c703b4478725687c1ae548b65a55d772e8e36db753259c0d2a454790f0a"
+  },
+  {
+    "filename": "train_7_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Side_View).jpg",
+    "author": "Vishwassinghgaur",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "fa052dc1a6e679c95e09db19a0a07809f909e6e0c895f555da656f1a9ecfd8f4"
+  },
+  {
+    "filename": "train_7_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_Uttar_Pradesh,India.jpg",
+    "author": "Yadav garima",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "d7ae9af6770bd2c2d4e43bc8773440b71d8e2a62ef661789a7e1270d3dcf59cd"
+  },
+  {
+    "filename": "train_7_04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sidetilt.jpg",
+    "author": "Ajit Shukla",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "ba55ef9bd6b9d9bd9a5be58004e9f3e602e17320881ca374a4b55de67d82b1ba"
+  },
+  {
+    "filename": "train_7_05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(5).jpg",
+    "author": "Tulaui",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "4099d0aa809a6f6c856387ee0c8e172c3b1266a848d7e32b6d496b7f404dc371"
+  },
+  {
+    "filename": "train_7_06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_by_Shahjahan.jpg",
+    "author": "Shivam shrma",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "e8db09ef68d90b9d99085c015b4dbe05140e96a2862d0d64f50cb77094c26c5f"
+  },
+  {
+    "filename": "train_7_07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Slanted_side_view_of_Taj.JPG",
+    "author": "Singhnikhil",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "214f2640e48867caa1ebbaf9f77de1dedc0a0951abdaaab462500d681752fbf3"
+  },
+  {
+    "filename": "train_7_09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Different_angles_of_Love.JPG",
+    "author": "Trippy Ravi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "903b42742f33d63c037c4f678022664e86cade618e897567b2d259406a97302c"
+  },
+  {
+    "filename": "train_7_10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TAJ_MAHAL_.0.p.jpg",
+    "author": "Sanjeev travelgrapher",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "6f580db06ca91ef9d29e4d02b387e55608bec0e5f388d40a1d0f8970d4f18f10"
+  },
+  {
+    "filename": "train_7_11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_(1_of_1)-18.jpg",
+    "author": "Amanabrari",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "356644ab26eb48fc6cc3841349f7426f9e9280f07412ecf91f7c066670196c9d"
+  },
+  {
+    "filename": "train_7_12.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_MohitSinha.JPG",
+    "author": "MohitSinha",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "5e59dd0752a6ab41cb17147546af8065050af81a4009dac3bcc955eb0399cedc"
+  },
+  {
+    "filename": "train_7_13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Side_view_of_The_Tajmahal.JPG",
+    "author": "Yadav Surbhi R.",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "9c490623fb1d52438e65a2f74d43e423e34f64c66d6a59712835d51462253e6f"
+  },
+  {
+    "filename": "train_7_14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihari_(353).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "37547f1752a69036d85019b5568412f83781e54235fd36dfa7104265b0ed7096"
+  },
+  {
+    "filename": "train_7_15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_view_from_side_(Exit_side).jpg",
+    "author": "Meenakshi Sundaram",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "1bbe36d9b4a5e9c46568b40db4f26491d6b7bb3aedb73dac316afad6c6fb14b2"
+  },
+  {
+    "filename": "train_7_16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Marble_beauty.JPG",
+    "author": "ANAM KHAN",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "295b9984460e11646df021fdea156e5b1d4b879da64007bcff38c3c06d1c3dff"
+  },
+  {
+    "filename": "train_7_18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tajmahal_at_morning.jpg",
+    "author": "Mymedia71",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "e10165b100c2216b652be8ade2bc4e9d17f774210d09456d6a04f21501dc1208"
+  },
+  {
+    "filename": "train_7_19.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_101.jpg",
+    "author": "Spaceman905",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "e200474aca1b6d4bcaefebbd6aa5b4904b3baa92bf2f79e7e401fe03dac0df3e"
+  },
+  {
+    "filename": "train_7_20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22924972210).jpg",
+    "author": "Gary Todd from Xinzheng, China",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "a540ae8bf27f801f788bd3dac852cd93b0d5ebeabfb593516893fb3270ea3c91"
+  },
+  {
+    "filename": "train_7_21.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banke_bihaTaj_Mahalri_(293).JPG",
+    "author": "Guptaele",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "72df0a5bbb85e04bb9e6b021870e37b9bd5b415840998f70897b7f79d57f1a0d"
+  },
+  {
+    "filename": "train_7_22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_The_marble_wonder.jpg",
+    "author": "Shalumishra297",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "9110b243417da05bd185b2ed11ffe1de927ad78e8b80bcc3b61bb24c1dbefce5"
+  },
+  {
+    "filename": "train_7_24.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22826687507).jpg",
+    "author": "Gary Todd from Xinzheng, China",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "ce5e1607c57eac9a8c858658f5c11e57cb51eb6139d1120a7b27ed2eb454699f"
+  },
+  {
+    "filename": "train_7_25.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_within_green_trees.jpg",
+    "author": "KELKARR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "dc3bcfb59716be02dd238504088dda1e51b6d6cd8589df0f8a21c72218914db0"
+  }
+]
