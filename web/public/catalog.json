@@ -72,9 +72,9 @@
       "id": "trevi-fountain",
       "name": "Trevi Fountain · Preview",
       "fixture": "static-sog",
-      "description": "Surface-aligned infill covers small gaps in the stone façade and sculptures. The water surface is inferred. The scan covers the fountain-facing elevation. A registered photograph supplies stone color on blue-tinted patches of the façade.",
-      "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Additional façade and basin photograph by Wilfredor (CC0), https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg. Splatastrophe registered the photograph, sampled the scan and filled the basin.",
-      "asset": "models/trevi-fountain-surface-5e8180f94f85.sog",
+      "description": "The fountain scan now sits against parts of Palazzo Poli’s photographed sides and aerial roof. Neutral surfaces show surveyed walls where photographic coverage is missing.",
+      "attribution": "Fountain scan by Miguel Bandera (CC BY 4.0) and fountain photograph by Wilfredor (CC0). Palazzo Poli street photographs by Lalupa and Kevin.B. Roof image adapted from AGEA and Regione Lazio (CC BY 4.0). Building volumes from Roma Capitale, GeoRoma and Dipartimento Protezione Civile. Outline © OpenStreetMap contributors (ODbL). Splatastrophe masked and registered the photographs and sampled the exposed survey walls. Photographic adaptation CC BY-SA 4.0. Individual sources and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "asset": "models/trevi-fountain-surface-f0c1ad3dde96.sog",
       "camera": {
         "target": [
           0,

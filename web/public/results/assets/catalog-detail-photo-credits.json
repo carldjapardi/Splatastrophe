@@ -129,5 +129,54 @@
       "creator": "Mariordo (Mario Roberto Durán Ortiz)",
       "license": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  ],
+  "trevi-fountain": [
+    {
+      "source": "https://sketchfab.com/3d-models/fontana-di-trevi-photogrammetry-scan-60b0cdcb08e04d779dbe9c98da17185f",
+      "creator": "Miguel Bandera",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg",
+      "creator": "Wilfredor",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Trevi_-_pal_poli_fronte_su_via_della_Stamperia_190174.JPG",
+      "creator": "Lalupa",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptation": "Perspective correction and color projection on the east elevation."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Trevi_-_pal_Poli_Calcografia_naz_1190172.JPG",
+      "creator": "Lalupa",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptation": "Registration reference for the boundary of the adjoining building."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Esercito_in_Roma_-_Iveco_VM_90_(3).jpg",
+      "creator": "Kevin.B (Kyah117)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation": "Rectified crop of the west ground floor, with occluders excluded."
+    },
+    {
+      "source": "https://geoportale.regione.lazio.it/catalogue/csw_to_extra_format/r_lazio:92b0f7e3-3b75-4feb-ac5e-2382/ortofoto-agea-v-2020.html",
+      "creator": "AGEA and Regione Lazio",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "adaptation": "GeoRoma layer REGLAZ:2020_AGEA_25833_COG, sampled at Palazzo Poli’s roof."
+    },
+    {
+      "source": "https://www.openstreetmap.org/way/131235596",
+      "creator": "© OpenStreetMap contributors",
+      "license": "https://www.openstreetmap.org/copyright",
+      "adaptation": "Palace outline for clipping roof pixels and sampling edge elevations."
+    },
+    {
+      "source": "https://geoportale.comune.roma.it/servizi/",
+      "creator": "Roma Capitale / GeoRoma / Dipartimento Protezione Civile",
+      "data": "100_Edifici_Volumi_2020, feature RM374_0000377412 (GIS 182135), surveyed/updated 2003-01-01. Eaves at 41.14 m datum.",
+      "reuse_policy": "https://www.comune.roma.it/web/it/open-data.page",
+      "metadata": "WMS fees and access constraints explicitly none. WFS fee and access fields blank. No named per-layer license in the service metadata."
+    }
   ]
 }
