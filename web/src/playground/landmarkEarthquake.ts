@@ -18,7 +18,9 @@ export function createLandmarkEarthquake(
   assetBounds: BoundingBox,
   rotationX: number,
   motion: LandmarkMotionSpec,
+  rubble = false,
 ) {
+  const shader = rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader : earthquakeShader;
   const scenario = proxyScenario();
   const frame = new Float32Array(4);
   splats.setParameter('uQuakeGrid', new Float32Array([grid.x, grid.y, grid.z]));
@@ -55,7 +57,7 @@ export function createLandmarkEarthquake(
       sampleFrame(0);
       splats.customAabb = collapseBounds;
       splats.setParameter('uQuakeTime', 0);
-      splats.setWorkBufferModifier({ glsl: earthquakeShader });
+      splats.setWorkBufferModifier({ glsl: shader });
       applied = true;
     },
     update(elapsed: number) {

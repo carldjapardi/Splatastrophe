@@ -21,11 +21,11 @@ void modifySplatColor(vec3 center, inout vec4 color) {}
 
 export function createLandmarkHazards(app: Application, camera: CameraComponent, splats: GSplatComponent,
   centers: Float32Array | null, bounds: BoundingBox, rotation: number, spec: LandmarkMotionSpec,
-  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions) {
+  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
   const world = new BoundingBox();
   world.setFromTransformedAabb(bounds,new Mat4().setFromEulerAngles(rotation,0,0));
   const height = Math.max(.001,world.getMax().z-spec.base[2]);
-  const guide = createGuide(camera,centers,rotation,spec,height,options);
+  const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat);
   const roof = guide.sample(.8,0);
   const base = guide.sample(.04,0);
   const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
@@ -47,13 +47,14 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     anchor = event?.point ?? (time < 1 ? roof : base);
     if (time >= earthquakeDuration) {
       title='Shaking complete';
-      body='The remaining cells stayed attached in this model. The falling and settling paths use approximate ground contact.';
+      body=releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
+        : 'The remaining cells stayed attached in this model. The falling and settling paths use approximate ground contact.';
     } else if (event?.phase === 'support') {
       title='A fragment loses support';
-      body='The marker shows the original position of a cell. The cell beneath it detached, so the model releases the cell above after a short delay.';
+      body='The model released the support below this fragment. The marker shows where the fragment started before it fell.';
     } else if (event?.phase === 'fracture') {
-      title='A cell reaches its strain limit';
-      body='Bending stretched this model cell past its assumed tensile strain limit. It detached. The marker points to its original position.';
+      title='A fragment reaches its strain limit';
+      body='Bending reached the assumed strain limit at this fragment’s support. The marker shows where the fragment started.';
     } else if (event?.phase === 'strain') {
       title='Bending stretches one face';
       body='As the base moves, the upper structure lags. Bending stretches one face and compresses the other. The marker follows a stretched surface sample.';
