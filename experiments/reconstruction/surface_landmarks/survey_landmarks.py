@@ -1,6 +1,7 @@
 """Generate splats from Sather/Golden Gate laser returns or the Westminster DSM."""
 
 import argparse
+import json
 from pathlib import Path
 
 import cv2
@@ -51,7 +52,28 @@ def sample_image(photo, xy, width):
     )
 
 
-def sather(root, path):
+def sather_face_color(photo_root, camera, u, altitude):
+    # Interpolate scanline endpoints measured on this photograph. Inset half a
+    # texel near the silhouette so background does not tint the masonry.
+    bounds = np.asarray(camera["edge_pixels"])
+    levels = camera["levels"]
+    left, right = [
+        np.column_stack([np.interp(altitude, levels, edge[:, k]) for k in range(2)])
+        for edge in (bounds[:, 0], bounds[:, 1])
+    ]
+    v = (0.025 + 0.95 * u)[:, None]
+    photo = photo_root / "images" / camera["photo"]["name"]
+    color = sample_image(photo, left * (1 - v) + right * v, camera["reference_width"])
+    # Trees hide the foot in two photos. Use a neutral sample from the same
+    # facade below the last surveyed image edge, rather than extending tree pixels.
+    hidden = altitude < levels[0]
+    if np.any(hidden):
+        edge_band = (altitude >= levels[0] + 2) & (altitude < levels[0] + 5)
+        color[hidden] = np.median(color[edge_band], axis=0)
+    return color
+
+
+def sather(root, path, photo_root=None):
     cloud = np.load(root / "CA_AlamedaCo_3_2021.npy")
     a = np.deg2rad(16)
     axis = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
@@ -83,52 +105,60 @@ def sather(root, path):
     colors = []
     # Perspective-rectified detail from opposite camera directions. The lower
     # shaft, which is obscured by trees in the close views, uses the axial photo.
+    cameras = (
+        json.loads(Path(__file__).with_name("sather-exterior-views.json").read_text())
+        if photo_root
+        else None
+    )
     for face in range(4):
         angle = face * np.pi / 2
         n = np.array([np.cos(angle), np.sin(angle), 0])
         t = np.array([-n[1], n[0], 0])
         pos = half[:, None] * n + (u * 2 - 1)[:, None] * half[:, None] * t
         pos[:, 2] = h - 98.5
-        # Coordinates on the axial reference, measured at the shaft, bell and roof bands.
-        ys = np.interp(
-            h,
-            [98.5, 147, 159, 166, 171.5, 187, 190.95],
-            [468, 240, 175, 140, 99, 40, 24],
-        )
-        center = np.interp(h, [98.5, 171, 191], [294, 292, 293])
-        rad = np.interp(h, [98.5, 159, 171, 187, 191], [28, 25, 23, 5, 0.5])
-        col = sample_image(
-            root / "campanile-ref.jpg",
-            np.c_[center + (u * 2 - 1) * rad * 0.94, ys],
-            507,
-        )
-        # Correct the blue cast of the historical scan using the white shaft.
-        col = np.clip(col * [1.12, 1.01, 0.88], 0, 1)
-        # Larger modern photographs resolve the clock hands and bell arches.
-        if face in (0, 1):
-            src = root / "sather-ref.jpg"
-            w = 438
-            left = (
-                np.array([[159, 253], [209, 226], [214, 104], [169, 133]], "f")
-                if face == 0
-                else np.array([[209, 226], [260, 251], [257, 133], [214, 104]], "f")
-            )
+        if photo_root:
+            col = sather_face_color(photo_root, cameras[face], u, h)
         else:
-            src = root / "sather-side-ref.jpg"
-            w = 820
-            left = (
-                np.array([[383, 222], [407, 231], [407, 147], [383, 159]], "f")
-                if face == 2
-                else np.array([[407, 231], [433, 218], [433, 158], [407, 147]], "f")
+            # Coordinates on the axial reference, measured at the shaft, bell and roof bands.
+            ys = np.interp(
+                h,
+                [98.5, 147, 159, 166, 171.5, 187, 190.95],
+                [468, 240, 175, 140, 99, 40, 24],
             )
-        lo = 149 if face in (2, 3) else 146
-        H = cv2.getPerspectiveTransform(
-            np.float32([[0, lo], [1, lo], [1, 171.5], [0, 171.5]]), left
-        )
-        pix = cv2.perspectiveTransform(np.c_[u, h].astype("f")[None], H)[0]
-        detail = sample_image(src, pix, w)
-        source_region = (h >= lo) & (h <= 171.5)
-        col[source_region] = detail[source_region]
+            center = np.interp(h, [98.5, 171, 191], [294, 292, 293])
+            rad = np.interp(h, [98.5, 159, 171, 187, 191], [28, 25, 23, 5, 0.5])
+            col = sample_image(
+                root / "campanile-ref.jpg",
+                np.c_[center + (u * 2 - 1) * rad * 0.94, ys],
+                507,
+            )
+            # Correct the blue cast of the historical scan using the white shaft.
+            col = np.clip(col * [1.12, 1.01, 0.88], 0, 1)
+            # Larger modern photographs resolve the clock hands and bell arches.
+            if face in (0, 1):
+                src = root / "sather-ref.jpg"
+                w = 438
+                left = (
+                    np.array([[159, 253], [209, 226], [214, 104], [169, 133]], "f")
+                    if face == 0
+                    else np.array([[209, 226], [260, 251], [257, 133], [214, 104]], "f")
+                )
+            else:
+                src = root / "sather-side-ref.jpg"
+                w = 820
+                left = (
+                    np.array([[383, 222], [407, 231], [407, 147], [383, 159]], "f")
+                    if face == 2
+                    else np.array([[407, 231], [433, 218], [433, 158], [407, 147]], "f")
+                )
+            lo = 149 if face in (2, 3) else 146
+            H = cv2.getPerspectiveTransform(
+                np.float32([[0, lo], [1, lo], [1, 171.5], [0, 171.5]]), left
+            )
+            pix = cv2.perspectiveTransform(np.c_[u, h].astype("f")[None], H)[0]
+            detail = sample_image(src, pix, w)
+            source_region = (h >= lo) & (h <= 171.5)
+            col[source_region] = detail[source_region]
         # Use the survey to distinguish the open belfry from its darker mullions.
         open_bell = (h > 162.8) & (h < 168.3) & (col.mean(1) < 0.23)
         keep = ~open_bell
@@ -220,9 +250,10 @@ def bridge(root, path):
     p = np.vstack((p, wire))
     n = np.vstack((n, np.tile([0, 1, 0], (len(wire), 1))))
     color = np.vstack((color, np.tile([0.70, 0.27, 0.18], (len(wire), 1))))
-    sigma = (
-        np.r_[np.full(len(color) - len(wire), 0.64), np.full(len(wire), 0.42)] / 2000
-    )
+    sigma = np.r_[np.full(len(color) - len(wire), 1.24), np.full(len(wire), 1.0)] / 2000
+    # North, west, up is a right-handed frame for georeferenced photo projection.
+    p[:, 1] *= -1
+    n[:, 1] *= -1
     save(path, p / 2000, n, color, sigma, 0.65)
 
 
@@ -231,5 +262,9 @@ if __name__ == "__main__":
     ap.add_argument("scene", choices=["sather", "bridge"])
     ap.add_argument("root", type=Path)
     ap.add_argument("output", type=Path)
+    ap.add_argument("--photo-root", type=Path)
     args = ap.parse_args()
-    {"bridge": bridge, "sather": sather}[args.scene](args.root, args.output)
+    if args.scene == "sather":
+        sather(args.root, args.output, args.photo_root)
+    else:
+        bridge(args.root, args.output)

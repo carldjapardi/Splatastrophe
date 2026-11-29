@@ -13,31 +13,32 @@
   ],
   "sather-tower": [
     {
-      "source": "https://commons.wikimedia.org/wiki/File:Berkeley_-_Campanile.jpg",
-      "creator": "roger4336",
-      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+      "source": "https://commons.wikimedia.org/wiki/File:Sather_Tower_east.JPG",
+      "creator": "BrokenSphere",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
-      "source": "https://commons.wikimedia.org/wiki/File:UCBerkeley_Campanile_Sather_Tower.jpg",
-      "creator": "Clifton Coleman",
-      "license": "public domain"
+      "source": "https://commons.wikimedia.org/wiki/File:Campanile_NW.jpg",
+      "creator": "Falcorian",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
-      "source": "https://commons.wikimedia.org/wiki/File:Sather_Tower_from_Memorial_Glade.jpg",
-      "creator": "Coolcaesar",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "source": "https://commons.wikimedia.org/wiki/File:UCB_Sather_Tower_dllu.jpg",
+      "creator": "Daniel L. Lu (user:dllu)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Campanile_from_South_East.JPG",
+      "creator": "Falcorian",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ],
   "reichstag": [
     {
-      "source": "https://commons.wikimedia.org/wiki/File:Bundestag_Berlin_Deutschland_Reichstagsgeb%C3%A4ude_-_01.jpg",
-      "creator": "Norbert Nagel / Wikimedia Commons",
-      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
-    },
-    {
-      "source": "https://commons.wikimedia.org/wiki/File:Reichstagsgeb%C3%A4ude_-_Ostansicht.jpg",
-      "creator": "Heinzi",
-      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "creator": "Berlin Partner für Wirtschaft und Technologie GmbH",
+      "source": "https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
+      "license": "https://www.businesslocationcenter.de/berlin3d-downloadportal/resources/terms/terms.de.html",
+      "adaptation": "June 2025 textured photogrammetric mesh cropped and sampled as oriented Gaussian particles."
     }
   ],
   "westminster": [
@@ -57,6 +58,40 @@
       "creator": "*_* (o_0)",
       "source": "https://www.flickr.com/photos/o_0/13324436665/",
       "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  ],
+  "eiffel-tower": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_-_panoramio_(15).jpg",
+      "creator": "Mister No",
+      "license": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:France_IDF_75_Tour_Eiffel_06.jpg",
+      "creator": "Calips",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "golden-gate-bridge": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Cleaning_oil_spill_in_San_Francisco_1.jpg",
+      "creator": "Brocken Inaglory",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
+      "creator": "Burkhard Mücke",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_seen_from_the_Presidio_in_San_Francisco_28.jpg",
+      "creator": "Guillaume Paumier",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_09_2017_6174.jpg",
+      "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ]
 }

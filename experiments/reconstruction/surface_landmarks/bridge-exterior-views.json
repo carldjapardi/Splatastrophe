@@ -1,0 +1,290 @@
+[
+  {
+    "photo": {
+      "name": "ef21d1e25408ce9d.jpg",
+      "original": "Cleaning_oil_spill_in_San_Francisco_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cleaning_oil_spill_in_San_Francisco_1.jpg",
+      "url": "https://megascenes.s3.us-west-2.amazonaws.com/images/006/173/commons/Golden_Gate_Bridge_from_Baker_Beach/0/pictures/Cleaning_oil_spill_in_San_Francisco_1.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creator": "Brocken Inaglory",
+      "sha256": "d921bf9842b0d6e574a0956f16d591359b26265eaa88b7e8e6fc36eefb9a8e6f"
+    },
+    "width": 470,
+    "height": 313,
+    "side": "Pacific",
+    "world": [
+      [
+        0.3155,
+        0,
+        0.1135
+      ],
+      [
+        0.3155,
+        0,
+        0.0375
+      ],
+      [
+        0.3155,
+        0,
+        0.001
+      ],
+      [
+        -0.3155,
+        0,
+        0.1135
+      ],
+      [
+        -0.3155,
+        0,
+        0.0375
+      ],
+      [
+        -0.3155,
+        0,
+        0.001
+      ]
+    ],
+    "pixels": [
+      [
+        73,
+        74
+      ],
+      [
+        71,
+        165
+      ],
+      [
+        69,
+        207
+      ],
+      [
+        310,
+        14
+      ],
+      [
+        308,
+        156
+      ],
+      [
+        304,
+        216
+      ]
+    ]
+  },
+  {
+    "photo": {
+      "name": "afe37b39ef253a37.jpg",
+      "original": "2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
+      "url": "https://megascenes.s3.us-west-2.amazonaws.com/images/006/173/commons/Golden_Gate_Bridge_from_San_Francisco_Bay/0/pictures/2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creator": "Burkhard Mücke",
+      "sha256": "30c8fc428ee40ead3ec486eaf4e6363fbaf0c3d6800f93c624122bc360dec494"
+    },
+    "width": 440,
+    "height": 330,
+    "side": "Bay",
+    "world": [
+      [
+        0.3155,
+        0,
+        0.1135
+      ],
+      [
+        0.3155,
+        0,
+        0.0375
+      ],
+      [
+        0.3155,
+        0,
+        0.001
+      ],
+      [
+        -0.3155,
+        0,
+        0.1135
+      ],
+      [
+        -0.3155,
+        0,
+        0.0375
+      ],
+      [
+        -0.3155,
+        0,
+        0.001
+      ]
+    ],
+    "pixels": [
+      [
+        328,
+        119
+      ],
+      [
+        328,
+        166
+      ],
+      [
+        328,
+        185
+      ],
+      [
+        98,
+        130
+      ],
+      [
+        98,
+        171
+      ],
+      [
+        98,
+        185
+      ]
+    ]
+  },
+  {
+    "photo": {
+      "name": "62f64758ab906b47.jpg",
+      "original": "Golden_Gate_Bridge_seen_from_the_Presidio_in_San_Francisco_28.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_seen_from_the_Presidio_in_San_Francisco_28.jpg",
+      "url": "https://megascenes.s3.us-west-2.amazonaws.com/images/006/173/commons/Golden_Gate_Bridge_from_the_Presidio/0/pictures/Golden_Gate_Bridge_seen_from_the_Presidio_in_San_Francisco_28.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creator": "Guillaume Paumier",
+      "sha256": "f50495c90130536dd9698c73716243f42da4b5d8e1e4b81dbc303f3c220dbbbe"
+    },
+    "width": 470,
+    "height": 313,
+    "side": "Presidio",
+    "world": [
+      [
+        0.3155,
+        0,
+        0.1135
+      ],
+      [
+        0.3155,
+        0,
+        0.0375
+      ],
+      [
+        0.3155,
+        0,
+        0.001
+      ],
+      [
+        -0.3155,
+        0,
+        0.1135
+      ],
+      [
+        -0.3155,
+        0,
+        0.0375
+      ],
+      [
+        -0.3155,
+        0,
+        0.001
+      ]
+    ],
+    "pixels": [
+      [
+        420,
+        102
+      ],
+      [
+        420,
+        130
+      ],
+      [
+        420,
+        144
+      ],
+      [
+        258,
+        52
+      ],
+      [
+        261,
+        120
+      ],
+      [
+        263,
+        147
+      ]
+    ]
+  },
+  {
+    "photo": {
+      "name": "75d8dbf6b51889a1.jpg",
+      "original": "Golden_Gate_Bridge_09_2017_6174.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_09_2017_6174.jpg",
+      "url": "https://megascenes.s3.us-west-2.amazonaws.com/images/006/173/commons/Golden_Gate_Bridge_from_Fort_Point/0/pictures/Golden_Gate_Bridge_09_2017_6174.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+      "sha256": "97465d3fb4873537110dff74bd15ca1008b81811678bce8e6bf6eb31ae672892"
+    },
+    "width": 470,
+    "height": 313,
+    "side": "Fort Point",
+    "world": [
+      [
+        0.3155,
+        0,
+        0.1135
+      ],
+      [
+        0.3155,
+        0,
+        0.0375
+      ],
+      [
+        0.3155,
+        0,
+        0.001
+      ],
+      [
+        -0.3155,
+        0,
+        0.1135
+      ],
+      [
+        -0.3155,
+        0,
+        0.0375
+      ],
+      [
+        -0.3155,
+        0,
+        0.001
+      ]
+    ],
+    "pixels": [
+      [
+        375,
+        150
+      ],
+      [
+        375,
+        191
+      ],
+      [
+        375,
+        209
+      ],
+      [
+        309,
+        48
+      ],
+      [
+        309,
+        184
+      ],
+      [
+        309,
+        252
+      ]
+    ]
+  }
+]

@@ -28,7 +28,17 @@ def color_lattice(lattice, scan, output):
         np.column_stack([structure[f"rot_{i}"] for i in range(4)]), scalar_first=True
     ).apply([0, 0, 1])
     light = normals @ np.array([0.40, 0.32, 0.85])
-    colors *= (0.84 + 0.20 * light)[:, None]
+    # The scan contains cast shadow. Estimate a sunlit and shaded color at
+    # each elevation and recover contrast on the individual sampled beams.
+    bright = np.array(
+        [np.quantile(rgb[np.abs(photo["z"] - z) < 0.025], 0.84, axis=0) for z in levels]
+    )
+    bright = median_filter(bright, size=(5, 1), mode="nearest")
+    sun = np.column_stack(
+        [np.interp(structure["z"], levels, bright[:, i]) for i in range(3)]
+    )
+    exposure = np.clip(0.50 + 0.65 * light, 0, 1)[:, None]
+    colors = 0.82 * colors * (1 - exposure) + sun * exposure
     for i, key in enumerate(dc):
         structure[key] = (np.clip(colors[:, i], 0, 1) - 0.5) / 0.28209479
     PlyData([PlyElement.describe(structure, "vertex")]).write(output)

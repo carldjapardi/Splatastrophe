@@ -112,7 +112,7 @@
       "fixture": "static-sog",
       "description": "Photographs supply the dome, arch and minaret detail. The marble deck and portions of two minarets are inferred from surviving surfaces.",
       "attribution": "MegaScenes 113/197 component 0 and Wikimedia Commons contributors. Splatastrophe reconstructed the surface, inferred the platform and portions of two minarets, and refined appearance on 178 calibrated photographs. Photo credits and licenses: https://splatastrophe.vercel.app/results/assets/taj-detail-photo-credits.json.",
-      "asset": "models/taj-mahal-surface-fd7aa6aed7a9.sog",
+      "asset": "models/taj-mahal-surface-997cd1680ed5.sog",
       "camera": {
         "target": [
           0,
@@ -129,18 +129,18 @@
       "id": "reichstag",
       "name": "Reichstag Building · Preview",
       "fixture": "static-sog",
-      "description": "An architectural model supplies the full exterior and dome. Front and east photographs supply masonry detail. Parts of the rear repeat photographed window bays.",
-      "attribution": "Architectural model by lutzibutz, https://sketchfab.com/3d-models/e5da471dc8cd4eae95877d9ef77a9ed8 (CC BY 4.0). Façade photos by Norbert Nagel / Wikimedia Commons and Heinzi (CC BY-SA 3.0). Splatastrophe sampled the mesh and retextured the walls and dome. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
-      "asset": "models/reichstag-surface-f447dd732fa1.sog",
+      "description": "The 2025 Berlin aerial photographs supply the west portico, east façade, roof and courtyards. Street-level details under overhangs have less coverage.",
+      "attribution": "3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH. Splatastrophe cropped the geographically registered textured survey and sampled it as Gaussians. https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
+      "asset": "models/reichstag-surface-c67fc59c2b06.sog",
       "camera": {
         "target": [
-          0.06,
           0,
-          0.15
+          0,
+          0.17
         ],
-        "distance": 1.25,
-        "yaw": 3.1,
-        "pitch": 0.14,
+        "distance": 1.32,
+        "yaw": 3.04,
+        "pitch": 0.18,
         "rotationX": 0
       }
     },
@@ -167,9 +167,9 @@
       "id": "sather-tower",
       "name": "Sather Tower (Berkeley Campanile) · Preview",
       "fixture": "static-sog",
-      "description": "Airborne laser measurements define the shaft and roof. Three photographs supply clock faces, bell openings and stone detail.",
-      "asset": "models/sather-tower-surface-99ee1e5ad127.sog",
-      "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Photos by roger4336 (CC BY-SA 2.0), Clifton Coleman (public domain), and Coolcaesar (CC BY-SA 4.0), via Wikimedia Commons. Splatastrophe fitted survey profiles and rectified photo details. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "description": "Four exterior photographs show the east, north, west and south faces of Berkeley’s Campanile. Laser measurements define its profile. Trees obscure parts of the lower shaft.",
+      "asset": "models/sather-tower-surface-40829d2c2a70.sog",
+      "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Sather Tower photographs by BrokenSphere, Falcorian and Daniel L. Lu. Splatastrophe fitted the survey profile and rectified each photographed elevation. Adaptation CC BY-SA 4.0. Photo credits and licenses at https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
           0,
@@ -186,9 +186,9 @@
       "id": "golden-gate-bridge",
       "name": "Golden Gate Bridge · Preview",
       "fixture": "static-sog",
-      "description": "A laser survey covers the main span, towers and parts of both approaches. Thin hangers and sparse tower faces are completed from the measured structure. Colors are assigned.",
-      "asset": "models/golden-gate-bridge-surface-f9dd8ffddc86.sog",
-      "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members.",
+      "description": "The main span and towers follow a USGS laser survey, with steel color sampled from both sides. The model interpolates thin hangers and portions of the south tower.",
+      "asset": "models/golden-gate-bridge-surface-df4538a2e430.sog",
+      "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
           0,
@@ -196,7 +196,7 @@
           0.057
         ],
         "distance": 1.03,
-        "yaw": 1.08,
+        "yaw": 1.38,
         "pitch": 0.22,
         "rotationX": 0
       }
@@ -205,9 +205,9 @@
       "id": "eiffel-tower",
       "name": "Eiffel Tower · Preview",
       "fixture": "static-sog",
-      "description": "The iron lattice and viewing platforms follow an architectural model. Elevation bands take their color from a Paris photogrammetry scan.",
-      "asset": "models/eiffel-tower-surface-0392a363531f.sog",
-      "attribution": "Eiffel Tower by Johnson Martin, https://sketchfab.com/3d-models/6830e60d2c1048f2a33e92679664f652. Paris photogrammetry by Brian Trepanier, https://sketchfab.com/3d-models/a68b9ffb898d4aa7a44505926a536ce3. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Splatastrophe sampled the lattice and mapped the scan’s color by height.",
+      "description": "A Paris photogrammetric scan supplies measured surfaces. An architectural model resolves thin lattice members. Photographs from the northwest and southeast add daylight color.",
+      "asset": "models/eiffel-tower-surface-9749e9607377.sog",
+      "attribution": "Eiffel Tower by Johnson Martin, https://sketchfab.com/3d-models/6830e60d2c1048f2a33e92679664f652. Paris photogrammetry by Brian Trepanier, https://sketchfab.com/3d-models/a68b9ffb898d4aa7a44505926a536ce3. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Splatastrophe sampled the lattice and mapped the scan’s color by height. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
           0,

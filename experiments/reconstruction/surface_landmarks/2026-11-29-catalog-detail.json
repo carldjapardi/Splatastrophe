@@ -22,14 +22,14 @@
       "sha256": "0fa93925b283c1ca18546fcf96b8e7275458e14c8886ec1de0b5ea7a4e140395"
     },
     "taj-mahal": {
-      "points": 1800000,
-      "bytes": 19386502,
-      "sha256": "fd7aa6aed7a9f97f60f53a7498e2a05142ea8696c1a51c0f73acc1883c053e9f"
+      "points": 2133808,
+      "bytes": 22000597,
+      "sha256": "997cd1680ed560585fd0c54d1f3dcef1851e3c89cffb0c24c524b2b9a85ba486"
     },
     "reichstag": {
-      "points": 1074659,
-      "bytes": 4940773,
-      "sha256": "f447dd732fa1ae909f1d41dda57aa01a5361acdee05ba428f0d390904767e63d"
+      "points": 1450001,
+      "bytes": 8564689,
+      "sha256": "c67fc59c2b06e0a7f452efa6521ec99029876e62f73e00eb1e6c0ad634d07616"
     },
     "nara-temple": {
       "points": 1533859,
@@ -37,19 +37,19 @@
       "sha256": "84ea215371d8bc293f7dfe3400200065126ab265af0795e060903547ab017ef5"
     },
     "sather-tower": {
-      "points": 452832,
-      "bytes": 1627401,
-      "sha256": "99ee1e5ad12764d59524dcfe476a661d8951321cebceaac2c154d3609048f526"
+      "points": 445816,
+      "bytes": 1351370,
+      "sha256": "40829d2c2a70cdb6edc301cb6bfe234b992b83003a7c7496df4e95d6a263aaa1"
     },
     "golden-gate-bridge": {
       "points": 608180,
-      "bytes": 4035693,
-      "sha256": "f9dd8ffddc86e118b34c537bf7bbcdbd1f39b32abc0df541c2dcea54094f6990"
+      "bytes": 4139911,
+      "sha256": "df4538a2e430f8b6725c8823a5972b66692796dcd1f7111c86cd41648b507fb5"
     },
     "eiffel-tower": {
-      "points": 1500000,
-      "bytes": 7326812,
-      "sha256": "0392a363531f83649968f2bb3b5d71bbfb38d169a8b491ac1bd7ed1014825260"
+      "points": 1572417,
+      "bytes": 8594827,
+      "sha256": "9749e96073770ccbf8ee23540e778cfb31891ab31ecf48485a9fb4dc90f40698"
     }
   },
   "source_geometry": {
@@ -61,11 +61,10 @@
       "title": "Great Buddha Hall, Todaiji Temple, Nara: 東大寺大仏殿"
     },
     "reichstag": {
-      "sha256": "c063acbf51bbef66828ad737b52768d2e44cd6a29559a3df2e5751f9a43e6040",
-      "author": "lutzibutz (https://sketchfab.com/lutzibutz)",
-      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "source": "https://sketchfab.com/3d-models/reichstag-fbx-e5da471dc8cd4eae95877d9ef77a9ed8",
-      "title": "Reichstag Fbx"
+      "source": "https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
+      "camera_provenance": "2025 multi-perspective aerial survey",
+      "crop": "reichstag-aerial-tiles.json",
+      "supplier": "Berlin Partner für Wirtschaft und Technologie GmbH"
     },
     "eiffel-tower": {
       "sha256": "d350a7721837f7c795968af7f5b0f832ef2a6c2ae3e521422c0142c1104f5c3b",
@@ -105,13 +104,13 @@
     "montreal-clock-tower": "continuous_surface.py on the 417532-point filled November 28 Clock Tower PLY. Retains the 24 photo textures in the original scan frame.",
     "trevi-fountain": "continuous_surface.py on the November 29 920k trevi-final.ply. Neighbor compatibility and tangent-plane checks come from the Westmount infill routine. The fountain basin is inferred. No whole-palace rear scan.",
     "brandenburg-gate": "taj_photo_patches.py --gate applied to the November 28 scan crop filled.ply, using the two poses in gate-detail-cameras.json and both 1600-pixel photos. Residuals at registration width 720 px are in each camera record. No held-out photographic test.",
-    "taj-mahal": "taj_photo_patches.py applied to the 920k Taj transfer PLY. Four train178 registered photos (train_0_06, train_2_21, train_6_13, train_4_00) are sampled at 1920,1450,1450,1080 pixels. First two from original Commons downloads. local_color.py suppresses isolated appearance outliers. Refine on train178 using Spirula Studio in-the-wild with 1100 iterations, SH0, --cap-max 1800000, --scene-center none, --eval-mode filename, --train-resolution-divisor 1, --apply-loss-for-mask 1, --means-lr .000022 --means-lr-final .000003 --scales-lr .001 --scales-lr-final .0001 --quats-lr .0004 --opacities-lr .008 --features-dc-lr .008 --min-renders-per-refine 5000. Local Apple M4 optimization took 209.373 seconds.",
-    "reichstag": "landmark_mesh.py --count 1150000 on the whole attributed CAD export to reich-seed.ply. complete_elevations.py reich applies projected west masonry, repeated east bays and dome ribs. Exterior geometry is a proxy; rear bays are inferred.",
+    "taj-mahal": "taj_photo_patches.py applied to the 920k Taj transfer PLY. Four train178 registered photos (train_0_06, train_2_21, train_6_13, train_4_00) are sampled at 1920,1450,1450,1080 pixels. First two from original Commons downloads. local_color.py suppresses isolated appearance outliers. Refine on train178 using Spirula Studio in-the-wild with 1100 iterations, SH0, --cap-max 1800000, --scene-center none, --eval-mode filename, --train-resolution-divisor 1, --apply-loss-for-mask 1, --means-lr .000022 --means-lr-final .000003 --scales-lr .001 --scales-lr-final .0001 --quats-lr .0004 --opacities-lr .008 --features-dc-lr .008 --min-renders-per-refine 5000. Local Apple M4 optimization took 209.373 seconds. constrain_taj.py removes learned points farther than .065 scene units from the photographic surface and restores fixed, local-color paving under the fit. It preserves the learned wall and dome footprints.",
+    "reichstag": "June 2025 multi-perspective photographic mesh, Berlin Partner für Wirtschaft und Technologie GmbH. Tower, east and west elevations, dome and courtyard geometry all come from the survey. Native register via tile ECEF transforms, local ENU origin [13.37623,52.51858]. Upstream camera split unpublished. See reichstag-aerial-tiles.json and berlin_survey.py.",
     "nara-temple": "landmark_mesh.py --count 850000 on the Great Buddha Hall scan to nara-seed.ply. complete_elevations.py nara uses the measured south side, a stepped roof/wall envelope and photograph-derived rear materials. Rear and flank geometry are inferred.",
     "westminster": "palace_survey.py samples the 2022 UK Environment Agency 1 m composite DSM and derives walls from adjacent height differences. Nine ties register the riverside Domob photo. Interior courts are real survey geometry; unobserved walls reuse a photographed bay.",
-    "sather-tower": "survey_landmarks.py sather fits a square cross-section every 0.15 m within the 2021 USGS survey. Fitted finial, photograph-bound stone, clock and belfry detail. No independent metric photograph.",
-    "golden-gate-bridge": "survey_landmarks.py bridge samples USGS 2023 survey returns, mirrors a sparse tower region, and interpolates suspension hangers. Material colors are assigned. The landfalls outside the 2 km crop are excluded.",
-    "eiffel-tower": "landmark_mesh.py --count 1240000 --bounds -2.24 -1.73 -.11 1.39 1.91 6.3. Barycentric UV colors from the cropped Paris photogrammetry. Fine lattice is only partly resolved. The gallery version uses landmark_mesh.py --count 1500000 on the credited lattice model. eiffel_lattice.py transfers scan color by elevation. Individual beams are architectural model geometry."
+    "sather-tower": "Survey section fits with four independent photo mappings from sather-exterior-views.json. See exterior_transfers.",
+    "golden-gate-bridge": "USGS registered in north-west-up coordinates. project_exterior_views.py maps the visible painted steel back to original photographs. Mirrored sparse survey regions and interpolated hangers remain.",
+    "eiffel-tower": "Photo survey + modeled lattice. Project northwest/southeast photographs onto visible ironwork with project_exterior_views.py, then register scan points to the lattice with fuse_eiffel_scan.py."
   },
   "export": "splat-transform 3.12.0 --gpu cpu --sog-version 2 input.ply output.sog. Local Apple M4, no OCF allocation or paid cloud compute in this revision.",
   "trevi_front_check": {
@@ -139,11 +138,223 @@
     },
     "final": {
       "views": 21,
+      "foreground_psnr_db": 13.710215930340379,
+      "foreground_ssim": 0.3919397784130914,
+      "rendered_background_fraction": 0.13214632487055178,
+      "full_image_psnr_db": 6.46328,
+      "full_image_ssim": 0.177255
+    },
+    "unconstrained_fit": {
+      "views": 21,
       "foreground_psnr_db": 13.809850565345378,
       "foreground_ssim": 0.3994330600613639,
       "rendered_background_fraction": 0.12323398239989082,
       "full_image_psnr_db": 6.44126,
       "full_image_ssim": 0.171239
     }
+  },
+  "exterior_photo_registration": {
+    "sather": {
+      "photographs_acquired": 67,
+      "matched_components": [
+        {
+          "component": 0,
+          "frames": 3,
+          "points": 65,
+          "reprojection_error_px": 0.21983256747328955
+        },
+        {
+          "component": 1,
+          "frames": 18,
+          "points": 1829,
+          "reprojection_error_px": 0.3522525658337766
+        },
+        {
+          "component": 2,
+          "frames": 8,
+          "points": 151,
+          "reprojection_error_px": 0.41728096480281585
+        }
+      ]
+    },
+    "bridge": {
+      "photographs_acquired": 102,
+      "matched_components": [
+        {
+          "component": 0,
+          "frames": 3,
+          "points": 59,
+          "reprojection_error_px": 0.29725847589666027
+        },
+        {
+          "component": 1,
+          "frames": 3,
+          "points": 2,
+          "reprojection_error_px": 1.3170391268446688e-08
+        }
+      ]
+    },
+    "eiffel": {
+      "photographs_acquired": 134,
+      "matched_components": [
+        {
+          "component": 0,
+          "frames": 31,
+          "points": 936,
+          "reprojection_error_px": 0.5685414543864913
+        }
+      ]
+    },
+    "reich": {
+      "photographs_acquired": 126,
+      "matched_components": [
+        {
+          "component": 0,
+          "frames": 9,
+          "points": 293,
+          "reprojection_error_px": 0.6316903825272363
+        },
+        {
+          "component": 1,
+          "frames": 14,
+          "points": 1273,
+          "reprojection_error_px": 0.6259264709492016
+        }
+      ]
+    },
+    "poli": {
+      "photographs_acquired": 27,
+      "matched_components": [
+        {
+          "component": 1,
+          "frames": 16,
+          "points": 1871,
+          "reprojection_error_px": 0.6804520774375524
+        }
+      ]
+    },
+    "palace": {
+      "photographs_acquired": 55,
+      "matched_components": [
+        {
+          "component": 1,
+          "frames": 6,
+          "points": 85,
+          "reprojection_error_px": 0.7450664092317005
+        },
+        {
+          "component": 2,
+          "frames": 3,
+          "points": 107,
+          "reprojection_error_px": 0.3164570010291161
+        }
+      ]
+    },
+    "temple": {
+      "photographs_acquired": 14,
+      "matched_components": []
+    },
+    "method": "Wikimedia Commons originals and MegaScenes category exports. Up to 64 category-balanced images per scene, SIFT at 1200 px, exhaustive matching with pycolmap 4.2.1 on two CPU threads; disconnected components stay separate. All images used for local registration are training inputs. Registration residuals on those same observations do not establish full rear coverage.",
+    "sources": "exterior-photo-training.json"
+  },
+  "exterior_transfers": {
+    "golden-gate-bridge": {
+      "points": 608180,
+      "photo_colored": 187410,
+      "cameras": [
+        {
+          "source": "https://commons.wikimedia.org/wiki/File:Cleaning_oil_spill_in_San_Francisco_1.jpg",
+          "side": "Pacific",
+          "rms_control_pixels": 2.011,
+          "reference_width": 470,
+          "center": [
+            -1.4086258509682612,
+            0.3626022898729552,
+            0.008093075090589033
+          ],
+          "samples": 74382
+        },
+        {
+          "source": "https://commons.wikimedia.org/wiki/File:2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
+          "side": "Bay",
+          "rms_control_pixels": 1.488,
+          "reference_width": 440,
+          "center": [
+            1.9649585782989203,
+            -1.772312492570639,
+            9.754709234123161e-14
+          ],
+          "samples": 0
+        },
+        {
+          "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_seen_from_the_Presidio_in_San_Francisco_28.jpg",
+          "side": "Presidio",
+          "rms_control_pixels": 1.34,
+          "reference_width": 470,
+          "center": [
+            -0.5496348274833878,
+            -0.2172866623473898,
+            2.759365897676788e-17
+          ],
+          "samples": 129474
+        },
+        {
+          "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_09_2017_6174.jpg",
+          "side": "Fort Point",
+          "rms_control_pixels": 0.465,
+          "reference_width": 470,
+          "center": [
+            -0.5520654084340078,
+            -0.047234277858294614,
+            0.03358052403425487
+          ],
+          "samples": 29022
+        }
+      ]
+    },
+    "eiffel-tower": {
+      "points": 1500000,
+      "photo_colored": 372448,
+      "cameras": [
+        {
+          "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_-_panoramio_(15).jpg",
+          "side": "northwest",
+          "rms_control_pixels": 4.695,
+          "reference_width": 440,
+          "center": [
+            0.9922944809411914,
+            3.4605421053779493,
+            0.17000000000000073
+          ],
+          "samples": 13396
+        },
+        {
+          "source": "https://commons.wikimedia.org/wiki/File:France_IDF_75_Tour_Eiffel_06.jpg",
+          "side": "southeast",
+          "rms_control_pixels": 2.325,
+          "reference_width": 220,
+          "center": [
+            0.02910028251228954,
+            -0.8396590477452268,
+            0.0919501425388662
+          ],
+          "samples": 360646
+        }
+      ]
+    },
+    "eiffel-scan-fusion": {
+      "survey_points": 153986,
+      "retained_lattice_points": 1418431,
+      "offset": [
+        -0.0008237164583988488,
+        -0.0075712427496910095
+      ],
+      "yaw_degrees": 0.0,
+      "scale": 1.03,
+      "z_offset": -0.012,
+      "trimmed_fit_distance": 0.0070445459662219455
+    },
+    "sather-tower": "Four distinct observed elevations rectified with sather-exterior-views.json. Lower sections occluded in source views use the same elevation’s stone color.",
+    "reichstag": "June 2025 multi-perspective photographic mesh, Berlin Partner für Wirtschaft und Technologie GmbH. Tower, east and west elevations, dome and courtyard geometry all come from the survey. Native register via tile ECEF transforms, local ENU origin [13.37623,52.51858]. Upstream camera split unpublished. See reichstag-aerial-tiles.json and berlin_survey.py."
   }
 }
