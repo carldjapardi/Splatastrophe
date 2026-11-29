@@ -1,0 +1,93 @@
+{
+  "source_ply_sha256": "eef7fc15f019d69c40efd8b58fa8cdaf37168d46b532d7a7f7c935bc47f38c25",
+  "mask_checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "label_encoding": "One uint8 palette index per input PLY vertex, before SOG reordering.",
+  "label_counts": {
+    "unknown": 11195,
+    "roof": 12136,
+    "lantern": 30541,
+    "dial": 10999,
+    "shaft": 184891,
+    "base": 50238
+  },
+  "minimum_vote_share": 0.6,
+  "sam_prompt_scores": {
+    "0": [
+      0.9761351943016052,
+      0.9715678095817566
+    ],
+    "2": [
+      0.9779539108276367,
+      0.9716745018959045
+    ],
+    "4": [
+      0.9774922728538513,
+      0.9690660834312439
+    ],
+    "6": [
+      0.976191520690918,
+      0.9725531935691833
+    ]
+  },
+  "withheld_orbit_audit": [
+    {
+      "view": 1,
+      "scored_visible_centers": 124490,
+      "agreement_including_unassigned": 0.9566471202506225,
+      "part_iou": {
+        "roof": 0.9076057360682519,
+        "lantern": 0.8675415065612992,
+        "dial": 0.8112271093616293,
+        "shaft": 0.9553151572740785,
+        "base": 0.9042761119321161
+      }
+    },
+    {
+      "view": 3,
+      "scored_visible_centers": 133244,
+      "agreement_including_unassigned": 0.9679685389210771,
+      "part_iou": {
+        "roof": 0.9267027027027027,
+        "lantern": 0.9015700964373954,
+        "dial": 0.8150530717272435,
+        "shaft": 0.962327402302084,
+        "base": 0.9399655716539951
+      }
+    },
+    {
+      "view": 5,
+      "scored_visible_centers": 133500,
+      "agreement_including_unassigned": 0.9572284644194756,
+      "part_iou": {
+        "roof": 0.9187982832618026,
+        "lantern": 0.8646757935910937,
+        "dial": 0.6207246376811594,
+        "shaft": 0.9496465620123015,
+        "base": 0.9546707136866488
+      }
+    },
+    {
+      "view": 7,
+      "scored_visible_centers": 131595,
+      "agreement_including_unassigned": 0.9590181997796269,
+      "part_iou": {
+        "roof": 0.915312387143373,
+        "lantern": 0.8839406207827261,
+        "dial": 0.7789473684210526,
+        "shaft": 0.9571900523079747,
+        "base": 0.9079322561133674
+      }
+    }
+  ],
+  "audit_scope": "Reference cuts and ellipses drawn on rendered viewpoints by Codex. These reference marks are approximate and were not used to fuse the labels.",
+  "source_scene": "Heritage3DMtl v3, 7-Clock-Tower.zip. See experiments/reconstruction/2026-11-28-gallery-reconstruction-comparison.json.",
+  "color_variant_sha256": "a133cb3370fdee38b2a715d218a040b4f6ebcc7b6291dc8f5a0c335efe59c7c1",
+  "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "labels_sha256": "6cae9b68175b3f43bd70b7c5d8429bcdc7e018562b57cea3222b5cc557ac02cc",
+  "audit_camera_model": "Spirula 720x960 perspective render of the photo-surface asset. 1120 px focal length. Virtual camera indices 0\u20137 at 45\u00b0 steps.",
+  "limitations": [
+    "Codex supplied the visual cues and approximate audit annotations.",
+    "Agreement measures label transfer on this asset, not independent accuracy on real photographs.",
+    "No internal structural components or materials are inferred."
+  ]
+}
