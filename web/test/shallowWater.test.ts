@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { CoastalFoam } from '../src/playground/coastalFoam';
 import { coastalWave, gravity, ShallowWater, shoreStation } from '../src/playground/shallowWater';
 
 it('preserves an undisturbed sloping shoreline including dry cells', () => {
@@ -45,4 +46,28 @@ it('keeps dry zones intact and preserves the release after a strong surge recede
     expect(damage.count>0).toBe(amplitude===4);
     expect(damage.releases.slice(48).every(v=>v===1e6)).toBe(true);
   }
+});
+it('aerates moving nearshore water, then carries and dissipates the foam', () => {
+  const sea = new ShallowWater(new Float64Array(40).fill(-2), 1);
+  const foam = new CoastalFoam(sea.depth.length);
+  foam.advance(sea, .2);
+  expect(foam.coverage.every(value => value === 0)).toBe(true);
+  foam.coverage[12] = 1;
+  sea.discharge.fill(2);
+  foam.advance(sea, 1);
+  expect(foam.coverage.indexOf(Math.max(...foam.coverage))).toBe(13);
+  expect(foam.coverage[13]).toBeGreaterThan(.8);
+  expect(foam.coverage[13]).toBeLessThan(1);
+
+  const bore = coastalWave(7);
+  const surf = new CoastalFoam(bore.depth.length);
+  const shore = shoreStation / bore.dx;
+  let peak = 0;
+  for (let time = 0; time < 150; time += .2) {
+    bore.advance(.2);
+    surf.advance(bore, .2);
+    peak = Math.max(peak, surf.coverage[shore]);
+  }
+  expect(peak).toBeGreaterThan(.3);
+  expect(surf.coverage[shore]).toBeLessThan(peak * .25);
 });

@@ -69,6 +69,7 @@ async function load() {
     controls.disabled = viewer.landmark;
     controls.hidden = viewer.landmark;
     landmarkControls.hidden = !viewer.landmark;
+    landmarkMotion.hidden = !viewer.landmark;
     landmarkMotion.disabled = !viewer.landmark;
     document.body.dataset.building = viewer.landmark ? 'landmark' : 'tower';
     status.textContent = viewer.landmark ? 'Ready · Gaussian reconstruction' : 'Ready · procedural fixture';
@@ -85,6 +86,12 @@ async function load() {
 }
 const magnitude = required<HTMLInputElement>('quake-magnitude');
 const typedMagnitude = required<HTMLInputElement>('quake-number');
+const simulations = Array.from(landmarkMotion.querySelectorAll<HTMLInputElement>('input[name="simulation"]'));
+for (const tab of simulations) {
+  tab.addEventListener('change', () => {
+    for (const option of simulations) required<HTMLElement>(`${option.value}-simulation`).hidden = !option.checked;
+  }, options);
+}
 function describeSite() {
   required<HTMLElement>('quake-site').textContent = '15 km from rupture · reference rock · median peak acceleration '+scenarioPga().toFixed(3)+' g';
 }

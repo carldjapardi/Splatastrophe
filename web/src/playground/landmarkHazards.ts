@@ -1,6 +1,6 @@
-import { BoundingBox, Mat4 } from 'playcanvas';
 import type { Application, CameraComponent, GSplatComponent, Vec3 } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
+import { bridgePanel } from './bridgeDamage';
 import { earthquakeDuration, earthquakeStatus } from './landmarkEarthquake';
 import type { createLandmarkEarthquake } from './landmarkEarthquake';
 import { createGuide } from './hazardGuide';
@@ -10,6 +10,7 @@ import table from './tableRecording.json';
 
 const nist = 'https://www.nist.gov/programs-projects/collapse-assessment-buildings-under-seismic-loading';
 const noaa = 'https://www.noaa.gov/jetstream/tsunamis/tsunami-inundation';
+const shakingSource = 'https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity';
 const recordedShader = `
 uniform vec4 uRecordedShift;
 void modifySplatCenter(inout vec3 center) {
@@ -21,15 +22,13 @@ void modifySplatColor(vec3 center, inout vec4 color) {}
 `;
 
 export function createLandmarkHazards(app: Application, camera: CameraComponent, splats: GSplatComponent,
-  centers: Float32Array | null, bounds: BoundingBox, rotation: number, spec: LandmarkMotionSpec,
+  centers: Float32Array | null, rotation: number, spec: LandmarkMotionSpec,
   quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, bridge = false, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
-  const world = new BoundingBox();
-  world.setFromTransformedAabb(bounds,new Mat4().setFromEulerAngles(rotation,0,0));
-  const height = Math.max(.001,world.getMax().z-spec.base[2]);
+  const { height } = quake;
   const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat);
   const roof = guide.sample(.8,0);
   const base = guide.sample(.04,0);
-  const span = bridge ? guide.sample(.4,0) : undefined;
+  const span = bridge ? guide.sample(bridgePanel.elevation, bridgePanel.station) : roof;
   const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
   const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
   const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
@@ -45,10 +44,15 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   }
   function quakeNote(time: number) {
     if (bridge) {
-      anchor = span!;
-      guide.show({title:time < earthquakeDuration ? 'The suspended span sways' : 'Span motion complete',
-        body:'The deck and suspension system move together in an illustrative bending mode. The heat map shows relative bending across the width. Predicting actual bridge damage requires a structural model and a site ground-motion record.',
-        source:'Golden Gate Bridge District · suspension system',url:'https://www.goldengate.org/exhibits/how-the-bridge-spans-the-golden-gate/'}, 'Connected span · illustrative motion');
+      anchor = span;
+      const { phase } = quake.bridgeDamage(time);
+      const title = phase === 'sag' ? 'A deck section begins to sag'
+        : phase === 'fall' ? 'The deck section drops'
+        : phase === 'settled' ? 'The deck gap remains'
+        : time < earthquakeDuration ? 'The suspended span sways' : 'The span remains connected';
+      const body = phase === 'sway' ? 'The deck and suspension system sway together. The heat map shows relative bending across the span.'
+        : 'In this hypothetical sequence, an assumed bending limit releases one roadway section. The marker indicates its starting location. Actual shaking depends on distance and local ground conditions.';
+      guide.show({title,body,source:'USGS · magnitude and local shaking',url:shakingSource}, 'Illustrative bridge response');
       return;
     }
     let title: string, body: string;
@@ -86,7 +90,14 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     quake.reset();
   }
   const motion = {
-    status: (time: number) => earthquakeStatus(time,bridge),
+    status(time: number) {
+      if (!bridge) return earthquakeStatus(time);
+      const { phase } = quake.bridgeDamage(time);
+      if (phase === 'settled') return 'Deck section detached. Replay or reset motion.';
+      if (phase === 'fall') return 'Deck section falling…';
+      if (phase === 'sag') return 'Deck section sagging…';
+      return time < earthquakeDuration ? 'Suspended span swaying…' : 'Shaking complete. Span remains connected.';
+    },
     start() { mode='quake'; quake.start(); quakeNote(0); },
     update(time: number) { quake.update(time); quakeNote(time); },
     reset,

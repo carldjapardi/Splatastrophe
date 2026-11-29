@@ -1,0 +1,28 @@
+{
+  "issue": 63,
+  "date": "2026-11-29",
+  "reproduce": "python -m experiments.reconstruction.surface_landmarks.normalize_tower_color previous.sog output-directory",
+  "validation": "Only RGB in sh0.webp was updated. Opacity was compared on the original and exported RGBA arrays. Every other ZIP member is byte-identical. Eight matched orthographic point projections were rendered per asset. P95 luminance measures the eligible points and is expressed on a 0\u2013255 scale.",
+  "models": {
+    "eiffel-tower": {
+      "previous": "models/eiffel-tower-surface-9749e9607377.sog",
+      "asset": "models/eiffel-tower-surface-c2d9944903b1.sog",
+      "splats": 1572417,
+      "changed_rgb": 1554320,
+      "p95_luminance_difference": 0.24741644,
+      "method": "Warm brown chroma blended with original luminance. Preserved the antenna region.",
+      "reference": "https://www.toureiffel.paris/en/the-monument/painting-eiffel-tower",
+      "comparison": "../../../web/public/results/assets/eiffel-tower-color-comparison.jpg"
+    },
+    "sather-tower": {
+      "previous": "models/sather-tower-surface-40829d2c2a70.sog",
+      "asset": "models/sather-tower-surface-c706bbb3b5a8.sog",
+      "splats": 445816,
+      "changed_rgb": 23633,
+      "p95_luminance_difference": 0.38292199,
+      "method": "Targeted blue and cyan above the upper cornice. Preserved the photographed luminance.",
+      "reference": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/about",
+      "comparison": "../../../web/public/results/assets/sather-tower-color-comparison.jpg"
+    }
+  }
+}

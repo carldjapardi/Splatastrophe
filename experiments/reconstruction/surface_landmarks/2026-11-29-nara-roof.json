@@ -1,0 +1,151 @@
+{
+  "issue": 63,
+  "model": "Tōdai-ji Great Buddha Hall",
+  "source_asset": "nara-temple-surface-94efc2355d42.sog",
+  "source_sha256": "94efc2355d42e9f854e956c0e5c000ed7d7925247f8b6c3353ccb90d38f8952c",
+  "candidate_sha256": "6ce0b310951695ec4f25e30696bfa1a0cb7e588c33fb7d0dc5b1101009b49d03",
+  "bytes": 8707183,
+  "splats": 1533859,
+  "changed_colors": 607193,
+  "unchanged_colors": 926666,
+  "registered_south_tier_counts": {
+    "upper": 239564,
+    "lower": 200211
+  },
+  "other_pitch_counts": {
+    "upper_west_ground_photo": 10433,
+    "upper": {
+      "east": 25243,
+      "west": 26316,
+      "north": 7591
+    },
+    "lower": {
+      "east": 31104,
+      "west": 31072,
+      "north": 46092
+    }
+  },
+  "source_photography": [
+    {
+      "file": "photo0.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nara_Todai-ji_Daibutsuden_Exterior_South_Side_01.jpg",
+      "creator": "Zairon",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "date": "2023-10-17",
+      "role": "South upper roof and fine-scale upper roof material.",
+      "pixels": [
+        4646,
+        3255
+      ],
+      "sha256": "37ca6c2eaca772acdd24452e85298d40641f4e8c3567ae3a858b35ae9b8e21e7"
+    },
+    {
+      "file": "photo7.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:TodaijiDaibutsuden.jpg",
+      "creator": "PlusMinus",
+      "license": "https://creativecommons.org/licenses/by/2.5/",
+      "date": "2006-09-03",
+      "role": "South lower roof and fine-scale lower roof material.",
+      "pixels": [
+        2283,
+        1142
+      ],
+      "sha256": "f79b70fb237f32e3535937ee662f08047b605d6626e85126cbf4d665abe78838"
+    },
+    {
+      "file": "photo3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nara_Todai-ji_Daibutsuden_Exterior_West_Side_1.jpg",
+      "creator": "Zairon",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "date": "2023-10-17",
+      "role": "Visible, unoccluded upper west roof slates.",
+      "pixels": [
+        5061,
+        3488
+      ],
+      "sha256": "561f6054a032da5a54896f633af0df7a0f135eaf6eca3d2e621c6c090feb13c7"
+    },
+    {
+      "file": "photo6.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Todai-ji_Daibutsuden_front_view_in_2011.jpg",
+      "creator": "ONO Masanobu",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "date": "2011-07-22",
+      "role": "Evaluation only. This independent photograph contributes no color to the reconstruction.",
+      "pixels": [
+        2044,
+        1653
+      ],
+      "sha256": "d9a76d89723a4ace76df18ca7798b6d276301357f747bb768ac56c86fdbc2cae"
+    }
+  ],
+  "overhead": {
+    "credit": "Splatastrophe adapted the Geospatial Information Authority of Japan’s GSI Tiles (seamless aerial photograph) to the roof surfaces.",
+    "catalog": "https://maps.gsi.go.jp/development/ichiran.html",
+    "terms": "https://www.gsi.go.jp/ENGLISH/page_e30286.html",
+    "dataset": "Nationwide latest seamless aerial photo, zoom 18. Exact flight date unresolved; downloaded 2026-11-29.",
+    "tiles": [
+      {
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/229987/104110.jpg",
+        "sha256": "a62478a3429bf21eb0d74428af1aceabda6dfe4c98eaebad89fdf4f5eaebbbff"
+      },
+      {
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/229987/104111.jpg",
+        "sha256": "748a4c02ea681e4feb159bd9ff13cf4f8af0e297ddd27f55c4e13a7947b1148b"
+      },
+      {
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/229988/104110.jpg",
+        "sha256": "5c14173f3d91691b1f567e87e347625729fa46b5a313c30d93d4d310a86e9c94"
+      },
+      {
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/229988/104111.jpg",
+        "sha256": "145447ead66bafadc55defb04b4838e7f1600d6df0627a55d28e32ef5e6436bd"
+      }
+    ],
+    "mosaic_sha256": "53a76cb0f6d54eabb3c3e5a1c122bbfc95aa8549d0c7b2fcb9e8f2c8137bacce"
+  },
+  "method": "Register each south tier separately by corresponding eave, hip and ridge curves against a fixed-camera render. Exclude the karahafu entrance gable and ridge ornaments. The north-up GSI photo establishes the appearance of the west, east and north pitches. An unoccluded west photo supplies local detail. On pitches that lack a complete high-resolution ground view, retain the aerial color and transfer fine-scale clay tile texture from the corresponding photographed roof tier. For the lower side pitches, the visible outer aerial belt supplies material inward across the zone beneath the upper eave.",
+  "limitations": "Color and material fit on the current geometric reconstruction. Individual tile positions, concealed lower slopes and ridge relief on the inferred side/rear surfaces are not separately triangulated. Lower tiers and weathering retain some scan defects.",
+  "geometry_validation": {
+    "bitwise_identical_sog_payloads": [
+      "means_l.webp",
+      "means_u.webp",
+      "scales.webp",
+      "quats.webp"
+    ],
+    "opacity_texels_identical": true,
+    "all_non_color_source_ply_fields_identical": true
+  },
+  "evaluation": {
+    "camera": "Four matched 720 × 480 zero-iteration Spirula renders of decoded SOG v2.",
+    "measure": "Separate third-party photograph held out from color transfer. Manually register eaves and ridges by tier. Compare local tile orientation via the mean cosine between double-angle gradient tensors in the textured interior. Range −1 to +1; +1 is agreement, independent of exact tile phase. This is a diagnostic of directionality in these selected roof interiors, not a whole-building reconstruction score.",
+    "tiers": {
+      "upper": {
+        "pixels": 29426,
+        "orientation_before": -0.4110538959503174,
+        "orientation_after": 0.8536879420280457
+      },
+      "lower": {
+        "pixels": 16010,
+        "orientation_before": -0.47468140721321106,
+        "orientation_after": 0.20704616606235504
+      }
+    }
+  },
+  "geometry_source_plys": {
+    "previous_uncompressed": "25a924a5547b0a29b5d4f75ef0f91b9e18e45bd4d888f9ba408b9cc3a9bdf572",
+    "prior_to_north_texture": "9b523a9612585b3f05617ed932cf4f99feba39287acfebd6815704e1dce7027c"
+  },
+  "reproduce": [
+    "Use the two source PLYs from 2026-11-29-elevation-photos.json. Checksums are listed in geometry_source_plys.",
+    "python -m experiments.reconstruction.surface_landmarks.fetch_nara_roof_sources experiments/reconstruction/surface_landmarks/2026-11-29-nara-roof.json PHOTO_DIR",
+    "python -m experiments.reconstruction.surface_landmarks.nara_roof_photos previous.ply PHOTO_DIR south.ply",
+    "python -m experiments.reconstruction.surface_landmarks.nara_roof_sides south.ply previous.ply before_north_photo.ply PHOTO_DIR roof-final.ply",
+    "splat-transform v3.12.0 --gpu cpu --sog-version 2 roof-final.ply roof-final.sog"
+  ],
+  "compute": "Local CPU, Apple M4 Metal for diagnostic renders; no paid compute.",
+  "date": "2026-11-29",
+  "asset": "models/nara-temple-surface-6ce0b3109516.sog",
+  "comparison": "../../../web/public/results/assets/nara-roof-comparison.jpg",
+  "environment": "Python 3.14.2, OpenCV 5.1.0, NumPy 2.5.5, Pillow 13.0.0, plyfile 1.1.5, OPENBLAS_NUM_THREADS=1"
+}

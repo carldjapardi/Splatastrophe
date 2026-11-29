@@ -22,19 +22,20 @@ void main() {
     bool isImpact=seed.z>.74;
     float speed=isImpact ? impact.w : bore.z;
     float power=smoothstep(.55,3.7,abs(speed));
-    float life=fract(bore.w*(.77+.62*seed.y)+seed.x*84.);
+    float life=fract(bore.w*(.54+.78*seed.y)+seed.x*84.);
     float x=(2.*seed.x-1.)*(isImpact ? impact.y : impact.x);
     float eddy=sin(x*.073+.8*sin(x*.032))+.5*cos(x*.143);
-    float y=isImpact ? -impact.z : bore.x+eddy*1.6;
+    float y=isImpact ? -impact.z : bore.x+eddy*2.+(seed.y-.45)*.8;
     float waterHeight=isImpact ? contactDepth : bore.y;
-    float reach=(.25+1.3*seed.y)*power;
+    float cluster=.56+.44*sin(x*.126-.54*bore.w+eddy);
+    float reach=(.15+1.8*seed.y*seed.y)*power;
     float lift=4.*life*(1.-life)*reach;
     vec3 center=sprayOrigin.xyz+sprayOrigin.w*vec3(x+.3*sin(seed.y*62.)*life,y+life*speed*.42,waterHeight+lift);
-    float radius=(.11+.43*seed.y)*(.7+life)*power*sprayOrigin.w;
+    float radius=(.08+.51*seed.y*seed.y)*(.78+life)*power*sprayOrigin.w;
     center+=(matrix_viewInverse[0].xyz*corner.x+matrix_viewInverse[1].xyz*corner.y)*radius;
     gl_Position=matrix_viewProjection*vec4(center,1.);
     shape=corner;
-    density=power*pow(sin(life*3.14159),.65)*(.38+.4*seed.x);
+    density=power*pow(sin(life*3.14159),.65)*(.31+.46*seed.x)*cluster;
     if(isImpact && contactDepth<.12) density=0.;
 }`;
 const fragmentGLSL = `

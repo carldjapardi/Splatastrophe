@@ -36,6 +36,37 @@
     </section>
     <section class="study" id="progress" aria-labelledby="progress-title">
       <h2 id="progress-title">Project updates</h2>
+      <article id="viewpoints-update">
+        <h3><time datetime="2026-11-29">November 29, 2026</time> · Eye-level views and extreme bridge shaking</h3>
+        <p>Choose a landmark at the top of the sidebar, then select <strong>Earthquake</strong>, <strong>Tsunami</strong> or <strong>Motion</strong> to see its settings. Choose <strong>Eye level</strong> in the viewer, drag the square position control or use its arrow keys, and drag the scene to look around. On the bridge, the <strong>Driver’s seat</strong> moves with the roadway during shaking.</p>
+        <p>At Mw 7.5 the span sways and stays connected. In the Mw 8.0 example, one roadway section sags and drops while the main cables stay in place. The trigger and fall path are illustrative. Actual shaking depends on distance and ground conditions.</p>
+        <figure class="benchmark-orbit"><img loading="lazy" src="assets/bridge-playback-viewpoints.jpg" alt="A dropped deck section seen from orbit beside an intact view through a car windshield"></figure>
+        <p><a href="../?building=golden-gate-bridge">Try the bridge scenarios</a> · <a href="https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity">USGS on magnitude and local shaking</a></p>
+      </article>
+      <article id="water-rendering-update">
+        <h3><time datetime="2026-11-29">November 29, 2026</time> · Water, foam and spray</h3>
+        <p>The surge front now throws intermittent spray. Foam builds in fast, steep sections, travels with the water and dissipates behind the crest. Directional ripples and depth-dependent color help distinguish shallow wash from deeper water. Depth and speed still come from one idealized coastal transect.</p>
+        <figure class="benchmark-orbit"><img loading="lazy" src="assets/nearshore-water-update.jpg" alt="Westmount City Hall during the foamy surge and later with calmer water and debris"></figure>
+        <p><a href="https://liris.cnrs.fr/Documents/Liris-5812.pdf">Dupuy and Bruneton’s whitecap rendering paper</a> · <a href="https://x.com/roughneckactual/status/2124284212991902010">Three.js ocean demo reference</a></p>
+      </article>
+      <article id="bridge-midspan-update">
+        <h3><time datetime="2026-11-29">November 29, 2026</time> · Cleaner Golden Gate Bridge span</h3>
+        <p>Filtering overlapping survey points clears speckles between the hangers and exposes the truss openings. All 572,320 roadway probes and all 77,918 hanger probes passed before and after the cleanup. Small roadside fixtures may have been removed with the stray points.</p>
+        <figure class="benchmark-orbit"><img loading="lazy" src="assets/bridge-midspan-comparison.jpg" alt="Matching before and after renders from both sides of the bridge, with open spaces cleared between the hangers"></figure>
+      </article>
+      <article id="tower-color-update">
+        <h3><time datetime="2026-11-29">November 29, 2026</time> · Eiffel Tower and Campanile colors</h3>
+        <p>The Eiffel Tower’s ironwork uses a warm brown around the full orbit. The Campanile’s white marble spire keeps its photographed shading with the blue cast reduced. Both changes preserve the splats’ positions and opacity.</p>
+        <figure class="benchmark-orbit"><img loading="lazy" src="assets/eiffel-tower-color-comparison.jpg" alt="Eight Eiffel Tower angles showing more consistent brown ironwork after color correction"></figure>
+        <figure class="benchmark-orbit"><img loading="lazy" src="assets/sather-tower-color-comparison.jpg" alt="Eight Campanile angles showing reduced blue on the spire after color correction"></figure>
+        <p><a href="https://www.toureiffel.paris/en/the-monument/painting-eiffel-tower">Eiffel Tower paint history</a> · <a href="https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/about">UC Berkeley’s Campanile description</a></p>
+      </article>
+      <article id="nara-roof-update">
+        <h3><time datetime="2026-11-29">November 29, 2026</time> · Tōdai-ji roof tiles</h3>
+        <p>Two ground photographs resolve tile courses on the south-facing roofs of the Great Buddha Hall. An additional west photograph and Japanese aerial imagery guide the other pitches. Covered slopes borrow tile texture from the same hall. The reconstruction retains the existing roof geometry, including approximations on the sides and rear.</p>
+        <figure class="benchmark-orbit"><img loading="lazy" src="assets/nara-roof-comparison.jpg" alt="Four before and after views show clearer tile courses on both roof tiers of Tōdai-ji"></figure>
+        <p><a href="../?building=nara-temple">Orbit Tōdai-ji</a> · <a href="assets/catalog-detail-photo-credits.json">Photograph and aerial imagery credits</a></p>
+      </article>
       <article id="survey-update">
         <h3><time datetime="2026-11-29">November 29, 2026</time> · Bridge towers and the Brandenburg Quadriga</h3>
         <p>On the Golden Gate Bridge, north footing coverage rose from 54.7% to 99.9% within 0.8 m of reserved survey returns. All 1,057 under-deck steel probes passed the same check. The 18 m opening between the legs is clear, and all 258 modeled hanger lines pass the continuity check. Portions of the lower shaft faces interpolate between measured outlines. Sparse south-tower steel still uses symmetry.</p>
@@ -51,7 +82,7 @@
       </article>
       <article id="hazard-update">
         <h3><time datetime="2026-11-29">November 29, 2026</time> · Earthquake magnitude and tsunami playback</h3>
-        <p>Open <strong>Landmarks</strong> in the playground’s left panel and click a model image. Set an earthquake magnitude from 4.0 to 8.0 with the slider or keyboard. At the same assumed distance of 15 km and reference rock conditions, median peak acceleration rises from 0.006 g to 0.266 g across that range. The Golden Gate Bridge now sways as a continuous span. Its colors show illustrative bending.</p>
+        <p>Open <strong>Landmarks</strong> in the playground’s left panel and click a model image. Set an earthquake magnitude from 4.0 to 8.0 with the slider or keyboard. At the same assumed distance of 15 km and reference rock conditions, median peak acceleration rises from 0.006 g to 0.266 g across that range. The bridge’s heat map shows illustrative bending.</p>
         <p>Four tsunami settings drive water across an idealized coastline. The model tracks depth and flow speed to determine when submerged fragments release. In the shoreline regression test the 0.65 m offshore pulse left the model intact and the 4 m pulse released fragments. The 7 m example below shows how the water advances and withdraws in the viewer.</p>
         <figure class="benchmark-orbit"><video controls playsinline preload="none" poster="assets/idealized-tsunami.webp" aria-label="Extreme surge and drawdown in the City Hall playground"><source src="assets/idealized-tsunami.mp4" type="video/mp4"></video>
         <figcaption>Westmount City Hall on an assumed coast. Fragment resistance and foundations are illustrative. This scene cannot predict damage to the actual landmark.</figcaption></figure>

@@ -1,0 +1,74 @@
+{
+  "issue": 63,
+  "date": "2026-11-29",
+  "previous": "models/golden-gate-bridge-surface-d6d7a6115618.sog",
+  "asset": "models/golden-gate-bridge-surface-bfa401e5f0b7.sog",
+  "source": "Bridge survey and photo-projection output from 2026-11-29-bridge-tower-survey.json",
+  "filter": {
+    "before": 883579,
+    "after": 742670,
+    "culled": 140909,
+    "narrowed": 22930,
+    "retained_appearance_changes": 0,
+    "preserved_completed_samples": 334273,
+    "culled_above_deck": 85324,
+    "culled_in_deck_band": 6516,
+    "culled_below_deck": 49069
+  },
+  "comparison": "../../../web/public/results/assets/bridge-midspan-comparison.jpg",
+  "coverage": {
+    "road_baseline": {
+      "probes": 572320,
+      "within_060m": 572320,
+      "worst_m": 0.366236692974524
+    },
+    "road_candidate": {
+      "probes": 572320,
+      "within_060m": 572320,
+      "worst_m": 0.366236692974524
+    },
+    "preserved_non_target_rows_bitwise": 618584,
+    "open_bays": [
+      {
+        "camera": 0,
+        "clear_reference_pixels": 24942,
+        "before_over_16": 7666,
+        "after_over_16": 0
+      },
+      {
+        "camera": 1,
+        "clear_reference_pixels": 26057,
+        "before_over_16": 7145,
+        "after_over_16": 0
+      }
+    ],
+    "method": "Open-bay mask uses the rendered existing non-0.92 m member layer. For each interior image column, keep pixels between its upper and lower occupied source rows and at least 2.5 pixels from that layer. Compare peak RGB >16 on the common black background. These pixels measure deviation from the modeled framing, not numerical accuracy against the as-built bridge.",
+    "sha256": "bfa401e5f0b7869726522a0b71aba8e6fec1479838bcf7f44a37bb18790c63ce",
+    "bytes": 3382135
+  },
+  "hanger_continuity": {
+    "baseline": {
+      "active_hanger_lines": 258,
+      "probes": 77918,
+      "within_radius": 77918,
+      "radius_m": 0.25,
+      "p95_m": 0.19592952787747178,
+      "max_m": 0.19999395536348175
+    },
+    "candidate": {
+      "active_hanger_lines": 258,
+      "probes": 77918,
+      "within_radius": 77918,
+      "radius_m": 0.25,
+      "p95_m": 0.19592952787747178,
+      "max_m": 0.19999395536348175
+    },
+    "method": "Identify the generated deck centerline at survey y = -0.06 m and 0.52 m splat radius; probe modeled hanger segments from deck to main cable every 0.20 m."
+  },
+  "reproduce": [
+    "Recreate the photo-colored bridge PLY using 2026-11-29-bridge-tower-survey.json.",
+    "python -m experiments.reconstruction.surface_landmarks.clean_bridge_span bridge.ply bridge-clean.ply",
+    "splat-transform v3.12.0 --gpu cpu --sog-version 2 bridge-clean.ply bridge-clean.sog"
+  ],
+  "limits": "The model supplies the reference for open bays. Small unmodeled fixtures may be suppressed."
+}

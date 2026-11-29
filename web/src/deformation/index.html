@@ -17,49 +17,52 @@
   </header>
   <div class="workspace">
     <aside id="panel" aria-label="Playground controls">
-      <section>
+      <section class="landmark-selection">
         <details id="scene-picker">
           <summary><span>Landmarks</span><strong id="scene-name">Loading gallery…</strong></summary>
           <div id="scene-gallery" role="group" aria-label="Choose a scene"></div>
         </details>
-        <button id="reload" type="button" class="reload-scene">Reload scene</button>
         <p id="load-status" role="status" data-state="loading">Loading building…</p>
-        <p id="building-description" class="hint"></p>
         <div id="load-error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">Retry loading</button></div>
       </section>
-      <fieldset id="landmark-motion" disabled>
-        <legend class="sr-only">Building motion</legend>
-        <div class="row">
-          <button id="landmark-bounce" type="button">Bounce</button>
-          <button id="landmark-sway" type="button">Sway</button>
-          <button id="landmark-motion-reset" type="button">Reset motion</button>
+      <fieldset id="landmark-motion" disabled hidden>
+        <legend class="sr-only">Simulation</legend>
+        <h2 class="panel-heading">Simulation</h2>
+        <div class="hazard-switch" role="group" aria-label="Simulation type">
+          <label><input type="radio" name="simulation" value="earthquake" checked><span>Earthquake</span></label>
+          <label><input type="radio" name="simulation" value="tsunami"><span>Tsunami</span></label>
+          <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
         </div>
-        <div class="quake-scenario">
+        <div class="simulation-options" id="earthquake-simulation">
           <label for="quake-magnitude">Earthquake magnitude (Mw)</label>
           <div class="magnitude-control"><input id="quake-magnitude" type="range" min="4" max="8" step="0.1" value="6.5"><input id="quake-number" aria-label="Type earthquake magnitude" type="number" min="4" max="8" step="0.1" value="6.5"></div>
           <p class="hint" id="quake-site"></p>
-        </div>
-        <div class="row" id="earthquake-options">
-          <button id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Earthquake</button>
+          <button class="primary-action" id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Play earthquake</button>
           <button id="landmark-tension" type="button" aria-pressed="false" aria-controls="landmark-tension-legend">Tension heat map</button>
+          <div id="landmark-tension-legend" hidden>
+            <div class="tension-ramp" aria-hidden="true"></div>
+            <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
+            <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
+          </div>
+          <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
+          <button type="button" id="landmark-recording" class="quiet-action">Play shake-table recording</button>
         </div>
-        <div id="landmark-tension-legend" hidden>
-          <div class="tension-ramp" aria-hidden="true"></div>
-          <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
-          <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
+        <div class="simulation-options" id="tsunami-simulation" hidden>
+          <label for="wave-size">Offshore wave height</label>
+          <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select>
+          <button class="primary-action" type="button" id="landmark-tsunami">Play tsunami</button>
         </div>
-        <p id="landmark-motion-status" class="hint" role="status"></p>
-        <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
-        <div class="wave-scenario"><label for="wave-size">Offshore wave height above still water</label>
-        <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select></div>
-        <div class="row" id="hazard-actions">
-          <button type="button" id="landmark-recording">Shake-table replay</button>
-          <button type="button" id="landmark-tsunami">Tsunami</button>
+        <div class="simulation-options" id="motion-simulation" hidden>
+          <div class="row">
+            <button id="landmark-bounce" type="button">Bounce</button>
+            <button id="landmark-sway" type="button">Sway</button>
+          </div>
         </div>
+        <div class="playback-footer"><p id="landmark-motion-status" class="hint" role="status"></p><button id="landmark-motion-reset" type="button" class="quiet-action">Reset motion</button></div>
       </fieldset>
       <section id="landmark-controls" aria-label="Landmark display" hidden>
+        <h2 class="panel-heading">Display</h2>
         <button id="landmark-gap-fill" type="button" aria-pressed="false" title="Use nearby colors to fill small gaps in the splat">Fill small gaps</button>
-        <button id="landmark-reset" type="button">Reset view</button>
       </section>
       <fieldset id="controls" disabled>
         <legend class="sr-only">Scene controls</legend>
@@ -89,9 +92,28 @@
           <button id="measure" type="button">Record 5s FPS sample</button><p id="measurement" class="hint" role="status"></p>
         </details>
       </fieldset>
-      <footer><p id="tower-details" class="hint">Scripted bending and toy rigid-body impact. Approximate proxy lighting. Final reconstruction adapters are deferred.</p><p id="attribution" class="hint"></p></footer>
+      <details class="scene-about"><summary>About this scene</summary><p id="building-description" class="hint"></p><p id="tower-details" class="hint">Scripted bending and toy rigid-body impact. Approximate proxy lighting. Final reconstruction adapters are deferred.</p><p id="attribution" class="hint"></p><button id="reload" type="button" class="quiet-action">Reload scene</button></details>
     </aside>
     <main id="stage" aria-label="Interactive building viewport" aria-busy="true"><canvas id="view" aria-label="Building viewer: drag to orbit, scroll to zoom"></canvas><div class="viewport-note" id="tower-note">PROCEDURAL GAUSSIANS <span>Y ↑ · meters</span></div>
+      <div id="driver-frame" aria-hidden="true" hidden><div></div></div>
+      <div id="landmark-camera" class="viewport-controls" aria-label="Camera controls" hidden>
+        <div class="viewport-toolbar">
+          <div role="group" aria-label="Viewpoint" class="viewpoint-buttons">
+            <button id="view-orbit" type="button" aria-pressed="true">Orbit</button>
+            <button id="view-walk" type="button" aria-pressed="false">Eye level</button>
+            <button id="view-driver" type="button" aria-pressed="false" hidden>Driver’s seat</button>
+          </div>
+          <div role="group" aria-label="Zoom and reset" class="zoom-buttons">
+            <button id="view-zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="view-zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="landmark-reset" type="button" aria-label="Reset view" title="Reset view">Reset</button>
+          </div>
+        </div>
+        <div id="view-position" class="position-control" hidden>
+          <div id="view-pad" class="position-pad" role="group" tabindex="0" aria-label="Move viewpoint" aria-describedby="view-pad-help"><div class="position-outline" aria-hidden="true"></div><div id="view-marker" aria-hidden="true"></div></div>
+          <p id="view-pad-help">Drag or use arrow keys to move. Drag the scene to look around.</p>
+        </div>
+      </div>
       <div id="hazard-guide" hidden>
         <div class="guide-leader" hidden></div><div class="guide-point" hidden></div>
         <aside class="guide-card" aria-label="Event explanation">

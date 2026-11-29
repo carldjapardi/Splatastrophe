@@ -24,7 +24,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
 .building-row select { min-width: 0; flex: 1; }
 .row button { flex: 1; }
 .row { margin-bottom: 14px; }
-#landmark-motion { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+#landmark-motion { border: 0; padding: 18px 0; margin: 0; min-width: 0; border-bottom: 1px solid #e0e3dc; }
 #landmark-motion .row { margin: 0 0 8px; }
 #controls { border: 0; padding: 0; margin: 0; min-width: 0; }
 #load-status { font-size: 11px; color: #667262; margin: 10px 0; }
@@ -52,7 +52,6 @@ footer { padding-top: 6px; }
 #landmark-tension-legend .hint { margin: 4px 0 10px; }
 
 body[data-building="landmark"] :is(#tower-details, #tower-note) { display: none; }
-body[data-building="tower"] :is(#earthquake-options, #hazard-actions, #landmark-tension-legend, #landmark-earthquake-hint, #landmark-motion-status) { display: none; }
 
 #hazard-guide { position:absolute; inset:0; pointer-events:none; z-index:2; }
 #hazard-guide[hidden], #guide-content[hidden], .guide-leader[hidden], .guide-point[hidden] { display:none; }
@@ -74,8 +73,6 @@ body[data-building="tower"] :is(#earthquake-options, #hazard-actions, #landmark-
 .magnitude-control { display:grid; grid-template-columns: minmax(0,1fr) 4.6rem; gap:8px; align-items:center; }
 .magnitude-control input[type=range] { margin:0; }
 .magnitude-control input[type=number] { width:100%; padding:5px; }
-.wave-scenario { margin:10px 0; }
-body[data-building="tower"] :is(.wave-scenario,.quake-scenario) { display:none; }
 
 #scene-picker { padding:0; }
 #scene-picker summary { display:grid; grid-template-columns:1fr auto; gap:3px 8px; list-style:none; padding:11px 12px; background:#fff; border:1px solid #cbd3c9; border-radius:5px; color:#26372d; }
@@ -88,4 +85,50 @@ body[data-building="tower"] :is(.wave-scenario,.quake-scenario) { display:none; 
 #scene-gallery button { padding:0; text-align:left; overflow:hidden; }
 #scene-gallery img { display:block; width:100%; height:auto; aspect-ratio:1.8; background:#141820; }
 #scene-gallery span { display:block; padding:6px; font-size:11px; line-height:1.35; }
-.reload-scene { margin-top:6px; padding:4px 0; border:0; background:none; color:#4d6352; text-decoration:underline; font-size:11px; }
+.landmark-selection { padding-bottom: 12px; }
+.landmark-selection #load-status { margin-bottom: 0; }
+.panel-heading { font-size: 14px; font-weight: 650; margin: 0 0 10px; color: #29372d; }
+.hazard-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid #d8dfd5; border-radius: 6px; background: #edf0e9; }
+.hazard-switch label { flex: 1; margin: 0; position: relative; text-align: center; }
+.hazard-switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.hazard-switch span { display: block; padding: 8px 2px; border-radius: 3px; }
+.hazard-switch input:checked + span { background: #fff; color: #254032; box-shadow: 0 1px 2px #26372d26; font-weight: 650; }
+.hazard-switch input:focus-visible + span { outline: 2px solid #547c63; outline-offset: -2px; }
+.simulation-options { margin-top: 14px; }
+.simulation-options > :is(button:not(.quiet-action), select) { width: 100%; }
+.simulation-options > .primary-action { background: #334b3a; color: #fff; border-color: #334b3a; margin-bottom: 6px; font-weight: 650; }
+.simulation-options > .primary-action:hover { background: #273c2d; }
+.simulation-options > select { margin-bottom: 10px; }
+.simulation-options > .hint { margin: 8px 0; }
+.quiet-action { padding: 4px 0; border: 0; background: transparent; color: #42604b; text-decoration: underline; text-underline-offset: 3px; font-size: 11px; }
+.playback-footer { display: flex; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #e0e3dc; }
+.playback-footer .hint { margin: 0; flex: 1; }
+.playback-footer button { flex-shrink: 0; }
+#landmark-tension-legend { margin-top: 10px; }
+.scene-about summary { font-size: 12px; font-weight: 650; }
+.scene-about p { overflow-wrap: anywhere; }
+
+.viewport-controls { position: absolute; left: 14px; top: 14px; right: 14px; z-index: 3; pointer-events: none; }
+.viewport-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.viewport-toolbar > div { display: flex; gap: 3px; padding: 3px; background: #18201f; border: 1px solid #65736b; border-radius: 6px; pointer-events: auto; }
+.viewport-toolbar button { background: transparent; color: #eff3ed; border: 0; padding: 7px 9px; min-height: 32px; }
+.viewport-toolbar button:is(:hover, [aria-pressed=true]) { background: #e8eee8; color: #253b2b; }
+.zoom-buttons button { min-width: 31px; }
+.position-control { width: 126px; margin-top: 8px; border: 1px solid #65736b; background: #18201f; border-radius: 6px; padding: 7px; color: #f1f3f0; pointer-events: auto; }
+.position-control p { font-size: 10px; line-height: 1.4; margin: 6px 0 0; }
+.position-pad { position: relative; aspect-ratio: 1; cursor: grab; touch-action: none; background: #263630; border-radius: 2px; }
+.position-pad:active { cursor: grabbing; }
+.position-pad:focus-visible { outline: 2px solid #f0dba9; outline-offset: 2px; }
+.position-outline { position: absolute; inset: 12%; border: 1px solid #889f91; border-radius: 2px; background: #18201f; pointer-events: none; }
+.position-control[data-layout=roadway] .position-outline { inset: 38% 12%; background: linear-gradient(#18201f 48%, #9d8a59 50%, #18201f 53%); }
+#view-marker { position: absolute; width: 12px; height: 12px; border: 2px solid #161d1a; border-radius: 50%; background: #f6d98c; transform: translate(-50%, -50%); pointer-events: none; }
+#driver-frame { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+#driver-frame::before { content: ''; position: absolute; inset: 0; background: #161e22; clip-path: polygon(0 0, 100% 0, 100% 100%, 96% 100%, 89% 14%, 83% 7%, 17% 7%, 11% 14%, 4% 100%, 0 100%); }
+#driver-frame > div { position: absolute; inset: 86% -6% -24%; border: 1px solid #59615d; border-radius: 50% 50% 0 0; background: linear-gradient(#343d3c, #111616 48%); }
+@media (max-width: 480px) {
+  .viewport-controls { inset: 8px 8px auto; }
+  .viewport-toolbar button { padding-inline: 6px; }
+  .viewport-toolbar { gap: 4px; }
+  .position-control { width: 92px; }
+  .position-control p { font-size: 9px; }
+}

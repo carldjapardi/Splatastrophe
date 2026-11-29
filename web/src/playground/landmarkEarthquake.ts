@@ -1,15 +1,15 @@
-import { BoundingBox, Mat4 } from 'playcanvas';
+import { BoundingBox, Mat4, Quat, Vec3 } from 'playcanvas';
 import type { GSplatComponent } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
 import bridgeShader from './bridgeEarthquake.glsl?raw';
+import { bridgeDamageAt, bridgeDamageStart, bridgePanel } from './bridgeDamage';
 import earthquakeShader from './landmarkEarthquake.glsl?raw';
 
 import { grid, proxyScenario, quakeDuration } from './quakeProxy';
 export const earthquakeDuration = quakeDuration;
 
-export function earthquakeStatus(elapsed: number, bridge = false) {
+export function earthquakeStatus(elapsed: number) {
   if (elapsed >= earthquakeDuration) return 'Shaking complete. Replay or reset motion.';
-  if (bridge) return 'Suspended span swaying…';
   if (elapsed < proxyScenario().firstBreak) return 'Ground shaking…';
   if (elapsed < 3.65) return 'Building breaking apart…';
   return 'Debris settling…';
@@ -25,7 +25,14 @@ export function createLandmarkEarthquake(
 ) {
   const shader = bridge ? bridgeShader : rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader : earthquakeShader;
   const scenario = proxyScenario();
+  const damageStart = bridge ? bridgeDamageStart(scenario.frames, scenario.hz) : Infinity;
   const frame = new Float32Array(4);
+  const deckPose = new Float32Array(3);
+  if (bridge) {
+    splats.setParameter('uBridgePanel', new Float32Array([
+      bridgePanel.station, bridgePanel.halfLength, bridgePanel.elevation, bridgePanel.top,
+    ]));
+  }
   splats.setParameter('uQuakeGrid', new Float32Array([grid.x, grid.y, grid.z]));
   splats.setParameter('uQuakeStrainLimit', scenario.strainLimit);
   function sampleFrame(time: number) {
@@ -34,6 +41,13 @@ export function createLandmarkEarthquake(
     const a = scenario.frames[lo], b = scenario.frames[Math.min(lo+1,scenario.frames.length-1)];
     for (let i=0; i<4; i++) frame[i]=a[i]+(b[i]-a[i])*(sample-lo);
     splats.setParameter('uQuakeFrame', frame);
+    if (bridge) {
+      const damage = bridgeDamageAt(time, damageStart);
+      deckPose[0] = damage.drop;
+      deckPose[1] = Math.sin(damage.angle / 2);
+      deckPose[2] = Math.cos(damage.angle / 2);
+      splats.setParameter('uBridgeDeckPose', deckPose);
+    }
   }
   const bounds = new BoundingBox();
   bounds.setFromTransformedAabb(assetBounds, new Mat4().setFromEulerAngles(rotationX, 0, 0));
@@ -52,7 +66,31 @@ export function createLandmarkEarthquake(
   collapseBounds.halfExtents.addScalar(.65 * height);
 
   let applied = false;
+  const panelRotation = new Quat();
+  const panelPivot = new Vec3(motion.base[0] + bridgePanel.station * motion.halfWidth,
+    motion.base[1], motion.base[2] + bridgePanel.elevation * height);
   return {
+    height,
+    bridgeDamage(time: number) { return bridgeDamageAt(time, damageStart); },
+    followBridge(point: Vec3, out: Vec3) {
+      out.copy(point);
+      if (!applied || !bridge) return;
+      // Use the same displacement as the deck shader for an eye above the roadway.
+      const station = (point.x - motion.base[0]) / motion.halfWidth;
+      const mode = Math.cos(Math.max(-1, Math.min(1, station)) * Math.PI / 2);
+      const elevation = Math.max(0, Math.min(1, (point.z - motion.base[2]) / height));
+      const ramp = Math.min(1, elevation / .2);
+      if (deckPose[0] > 0 && Math.abs(station - bridgePanel.station) < bridgePanel.halfLength) {
+        panelRotation.set(0, deckPose[1], 0, deckPose[2]);
+        out.sub(panelPivot);
+        panelRotation.transformVector(out, out);
+        out.add(panelPivot);
+        out.z -= deckPose[0] * height;
+      }
+      out.x += frame[0] * height;
+      out.y += height * (frame[1] + 2.6 * frame[2] * mode * ramp * ramp * (3 - 2 * ramp));
+      out.z += .5 * height * frame[3] * mode * elevation;
+    },
     setTensionView(enabled: boolean) {
       splats.setParameter('uQuakeShowTension', Number(enabled));
     },
