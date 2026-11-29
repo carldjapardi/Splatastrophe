@@ -7,9 +7,9 @@
       "sha256": "f965d8e25ba9e7f3d1b5ce5ab5fd9729e478c212c9bd4fa4bbbf49bfc8e70a4f"
     },
     "brandenburg-gate": {
-      "points": 1479591,
-      "bytes": 10285528,
-      "sha256": "8b0f053cd46afcb77bead7b72fe6014a56c73fed2883f2b889ade18ebd9f8c98"
+      "points": 1488403,
+      "bytes": 10079658,
+      "sha256": "b858385f39fabda9b4f3611f26aa3b9a06f064027ebaba670065d6f96cdba282"
     },
     "trevi-fountain": {
       "points": 1307687,
@@ -42,9 +42,9 @@
       "sha256": "40829d2c2a70cdb6edc301cb6bfe234b992b83003a7c7496df4e95d6a263aaa1"
     },
     "golden-gate-bridge": {
-      "points": 851246,
-      "bytes": 4257854,
-      "sha256": "1c50ac0c49f6f582e9060d59c388643ec4c6339ad597833ebadefccbea11dc6d"
+      "bytes": 4420865,
+      "sha256": "d6d7a6115618647fe38510872550ea2cc6a6aa41b04204659fc7c755f8505688",
+      "points": 883579
     },
     "eiffel-tower": {
       "points": 1572417,
@@ -103,13 +103,13 @@
   "reconstruction": {
     "montreal-clock-tower": "continuous_surface.py on the 417532-point filled November 28 Clock Tower PLY. Retains the 24 photo textures in the original scan frame.",
     "trevi-fountain": "continuous_surface.py on the November 29 920k trevi-final.ply. Neighbor compatibility and tangent-plane checks come from the Westmount infill routine. The fountain basin is inferred. No whole-palace rear scan.",
-    "brandenburg-gate": "taj_photo_patches.py --gate applied to the November 28 scan crop filled.ply, using the two poses in gate-detail-cameras.json and both 1600-pixel photos. Residuals at registration width 720 px are in each camera record. No held-out photographic test.",
+    "brandenburg-gate": "taj_photo_patches.py --gate applied to the November 28 scan crop filled.ply, using the two poses in gate-detail-cameras.json and both 1600-pixel photos. Residuals at registration width 720 px are in each camera record. No held-out photographic test. Use berlin_survey.py CACHE OUTPUT --gate-base PHOTO_GATE.ply to replace the upper eagle and plinth with the georeferenced 2025 Berlin survey, using the 12 entries in gate-aerial-tiles.json. The two registered photographs are fitting views.",
     "taj-mahal": "taj_photo_patches.py applied to the 920k Taj transfer PLY. Four train178 registered photos (train_0_06, train_2_21, train_6_13, train_4_00) are sampled at 1920,1450,1450,1080 pixels. First two from original Commons downloads. local_color.py suppresses isolated appearance outliers. Refine on train178 using Spirula Studio in-the-wild with 1100 iterations, SH0, --cap-max 1800000, --scene-center none, --eval-mode filename, --train-resolution-divisor 1, --apply-loss-for-mask 1, --means-lr .000022 --means-lr-final .000003 --scales-lr .001 --scales-lr-final .0001 --quats-lr .0004 --opacities-lr .008 --features-dc-lr .008 --min-renders-per-refine 5000. Local Apple M4 optimization took 209.373 seconds. constrain_taj.py removes learned points farther than .065 scene units from the photographic surface and restores fixed, local-color paving under the fit. It preserves the learned wall and dome footprints.",
     "reichstag": "June 2025 multi-perspective photographic mesh, Berlin Partner für Wirtschaft und Technologie GmbH. Tower, east and west elevations, dome and courtyard geometry all come from the survey. Native register via tile ECEF transforms, local ENU origin [13.37623,52.51858]. Upstream camera split unpublished. See reichstag-aerial-tiles.json and berlin_survey.py.",
     "nara-temple": "landmark_mesh.py --count 850000 on the Great Buddha Hall scan to nara-seed.ply. complete_elevations.py nara uses the measured south side, a stepped roof/wall envelope and photograph-derived rear materials. Rear and flank geometry are inferred.",
     "westminster": "palace_survey.py samples the 2022 UK Environment Agency 1 m composite DSM and derives walls from adjacent height differences. Nine ties register the riverside Domob photo. Interior courts are real survey geometry; unobserved walls reuse a photographed bay.",
     "sather-tower": "Survey section fits with four independent photo mappings from sather-exterior-views.json. See exterior_transfers.",
-    "golden-gate-bridge": "USGS registered in north-west-up coordinates. project_exterior_views.py maps the visible painted steel back to original photographs. Mirrored sparse survey regions and interpolated hangers remain. Deck infill uses survey height cross sections, a 27 m deck width and 15.24 m suspender spacing. Reference: https://www.goldengate.org/exhibits/hanging-the-roadway-deck/",
+    "golden-gate-bridge": "USGS registered in north-west-up coordinates. project_exterior_views.py maps the visible painted steel back to original photographs. Mirrored sparse survey regions and interpolated hangers remain. Deck infill uses survey height cross sections, a 27 m deck width and 15.24 m suspender spacing. Reference: https://www.goldengate.org/exhibits/hanging-the-roadway-deck/ Final tower improvements and the reserved-return evaluation are documented in 2026-11-29-bridge-tower-survey.json.",
     "eiffel-tower": "Photo survey + modeled lattice. Project northwest/southeast photographs onto visible ironwork with project_exterior_views.py, then register scan points to the lattice with fuse_eiffel_scan.py."
   },
   "export": "splat-transform 3.12.0 --gpu cpu --sog-version 2 input.ply output.sog. Local Apple M4, no OCF allocation or paid cloud compute in this revision.",
@@ -356,5 +356,20 @@
     },
     "sather-tower": "Four distinct observed elevations rectified with sather-exterior-views.json. Lower sections occluded in source views use the same elevation’s stone color.",
     "reichstag": "June 2025 multi-perspective photographic mesh, Berlin Partner für Wirtschaft und Technologie GmbH. Tower, east and west elevations, dome and courtyard geometry all come from the survey. Native register via tile ECEF transforms, local ENU origin [13.37623,52.51858]. Upstream camera split unpublished. See reichstag-aerial-tiles.json and berlin_survey.py."
+  },
+  "quadriga_comparison": {
+    "new_aerial_samples": 13122,
+    "retained_terrestrial_samples": 1475281,
+    "date": "2026-11-29",
+    "method": "At the previously registered 720x480 cameras, crop [300,65,420,152] east and [300,0,420,87] west. Resize each to 240x174. Photo sky if B>G+8 and B>R+20. Model foreground if maximum RGB>20 on a black point projection. Intersection-over-union is registration evidence, not a held-out reconstruction score.",
+    "east_before_after": [
+      0.5582,
+      0.5725
+    ],
+    "west_before_after": [
+      0.4842,
+      0.5494
+    ],
+    "source": "https://daten.berlin.de/datensaetze/3d-meshmodell-berlin"
   }
 }
