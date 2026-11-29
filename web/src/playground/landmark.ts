@@ -2,6 +2,7 @@ import { Application, Asset, Color, Entity, FILLMODE_NONE, RESOLUTION_AUTO, Vec3
 import type { LandmarkEntry } from './catalog';
 import { inferLandmarkMotion, mountLandmarkMotion } from './landmarkMotion';
 import { createLandmarkEarthquake } from './landmarkEarthquake';
+import { createLandmarkGapFill } from './landmarkGapFill';
 
 export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -11,10 +12,12 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   let objectUrl: string | undefined;
   let observer: ResizeObserver | undefined;
   let disposeMotion: (() => void) | undefined;
+  let disposeAppearance: (() => void) | undefined;
   const dispose = () => {
     controls.abort();
     observer?.disconnect();
     disposeMotion?.();
+    disposeAppearance?.();
     app.destroy();
     canvas.style.removeProperty('width');
     canvas.style.removeProperty('height');
@@ -72,6 +75,31 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const motion = entry.motion ?? inferLandmarkMotion(resource.aabb, preset.rotationX);
     const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion);
     disposeMotion = mountLandmarkMotion(app, landmark, motion, options, earthquake);
+
+    const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
+    const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
+    const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
+    const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
+    function setTension(enabled: boolean) {
+      tension.setAttribute('aria-pressed', String(enabled));
+      legend.hidden = !enabled;
+      earthquake.setTensionView(enabled);
+    }
+    function setGapFill(enabled: boolean) {
+      gapFill.setEnabled(enabled);
+      gapToggle.setAttribute('aria-pressed', String(enabled));
+    }
+    disposeAppearance = () => {
+      gapFill.dispose();
+      tension.setAttribute('aria-pressed', 'false');
+      legend.hidden = true;
+      gapToggle.setAttribute('aria-pressed', 'false');
+    };
+    setTension(false);
+    setGapFill(false);
+    tension.addEventListener('click', () => setTension(tension.getAttribute('aria-pressed') !== 'true'), options);
+    gapToggle.addEventListener('click', () => setGapFill(gapToggle.getAttribute('aria-pressed') !== 'true'), options);
+
     let pointer: { id: number; x: number; y: number } | undefined;
     canvas.addEventListener('pointerdown', (event) => {
       if (pointer || event.button !== 0) return;

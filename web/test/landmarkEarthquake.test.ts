@@ -71,3 +71,25 @@ it('holds the final rubble, allows replay, and clears it before a different moti
   viewer.dispose();
   expect(off).toHaveBeenCalledOnce();
 });
+
+it('can switch the tension view without restarting or disturbing the ongoing collapse', () => {
+  const splats = { customAabb: null, setParameter: vi.fn(), setWorkBufferModifier: vi.fn() };
+  const earthquake = createLandmarkEarthquake(
+    splats as unknown as GSplatComponent,
+    new BoundingBox(new Vec3(0, 0, 2), new Vec3(2, 1, 2)),
+    0,
+    motion,
+  );
+
+  expect(splats.setParameter).toHaveBeenCalledWith('uQuakeShowTension', 0);
+  earthquake.setTensionView(true);
+  expect(splats.setParameter).toHaveBeenLastCalledWith('uQuakeShowTension', 1);
+  expect(splats.setWorkBufferModifier).not.toHaveBeenCalled();
+
+  earthquake.start();
+  earthquake.update(1.6);
+  splats.setParameter.mockClear();
+  earthquake.setTensionView(false);
+  expect(splats.setParameter.mock.calls).toEqual([['uQuakeShowTension', 0]]);
+  expect(splats.setWorkBufferModifier).toHaveBeenCalledOnce();
+});

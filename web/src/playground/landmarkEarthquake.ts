@@ -27,7 +27,8 @@ export function createLandmarkEarthquake(
     Math.max(.18 * height, motion.halfDepth / 3),
     .14 * height,
   ]));
-  splats.setParameter('uQuakeHalfWidth', motion.halfWidth);
+  splats.setParameter('uQuakeHalfSpan', new Float32Array([motion.halfWidth, motion.halfDepth]));
+  splats.setParameter('uQuakeShowTension', 0);
 
   // Room for fragments if the camera moves away from the intact building's bounds.
   const collapseBounds = assetBounds.clone();
@@ -35,6 +36,9 @@ export function createLandmarkEarthquake(
 
   let applied = false;
   return {
+    setTensionView(enabled: boolean) {
+      splats.setParameter('uQuakeShowTension', Number(enabled));
+    },
     start() {
       splats.customAabb = collapseBounds;
       splats.setParameter('uQuakeTime', 0);

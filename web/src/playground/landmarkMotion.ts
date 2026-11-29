@@ -6,7 +6,7 @@ import type { createLandmarkEarthquake } from './landmarkEarthquake';
 
 type Motion = 'bounce' | 'sway';
 type LandmarkAction = Motion | 'earthquake';
-type Earthquake = ReturnType<typeof createLandmarkEarthquake>;
+type Earthquake = Pick<ReturnType<typeof createLandmarkEarthquake>, 'start' | 'update' | 'reset'>;
 
 const bounceArcs = [.72, .31, .13];
 const swayDuration = 2.2;
