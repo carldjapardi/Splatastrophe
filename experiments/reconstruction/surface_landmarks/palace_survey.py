@@ -14,7 +14,32 @@ from experiments.reconstruction.surface_landmarks.survey_landmarks import (
 )
 
 
-def palace(root, output):
+def apply_south_garden(points, normals, colors, photo):
+    """Rectify the visible south elevation onto the DSM in survey metres."""
+    x, north, z = points.T
+    # Victoria Tower occupies columns 110–133. Its south range continues east.
+    # Only south-facing DSM risers along the outer boundary receive color.
+    south_edge = 344.5 + (x - 111) * 0.084
+    wall = (normals[:, 1] < -0.9) & (abs(-north - south_edge) < 4.0)
+    tower = (x >= 111) & (x <= 133) & (z >= 12) & (z <= 79)
+    wing = (x > 133) & (x <= 169) & (z >= 5) & (z <= 18)
+    index = np.flatnonzero(wall & (tower | wing))
+    # Four surveyed tower corners aligned to its south-garden photograph
+    # at 750 px width. Restrict sampling to stone below the cornice.
+    source = np.float32([[111, 0], [133, 0], [111, 79], [133, 79]])
+    pixels = np.float32([[239, 336], [307, 335], [244, 113], [302, 111]])
+    transform = cv2.getPerspectiveTransform(source, pixels)
+    uv = cv2.perspectiveTransform(
+        np.c_[x[index], z[index]].astype("float32")[None], transform
+    )[0]
+    # The foreground tree overlaps the bottom left of the tower.
+    clear = ~((uv[:, 0] < 272) & (uv[:, 1] > 270))
+    index = index[clear]
+    colors[index] = sample_image(photo, uv[clear], 750)
+    print("South-garden photograph samples:", len(index), flush=True)
+
+
+def palace(root, output, south_photo=None):
     height = np.asarray(Image.open(root / "palace-complete.tif"), dtype="f")
     if height.shape != (505, 325):
         raise ValueError(
@@ -171,6 +196,8 @@ def palace(root, output):
     sky = (photo[:, 2] > photo[:, 0] * 1.035) & (photo[:, 2] > photo[:, 1])
     take = ~sky
     col[ii[take]] = photo[take]
+    if south_photo is not None:
+        apply_south_garden(p, norm, col, south_photo)
     # Front-facing camera along the river. Normalize all axes together.
     p -= np.array([165, -202, 0])
     p /= 300
@@ -185,4 +212,5 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("root", type=Path)
     a.add_argument("output", type=Path)
+    a.add_argument("--south-photo", type=Path)
     palace(**vars(a.parse_args()))

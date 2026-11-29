@@ -91,9 +91,9 @@
       "id": "westminster",
       "name": "Palace of Westminster · Preview",
       "fixture": "static-sog",
-      "description": "The riverfront, three towers, roofs and courtyards follow a one-metre elevation survey. The riverfront uses a registered photograph. Other walls reuse photographed window bays.",
-      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency, 2022 composite DSM, 1 m. Façade photo by Domob, https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg. Splatastrophe cropped the survey and mapped the photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
-      "asset": "models/westminster-surface-0fa93925b283.sog",
+      "description": "The one-metre elevation survey covers the Palace roofs, towers and courtyards. Photographs provide the riverfront and the visible stonework on Victoria Tower’s south face and adjoining range. Other walls reuse photographed window bays.",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency, 2022 composite DSM, 1 m. Façade photo by Domob, https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg. Splatastrophe cropped the survey and mapped the photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional photograph by Carlos Cunha, https://commons.wikimedia.org/wiki/File:Exterior_of_the_Palace_of_Westminster,_March_2015.jpg (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0). Splatastrophe rectified the south-garden elevation of Victoria Tower and the adjacent range from this photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "asset": "models/westminster-surface-5317de1f319d.sog",
       "camera": {
         "target": [
           0,
@@ -148,9 +148,9 @@
       "id": "nara-temple",
       "name": "Tōdai-ji (Nara) · Preview",
       "fixture": "static-sog",
-      "description": "The scanned entrance and roof ridges anchor the hall. Rear walls, side walls and roof slopes are inferred from the surviving front and a rear reference photograph.",
-      "attribution": "Great Buddha Hall scan by kazugoru, https://sketchfab.com/3d-models/78f7cfcf24264b1e8cc8c08fd080ba44 (CC BY 4.0). Rear reference by *_*, https://www.flickr.com/photos/o_0/13324436665/ (CC BY 2.0). Splatastrophe sampled the scan and inferred the missing exterior. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
-      "asset": "models/nara-temple-surface-84ea215371d8.sog",
+      "description": "The south entrance comes from a scan. A north-facing roof slope shows tile detail from a rear photograph. Rear and side geometry follow the roof and wall dimensions inferred from the entrance scan.",
+      "attribution": "Great Buddha Hall scan by kazugoru, https://sketchfab.com/3d-models/78f7cfcf24264b1e8cc8c08fd080ba44 (CC BY 4.0). Rear reference by *_*, https://www.flickr.com/photos/o_0/13324436665/ (CC BY 2.0). Splatastrophe sampled the scan and inferred the missing exterior. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional photograph by Tamachatora, https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BB%8F%E6%AE%BF%E5%BE%8C%E3%82%8D%E5%A7%BF_-_panoramio.jpg (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0). Splatastrophe rectified the visible slate on the north slope of the upper roof from this photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
+      "asset": "models/nara-temple-surface-94efc2355d42.sog",
       "camera": {
         "target": [
           0,

@@ -1,0 +1,52 @@
+{
+  "issue": 63,
+  "compute": "Local CPU. No paid compute.",
+  "evaluation": "Before and after Gaussian positions, opacity, scales and orientations compare bitwise equal in the uncompressed PLY. Visual comparison uses the same points, projection, depth ordering and image scale. Both new photographs were used for the appearance fit. No independent image-quality score.",
+  "comparison": "2026-11-29-elevation-comparison.jpg",
+  "exports": {
+    "westminster": {
+      "asset": "models/westminster-surface-5317de1f319d.sog",
+      "previous": "models/westminster-surface-0fa93925b283.sog",
+      "sha256": "5317de1f319d517dc1f1f2d324600da3d0e1b7306161ab6483a361f51ab8ec7f",
+      "bytes": 8647415,
+      "points": 1648211,
+      "changed_color_samples": 23126,
+      "coverage": "south-garden elevation of Victoria Tower and the adjacent range",
+      "photo": {
+        "name": "4effae9efc035f57.jpg",
+        "original": "Exterior_of_the_Palace_of_Westminster,_March_2015.jpg",
+        "category": "Exterior_of_the_Palace_of_Westminster",
+        "url": "https://megascenes.s3.us-west-2.amazonaws.com/images/197/608/commons/Exterior_of_the_Palace_of_Westminster/0/pictures/Exterior_of_the_Palace_of_Westminster%2C_March_2015.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Palace_of_Westminster,_March_2015.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "creator": "Carlos Cunha",
+        "sha256": "74fa4f006ef23896e464b71a3b3a82dbe476c9e0fc75ec2a720c3e434040a728"
+      },
+      "source_image_preparation": "EXIF transpose, RGB, fit inside 1550 × 1550, JPEG quality 93, no chroma subsampling. Input hash refers to the staged image.",
+      "command": "python -m experiments.reconstruction.surface_landmarks.palace_survey outputs/taj-sharp output.ply --south-photo outputs/catalog-photo-coverage/palace/images/4effae9efc035f57.jpg",
+      "pack": "splat-transform v3.12.0 --gpu cpu --sog-version 2 output.ply output.sog"
+    },
+    "nara-temple": {
+      "asset": "models/nara-temple-surface-94efc2355d42.sog",
+      "previous": "models/nara-temple-surface-84ea215371d8.sog",
+      "sha256": "94efc2355d42e9f854e956c0e5c000ed7d7925247f8b6c3353ccb90d38f8952c",
+      "bytes": 8476562,
+      "points": 1533859,
+      "changed_color_samples": 55702,
+      "coverage": "visible slate on the north slope of the upper roof",
+      "photo": {
+        "name": "37877dfc859dc0bb.jpg",
+        "original": "大仏殿後ろ姿_-_panoramio.jpg",
+        "category": "Rear views of the Golden Hall, Tōdai-ji",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/%E5%A4%A7%E4%BB%8F%E6%AE%BF%E5%BE%8C%E3%82%8D%E5%A7%BF_-_panoramio.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BB%8F%E6%AE%BF%E5%BE%8C%E3%82%8D%E5%A7%BF_-_panoramio.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "creator": "Tamachatora",
+        "sha256": "dda0595a81bbb5e3b077800b5931f7a2b24bed42868a6cbe6c9309af9222ca99"
+      },
+      "source_image_preparation": "EXIF transpose, RGB, fit inside 1550 × 1550, JPEG quality 93, no chroma subsampling. Input hash refers to the staged image.",
+      "command": "python -m experiments.reconstruction.surface_landmarks.complete_elevations nara outputs/taj-sharp output.ply --north-photo outputs/catalog-photo-coverage/temple/images/37877dfc859dc0bb.jpg",
+      "pack": "splat-transform v3.12.0 --gpu cpu --sog-version 2 output.ply output.sog"
+    }
+  }
+}
