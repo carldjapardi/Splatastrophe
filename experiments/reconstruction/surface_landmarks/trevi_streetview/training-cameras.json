@@ -1,0 +1,19 @@
+{
+  "central": [
+    289.433650542364,
+    0.00605280305214542,
+    -0.01668502492123348,
+    14.686364025067888,
+    2.9982528362092085,
+    3.2562474671916632
+  ],
+  "south": [
+    177.1236792690463,
+    0.07228140871240349,
+    -0.016934080591023856,
+    5.5744740523260905,
+    6.636595424701251,
+    3.3904954133259158
+  ],
+  "projection": "scaled equirectangular 1200x600, plane axes X along Via Poli, Y outward, Z vertical; parameters longitude pixel at west face normal, roll radians X, roll radians Y, eye XYZ metres"
+}

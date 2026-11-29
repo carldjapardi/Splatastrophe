@@ -72,9 +72,9 @@
       "id": "trevi-fountain",
       "name": "Trevi Fountain · Preview",
       "fixture": "static-sog",
-      "description": "The fountain scan now sits against parts of Palazzo Poli’s photographed sides and aerial roof. Neutral surfaces show surveyed walls where photographic coverage is missing.",
-      "attribution": "Fountain scan by Miguel Bandera (CC BY 4.0) and fountain photograph by Wilfredor (CC0). Palazzo Poli street photographs by Lalupa and Kevin.B. Roof image adapted from AGEA and Regione Lazio (CC BY 4.0). Building volumes from Roma Capitale, GeoRoma and Dipartimento Protezione Civile. Outline © OpenStreetMap contributors (ODbL). Splatastrophe masked and registered the photographs and sampled the exposed survey walls. Photographic adaptation CC BY-SA 4.0. Individual sources and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
-      "asset": "models/trevi-fountain-surface-f0c1ad3dde96.sog",
+      "description": "Street photographs show the windows and doors on Palazzo Poli’s west elevation behind the fountain. Surveyed walls with missing photographic coverage have a neutral color.",
+      "attribution": "Fountain scan by Miguel Bandera (CC BY 4.0) and fountain photograph by Wilfredor (CC0). Palazzo Poli street photographs by Lalupa and Kevin.B, with additional west-elevation imagery © Google, used with permission. Roof image adapted from AGEA and Regione Lazio (CC BY 4.0). Building volumes from Roma Capitale, GeoRoma and Dipartimento Protezione Civile. Outline © OpenStreetMap contributors (ODbL). Individual source credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "asset": "models/trevi-fountain-surface-6b388b0a70dc.sog",
       "camera": {
         "target": [
           0,

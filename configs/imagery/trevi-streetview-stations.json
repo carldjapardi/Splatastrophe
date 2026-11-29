@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Piazza di Trevi east approach",
+    "lat": 41.90095,
+    "lng": 12.48355
+  },
+  {
+    "name": "Piazza di Trevi west approach",
+    "lat": 41.90091,
+    "lng": 12.48324
+  },
+  {
+    "name": "Via della Stamperia at the palace corner",
+    "lat": 41.90114,
+    "lng": 12.48358
+  },
+  {
+    "name": "Via della Stamperia north of the fountain",
+    "lat": 41.9013,
+    "lng": 12.4836
+  },
+  {
+    "name": "Via Poli at the palace corner",
+    "lat": 41.90099,
+    "lng": 12.48292
+  },
+  {
+    "name": "Via Poli beside Palazzo Poli",
+    "lat": 41.90114,
+    "lng": 12.48291
+  },
+  {
+    "name": "Via Poli further north",
+    "lat": 41.90128,
+    "lng": 12.48296
+  },
+  {
+    "name": "Piazza dei Crociferi approach",
+    "lat": 41.9014,
+    "lng": 12.48348
+  },
+  {
+    "name": "Piazza Poli approach",
+    "lat": 41.90152,
+    "lng": 12.48321
+  }
+]

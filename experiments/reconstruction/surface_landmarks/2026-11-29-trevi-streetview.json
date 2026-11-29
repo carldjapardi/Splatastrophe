@@ -1,0 +1,182 @@
+{
+  "date": "2026-11-29",
+  "issue": 63,
+  "input_version": "Google Map Tiles API Street View, August 2020 Via Poli capture",
+  "geometry": "City survey wall as measured in the preceding Palazzo Poli experiment. Surface color only within the observed portion of the 26.81 m wide west wall.",
+  "cameras": {
+    "central": {
+      "lat": 41.90113324889335,
+      "lng": 12.482880085688576,
+      "date": "2020-08",
+      "heading": 164.02313,
+      "tilt": 89.03972,
+      "roll": 1.9595973,
+      "imageHeight": 8192,
+      "imageWidth": 16384,
+      "copyright": "From the Owner, Photo by: Google",
+      "zoom": 5,
+      "role": "source"
+    },
+    "south": {
+      "lat": 41.901030668966754,
+      "lng": 12.482879560725607,
+      "date": "2020-08",
+      "heading": 197.73279,
+      "tilt": 89.76962,
+      "roll": 357.92096,
+      "imageHeight": 8192,
+      "imageWidth": 16384,
+      "copyright": "From the Owner, Photo by: Google",
+      "zoom": 5,
+      "role": "source"
+    },
+    "north": {
+      "lat": 41.90121735807937,
+      "lng": 12.482840363497319,
+      "date": "2020-08",
+      "heading": 160.06882,
+      "tilt": 89.86435,
+      "roll": 1.118121,
+      "imageHeight": 8192,
+      "imageWidth": 16384,
+      "copyright": "From the Owner, Photo by: Google",
+      "zoom": 3,
+      "role": "held out"
+    }
+  },
+  "count": {
+    "previous": 1477602,
+    "added": 659018,
+    "total": 2136620
+  },
+  "file_checksums": {
+    "previous_ply": {
+      "sha256": "99b3092508ecc75e6b00216d39b4c0470c024c58eb30d258473eb62b7a0552c4",
+      "bytes": 82746075
+    },
+    "central_panorama": {
+      "sha256": "d62de85f8635f42cbaa0838cb460f66b4b6c1a6afabca732d91b349034f057c1",
+      "bytes": 21019287
+    },
+    "south_panorama": {
+      "sha256": "dc1f7e58b9b599e5ad84107e1fde1f8962271ad659b7997a2f291c0ea66e9051",
+      "bytes": 20118678
+    },
+    "north_panorama": {
+      "sha256": "189d0ff7af7f4b7b610cbd09915d319c8741f98b6c93d9b56cd29aa16a4cb88d",
+      "bytes": 2640571
+    },
+    "new_ply": {
+      "sha256": "144b481bd12369941403bea44baa356492c311244075b630261da48a10ba652c",
+      "bytes": 119651083
+    },
+    "new_sog": {
+      "sha256": "6b388b0a70dcee83320b35076d6e2db00379cef01428e4ebfd77ecaefdfb58e4",
+      "bytes": 11537540
+    },
+    "registered_photo_atlas": {
+      "sha256": "7826179b757f6d97640ae4bfa99215fe1439d5ef7a02c28e219b5050dd80a188",
+      "bytes": 360107
+    }
+  },
+  "source_correspondences": 474,
+  "independent_north_evaluation": {
+    "calibration": [
+      "attic2",
+      "attic6",
+      "main3",
+      "main5",
+      "ground1",
+      "door",
+      "vent3"
+    ],
+    "heldout": [
+      "attic3",
+      "attic4",
+      "attic5",
+      "main2",
+      "main4",
+      "main6",
+      "ground2",
+      "ground3",
+      "ground5",
+      "ground6",
+      "vent1",
+      "vent2"
+    ],
+    "anchor_residuals_4096px": {
+      "attic2": 49.27,
+      "attic3": 37.76,
+      "attic4": 22.97,
+      "attic5": 12.75,
+      "attic6": 8.43,
+      "main2": 19.88,
+      "main3": 9.46,
+      "main4": 2.59,
+      "main5": 4.66,
+      "main6": 15.12,
+      "ground1": 2.14,
+      "ground2": 31.05,
+      "ground3": 30.06,
+      "door": 24.62,
+      "ground5": 30.4,
+      "ground6": 29.53,
+      "vent1": 160.88,
+      "vent2": 16.95,
+      "vent3": 16.68
+    },
+    "median_heldout_px": 26.25008931785697,
+    "p90_heldout_px": 37.0927905793678,
+    "photometric_sample_pixels": 10139,
+    "mae_old_cartographic": 52.426818160896865,
+    "mae_new_photography": 35.4743400072328,
+    "grayscale_holdout_correlation": 0.3290531250011495,
+    "source_resolution": "4096×2048",
+    "params": [
+      301.57860390726574,
+      -0.04226731211329195,
+      -0.03573466013450559,
+      25.550107843796955,
+      2.66374786014495,
+      3.046255389365552
+    ]
+  },
+  "matched_orbit_evaluation": {
+    "front": {
+      "foreground_mae": 0.1406069685987893,
+      "silhouette_iou": 0.9996963747140862
+    },
+    "east/rear": {
+      "foreground_mae": 0.03646631651373022,
+      "silhouette_iou": 0.9998773783491038
+    },
+    "rear": {
+      "foreground_mae": 0.17960432200093612,
+      "silhouette_iou": 0.9930865167435923
+    },
+    "east": {
+      "foreground_mae": 0.0558412244734417,
+      "silhouette_iou": 0.9997863133714407
+    },
+    "Via Poli west": {
+      "foreground_mae": 24.248333883610307,
+      "silhouette_iou": 0.999853273827719
+    }
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "opencv-python-headless": "5.1.0.95",
+    "plyfile": "1.1.5"
+  },
+  "packing": "splat-transform 3.12.0 with --gpu cpu --sog-version 2. ZIP times and the SH0 color palette can vary between packs. A second run reproduced the PLY byte-for-byte. The SOG checksum identifies the verified deployment artifact.",
+  "limits": "Placements are approximate on a planar survey surface. Doors, shutters, stone texture and trim were observed, but their depth was not estimated. Partly occluded edges produced larger errors. The surveyed envelope still has partial courtyard and rear coverage.",
+  "reproduce": [
+    "Use the approved local Map Tiles key and keep capture paths outside Git. The station configs are in configs/imagery. Google may return newer imagery, so verify each local panorama hash before regenerating this exact run.",
+    "From the repository root, run python -m pipeline.reconstruction.streetview configs/imagery/trevi-via-poli-center.json <central-dir> --radius 6 --capture --max-panoramas 1 --zoom 5 --max-tiles 512.",
+    "Run the same module with configs/imagery/trevi-via-poli-neighbors.json <south-dir> --radius 10 --capture --max-panoramas 1 --zoom 5 --max-tiles 512, and with <north-dir> --radius 10 --capture --max-panoramas 2 --zoom 3 --max-tiles 64.",
+    "Build the prior envelope.ply from the 2026-11-29-trevi-palazzo record. Use a private working directory and put the repository root on PYTHONPATH.",
+    "Run python -m experiments.reconstruction.surface_landmarks.trevi_streetview.build --central <central-dir>/pano_000.jpg --south <south-dir>/pano_000.jpg --base-ply <envelope.ply>. It writes west.ply, the registered atlas and masks into the current working directory.",
+    "Run python -m experiments.reconstruction.surface_landmarks.trevi_streetview.evaluate --north <north-dir>/pano_001.jpg from the same directory, and pack west.ply with splat-transform --gpu cpu --sog-version 2 west.ply west.sog."
+  ]
+}
