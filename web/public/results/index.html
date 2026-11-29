@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Splatastrophe’s landmark reconstruction results, matched views, and Astra benchmark protocol.">
+  <meta name="description" content="Splatastrophe’s landmark reconstruction results, matched views, and full-orbit evaluation.">
   <title>Results · Splatastrophe</title>
   <link rel="stylesheet" href="results.css">
 </head>
@@ -23,7 +23,7 @@
         <p class="eyebrow">Reconstruction results</p>
         <h1 id="title">Brandenburg Gate</h1>
         <p class="lead">We trained Gaussian splats from photos taken at different angles. Masking out the sky and plaza revealed the gate’s silhouette, column openings, and rooftop sculpture.</p>
-        <p class="gallery-link"><a href="#astra-benchmark">Astra benchmark</a> · <a href="#gallery-title">See all ten camera angles</a> · <a href="#reichstag">Reichstag pilot</a></p>
+        <p class="gallery-link"><a href="#astra-benchmark">Astra benchmark</a> · <a href="#full-orbit-pilots">Full-orbit pilots</a> · <a href="#gallery-title">See all ten camera angles</a> · <a href="#reichstag">Reichstag pilot</a></p>
         <dl class="facts">
           <div><dt>Training photos</dt><dd>96</dd></div>
           <div><dt>Training steps</dt><dd>12,000</dd></div>
@@ -40,7 +40,7 @@
       <p>We gave Codex with GPT‑6.2 Astra 96 Taj Mahal photos. Astra chose and ran its own tools for camera alignment, splat reconstruction, and export. We also ran a controlled comparison on the Apple M4 GPU with the same training photos, camera calibration, and sparse seed available to both workflows.</p>
       <div class="comparison benchmark-arms">
         <div>
-          <h3>Our finalized pipeline</h3>
+          <h3>Team baseline</h3>
           <p>Supplied COLMAP camera calibration and sparse geometry, followed by 2,000 full-resolution Spirula steps.</p>
         </div>
         <div>
@@ -78,6 +78,45 @@
           <tr><th scope="row">VGGT-1B</th><td>10.01 dB</td><td>0.458</td></tr>
         </tbody>
       </table>
+    </section>
+    <section class="study" id="full-orbit-pilots" aria-labelledby="full-orbit-title">
+      <h2 id="full-orbit-title">What works for a full orbit?</h2>
+      <p>Our release target is 15 photo-derived landmarks. Seven are selectable in the playground as of November 28, 2026. We review the front, rear, sides, and close oblique views for each model, then verify loading and scene switching on the deployed site. <a href="https://github.com/carldjapardi/Splatastrophe/issues/43">Catalog and acceptance checks</a></p>
+      <p><a href="compare/">Compare the 3D reconstructions at a fixed camera angle</a></p>
+
+      <h3>Taj Mahal · Foreground detail and haze</h3>
+      <p>Taj Mahal is the only landmark with a measured Astra reconstruction so far. The research runs used 96 real exterior photos from MegaScenes, with 12 from each of eight directions. The calibrated runs used supplied cameras. The live playground serves an earlier PhotoTourism reconstruction trained with Spirula. VGGT was used in the separate camera-pose pilot above. <a href="https://megascenes.github.io/">MegaScenes</a></p>
+      <table class="scores">
+        <caption>Foreground scores and exterior haze on 21 held-out Taj Mahal photos</caption>
+        <thead><tr><th scope="col">Workflow</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">Bright exterior</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Calibrated Astra</th><td>11.38 dB</td><td>0.299</td><td>50.5%</td></tr>
+          <tr><th scope="row">DA3 + SAM 2.1, 2,000 steps</th><td>13.76 dB</td><td>0.365</td><td>9.8%</td></tr>
+          <tr><th scope="row">DA3 + SAM 2.1, 4,500 steps, cropped</th><td>12.83 dB</td><td>0.345</td><td>6.8%</td></tr>
+        </tbody>
+      </table>
+      <p>Foreground PSNR and SSIM measure render agreement inside the reference masks. The last column is the share of rendered pixels beyond the mask border whose brightest RGB channel exceeds 0.09 on a 0–1 scale. We kept the 2,000-step candidate for review because its foreground scores were higher. The lower rear and platform still have gaps. <a href="https://github.com/carldjapardi/Splatastrophe/issues/43#issuecomment-7248660069">Run details</a></p>
+
+      <h3>Montréal Clock Tower · Supplied camera calibration</h3>
+      <p>We used the Heritage3DMtl v3 drone capture, supplied AliceVision camera poses, SAM 2.1 foreground masks, and Spirula training. The first website asset used 24 training photos. An OCF RTX A6000 run trained for 4,500 steps in 166 seconds and scored 13.07 dB full-image PSNR and 0.595 SSIM on 12 held-out photos before the browser crop. At close angles the first website asset shows streaks around the shaft and base and soft detail around the clock and lantern. <a href="https://doi.org/10.5281/zenodo.17063337">Heritage3DMtl v3 · Shende, Mudur, Popa, and Mendhurwar · CC BY 4.0</a></p>
+      <p>Shortening splats that extended beyond multiple training silhouettes reduced bright background pixels from 0.130% to 0.086% on the same 12 held-out views. Foreground PSNR changed from 19.99 dB to 19.94 dB. Filtering against the dense point cloud removed more haze and left gaps in the stonework.</p>
+      <div class="comparison clock-comparison">
+        <figure>
+          <a href="assets/clock-original-rear.webp"><img src="assets/clock-original-rear.webp" width="400" height="896" loading="lazy" alt="Original Clock Tower splat with streaks along the side and base"></a>
+          <figcaption>Original Gaussian reconstruction</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/clock-surface-rear.webp"><img src="assets/clock-surface-rear.webp" width="400" height="896" loading="lazy" alt="Photo-textured surface splats at the same rear oblique angle, with a much clearer outline"></a>
+          <figcaption>Photo-textured surface splats at the same camera</figcaption>
+        </figure>
+      </div>
+      <p>The clearest outline came from projecting the 24 original high-resolution photos onto the dataset’s published mesh and placing 300,000 thin Gaussians on that surface. The mesh was reconstructed upstream from the full capture. We used only the training photos for color and reviewed the surface version visually. It retains rough edges at the lantern and base. <a href="compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
+
+      <h3>Westmount City Hall · Coverage and reconstruction quality</h3>
+      <p>Fresh camera registration recovered all 65 drone photos. An OCF job used 57 for training and eight for evaluation. It finished 4,500 steps in 56 seconds. Despite views around the building, the model still shows haze and incomplete walls. A crop using the sparse geometry reduced some haze and thinned intact surfaces. Westmount remains a research candidate. <a href="https://github.com/carldjapardi/Splatastrophe/issues/43#issuecomment-7248660069">First GPU batch</a></p>
+
+      <h3>Next experiment</h3>
+      <p>Choose a second landmark with sharp, overlapping photographs of its sides and rear. Fit a surface using only training photos and compare its photo-textured splats with the calibrated masked pipeline and Astra. Use the same split and camera paths for all three. Check foreground detail and stray background pixels by direction, then inspect close orbits for missing surfaces before adding the model to the playground.</p>
     </section>
     <section class="study" aria-labelledby="detail-title">
       <h2 id="detail-title">Sharper detail at full resolution</h2>
@@ -322,7 +361,7 @@
     </section>
     <section class="study next" aria-labelledby="next-title">
       <div>
-        <h2 id="next-title">What we’re checking next</h2>
+        <h2 id="next-title">Brandenburg Gate’s next check</h2>
         <p>The next Gate comparison will look for a continuous base, legible relief where the photos resolve it, and fewer stray splats from the front and oblique angles.</p>
       </div>
       <figure>

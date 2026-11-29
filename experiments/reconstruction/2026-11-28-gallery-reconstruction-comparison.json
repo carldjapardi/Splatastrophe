@@ -1,0 +1,1132 @@
+{
+  "date": "2026-11-28",
+  "issue": 45,
+  "data": {
+    "release": "Heritage3DMtl v3",
+    "record_url": "https://doi.org/10.5281/zenodo.17063337",
+    "archive": "7-Clock-Tower.zip",
+    "archive_md5": "6518474555a4f02bd77a6845f65ba2a3",
+    "license": "CC-BY-4.0",
+    "geometry_member": "7-Clock-Tower/4_mesh/mesh.ply",
+    "geometry_sha256": "7d93e397d3d470d619c120b7f90b7c733cd24b880d9e6e274b26f6d0529255fd",
+    "calibration": "Published AliceVision calibration and sparse points, converted to Nerfstudio OpenGL camera matrices",
+    "color_training_photos": [
+      {
+        "name": "DJI_0641.JPG",
+        "output": "train_00_00.jpg",
+        "azimuth": 360.0,
+        "sector": 0,
+        "height": 0.2383312624480533
+      },
+      {
+        "name": "DJI_0748.JPG",
+        "output": "train_00_01.jpg",
+        "azimuth": 359.1201766757009,
+        "sector": 0,
+        "height": 0.6791767201359323
+      },
+      {
+        "name": "DJI_0651.JPG",
+        "output": "train_01_00.jpg",
+        "azimuth": 30.83411068614399,
+        "sector": 1,
+        "height": 0.21151732745890717
+      },
+      {
+        "name": "DJI_0751.JPG",
+        "output": "train_01_01.jpg",
+        "azimuth": 31.981702134772394,
+        "sector": 1,
+        "height": 0.6683529182599898
+      },
+      {
+        "name": "DJI_0652.JPG",
+        "output": "train_02_00.jpg",
+        "azimuth": 60.237280391994766,
+        "sector": 2,
+        "height": 0.30288262141353317
+      },
+      {
+        "name": "DJI_0562.JPG",
+        "output": "train_02_01.jpg",
+        "azimuth": 58.10421541860201,
+        "sector": 2,
+        "height": 0.11233034021708482
+      },
+      {
+        "name": "DJI_0570.JPG",
+        "output": "train_03_00.jpg",
+        "azimuth": 92.3736007494668,
+        "sector": 3,
+        "height": 0.13420218511688634
+      },
+      {
+        "name": "DJI_0757.JPG",
+        "output": "train_03_01.jpg",
+        "azimuth": 87.08503414467603,
+        "sector": 3,
+        "height": 0.6340080594914252
+      },
+      {
+        "name": "DJI_0577.JPG",
+        "output": "train_04_00.jpg",
+        "azimuth": 119.88761483031095,
+        "sector": 4,
+        "height": 0.10507843488906457
+      },
+      {
+        "name": "DJI_0665.JPG",
+        "output": "train_04_01.jpg",
+        "azimuth": 119.98120779145741,
+        "sector": 4,
+        "height": 0.251491259861404
+      },
+      {
+        "name": "DJI_0670.JPG",
+        "output": "train_05_00.jpg",
+        "azimuth": 148.92398430057577,
+        "sector": 5,
+        "height": 0.23246071049990785
+      },
+      {
+        "name": "DJI_0765.JPG",
+        "output": "train_05_01.jpg",
+        "azimuth": 149.37889251838135,
+        "sector": 5,
+        "height": 0.5999492644843105
+      },
+      {
+        "name": "DJI_0592.JPG",
+        "output": "train_06_00.jpg",
+        "azimuth": 181.12047018481366,
+        "sector": 6,
+        "height": 0.10959897050021924
+      },
+      {
+        "name": "DJI_0725.JPG",
+        "output": "train_06_01.jpg",
+        "azimuth": 178.68114966872662,
+        "sector": 6,
+        "height": 0.6015261759427151
+      },
+      {
+        "name": "DJI_0601.JPG",
+        "output": "train_07_00.jpg",
+        "azimuth": 210.1298894454122,
+        "sector": 7,
+        "height": 0.12852977899331536
+      },
+      {
+        "name": "DJI_0705.JPG",
+        "output": "train_07_01.jpg",
+        "azimuth": 210.23137337986043,
+        "sector": 7,
+        "height": -0.11279224291746412
+      },
+      {
+        "name": "DJI_0702.JPG",
+        "output": "train_08_00.jpg",
+        "azimuth": 240.06940813672446,
+        "sector": 8,
+        "height": -0.09065168800006718
+      },
+      {
+        "name": "DJI_0735.JPG",
+        "output": "train_08_01.jpg",
+        "azimuth": 238.6336223533272,
+        "sector": 8,
+        "height": 0.6376938207924235
+      },
+      {
+        "name": "DJI_0618.JPG",
+        "output": "train_09_00.jpg",
+        "azimuth": 271.15647340719215,
+        "sector": 9,
+        "height": 0.20037273265037686
+      },
+      {
+        "name": "DJI_0738.JPG",
+        "output": "train_09_01.jpg",
+        "azimuth": 267.219870106695,
+        "sector": 9,
+        "height": 0.6587572411513193
+      },
+      {
+        "name": "DJI_0625.JPG",
+        "output": "train_10_00.jpg",
+        "azimuth": 299.5189835364144,
+        "sector": 10,
+        "height": 0.2277725272867353
+      },
+      {
+        "name": "DJI_0742.JPG",
+        "output": "train_10_01.jpg",
+        "azimuth": 301.66205664345154,
+        "sector": 10,
+        "height": 0.6738656209482591
+      },
+      {
+        "name": "DJI_0633.JPG",
+        "output": "train_11_00.jpg",
+        "azimuth": 329.19555077569305,
+        "sector": 11,
+        "height": 0.2443379252377638
+      },
+      {
+        "name": "DJI_0745.JPG",
+        "output": "train_11_01.jpg",
+        "azimuth": 329.53324166207886,
+        "sector": 11,
+        "height": 0.6803433594032945
+      }
+    ],
+    "held_out_photos": [
+      {
+        "name": "DJI_0640.JPG",
+        "output": "eval_00_02.jpg",
+        "azimuth": 356.64006061097945,
+        "sector": 0,
+        "height": 0.24009137444456452
+      },
+      {
+        "name": "DJI_0554.JPG",
+        "output": "eval_01_02.jpg",
+        "azimuth": 29.29099033378911,
+        "sector": 1,
+        "height": 0.08280703025164096
+      },
+      {
+        "name": "DJI_0563.JPG",
+        "output": "eval_02_02.jpg",
+        "azimuth": 62.36504848440966,
+        "sector": 2,
+        "height": 0.10669054111677687
+      },
+      {
+        "name": "DJI_0658.JPG",
+        "output": "eval_03_02.jpg",
+        "azimuth": 88.88429672449841,
+        "sector": 3,
+        "height": 0.27794637437450964
+      },
+      {
+        "name": "DJI_0578.JPG",
+        "output": "eval_04_02.jpg",
+        "azimuth": 123.40170797884547,
+        "sector": 4,
+        "height": 0.10196336601543338
+      },
+      {
+        "name": "DJI_0584.JPG",
+        "output": "eval_05_02.jpg",
+        "azimuth": 151.56325433391586,
+        "sector": 5,
+        "height": 0.08647778721531685
+      },
+      {
+        "name": "DJI_0591.JPG",
+        "output": "eval_06_02.jpg",
+        "azimuth": 178.86047021393227,
+        "sector": 6,
+        "height": 0.10867657921994772
+      },
+      {
+        "name": "DJI_0683.JPG",
+        "output": "eval_07_02.jpg",
+        "azimuth": 208.6424214457236,
+        "sector": 7,
+        "height": 0.24890786161344247
+      },
+      {
+        "name": "DJI_0690.JPG",
+        "output": "eval_08_02.jpg",
+        "azimuth": 239.68009963418032,
+        "sector": 8,
+        "height": 0.2829043502007376
+      },
+      {
+        "name": "DJI_0617.JPG",
+        "output": "eval_09_02.jpg",
+        "azimuth": 268.1890336499335,
+        "sector": 9,
+        "height": 0.1967166272889022
+      },
+      {
+        "name": "DJI_0626.JPG",
+        "output": "eval_10_02.jpg",
+        "azimuth": 303.5424059888202,
+        "sector": 10,
+        "height": 0.2311411008347261
+      },
+      {
+        "name": "DJI_0634.JPG",
+        "output": "eval_11_02.jpg",
+        "azimuth": 332.47889218879436,
+        "sector": 11,
+        "height": 0.24408384840666317
+      }
+    ]
+  },
+  "geometry_cutoffs_and_view": {
+    "focus": [
+      -0.12731331627206455,
+      -0.09112702981585319,
+      1.3478438998887647
+    ],
+    "up": [
+      0.0031623150783613636,
+      -0.9779790261347378,
+      -0.2086792375965925
+    ],
+    "front": [
+      0.9298120631370963,
+      -0.07392349181374666,
+      0.36053411017932757
+    ],
+    "side": [
+      -0.36802109587370363,
+      -0.19517259489644767,
+      0.909102926622341
+    ],
+    "distance": 2.190519657949396,
+    "height": 1.0188463525346028,
+    "origin": [
+      -0.129020930259136,
+      0.4369704629094887,
+      1.4605283023285094
+    ]
+  },
+  "comparison_coordinate_transform": {
+    "format": "splatastrophe-coordinate-transform",
+    "schemaVersion": 1,
+    "source": "Heritage3DMtl v3 Clock Tower, upstream AliceVision coordinates",
+    "target": "Splatastrophe Z-up with main shaft base at origin",
+    "unit": "uncalibrated SfM unit",
+    "matrix4x4ColumnVectors": [
+      [
+        0.9298120631370963,
+        -0.07392349181374666,
+        0.36053411017932757,
+        -0.3743026720818797
+      ],
+      [
+        -0.36802109587370363,
+        -0.19517259489644767,
+        0.909102926622341,
+        -1.2899683190670723
+      ],
+      [
+        0.0031623150783613636,
+        -0.9779790261347378,
+        -0.2086792375965925,
+        0.7325378852172089
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "height": 1.0188463525346028
+  },
+  "cleanup": {
+    "metric_policy": "12 fixed RGB photos. Foreground PSNR uses the eroded SAM 2.1 reference mask. Bright exterior share uses max RGB > 0.09 beyond a dilated mask. Renderer-native masked-image metrics are recorded separately.",
+    "candidate_scores": {
+      "shipped": {
+        "views": 12,
+        "foreground_psnr_db": 19.99474549293518,
+        "outside_mask_share": 0.0012954324936051778,
+        "spirula_masked_image_psnr_db": 27.1986,
+        "spirula_masked_image_ssim": 0.969207
+      },
+      "surface-balanced": {
+        "views": 12,
+        "foreground_psnr_db": 14.983736356099447,
+        "outside_mask_share": 0.0004004982233895851,
+        "spirula_masked_image_psnr_db": 24.8013,
+        "spirula_masked_image_ssim": 0.958236
+      },
+      "surface-tight": {
+        "views": 12,
+        "foreground_psnr_db": 11.700676520665487,
+        "outside_mask_share": 0.0002082281796709468,
+        "spirula_masked_image_psnr_db": 22.6343,
+        "spirula_masked_image_ssim": 0.948429
+      },
+      "silhouette-gentle": {
+        "views": 12,
+        "foreground_psnr_db": 19.935078144073486,
+        "outside_mask_share": 0.0008634612071136326,
+        "spirula_masked_image_psnr_db": 27.217,
+        "spirula_masked_image_ssim": 0.971322
+      },
+      "silhouette-strong": {
+        "views": 12,
+        "foreground_psnr_db": 19.80786903699239,
+        "outside_mask_share": 0.0006815676289391497,
+        "spirula_masked_image_psnr_db": 27.1849,
+        "spirula_masked_image_ssim": 0.972302
+      }
+    }
+  },
+  "surface_version": {
+    "splats": 300000,
+    "photo_supported_fraction": 0.95331,
+    "sample_spacing": 0.0014453904004767537,
+    "code": "clock_surface_splats.py",
+    "color": "Original drone JPEGs and AliceVision cameras. Visibility tested by a point-depth buffer and SAM mask. Color blends the strongest photo (68%) and a facing- and distance-weighted average (32%). Nearest observed sample supplies the remaining color.",
+    "geometry": "Upstream photogrammetry mesh from the full archive capture. Area-weighted sampling, world-frame crop, small connected components removed, thin surface-normal axis.",
+    "validation": "Eight matched camera angles with close framing, including front and rear oblique views. This surface version uses upstream geometry from the full capture, so it is excluded from the held-out comparison between trained models.",
+    "limitations": [
+      "Rough details at the lantern and base.",
+      "Several surfaces have uneven brightness or inherited mesh roughness.",
+      "SfM units are not calibrated to meters."
+    ]
+  },
+  "comparison_assets": {
+    "clock-dense.sog": {
+      "bytes": 2060224,
+      "sha256": "3d7fa6ce06487ec0ddacbd752017e8a1bdc878d1626401e92670da0af6195747"
+    },
+    "clock-original.sog": {
+      "bytes": 758314,
+      "sha256": "d5901932102032fe615daa7dad9d5a1a7ee957649276c2875124976b09e7d35b"
+    },
+    "clock-photo-surface.sog": {
+      "bytes": 2292706,
+      "sha256": "459577e955dc12c4875928f2aa51a51652b57b326819b52ce99681601927f9e3"
+    },
+    "clock-silhouette.sog": {
+      "bytes": 758041,
+      "sha256": "5c1f1dc344f6b0dcc682a8aa6494a423237367d5ddbaa83c07890e92568a9ed8"
+    },
+    "taj-astra.sog": {
+      "bytes": 711876,
+      "sha256": "442ce86251f2c82a42323efe329244ab8d8d9387236c3503092762ec2aae0378"
+    },
+    "taj-depth-longer.sog": {
+      "bytes": 5364009,
+      "sha256": "ad1a1afff556b6f724090983a9aeae88545a95191b4eb4af4ebcae4faecabdd2"
+    },
+    "taj-depth-sam.sog": {
+      "bytes": 1841968,
+      "sha256": "8a19dcc8760960a4857d5224f73404aae0c3a2367241bdf2364293bdb8aaedf7"
+    },
+    "taj-team.sog": {
+      "bytes": 1336453,
+      "sha256": "6cfaedfc8b5177e97e47a9a8901990e6b33b1fe286b284916dc8e888fdd6e320"
+    }
+  },
+  "taj_mahal": {
+    "scene": "MegaScenes Taj Mahal 113/197 component 0",
+    "calibration": "Supplied upstream COLMAP camera parameters in uncalibrated SfM units",
+    "reference_split": "2026-11-26-astra-taj-pilot.json",
+    "training": [
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_2018-01-02zzh.jpg",
+        "training_file": "train_0_18.jpg",
+        "azimuth_deg": 348.178,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_2018-01-02zzh.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal_Tomb_with_the_pool/0/pictures/Taj_Mahal,_Agra,_Uttar_Pradesh_s-17.jpg",
+        "training_file": "train_0_02.jpg",
+        "azimuth_deg": 359.548,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra%2C_Uttar_Pradesh_s-17.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal,_Agra_10.jpg",
+        "training_file": "train_0_05.jpg",
+        "azimuth_deg": 359.548,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra_10.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal_Tomb_with_the_pool/0/pictures/Taj_Mahal_-_panoramio_(5).jpg",
+        "training_file": "train_0_09.jpg",
+        "azimuth_deg": 359.833,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_panoramio_%285%29.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal_Tomb_with_the_pool/0/pictures/Taj_Mahal_-_panoramio_(7).jpg",
+        "training_file": "train_0_03.jpg",
+        "azimuth_deg": 359.936,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_panoramio_%287%29.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal_Tomb_with_the_pool/0/pictures/Agra_03-2016_06_Taj_Mahal_complex.jpg",
+        "training_file": "train_0_15.jpg",
+        "azimuth_deg": 0.012,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Agra_03-2016_06_Taj_Mahal_complex.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal_Tomb_with_the_pool/0/pictures/Taj_full_of_beauty.jpg",
+        "training_file": "train_0_11.jpg",
+        "azimuth_deg": 0.145,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_full_of_beauty.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_winter.jpg",
+        "training_file": "train_0_14.jpg",
+        "azimuth_deg": 0.245,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_winter.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Prateek_daniel43.jpg",
+        "training_file": "train_0_25.jpg",
+        "azimuth_deg": 15.546,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Prateek_daniel43.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/India_Trip_2009_390.jpg",
+        "training_file": "train_0_20.jpg",
+        "azimuth_deg": 18.186,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:India_Trip_2009_390.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_-_South-eastern_View_-_Agra_2014-05-14_3946.JPG",
+        "training_file": "train_0_22.jpg",
+        "azimuth_deg": 20.359,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_South-eastern_View_-_Agra_2014-05-14_3946.JPG"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal,_Agra_-_UP,_India.jpg",
+        "training_file": "train_0_24.jpg",
+        "azimuth_deg": 21.468,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra_-_UP%2C_India.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Monument_taj1.jpg",
+        "training_file": "train_1_04.jpg",
+        "azimuth_deg": 23.277,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Monument_taj1.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_Front_Side.jpg",
+        "training_file": "train_1_10.jpg",
+        "azimuth_deg": 25.394,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Front_Side.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_06.jpg",
+        "training_file": "train_1_07.jpg",
+        "azimuth_deg": 26.595,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_06.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Crownofpalaces.jpg",
+        "training_file": "train_1_11.jpg",
+        "azimuth_deg": 27.812,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Crownofpalaces.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_mahal_agra_up.jpg",
+        "training_file": "train_1_02.jpg",
+        "azimuth_deg": 30.362,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_mahal_agra_up.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_1-_Ultimate_Creation.JPG",
+        "training_file": "train_1_13.jpg",
+        "azimuth_deg": 31.095,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_1-_Ultimate_Creation.JPG"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal-07.jpg",
+        "training_file": "train_1_18.jpg",
+        "azimuth_deg": 35.806,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal-07.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Agra-Taj_Mahal-46-Suedostseite-Moschee-2018-gje.jpg",
+        "training_file": "train_1_15.jpg",
+        "azimuth_deg": 37.316,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Agra-Taj_Mahal-46-Suedostseite-Moschee-2018-gje.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/The_Crown_Palace.jpg",
+        "training_file": "train_1_01.jpg",
+        "azimuth_deg": 40.114,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Crown_Palace.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_-_The_Ultimate_Creation_of_man.jpg",
+        "training_file": "train_1_20.jpg",
+        "azimuth_deg": 48.203,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_The_Ultimate_Creation_of_man.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_1-Agra.JPG",
+        "training_file": "train_1_06.jpg",
+        "azimuth_deg": 61.501,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_1-Agra.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/The_Epic_Taj_Mahal.JPG",
+        "training_file": "train_1_24.jpg",
+        "azimuth_deg": 64.229,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Epic_Taj_Mahal.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_10_(6639037289).jpg",
+        "training_file": "train_2_14.jpg",
+        "azimuth_deg": 69.196,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_10_%286639037289%29.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/THE_TAJ_MAHAL_front_view.JPG",
+        "training_file": "train_2_18.jpg",
+        "azimuth_deg": 72.046,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:THE_TAJ_MAHAL_front_view.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/3-D_Taj.JPG",
+        "training_file": "train_2_07.jpg",
+        "azimuth_deg": 73.282,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:3-D_Taj.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/The_Taj_Mahal_against_the_setting_sun.JPG",
+        "training_file": "train_2_13.jpg",
+        "azimuth_deg": 74.166,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_against_the_setting_sun.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj28.JPG",
+        "training_file": "train_2_04.jpg",
+        "azimuth_deg": 75.943,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj28.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_mahal_looks_like_jannat.JPG",
+        "training_file": "train_2_12.jpg",
+        "azimuth_deg": 81.485,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_mahal_looks_like_jannat.JPG"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Wah_Taj-1.jpg",
+        "training_file": "train_2_19.jpg",
+        "azimuth_deg": 90.183,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Wah_Taj-1.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Agra-Taj_Mahal-44-Ostseite-2018-gje.jpg",
+        "training_file": "train_2_21.jpg",
+        "azimuth_deg": 91.499,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Agra-Taj_Mahal-44-Ostseite-2018-gje.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_from_a_nearby_chamber.JPG",
+        "training_file": "train_2_15.jpg",
+        "azimuth_deg": 91.862,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_from_a_nearby_chamber.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_2013_3.JPG",
+        "training_file": "train_2_06.jpg",
+        "azimuth_deg": 94.383,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_2013_3.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal-Agra.JPG",
+        "training_file": "train_2_22.jpg",
+        "azimuth_deg": 100.117,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal-Agra.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_(4188506423).jpg",
+        "training_file": "train_2_10.jpg",
+        "azimuth_deg": 110.71,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_%284188506423%29.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Agra_tajmahal_prespective_view_7.jpg",
+        "training_file": "train_3_09.jpg",
+        "azimuth_deg": 113.109,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Agra_tajmahal_prespective_view_7.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Beautiful_and_wow.JPG",
+        "training_file": "train_3_06.jpg",
+        "azimuth_deg": 115.03,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Beautiful_and_wow.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Banke_bihari_(369).JPG",
+        "training_file": "train_3_02.jpg",
+        "azimuth_deg": 118.913,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Banke_bihari_%28369%29.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/A_rare_angle_-_from_the_south_eastern_corner.JPG",
+        "training_file": "train_3_04.jpg",
+        "azimuth_deg": 118.984,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:A_rare_angle_-_from_the_south_eastern_corner.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Side_View_Of_Taj_Mahal....jpg",
+        "training_file": "train_3_13.jpg",
+        "azimuth_deg": 120.537,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Side_View_Of_Taj_Mahal....jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_2013_2.JPG",
+        "training_file": "train_3_07.jpg",
+        "azimuth_deg": 121.21,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_2013_2.JPG"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_Rear_Side.jpg",
+        "training_file": "train_3_12.jpg",
+        "azimuth_deg": 121.801,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Rear_Side.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Jannat-e-Shaan.jpg",
+        "training_file": "train_3_05.jpg",
+        "azimuth_deg": 124.55,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Jannat-e-Shaan.jpg"
+      },
+      {
+        "registered_source": "commons/Yamuna_River_at_the_Taj_Mahal/0/pictures/Chat_at_tajmahal01_6X4.jpg",
+        "training_file": "train_3_16.jpg",
+        "azimuth_deg": 132.335,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Chat_at_tajmahal01_6X4.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/The_great_Taj_Mahal,_Agra1.jpg",
+        "training_file": "train_3_19.jpg",
+        "azimuth_deg": 136.529,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal%2C_Agra1.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/The_Taj_Mahal_1205.jpg",
+        "training_file": "train_3_18.jpg",
+        "azimuth_deg": 136.532,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_1205.jpg"
+      },
+      {
+        "registered_source": "commons/Exterior_of_the_Taj_Mahal/0/pictures/Tajmahal_side_view_Mausoleum_in_Agra_9.jpg",
+        "training_file": "train_3_22.jpg",
+        "azimuth_deg": 146.165,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Tajmahal_side_view_Mausoleum_in_Agra_9.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/India_Taj_Mahal_Close_Up_(3951787975).jpg",
+        "training_file": "train_4_18.jpg",
+        "azimuth_deg": 157.565,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:India_Taj_Mahal_Close_Up_%283951787975%29.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal,_Agra_-_Visit_During_WCI_2016_(47).jpg",
+        "training_file": "train_4_14.jpg",
+        "azimuth_deg": 170.127,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra_-_Visit_During_WCI_2016_%2847%29.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/TAJ_MAHALIMG_20170925_115353.jpg",
+        "training_file": "train_4_21.jpg",
+        "azimuth_deg": 176.126,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:TAJ_MAHALIMG_20170925_115353.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal_-Agra_-Uttar_Pradesh_-04.jpg",
+        "training_file": "train_4_22.jpg",
+        "azimuth_deg": 178.646,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-Agra_-Uttar_Pradesh_-04.jpg"
+      },
+      {
+        "registered_source": "commons/North_side_of_the_Taj_Mahal/0/pictures/Northern_Portal_with_Minarets_-_Taj_Mahal_-_Agra_2014-05-14_3886-3897_Compress.JPG",
+        "training_file": "train_4_00.jpg",
+        "azimuth_deg": 181.186,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Northern_Portal_with_Minarets_-_Taj_Mahal_-_Agra_2014-05-14_3886-3897_Compress.JPG"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/The_great_Taj_Mahal,_Agra19.jpg",
+        "training_file": "train_4_03.jpg",
+        "azimuth_deg": 182.259,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal%2C_Agra19.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal,_Agra,_Uttar_Pradesh_s-81.jpg",
+        "training_file": "train_4_12.jpg",
+        "azimuth_deg": 183.558,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra%2C_Uttar_Pradesh_s-81.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal,_Agra,_Uttar_Pradesh_hs-81.jpg",
+        "training_file": "train_4_13.jpg",
+        "azimuth_deg": 183.561,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra%2C_Uttar_Pradesh_hs-81.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/The_Taj_Mahal_111.jpg",
+        "training_file": "train_4_05.jpg",
+        "azimuth_deg": 193.416,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_111.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/The_great_Taj_Mahal,_Agra16.jpg",
+        "training_file": "train_4_02.jpg",
+        "azimuth_deg": 193.417,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal%2C_Agra16.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/The_great_Taj_Mahal,_Agra17.jpg",
+        "training_file": "train_4_01.jpg",
+        "azimuth_deg": 193.424,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal%2C_Agra17.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal_Inscription.jpg",
+        "training_file": "train_4_20.jpg",
+        "azimuth_deg": 201.515,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Inscription.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/The_great_Taj_Mahal,_Agra7.jpg",
+        "training_file": "train_5_09.jpg",
+        "azimuth_deg": 221.224,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal%2C_Agra7.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/The_great_Taj_Mahal,_Agra11.jpg",
+        "training_file": "train_5_12.jpg",
+        "azimuth_deg": 222.409,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal%2C_Agra11.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/The_Taj_Mahal_116.jpg",
+        "training_file": "train_5_13.jpg",
+        "azimuth_deg": 222.826,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_116.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/The_great_Taj_Mahal,_Agra12.jpg",
+        "training_file": "train_5_05.jpg",
+        "azimuth_deg": 222.828,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_great_Taj_Mahal%2C_Agra12.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/The_Tajmahal_in_Agra.01.jpg",
+        "training_file": "train_5_22.jpg",
+        "azimuth_deg": 230.609,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Tajmahal_in_Agra.01.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Tajmahal_009.jpg",
+        "training_file": "train_5_18.jpg",
+        "azimuth_deg": 231.355,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Tajmahal_009.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/IMG_Taj_Mahal_002_by_Ray.jpg",
+        "training_file": "train_5_16.jpg",
+        "azimuth_deg": 234.673,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:IMG_Taj_Mahal_002_by_Ray.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal;_Ever_wonder_of_the_World.jpg",
+        "training_file": "train_5_15.jpg",
+        "azimuth_deg": 242.574,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%3B_Ever_wonder_of_the_World.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal,_Agra_views_from_around_(60).JPG",
+        "training_file": "train_5_02.jpg",
+        "azimuth_deg": 246.315,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra_views_from_around_%2860%29.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/TajAtDusk.jpg",
+        "training_file": "train_5_00.jpg",
+        "azimuth_deg": 246.459,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:TajAtDusk.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/The_Taj_Mahal_on_a_sunny_day.jpg",
+        "training_file": "train_5_07.jpg",
+        "azimuth_deg": 246.798,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_on_a_sunny_day.jpg"
+      },
+      {
+        "registered_source": "commons/Exterior_of_the_Taj_Mahal/0/pictures/20191204_Taj_Mahal_Agra_0636_6548.jpg",
+        "training_file": "train_5_10.jpg",
+        "azimuth_deg": 247.257,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0636_6548.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_apr\u00e8s_l'orage.jpg",
+        "training_file": "train_6_16.jpg",
+        "azimuth_deg": 249.42,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_apr%C3%A8s_l%27orage.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Banke_bihari_(336).JPG",
+        "training_file": "train_6_19.jpg",
+        "azimuth_deg": 252.769,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Banke_bihari_%28336%29.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Banke_bihari_(337).JPG",
+        "training_file": "train_6_20.jpg",
+        "azimuth_deg": 260.675,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Banke_bihari_%28337%29.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Taj_mahal_.jpg",
+        "training_file": "train_6_02.jpg",
+        "azimuth_deg": 266.997,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_mahal_.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/The_Taj_!.JPG",
+        "training_file": "train_6_07.jpg",
+        "azimuth_deg": 267.341,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_%21.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Agra,_Taj_Mahal_(6309999127).jpg",
+        "training_file": "train_6_13.jpg",
+        "azimuth_deg": 267.719,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Agra%2C_Taj_Mahal_%286309999127%29.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/-_panoramio_(611).jpg",
+        "training_file": "train_6_15.jpg",
+        "azimuth_deg": 269.937,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:-_panoramio_%28611%29.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_in_Fog.jpg",
+        "training_file": "train_6_21.jpg",
+        "azimuth_deg": 274.393,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_Fog.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Agra,_Taj_Mahal_(6261301578).jpg",
+        "training_file": "train_6_06.jpg",
+        "azimuth_deg": 282.153,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Agra%2C_Taj_Mahal_%286261301578%29.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Banke_bihari_(352).JPG",
+        "training_file": "train_6_22.jpg",
+        "azimuth_deg": 284.889,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Banke_bihari_%28352%29.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_amidst_clear_and_blue_sky,_Agra.jpg",
+        "training_file": "train_6_04.jpg",
+        "azimuth_deg": 288.813,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_amidst_clear_and_blue_sky%2C_Agra.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Wah_Taj.jpg",
+        "training_file": "train_6_18.jpg",
+        "azimuth_deg": 290.28,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Wah_Taj.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_The_marble_wonder.jpg",
+        "training_file": "train_7_22.jpg",
+        "azimuth_deg": 294.212,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_The_marble_wonder.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Tajmahal_at_morning.jpg",
+        "training_file": "train_7_18.jpg",
+        "azimuth_deg": 294.534,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Tajmahal_at_morning.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Different_angles_of_Love.JPG",
+        "training_file": "train_7_09.jpg",
+        "azimuth_deg": 300.562,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Different_angles_of_Love.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Marble_beauty.JPG",
+        "training_file": "train_7_16.jpg",
+        "azimuth_deg": 301.24,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Marble_beauty.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Banke_bihari_(353).JPG",
+        "training_file": "train_7_14.jpg",
+        "azimuth_deg": 302.324,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Banke_bihari_%28353%29.JPG"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Banke_bihaTaj_Mahalri_(293).JPG",
+        "training_file": "train_7_21.jpg",
+        "azimuth_deg": 318.943,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Banke_bihaTaj_Mahalri_%28293%29.JPG"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal_within_green_trees.jpg",
+        "training_file": "train_7_25.jpg",
+        "azimuth_deg": 328.683,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_within_green_trees.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_(Side_View).jpg",
+        "training_file": "train_7_02.jpg",
+        "azimuth_deg": 329.03,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_%28Side_View%29.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_by_Shahjahan.jpg",
+        "training_file": "train_7_06.jpg",
+        "azimuth_deg": 330.161,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_by_Shahjahan.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Another_view_of_taj.jpg",
+        "training_file": "train_7_01.jpg",
+        "azimuth_deg": 332.217,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Another_view_of_taj.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal,_Agra,_Uttar_Pradesh,India.jpg",
+        "training_file": "train_7_03.jpg",
+        "azimuth_deg": 335.649,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra%2C_Uttar_Pradesh%2CIndia.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Slanted_side_view_of_Taj.JPG",
+        "training_file": "train_7_07.jpg",
+        "azimuth_deg": 336.527,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Slanted_side_view_of_Taj.JPG"
+      }
+    ],
+    "held_out": [
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal_Tomb_with_the_pool/0/pictures/Tajpart2.jpg",
+        "training_file": "eval_0_08.jpg",
+        "azimuth_deg": 0.135,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Tajpart2.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_Agra_1.JPG",
+        "training_file": "eval_0_17.jpg",
+        "azimuth_deg": 13.23,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Agra_1.JPG"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_-_a_beauty_on_earth.jpg",
+        "training_file": "eval_0_23.jpg",
+        "azimuth_deg": 345.01,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_a_beauty_on_earth.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/TajMahal_-_beauty_on_every_view.jpg",
+        "training_file": "eval_1_08.jpg",
+        "azimuth_deg": 36.019,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:TajMahal_-_beauty_on_every_view.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/The_Taj_Mahal_-_Monument_of_Love.jpg",
+        "training_file": "eval_1_17.jpg",
+        "azimuth_deg": 58.619,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_-_Monument_of_Love.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/The_Taj_Mahal..jpg",
+        "training_file": "eval_1_23.jpg",
+        "azimuth_deg": 57.118,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal..jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/The_taj_,_pride_of_india.jpg",
+        "training_file": "eval_2_08.jpg",
+        "azimuth_deg": 75.985,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_taj_%2C_pride_of_india.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/Another_view_from_side_gateway.jpg",
+        "training_file": "eval_2_17.jpg",
+        "azimuth_deg": 99.665,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Another_view_from_side_gateway.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/A_view_from_gateway.jpg",
+        "training_file": "eval_2_23.jpg",
+        "azimuth_deg": 99.608,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:A_view_from_gateway.jpg"
+      },
+      {
+        "registered_source": "commons/East_side_of_the_Taj_Mahal/0/pictures/The_Taj_MAHAL.jpg",
+        "training_file": "eval_3_08.jpg",
+        "azimuth_deg": 117.615,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_Taj_MAHAL.jpg"
+      },
+      {
+        "registered_source": "commons/Yamuna_River_at_the_Taj_Mahal/0/pictures/Chat_at_Taj.jpg",
+        "training_file": "eval_3_17.jpg",
+        "azimuth_deg": 132.386,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Chat_at_Taj.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal,_Agra_-_Visit_During_WCI_2016_(44).jpg",
+        "training_file": "eval_4_08.jpg",
+        "azimuth_deg": 171.18,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra_-_Visit_During_WCI_2016_%2844%29.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Taj_Mahal_Agra_DSC_0457.jpg",
+        "training_file": "eval_4_17.jpg",
+        "azimuth_deg": 175.613,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Agra_DSC_0457.jpg"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Moment_trip(selfie),_The_great_Taj_Mahal,_Agra.jpg",
+        "training_file": "eval_5_08.jpg",
+        "azimuth_deg": 223.17,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Moment_trip%28selfie%29%2C_The_great_Taj_Mahal%2C_Agra.jpg"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal_Complex_\u2014_Tomb/0/pictures/Sun_rise_at_Taj_Mahal.jpg",
+        "training_file": "eval_5_17.jpg",
+        "azimuth_deg": 237.292,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Sun_rise_at_Taj_Mahal.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Eid_Namaz_at_Taj_Mahal.JPG",
+        "training_file": "eval_6_08.jpg",
+        "azimuth_deg": 284.304,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Eid_Namaz_at_Taj_Mahal.JPG"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Golden_Taj.jpg",
+        "training_file": "eval_6_17.jpg",
+        "azimuth_deg": 248.21,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Golden_Taj.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/Taj_Mahal_with_ground.JPG",
+        "training_file": "eval_6_23.jpg",
+        "azimuth_deg": 254.947,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_with_ground.JPG"
+      },
+      {
+        "registered_source": "commons/South_side_of_the_Taj_Mahal/0/pictures/Wonder_of_the_World_-_The_Taj_Mahal_(1630_A.D.)_Agra,_India.jpg",
+        "training_file": "eval_7_08.jpg",
+        "azimuth_deg": 331.325,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Wonder_of_the_World_-_The_Taj_Mahal_%281630_A.D.%29_Agra%2C_India.jpg"
+      },
+      {
+        "registered_source": "commons/West_side_of_the_Taj_Mahal/0/pictures/The_elegant_taj_mahal.JPG",
+        "training_file": "eval_7_17.jpg",
+        "azimuth_deg": 294.761,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:The_elegant_taj_mahal.JPG"
+      },
+      {
+        "registered_source": "commons/Taj_Mahal/0/pictures/Taj_Mahal_corner_angle.jpg",
+        "training_file": "eval_7_23.jpg",
+        "azimuth_deg": 308.053,
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_corner_angle.jpg"
+      }
+    ]
+  }
+}

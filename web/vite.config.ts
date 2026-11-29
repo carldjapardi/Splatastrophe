@@ -10,6 +10,12 @@ export default defineConfig({
   build: {
     outDir: path.resolve(root, 'dist'),
     emptyOutDir: true,
+    rollupOptions: {
+      input: [
+        path.resolve(root, 'src/deformation/index.html'),
+        path.resolve(root, 'src/deformation/results/compare/index.html'),
+      ],
+    },
   },
   server: {
     host: '0.0.0.0',

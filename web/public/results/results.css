@@ -67,4 +67,11 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.25rem 2.5rem; color
 .scores caption { text-align: left; color: var(--muted); margin-bottom: .5rem; }
 .scores th, .scores td { padding: .6rem .5rem; border-bottom: 1px solid var(--rule); text-align: left; }
 .scores td { white-space: nowrap; }
+#full-orbit-pilots .scores { width: min(100%, 42rem); }
+.clock-comparison { width: min(100%, 36rem); }
+.clock-comparison img { aspect-ratio: 400 / 896; }
+@media (max-width: 460px) {
+  #full-orbit-pilots .scores { font-size: .78rem; }
+  #full-orbit-pilots .scores th, #full-orbit-pilots .scores td { padding-inline: .3rem; }
+}
 .benchmark-orbit video { display: block; width: 100%; height: auto; background: #111510; }

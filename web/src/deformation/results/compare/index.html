@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare real Gaussian splat reconstructions from the same camera angle.">
+  <title>Compare reconstructions · Splatastrophe</title>
+  <link rel="stylesheet" href="/results/results.css">
+  <link rel="stylesheet" href="./compare.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell" aria-label="Site">
+      <a class="brand" href="../../">Splatastrophe</a>
+      <div class="nav-links">
+        <a href="../../">Playground</a>
+        <a href="../#full-orbit-pilots">Results</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell compare-page">
+    <h1>Compare reconstructions</h1>
+    <p class="lead">Switch models to compare the same view. Drag to orbit and scroll to zoom.</p>
+    <div class="compare-controls">
+      <label for="scene">Landmark
+        <select id="scene" aria-controls="view">
+          <option value="taj-mahal">Taj Mahal</option>
+          <option value="montreal-clock-tower">Montréal Clock Tower</option>
+        </select>
+      </label>
+      <label for="variant">Reconstruction
+        <select id="variant" aria-controls="view"></select>
+      </label>
+      <button type="button" id="reset">Reset view</button>
+    </div>
+    <figure>
+      <div id="stage" aria-busy="true">
+        <canvas id="view" aria-label="Interactive Gaussian splat reconstruction"></canvas>
+      </div>
+      <figcaption id="variant-note"></figcaption>
+    </figure>
+    <div class="compare-controls camera-controls" role="group" aria-label="Camera views">
+      <button type="button" data-yaw="0">Front</button>
+      <button type="button" data-yaw="90">Side</button>
+      <button type="button" data-yaw="180">Rear</button>
+      <button type="button" data-yaw="270">Other side</button>
+      <button type="button" id="closer">Zoom in</button>
+      <button type="button" id="farther">Zoom out</button>
+    </div>
+    <p id="load-status" role="status">Loading reconstruction…</p>
+  </main>
+  <script type="module" src="../../src/compare/main.ts"></script>
+</body>
+</html>
