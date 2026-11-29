@@ -53,16 +53,16 @@
       "id": "brandenburg-gate",
       "name": "Brandenburg Gate · Preview",
       "fixture": "static-sog",
-      "description": "Terrestrial survey and registered photographs define the colonnade and horses. Berlin’s 2025 aerial survey supplies the sculpture’s plinth and eagle. The side pavilions lie outside this model.",
-      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0) and Michael F. Mehnert (CC BY 3.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surveyed geometry and color: 3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH, https://daten.berlin.de/datensaetze/3d-meshmodell-berlin.",
-      "asset": "models/brandenburg-gate-surface-b858385f39fa.sog",
+      "description": "Terrestrial scans and photos define the central passages and horses. Berlin’s 2025 aerial survey supplies roof and plinth surfaces. Survey dimensions and registered stonework guide the two approximate side porticos.",
+      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0), Michael F. Mehnert (CC BY 3.0) and Jean-Pierre Dalbéra (CC BY 2.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surveyed geometry and color: 3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH, https://daten.berlin.de/datensaetze/3d-meshmodell-berlin.",
+      "asset": "models/brandenburg-gate-surface-a97ee897df7d.sog",
       "camera": {
         "target": [
           -4.5,
-          -21.1,
+          -23.75,
           12.8
         ],
-        "distance": 57,
+        "distance": 88,
         "yaw": 1.57,
         "pitch": 0.1,
         "rotationX": 0
@@ -110,9 +110,9 @@
       "id": "taj-mahal",
       "name": "Taj Mahal · Preview",
       "fixture": "static-sog",
-      "description": "Photographs supply the dome, arch and minaret detail. The marble deck and portions of two minarets are inferred from surviving surfaces.",
+      "description": "Photographs supply the dome, arch and minaret detail. Camera masks help suppress floating points around the upper ornaments. The marble deck and portions of two minarets use inferred geometry.",
       "attribution": "MegaScenes 113/197 component 0 and Wikimedia Commons contributors. Splatastrophe reconstructed the surface, inferred the platform and portions of two minarets, and refined appearance on 178 calibrated photographs. Photo credits and licenses: https://splatastrophe.vercel.app/results/assets/taj-detail-photo-credits.json.",
-      "asset": "models/taj-mahal-surface-997cd1680ed5.sog",
+      "asset": "models/taj-mahal-surface-a40357ccd4aa.sog",
       "camera": {
         "target": [
           0,
