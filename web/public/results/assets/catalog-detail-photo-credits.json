@@ -1,0 +1,97 @@
+{
+  "brandenburg-gate": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Berlin_-_0266_-_16052015_-_Brandenburger_Tor.jpg",
+      "creator": "Pierre-Selim Huard",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_2009-07-05_1.jpg",
+      "creator": "Michael F. Mehnert",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "sather-tower": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Sather_Tower_east.JPG",
+      "creator": "BrokenSphere",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Campanile_NW.jpg",
+      "creator": "Falcorian",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:UCB_Sather_Tower_dllu.jpg",
+      "creator": "Daniel L. Lu (user:dllu)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Campanile_from_South_East.JPG",
+      "creator": "Falcorian",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "reichstag": [
+    {
+      "creator": "Berlin Partner für Wirtschaft und Technologie GmbH",
+      "source": "https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
+      "license": "https://www.businesslocationcenter.de/berlin3d-downloadportal/resources/terms/terms.de.html",
+      "adaptation": "June 2025 textured photogrammetric mesh cropped and sampled as oriented Gaussian particles."
+    }
+  ],
+  "westminster": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg",
+      "creator": "Domob",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "creator": "Environment Agency",
+      "source": "https://www.data.gov.uk/dataset/cf3f1137-c12b-44a1-a835-e80fe4a60b92/lidar-composite-dsm-2022-1m",
+      "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "nara-temple": [
+    {
+      "creator": "*_* (o_0)",
+      "source": "https://www.flickr.com/photos/o_0/13324436665/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  ],
+  "eiffel-tower": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_-_panoramio_(15).jpg",
+      "creator": "Mister No",
+      "license": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:France_IDF_75_Tour_Eiffel_06.jpg",
+      "creator": "Calips",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "golden-gate-bridge": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Cleaning_oil_spill_in_San_Francisco_1.jpg",
+      "creator": "Brocken Inaglory",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
+      "creator": "Burkhard Mücke",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_seen_from_the_Presidio_in_San_Francisco_28.jpg",
+      "creator": "Guillaume Paumier",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_09_2017_6174.jpg",
+      "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ]
+}

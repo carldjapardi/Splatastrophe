@@ -49,6 +49,7 @@ describe('building catalog', () => {
     expect(entries.filter(value => value.fixture === 'static-sog').map(entry => entry.id)).toEqual([
       'westmount-city-hall', 'montreal-clock-tower',
       'brandenburg-gate', 'trevi-fountain', 'westminster', 'taj-mahal', 'reichstag', 'nara-temple',
+      'sather-tower', 'golden-gate-bridge', 'eiffel-tower',
     ]);
     const landmark = catalog.buildings[0];
     for (const asset of ['https://example.com/trevi.sog', 'models/../trevi.sog', 'models/trevi.ply']) {

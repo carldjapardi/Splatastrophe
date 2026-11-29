@@ -1,0 +1,182 @@
+[
+  {
+    "photo": {
+      "name": "58b6b76337be3a9c.jpg",
+      "original": "Tour_Eiffel_-_panoramio_(15).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_-_panoramio_(15).jpg",
+      "url": "https://megascenes.s3.us-west-2.amazonaws.com/images/239/019/commons/Eiffel_Tower_from_the_northwest/0/pictures/Tour_Eiffel_-_panoramio_%2815%29.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0",
+      "creator": "Mister No",
+      "sha256": "f83639b3b79089b6a373596f629eba1b262b4aa0cb4f26e817ebc0d73c34dede"
+    },
+    "width": 440,
+    "height": 330,
+    "side": "northwest",
+    "world": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0.9
+      ],
+      [
+        0.063,
+        0.063,
+        0.372
+      ],
+      [
+        -0.063,
+        0.063,
+        0.372
+      ],
+      [
+        0.127,
+        0.127,
+        0.177
+      ],
+      [
+        -0.127,
+        0.127,
+        0.177
+      ],
+      [
+        0.187,
+        0.187,
+        0.018
+      ],
+      [
+        -0.187,
+        0.187,
+        0.018
+      ]
+    ],
+    "pixels": [
+      [
+        234,
+        6
+      ],
+      [
+        234,
+        29
+      ],
+      [
+        221,
+        149
+      ],
+      [
+        249,
+        149
+      ],
+      [
+        206,
+        198
+      ],
+      [
+        265,
+        198
+      ],
+      [
+        199,
+        227
+      ],
+      [
+        273,
+        227
+      ]
+    ]
+  },
+  {
+    "photo": {
+      "name": "a5a175380ce2f41a.jpg",
+      "original": "France_IDF_75_Tour_Eiffel_06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:France_IDF_75_Tour_Eiffel_06.jpg",
+      "url": "https://megascenes.s3.us-west-2.amazonaws.com/images/239/019/commons/Eiffel_Tower_from_the_southeast/0/pictures/France_IDF_75_Tour_Eiffel_06.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creator": "Calips",
+      "sha256": "25ae4517f8adbc6d54e044eefcfa89bd72a14c69bbf8930f66d2c388fec3a237"
+    },
+    "width": 220,
+    "height": 330,
+    "side": "southeast",
+    "world": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0.9
+      ],
+      [
+        -0.063,
+        -0.063,
+        0.372
+      ],
+      [
+        0.063,
+        -0.063,
+        0.372
+      ],
+      [
+        -0.127,
+        -0.127,
+        0.177
+      ],
+      [
+        0.127,
+        -0.127,
+        0.177
+      ],
+      [
+        -0.187,
+        -0.187,
+        0.018
+      ],
+      [
+        0.187,
+        -0.187,
+        0.018
+      ]
+    ],
+    "pixels": [
+      [
+        117,
+        17
+      ],
+      [
+        116,
+        40
+      ],
+      [
+        94,
+        166
+      ],
+      [
+        143,
+        166
+      ],
+      [
+        69,
+        230
+      ],
+      [
+        171,
+        230
+      ],
+      [
+        27,
+        307
+      ],
+      [
+        207,
+        307
+      ]
+    ]
+  }
+]
