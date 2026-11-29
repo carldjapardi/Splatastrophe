@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-11-28",
+  "issue": "https://github.com/carldjapardi/Splatastrophe/issues/50",
+  "checkpoint": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/tree/a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "dataset": "https://doi.org/10.5281/zenodo.17063337",
+  "reconstruction_surface_sha256": "eef7fc15f019d69c40efd8b58fa8cdaf37168d46b532d7a7f7c935bc47f38c25",
+  "slurm": {
+    "job": 39354,
+    "partition": "ocf-hpc",
+    "node": "corruption",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "gpus": 1,
+    "cpus": 4,
+    "memory_gib": 12,
+    "wall_seconds": 21
+  },
+  "software": {
+    "python": "3.12",
+    "transformers": "4.51.3",
+    "numpy": "1.26.4",
+    "torchvision": "0.21.0+cu124"
+  },
+  "reference_boxes": "clock-dino-references.json",
+  "predictions": "predictions-39354.json",
+  "predictions_sha256": "3c1e3e195d4ac445c758d9a6664d34dad0894b3165ccd81f85b90f227978d837",
+  "limitations": [
+    "The 12 photos share one tower and capture collection. Generalization to other landmarks or image sources was not measured.",
+    "Visual bounding boxes are approximate. The audit measures detection and localization in 2D and does not score segmentation masks, 3D label transfer, or mechanics.",
+    "The multi-part arm includes additional labels with no reference annotations."
+  ],
+  "inference": {
+    "model_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "pytorch": "2.6.0+cu124",
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_total_bytes": 51033931776,
+    "peak_allocated_bytes": 1853849088,
+    "elapsed_seconds": 14.83,
+    "prompts": {
+      "dial_only": "clock face.",
+      "tower_parts": "clock face. tower roof. lantern stage. tower shaft. tower base."
+    },
+    "min_box_score_saved": 0.15,
+    "text_threshold": 0.2
+  },
+  "evaluation": {
+    "method": "Score-descending one-to-one matching using reference boxes and IoU",
+    "match_iou": 0.5,
+    "box_scores": {
+      "primary_box_score": 0.25,
+      "diagnostic_box_score": 0.15
+    },
+    "narrow_box_width_over_height": 0.6,
+    "unvalidated_multi_part_photo_detection_counts": {
+      "clock face": 16,
+      "lantern stage": 19,
+      "shaft tower base": 4,
+      "tower base": 4,
+      "tower roof": 38,
+      "tower shaft": 10,
+      "tower shaft tower": 1,
+      "tower shaft tower base": 9
+    },
+    "scores": {
+      "primary_box_score": {
+        "dial_only": {
+          "photo": {
+            "images": 12,
+            "reference_dials": 20,
+            "matches": 20,
+            "false_positives": 0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mean_matched_iou": 0.9345,
+            "narrow_reference_dials": 8,
+            "narrow_matches": 8,
+            "by_image": {
+              "photo-00": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9421
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.88
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9159
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8903
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-02": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9465
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-03": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9742
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9305
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-04": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9358
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9682
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-05": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9536
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-06": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9623
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9408
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9652
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9723
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-08": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9238
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-09": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9654
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8971
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-10": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9172
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8821
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-11": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9271
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              }
+            }
+          },
+          "render": {
+            "images": 4,
+            "reference_dials": 8,
+            "matches": 7,
+            "false_positives": 4,
+            "recall": 0.875,
+            "precision": 0.6364,
+            "mean_matched_iou": 0.8706,
+            "narrow_reference_dials": 4,
+            "narrow_matches": 3,
+            "by_image": {
+              "render-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8753
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8797
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.277586,
+                    "box": [
+                      252.38,
+                      75.8,
+                      459.09,
+                      917.15
+                    ]
+                  }
+                ]
+              },
+              "render-03": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9309
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.7316
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "render-05": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9028
+                  }
+                ],
+                "missed_references": [
+                  0
+                ],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.460105,
+                    "box": [
+                      308.13,
+                      315.31,
+                      328.17,
+                      383.36
+                    ]
+                  },
+                  {
+                    "label": "clock face",
+                    "score": 0.26753,
+                    "box": [
+                      261.16,
+                      74.18,
+                      460.21,
+                      922.39
+                    ]
+                  }
+                ]
+              },
+              "render-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9043
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8697
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.27963,
+                    "box": [
+                      261.66,
+                      72.92,
+                      458.71,
+                      915.73
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "tower_parts": {
+          "photo": {
+            "images": 12,
+            "reference_dials": 20,
+            "matches": 16,
+            "false_positives": 0,
+            "recall": 0.8,
+            "precision": 1.0,
+            "mean_matched_iou": 0.9052,
+            "narrow_reference_dials": 8,
+            "narrow_matches": 4,
+            "by_image": {
+              "photo-00": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9286
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8613
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9247
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8528
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-02": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.958
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-03": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8969
+                  }
+                ],
+                "missed_references": [
+                  1
+                ],
+                "false_positives": []
+              },
+              "photo-04": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9318
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8796
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-05": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9126
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-06": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9228
+                  }
+                ],
+                "missed_references": [
+                  1
+                ],
+                "false_positives": []
+              },
+              "photo-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9181
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.828
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-08": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9032
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-09": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9261
+                  }
+                ],
+                "missed_references": [
+                  1
+                ],
+                "false_positives": []
+              },
+              "photo-10": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.908
+                  }
+                ],
+                "missed_references": [
+                  0
+                ],
+                "false_positives": []
+              },
+              "photo-11": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9303
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              }
+            }
+          },
+          "render": {
+            "images": 4,
+            "reference_dials": 8,
+            "matches": 5,
+            "false_positives": 1,
+            "recall": 0.625,
+            "precision": 0.8333,
+            "mean_matched_iou": 0.8623,
+            "narrow_reference_dials": 4,
+            "narrow_matches": 1,
+            "by_image": {
+              "render-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8587
+                  }
+                ],
+                "missed_references": [
+                  0
+                ],
+                "false_positives": []
+              },
+              "render-03": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.92
+                  }
+                ],
+                "missed_references": [
+                  0
+                ],
+                "false_positives": []
+              },
+              "render-05": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8966
+                  }
+                ],
+                "missed_references": [
+                  0
+                ],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.264328,
+                    "box": [
+                      306.5,
+                      314.23,
+                      329.67,
+                      383.15
+                    ]
+                  }
+                ]
+              },
+              "render-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8646
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.7715
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              }
+            }
+          }
+        }
+      },
+      "diagnostic_box_score": {
+        "dial_only": {
+          "photo": {
+            "images": 12,
+            "reference_dials": 20,
+            "matches": 20,
+            "false_positives": 0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mean_matched_iou": 0.9345,
+            "narrow_reference_dials": 8,
+            "narrow_matches": 8,
+            "by_image": {
+              "photo-00": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9421
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.88
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9159
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8903
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-02": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9465
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-03": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9742
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9305
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-04": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9358
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9682
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-05": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9536
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-06": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9623
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9408
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9652
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9723
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-08": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9238
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-09": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9654
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8971
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-10": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9172
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8821
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-11": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9271
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              }
+            }
+          },
+          "render": {
+            "images": 4,
+            "reference_dials": 8,
+            "matches": 7,
+            "false_positives": 6,
+            "recall": 0.875,
+            "precision": 0.5385,
+            "mean_matched_iou": 0.8706,
+            "narrow_reference_dials": 4,
+            "narrow_matches": 3,
+            "by_image": {
+              "render-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8753
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8797
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.277586,
+                    "box": [
+                      252.38,
+                      75.8,
+                      459.09,
+                      917.15
+                    ]
+                  }
+                ]
+              },
+              "render-03": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9309
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.7316
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.228542,
+                    "box": [
+                      358.22,
+                      143.04,
+                      382.03,
+                      200.92
+                    ]
+                  },
+                  {
+                    "label": "clock face",
+                    "score": 0.223431,
+                    "box": [
+                      261.33,
+                      76.86,
+                      459.91,
+                      940.61
+                    ]
+                  }
+                ]
+              },
+              "render-05": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9028
+                  }
+                ],
+                "missed_references": [
+                  0
+                ],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.460105,
+                    "box": [
+                      308.13,
+                      315.31,
+                      328.17,
+                      383.36
+                    ]
+                  },
+                  {
+                    "label": "clock face",
+                    "score": 0.26753,
+                    "box": [
+                      261.16,
+                      74.18,
+                      460.21,
+                      922.39
+                    ]
+                  }
+                ]
+              },
+              "render-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9043
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8697
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.27963,
+                    "box": [
+                      261.66,
+                      72.92,
+                      458.71,
+                      915.73
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "tower_parts": {
+          "photo": {
+            "images": 12,
+            "reference_dials": 20,
+            "matches": 19,
+            "false_positives": 0,
+            "recall": 0.95,
+            "precision": 1.0,
+            "mean_matched_iou": 0.8904,
+            "narrow_reference_dials": 8,
+            "narrow_matches": 7,
+            "by_image": {
+              "photo-00": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9286
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8613
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9247
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8528
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-02": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.958
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-03": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8969
+                  }
+                ],
+                "missed_references": [
+                  1
+                ],
+                "false_positives": []
+              },
+              "photo-04": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9318
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.8796
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-05": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9126
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-06": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9228
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.858
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.9181
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.828
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-08": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9032
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-09": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9261
+                  },
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8229
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-10": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.908
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.7542
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "photo-11": {
+                "matches": [
+                  {
+                    "reference_index": 0,
+                    "iou": 0.9303
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              }
+            }
+          },
+          "render": {
+            "images": 4,
+            "reference_dials": 8,
+            "matches": 7,
+            "false_positives": 1,
+            "recall": 0.875,
+            "precision": 0.875,
+            "mean_matched_iou": 0.8327,
+            "narrow_reference_dials": 4,
+            "narrow_matches": 3,
+            "by_image": {
+              "render-01": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8587
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.7868
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "render-03": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.92
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.7305
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              },
+              "render-05": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8966
+                  }
+                ],
+                "missed_references": [
+                  0
+                ],
+                "false_positives": [
+                  {
+                    "label": "clock face",
+                    "score": 0.264328,
+                    "box": [
+                      306.5,
+                      314.23,
+                      329.67,
+                      383.15
+                    ]
+                  }
+                ]
+              },
+              "render-07": {
+                "matches": [
+                  {
+                    "reference_index": 1,
+                    "iou": 0.8646
+                  },
+                  {
+                    "reference_index": 0,
+                    "iou": 0.7715
+                  }
+                ],
+                "missed_references": [],
+                "false_positives": []
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
