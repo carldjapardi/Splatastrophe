@@ -3,6 +3,10 @@ uniform vec3 uQuakeCell;
 uniform vec2 uQuakeHalfSpan;
 uniform float uQuakeShowTension;
 uniform float uQuakeTime;
+uniform vec4 uQuakeFrame; // base displacement xy and roof drift xy in proxy heights
+uniform vec3 uQuakeGrid;
+uniform float uQuakeStrainLimit;
+uniform sampler2D uQuakeBreaks;
 
 vec4 quakeRotation;
 float quakeDust;
@@ -17,45 +21,23 @@ vec3 quakeTurn(vec4 rotation, vec3 offset) {
     return offset + rotation.w * t + cross(rotation.xyz, t);
 }
 
-vec2 quakeShake(float height) {
-    float tremor = smoothstep(0.0, 0.45, uQuakeTime) * (1.0 - smoothstep(1.1, 2.6, uQuakeTime));
-    return tremor * vec2(
-        0.013 * sin(29.0 * uQuakeTime) + 0.005 * sin(47.0 * uQuakeTime),
-        0.010 * sin(34.0 * uQuakeTime)
-    ) * height;
+vec3 quakeCell(vec3 local, float height) {
+    vec3 uv = vec3(0.5 + 0.5*local.xy/uQuakeHalfSpan, local.z/height);
+    return clamp(floor(uv*uQuakeGrid), vec3(0.0), uQuakeGrid-1.0);
 }
 
-vec3 quakeCellPosition(vec3 local, float foundation) {
-    // Warped, staggered cells make contiguous fragments with irregular edges.
-    vec3 grid = (local - vec3(0.0, 0.0, foundation)) / uQuakeCell;
-    vec3 warp = 0.13 * sin(vec3(
-        grid.z * 4.3 + grid.y * 1.8,
-        grid.x * 3.4 + grid.z * 2.2,
-        grid.x * 3.1 + grid.y * 2.7
-    ));
-    warp.x += 0.23 * sin(floor(grid.z) * 2.3);
-    return grid + warp;
+float quakeRelease(vec3 cell) {
+    vec2 sampleUV = (vec2(cell.x + cell.y*uQuakeGrid.x, cell.z) + 0.5) /
+        vec2(uQuakeGrid.x*uQuakeGrid.y, uQuakeGrid.z);
+    vec2 bytes = floor(textureLod(uQuakeBreaks, sampleUV, 0.0).rg * 255.0 + 0.5);
+    return dot(bytes, vec2(1.0,256.0)) * 0.001;
 }
 
-float quakeRelease(vec3 pivot, float elevation, float delay) {
-    float wave = clamp(pivot.x / (2.0 * uQuakeHalfSpan.x) + 0.5, 0.0, 1.0);
-    return 1.05 + wave * 0.42 + elevation * 0.65 + delay * 0.24;
-}
-
-float quakeRelativeTension(vec3 local, vec3 grid, float release, vec2 shake, float height) {
-    float relativeHeight = clamp(local.z / height, 0.0, 1.0);
-    float amplitude = length(shake);
-    vec2 side = clamp(local.xy / uQuakeHalfSpan, -1.0, 1.0);
-    float stretchSide = clamp(0.5 + 0.5 * dot(side, shake / max(amplitude, 0.001 * height)), 0.0, 1.0);
-    float sway = clamp(amplitude / (0.018 * height), 0.0, 1.0) * stretchSide * (1.0 - 0.55 * relativeHeight);
-
-    // Peak on the scripted fracture faces at release and drop as the fragment detaches.
-    vec3 faceDistances = 0.5 - abs(fract(grid) - 0.5);
-    float nearestFace = min(faceDistances.x, min(faceDistances.y, faceDistances.z));
-    float face = 1.0 - smoothstep(0.0, 0.27, nearestFace);
-    float approach = smoothstep(release - 0.48, release, uQuakeTime);
-    float attached = 1.0 - smoothstep(release, release + 0.22, uQuakeTime);
-    return clamp(attached * (0.65 * sway + approach * (0.25 + 0.75 * face)), 0.0, 1.0);
+float quakeRelativeTension(vec3 local, float release, float height) {
+    float z = clamp(local.z/height, 0.0, 1.0);
+    vec2 fiber = clamp(local.xy/uQuakeHalfSpan, -1.0, 1.0);
+    float tensileStrain = max(0.0, -1.5*(1.0-z)*dot(fiber, uQuakeFrame.zw));
+    return uQuakeTime <= release ? clamp(tensileStrain/uQuakeStrainLimit, 0.0, 1.0) : 0.0;
 }
 
 void modifySplatCenter(inout vec3 center) {
@@ -65,29 +47,28 @@ void modifySplatCenter(inout vec3 center) {
     vec3 local = center - uQuakeBaseHeight.xyz;
     float height = uQuakeBaseHeight.w;
     // A common ground motion ramps in before fragments begin to separate.
-    vec2 shake = quakeShake(height);
+    vec2 shake = uQuakeFrame.xy * height;
     center.xy += shake;
 
     float foundation = 0.045 * height;
     if (local.z <= foundation) return;
 
-    vec3 grid = quakeCellPosition(local, foundation);
-    vec3 cell = floor(grid);
-    cell.z = max(0.0, cell.z);
-    vec3 pivot = (cell + 0.5) * uQuakeCell + vec3(0.0, 0.0, foundation);
+    vec3 cell = quakeCell(local, height);
+    vec3 pivot = (cell + 0.5) * uQuakeCell - vec3(uQuakeHalfSpan, 0.0);
 
     float delay = quakeHash(cell, vec3(18.1, 9.2, 57.4));
     float drift = quakeHash(cell, vec3(12.9, 78.2, 37.7));
     float roll = quakeHash(cell, vec3(61.7, 15.6, 11.9));
     float elevation = clamp(pivot.z / height, 0.0, 1.0);
-    float release = quakeRelease(pivot, elevation, delay);
+    float release = quakeRelease(cell);
     if (uQuakeShowTension > 0.5) {
-        quakeTension = quakeRelativeTension(local, grid, release, shake, height);
+        quakeTension = quakeRelativeTension(local, release, height);
     }
     float fallTime = max(0.0, uQuakeTime - release);
     if (fallTime == 0.0) {
         // The upper structure sways more than the foundation before release.
-        center.xy += shake * 0.75 * clamp(local.z / height, 0.0, 1.0);
+        float z = clamp(local.z / height, 0.0, 1.0);
+        center.xy += height * uQuakeFrame.zw * (0.5*z*z*(3.0-z));
         return;
     }
 
@@ -137,13 +118,8 @@ void modifySplatColor(vec3 center, inout vec4 color) {
         float height = uQuakeBaseHeight.w;
         float foundation = 0.045 * height;
         if (local.z > foundation) {
-            vec3 grid = quakeCellPosition(local, foundation);
-            vec3 cell = floor(grid);
-            cell.z = max(0.0, cell.z);
-            vec3 pivot = (cell + 0.5) * uQuakeCell + vec3(0.0, 0.0, foundation);
-            float delay = quakeHash(cell, vec3(18.1, 9.2, 57.4));
-            float release = quakeRelease(pivot, clamp(pivot.z / height, 0.0, 1.0), delay);
-            quakeTension = quakeRelativeTension(local, grid, release, quakeShake(height), height);
+            float release = quakeRelease(quakeCell(local, height));
+            quakeTension = quakeRelativeTension(local, release, height);
         }
     #endif
 

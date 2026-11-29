@@ -3,13 +3,14 @@ import type { GSplatComponent } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
 import earthquakeShader from './landmarkEarthquake.glsl?raw';
 
-export const earthquakeDuration = 4.8;
+import { grid, proxyScenario, quakeDuration } from './quakeProxy';
+export const earthquakeDuration = quakeDuration;
 
 export function earthquakeStatus(elapsed: number) {
-  if (elapsed < 1.05) return 'Ground shaking…';
-  if (elapsed < 3.2) return 'Building breaking apart…';
+  if (elapsed < proxyScenario().firstBreak) return 'Ground shaking…';
+  if (elapsed < 3.65) return 'Building breaking apart…';
   if (elapsed < earthquakeDuration) return 'Debris settling…';
-  return 'Collapse complete. Replay or reset motion.';
+  return 'Shaking complete. Replay or reset motion.';
 }
 
 export function createLandmarkEarthquake(
@@ -18,14 +19,25 @@ export function createLandmarkEarthquake(
   rotationX: number,
   motion: LandmarkMotionSpec,
 ) {
+  const scenario = proxyScenario();
+  const frame = new Float32Array(4);
+  splats.setParameter('uQuakeGrid', new Float32Array([grid.x, grid.y, grid.z]));
+  splats.setParameter('uQuakeStrainLimit', scenario.strainLimit);
+  function sampleFrame(time: number) {
+    const sample = Math.min(time*scenario.hz, scenario.frames.length-1);
+    const lo = Math.floor(sample);
+    const a = scenario.frames[lo], b = scenario.frames[Math.min(lo+1,scenario.frames.length-1)];
+    for (let i=0; i<4; i++) frame[i]=a[i]+(b[i]-a[i])*(sample-lo);
+    splats.setParameter('uQuakeFrame', frame);
+  }
   const bounds = new BoundingBox();
   bounds.setFromTransformedAabb(assetBounds, new Mat4().setFromEulerAngles(rotationX, 0, 0));
   const height = Math.max(bounds.getMax().z - motion.base[2], .001);
   splats.setParameter('uQuakeBaseHeight', new Float32Array([...motion.base, height]));
   splats.setParameter('uQuakeCell', new Float32Array([
-    Math.max(.14 * height, motion.halfWidth / 6),
-    Math.max(.18 * height, motion.halfDepth / 3),
-    .14 * height,
+    2 * motion.halfWidth / grid.x,
+    2 * motion.halfDepth / grid.y,
+    height / grid.z,
   ]));
   splats.setParameter('uQuakeHalfSpan', new Float32Array([motion.halfWidth, motion.halfDepth]));
   splats.setParameter('uQuakeShowTension', 0);
@@ -40,12 +52,14 @@ export function createLandmarkEarthquake(
       splats.setParameter('uQuakeShowTension', Number(enabled));
     },
     start() {
+      sampleFrame(0);
       splats.customAabb = collapseBounds;
       splats.setParameter('uQuakeTime', 0);
       splats.setWorkBufferModifier({ glsl: earthquakeShader });
       applied = true;
     },
     update(elapsed: number) {
+      sampleFrame(elapsed);
       splats.setParameter('uQuakeTime', Math.min(elapsed, earthquakeDuration));
     },
     reset() {

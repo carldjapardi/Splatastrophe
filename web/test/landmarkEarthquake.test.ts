@@ -50,7 +50,7 @@ it('holds the final rubble, allows replay, and clears it before a different moti
   tick(1.4);
   expect(status.textContent).toMatch(/breaking apart/);
   tick(earthquakeDuration);
-  expect(status.textContent).toMatch(/Collapse complete/);
+  expect(status.textContent).toMatch(/Shaking complete/);
   expect(earthquake.reset).not.toHaveBeenCalled();
   expect(buttons.get('#landmark-earthquake')?.removeAttribute).toHaveBeenLastCalledWith('aria-disabled');
 
@@ -92,4 +92,20 @@ it('can switch the tension view without restarting or disturbing the ongoing col
   earthquake.setTensionView(false);
   expect(splats.setParameter.mock.calls).toEqual([['uQuakeShowTension', 0]]);
   expect(splats.setWorkBufferModifier).toHaveBeenCalledOnce();
+});
+
+import { fiberStrain, simulateProxy } from '../src/playground/quakeProxy';
+
+it('keeps the weak case intact and releases cells by tension or loss of support in the strong case', () => {
+  expect(simulateProxy(.1).release.every(t => !Number.isFinite(t))).toBe(true);
+  const normal=simulateProxy(), finer=simulateProxy(1,480);
+  const failed=Array.from(normal.release.keys()).filter(i=>Number.isFinite(normal.release[i]));
+  expect(failed.length).toBeGreaterThan(0);
+  expect(failed.length).toBeLessThan(normal.release.length);
+  expect(failed.some(i=>normal.supportLost[i])).toBe(true);
+  expect(failed.some(i=>!normal.supportLost[i])).toBe(true);
+  expect(Array.from(finer.release.keys()).filter(i=>Number.isFinite(finer.release[i]))).toEqual(failed);
+  expect(Math.abs(Math.min(...normal.release)-Math.min(...finer.release))).toBeLessThan(.01);
+  expect(fiberStrain(-1,0,0,.02,0)).toBeCloseTo(.03);
+  expect(fiberStrain(1,0,0,.02,0)).toBe(0);
 });

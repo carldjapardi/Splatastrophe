@@ -2,6 +2,8 @@ import { Application, Asset, Color, Entity, FILLMODE_NONE, RESOLUTION_AUTO, Vec3
 import type { LandmarkEntry } from './catalog';
 import { inferLandmarkMotion, mountLandmarkMotion } from './landmarkMotion';
 import { createLandmarkEarthquake } from './landmarkEarthquake';
+import { createQuakeTexture } from './quakeTexture';
+import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 
 export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
@@ -73,8 +75,15 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const resource = asset.resource;
     if (!resource) throw new Error(`${entry.name} loaded without a Gaussian splat resource`);
     const motion = entry.motion ?? inferLandmarkMotion(resource.aabb, preset.rotationX);
+    const fractureTimes = createQuakeTexture(app.graphicsDevice);
+    landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
     const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion);
-    disposeMotion = mountLandmarkMotion(app, landmark, motion, options, earthquake);
+    const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
+      'centers' in resource ? resource.centers : null,
+      resource.aabb, preset.rotationX, motion, earthquake, options);
+    const controller = mountLandmarkMotion(app, landmark, motion, options, hazards.motion);
+    hazards.bind(controller.reset);
+    disposeMotion = () => { hazards.dispose(); controller.dispose(); fractureTimes.destroy(); };
 
     const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
@@ -96,7 +105,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
       gapToggle.setAttribute('aria-pressed', 'false');
     };
     setTension(false);
-    setGapFill(false);
+    setGapFill(entry.id === 'westmount-city-hall');
     tension.addEventListener('click', () => setTension(tension.getAttribute('aria-pressed') !== 'true'), options);
     gapToggle.addEventListener('click', () => setGapFill(gapToggle.getAttribute('aria-pressed') !== 'true'), options);
 

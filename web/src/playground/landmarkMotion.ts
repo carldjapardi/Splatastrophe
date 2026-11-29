@@ -97,12 +97,13 @@ export function mountLandmarkMotion(
     material.opacity = 1 - .65 * separation;
   }
   const motion = bindBuildingMotion(app, spec, place, options, earthquake);
-  return () => {
+  const dispose = () => {
     motion.dispose();
     shadow.destroy();
     material.destroy();
     texture.destroy();
   };
+  return { reset: motion.reset, dispose };
 }
 
 export function bindBuildingMotion(

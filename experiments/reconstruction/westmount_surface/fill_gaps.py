@@ -1,4 +1,4 @@
-"""Fill undersampled patches of the Westmount surface with locally colored Gaussians."""
+"""Fill undersampled patches of a photo-colored surface with locally colored Gaussians."""
 
 import argparse
 from pathlib import Path
@@ -11,7 +11,13 @@ from scipy.spatial.transform import Rotation
 FIELDS = "x y z f_dc_0 f_dc_1 f_dc_2 opacity scale_0 scale_1 scale_2 rot_0 rot_1 rot_2 rot_3".split()
 
 
+def dot(u, v):
+    return np.einsum("ij,ij->i", u, v)
+
+
 def infill(rows):
+    if len(rows) < 4:
+        return rows.copy()
     xyz = rows[:, :3]
     normals = Rotation.from_quat(rows[:, 10:], scalar_first=True).apply([0, 0, 1])
     sigma = np.median(np.exp(rows[:, 7]))
@@ -21,12 +27,12 @@ def infill(rows):
         points = xyz[start:start + 8192]
         # Probe successively wider chords. A midpoint between opposing faces of
         # a wall, or across a sharp corner, is not a surface sample.
-        _, ends = tree.query(points, k=[4, 8, 16, 32, 64], workers=2)
+        ranks = [rank for rank in (4, 8, 16, 32, 64) if rank <= len(rows)]
+        _, ends = tree.query(points, k=ranks, workers=2)
         a = np.repeat(np.arange(start, start + len(points)), ends.shape[1])
         b = ends.ravel()
         chord = xyz[b] - xyz[a]
         length = np.linalg.norm(chord, axis=1)
-        dot = lambda u, v: np.einsum("ij,ij->i", u, v)
         supported = ((length < 12 * sigma) & (np.abs(dot(normals[a], normals[b])) > 0.8)
                      & (np.abs(dot(chord, normals[a])) < 0.25 * length)
                      & (np.abs(dot(chord, normals[b])) < 0.25 * length))
@@ -64,11 +70,14 @@ def main():
             if header[-1] == "end_header":
                 break
         count = int(header[2].removeprefix("element vertex "))
-        if header != ["ply", "format binary_little_endian 1.0", f"element vertex {count}",
-                      *(f"property float {f}" for f in FIELDS), "end_header"]:
-            raise ValueError("Expected the Westmount surface sampler's binary PLY layout")
-        rows = np.fromfile(stream, dtype="<f4").reshape(count, len(FIELDS))
+        fields = [line.removeprefix("property float ") for line in header[3:-1]]
+        if (header[:2] != ["ply", "format binary_little_endian 1.0"] or header[-1] != "end_header"
+                or sorted(fields) != sorted(FIELDS)):
+            raise ValueError("Expected a little-endian surface Gaussian PLY with DC colors")
+        rows = np.fromfile(stream, dtype="<f4").reshape(count, len(fields))
+        rows = rows[:, [fields.index(name) for name in FIELDS]]
     result = infill(rows)
+    header[3:-1] = [f"property float {name}" for name in FIELDS]
     header[2] = f"element vertex {len(result)}"
     with args.output.open("wb") as stream:
         stream.write(("\n".join(header) + "\n").encode("ascii"))
