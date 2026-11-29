@@ -56,10 +56,14 @@ describe('building catalog', () => {
     }
   });
 
-  it('loads motion footprints for all catalog landmarks and validates each footprint', () => {
+  it('uses the reviewed Westmount footprint and derives the other surface footprints from their new bounds', () => {
     const entries = parseCatalog(catalog);
     const landmarks = entries.filter(value => value.fixture === 'static-sog');
-    expect(landmarks.every(value => value.motion?.bounceHeight && value.motion.bounceHeight > 0)).toBe(true);
+    expect(landmarks.find(value => value.id === 'westmount-city-hall')?.motion?.bounceHeight).toBeGreaterThan(0);
+    for (const surface of landmarks.filter(value => value.id !== 'westmount-city-hall')) {
+      expect(surface.motion).toBeUndefined();
+      expect(surface.asset).toMatch(/-surface-[0-9a-f]{12}\.sog$/);
+    }
     const landmark = catalog.buildings[0];
     const invalid = { ...landmark, motion: { ...landmark.motion, halfWidth: 0 } };
     expect(() => parseCatalog({ schemaVersion: 1, buildings: [invalid] })).toThrow(/motion.halfWidth/);

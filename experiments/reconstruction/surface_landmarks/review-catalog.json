@@ -12,7 +12,7 @@
       "rotationX": 0
     },
     "description": "Photo-colored mesh of the fountain and palace façade. The side views show gaps around the pool.",
-    "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan, CC BY 4.0. Sampled into Gaussians by Splatastrophe."
+    "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan, CC BY 4.0. Sampled into Gaussians by Splatastrophe. https://creativecommons.org/licenses/by/4.0/"
   },
   "brandenburg-gate": {
     "camera": {
@@ -27,7 +27,7 @@
       "rotationX": 0
     },
     "description": "Photo-colored scan of the central colonnade and Quadriga. The flanking pavilions fall outside the scan crop.",
-    "attribution": "Fovea, from CyArk and the University of Stuttgart IfP capture. Open Heritage 3D DOI 10.26301/d51v-fq77."
+    "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/."
   },
   "taj-mahal": {
     "camera": {
