@@ -1,0 +1,428 @@
+{
+  "issue": 63,
+  "date": "2026-11-29",
+  "previous": "models/trevi-fountain-surface-5e8180f94f85.sog",
+  "asset": "models/trevi-fountain-surface-f0c1ad3dde96.sog",
+  "bytes": 9843675,
+  "counts": {
+    "fountain_original": 1307687,
+    "east_photo": 50358,
+    "west_photo": 10936,
+    "aerial_roof": 24246,
+    "surveyed_exposed_walls": 84375,
+    "total": 1477602
+  },
+  "input_urls": {
+    "footprint.osm": "https://api.openstreetmap.org/api/0.6/map?bbox=12.4819,41.9006,12.4841,41.9025",
+    "west-original.jpg": "https://upload.wikimedia.org/wikipedia/commons/7/77/Esercito_in_Roma_-_Iveco_VM_90_%283%29.jpg",
+    "volume0.json": "https://geoportale.comune.roma.it/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=DIPPC%3A100_Edifici_Volumi_2020&srsName=EPSG%3A4326&bbox=12.48265%2C41.90084%2C12.48368%2C41.90152%2CEPSG%3A4326&outputFormat=application%2Fjson",
+    "roofs.jpg": "https://geoportale.comune.roma.it/geoserver/ows?service=WMS&version=1.1.1&request=GetMap&layers=REGLAZ%3A2020_AGEA_25833_COG&srs=EPSG%3A4326&bbox=12.48265%2C41.90084%2C12.48368%2C41.90152&width=768&height=680&format=image%2Fjpeg&styles=",
+    "d2b778e9945ca73d.jpg": "https://megascenes.s3.us-west-2.amazonaws.com/images/183/743/commons/Palazzo_Poli_%28Rome%29_-_Facade_in_Via_della_Stamperia/0/pictures/Trevi_-_pal_poli_fronte_su_via_della_Stamperia_190174.JPG",
+    "bc868fc3bea5696b.jpg": "https://megascenes.s3.us-west-2.amazonaws.com/images/183/743/commons/Palazzo_Poli_%28Rome%29_-_Facade_in_Via_della_Stamperia/0/pictures/Trevi_-_pal_Poli_Calcografia_naz_1190172.JPG"
+  },
+  "input_hashes": {
+    "bc868fc3bea5696b.jpg": "9191ea93c7b2e83fc29b18f654dec20b923e195d871ab66aa932d442f5ca9f50",
+    "d2b778e9945ca73d.jpg": "f7eb0887ad880ca14d6e755eff9798c38609125c8da0047956f1463ca95a7a82",
+    "footprint.osm": "0899153b818e0b93e463e272371f2b0174d47c794a4b0d5e30c6ef405259a72b",
+    "geoportal-service-metadata.xml": "b87d71d6137211549d4aa8f18072ffd261116cf79302ee35d05d7771833b2406",
+    "palazzo-poli.geojson": "f07dbe1c19f9796c3beb97c978131c2448aa0abab1d9c50b0aeb299431451f78",
+    "photos.json": "d7c1916df3d17ae6a59c7adeba1c4f3f143042c20e5b3c3fdc1e8e6b423ac35b",
+    "roofs.jpg": "f303311efcd35a87a3b5238484fd96056ed1215646bd306813032213654a6f95",
+    "volume-layer-metadata.xml": "7b5a5b27ca05ee88eb881aac461e2ddf1b0b85bc48cf15d41fd6afba9696b837",
+    "volume0.json": "ed67b8fdc9c921dd1194fb5afd5dddca745e4ae4b8a6d37b8bd941a140904a86",
+    "west-original.jpg": "d20bfb5ec39c5d97d56695baa2d244e4308bcc2aaac44f62087eeb0439c49511",
+    "trevi.ply": "36483947a44f6f9a29be8dc0c358f2736300cf341e334f72730396f211c1a038",
+    "trevi-v2.sog": "5e8180f94f8508e7a9fa8a6e136ede98b90b769b62051116267bf04babb4722a",
+    "envelope.ply": "99b3092508ecc75e6b00216d39b4c0470c024c58eb30d258473eb62b7a0552c4",
+    "envelope.sog": "f0c1ad3dde961f8733742f70c42704d849570c9d4dd9bfeb578a0e07495c8f7d",
+    "palazzo-west.sog": "7d4a99add65e66cfda70ff9d9bb7d1f93ccae816f50a4ed3f1241da2844a5266",
+    "ServiceIdentification.xml": "c0ba241f208ca0341dc264aa09079f23a5fd3cf71b9b4552e5c1958510847a9c",
+    "FeatureType.xml": "3ddfdab273e41dbe9a331740272914c8449687732b2262f68b801885424465d6"
+  },
+  "credits": [
+    {
+      "source": "https://sketchfab.com/3d-models/fontana-di-trevi-photogrammetry-scan-60b0cdcb08e04d779dbe9c98da17185f",
+      "creator": "Miguel Bandera",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg",
+      "creator": "Wilfredor",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Trevi_-_pal_poli_fronte_su_via_della_Stamperia_190174.JPG",
+      "creator": "Lalupa",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptation": "Perspective correction and color projection on the east elevation."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Trevi_-_pal_Poli_Calcografia_naz_1190172.JPG",
+      "creator": "Lalupa",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptation": "Registration reference for the boundary of the adjoining building."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Esercito_in_Roma_-_Iveco_VM_90_(3).jpg",
+      "creator": "Kevin.B (Kyah117)",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation": "Rectified crop of the west ground floor, with occluders excluded."
+    },
+    {
+      "source": "https://geoportale.regione.lazio.it/catalogue/csw_to_extra_format/r_lazio:92b0f7e3-3b75-4feb-ac5e-2382/ortofoto-agea-v-2020.html",
+      "creator": "AGEA and Regione Lazio",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "adaptation": "GeoRoma layer REGLAZ:2020_AGEA_25833_COG, sampled at Palazzo Poli’s roof."
+    },
+    {
+      "source": "https://www.openstreetmap.org/way/131235596",
+      "creator": "© OpenStreetMap contributors",
+      "license": "https://www.openstreetmap.org/copyright",
+      "adaptation": "Palace outline for clipping roof pixels and sampling edge elevations."
+    },
+    {
+      "source": "https://geoportale.comune.roma.it/servizi/",
+      "creator": "Roma Capitale / GeoRoma / Dipartimento Protezione Civile",
+      "data": "100_Edifici_Volumi_2020, feature RM374_0000377412 (GIS 182135), surveyed/updated 2003-01-01. Eaves at 41.14 m datum.",
+      "reuse_policy": "https://www.comune.roma.it/web/it/open-data.page",
+      "metadata": "WMS fees and access constraints explicitly none. WFS fee and access fields blank. No named per-layer license in the service metadata."
+    }
+  ],
+  "camera_provenance": "Approximate east registration by architectural correspondences and corroborating photo. West photo geotag, 24 mm equivalent focal length and manually marked vanishing lines, with assumed 1.65 m camera height. The five validation cameras are synthetic matched views at 720×480.",
+  "place": "Palazzo Poli, Rome. The photographed fountain occupies one face of the palace. Palace and Palazzo della Calcografia are distinct.",
+  "validation": {
+    "front": {
+      "original": {
+        "net_new_foreground": 0,
+        "old_foreground_mae": 0.0
+      },
+      "palazzo-west": {
+        "net_new_foreground": 75,
+        "old_foreground_mae": 0.24182012384738108
+      },
+      "envelope": {
+        "net_new_foreground": 75,
+        "old_foreground_mae": 0.2444633730834753
+      }
+    },
+    "east and rear": {
+      "original": {
+        "net_new_foreground": 0,
+        "old_foreground_mae": 0.0
+      },
+      "palazzo-west": {
+        "net_new_foreground": 7714,
+        "old_foreground_mae": 19.14366574045487
+      },
+      "envelope": {
+        "net_new_foreground": 22969,
+        "old_foreground_mae": 25.33118503653391
+      }
+    },
+    "rear": {
+      "original": {
+        "net_new_foreground": 0,
+        "old_foreground_mae": 0.0
+      },
+      "palazzo-west": {
+        "net_new_foreground": 5307,
+        "old_foreground_mae": 18.97640330148293
+      },
+      "envelope": {
+        "net_new_foreground": 21290,
+        "old_foreground_mae": 27.532198591275957
+      }
+    },
+    "east street": {
+      "original": {
+        "net_new_foreground": 0,
+        "old_foreground_mae": 0.0
+      },
+      "palazzo-west": {
+        "net_new_foreground": 27032,
+        "old_foreground_mae": 9.556751312692377
+      },
+      "envelope": {
+        "net_new_foreground": 45167,
+        "old_foreground_mae": 9.561334419699438
+      }
+    },
+    "west street": {
+      "original": {
+        "net_new_foreground": 0,
+        "old_foreground_mae": 0.0
+      },
+      "palazzo-west": {
+        "net_new_foreground": 12902,
+        "old_foreground_mae": 3.90076394585726
+      },
+      "envelope": {
+        "net_new_foreground": 42581,
+        "old_foreground_mae": 18.33461512168444
+      }
+    }
+  },
+  "evaluation_cameras": {
+    "camera_model": "OPENCV",
+    "frames": [
+      {
+        "file_path": "images/eval_00.jpg",
+        "transform_matrix": [
+          [
+            0.0,
+            0.0516550854280401,
+            -0.9986649849421085,
+            -55.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9986649849421085,
+            0.0516550854280401,
+            16.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "w": 720,
+        "h": 480,
+        "fl_x": 510,
+        "fl_y": 510,
+        "cx": 360,
+        "cy": 240
+      },
+      {
+        "file_path": "images/eval_01.jpg",
+        "transform_matrix": [
+          [
+            0.8160244811016552,
+            -0.16913668286368827,
+            0.5527176754480019,
+            47.0
+          ],
+          [
+            0.5780173407803391,
+            0.23878119933697167,
+            -0.7803073065148262,
+            -52.0
+          ],
+          [
+            -0.0,
+            0.9562302658633357,
+            0.29261523994305977,
+            31.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "w": 720,
+        "h": 480,
+        "fl_x": 550,
+        "fl_y": 550,
+        "cx": 360,
+        "cy": 240
+      },
+      {
+        "file_path": "images/eval_02.jpg",
+        "transform_matrix": [
+          [
+            -0.09392259459566807,
+            -0.46344659610418903,
+            0.8811332468950757,
+            66.0
+          ],
+          [
+            0.9955795027140816,
+            -0.04372137699096123,
+            0.0831257780089694,
+            5.0
+          ],
+          [
+            0.0,
+            0.8850455885170294,
+            0.4655043568502287,
+            41.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "w": 720,
+        "h": 480,
+        "fl_x": 525,
+        "fl_y": 525,
+        "cx": 360,
+        "cy": 240
+      },
+      {
+        "file_path": "images/eval_03.jpg",
+        "transform_matrix": [
+          [
+            0.9958932064677037,
+            0.008163333305850111,
+            -0.09016696346674323,
+            8.0
+          ],
+          [
+            -0.09053574604251853,
+            0.08979666636435121,
+            -0.9918365981341755,
+            -52.0
+          ],
+          [
+            0.0,
+            0.9959266633137134,
+            0.09016696346674323,
+            17.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "w": 720,
+        "h": 480,
+        "fl_x": 530,
+        "fl_y": 530,
+        "cx": 360,
+        "cy": 240
+      },
+      {
+        "file_path": "images/eval_04.jpg",
+        "transform_matrix": [
+          [
+            -0.9701425001453319,
+            -0.03699511621201621,
+            0.23969749850222494,
+            23.0
+          ],
+          [
+            0.24253562503633297,
+            -0.14798046484806485,
+            0.9587899940088997,
+            52.0
+          ],
+          [
+            0.0,
+            0.9882981045210044,
+            0.15253477177414315,
+            18.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "w": 720,
+        "h": 480,
+        "fl_x": 600,
+        "fl_y": 600,
+        "cx": 360,
+        "cy": 240
+      },
+      {
+        "file_path": "images/train_05.jpg",
+        "transform_matrix": [
+          [
+            0.0,
+            0.0516550854280401,
+            -0.9986649849421085,
+            -55.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9986649849421085,
+            0.0516550854280401,
+            16.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "w": 720,
+        "h": 480,
+        "fl_x": 510,
+        "fl_y": 510,
+        "cx": 360,
+        "cy": 240
+      },
+      {
+        "file_path": "images/train_06.jpg",
+        "transform_matrix": [
+          [
+            0.8160244811016552,
+            -0.16913668286368827,
+            0.5527176754480019,
+            47.0
+          ],
+          [
+            0.5780173407803391,
+            0.23878119933697167,
+            -0.7803073065148262,
+            -52.0
+          ],
+          [
+            -0.0,
+            0.9562302658633357,
+            0.29261523994305977,
+            31.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "w": 720,
+        "h": 480,
+        "fl_x": 550,
+        "fl_y": 550,
+        "cx": 360,
+        "cy": 240
+      }
+    ]
+  },
+  "comparison": "../../../web/public/results/assets/trevi-palazzo-comparison.jpg",
+  "limits": "The street photographs cover the eastern facade and a small unobstructed portion of the west ground floor. The courtyard and rear retain unphotographed surveyed walls with neutral color. Shared walls at equal or greater adjacent elevation are omitted. Roof imagery is placed at the mapped eave height. The 5 cm municipal mesh did not contribute.",
+  "reproduce": [
+    "Stage the named inputs outside Git from input_urls and verify input_hashes. The baseline is the PLY used for the prior Trevi stone-color export.",
+    "Name the baseline original.ply in the staging directory. The east street JPEGs use the filenames in input_urls.",
+    "Add the repository root to PYTHONPATH and run the modules from the staging directory with OPENBLAS_NUM_THREADS=1.",
+    "python -m experiments.reconstruction.surface_landmarks.trevi_palazzo.footprint",
+    "python -m experiments.reconstruction.surface_landmarks.trevi_palazzo.side",
+    "python -m experiments.reconstruction.surface_landmarks.trevi_palazzo.roof",
+    "python -m experiments.reconstruction.surface_landmarks.trevi_palazzo.westpatch",
+    "python -m experiments.reconstruction.surface_landmarks.trevi_palazzo.volumes",
+    "splat-transform v3.12.0 --gpu cpu --sog-version 2 envelope.ply envelope.sog. ZIP creation times can differ while all image and metadata members match."
+  ]
+}

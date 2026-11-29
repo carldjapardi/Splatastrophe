@@ -1,0 +1,73 @@
+{
+  "issue": 63,
+  "date": "2026-11-29",
+  "previous": "models/taj-mahal-surface-997cd1680ed5.sog",
+  "asset": "models/taj-mahal-surface-a40357ccd4aa.sog",
+  "sha256": "a40357ccd4aac8aa5727bf53de9358797b758b2961a0e3ebdcd2043d0ab75d70",
+  "method": "Suppress sky-contradicted splats around the upper marble ornaments. Require at least seven agreeing training masks in at least two camera sectors, then protect the visible front silhouette in an independently rendered camera. Preserve the dome finial and minaret cores.",
+  "input": "MegaScenes 113/197 component 0 and calibrated Commons photographs. Use the 178 training masks and exclude the 21 reserved evaluation images.",
+  "splat_counts": {
+    "total": 2133808,
+    "tested": 314744,
+    "suppressed": 693,
+    "summit": 41
+  },
+  "held_out": {
+    "production": {
+      "views": 21,
+      "foreground_psnr_db": 13.710215930340379,
+      "foreground_ssim": 0.3919397784130914,
+      "rendered_background_fraction": 0.13214632487055178,
+      "full_image_psnr_db": 6.46328,
+      "full_image_ssim": 0.177255
+    },
+    "regenerated": {
+      "views": 21,
+      "foreground_psnr_db": 13.708925610724066,
+      "foreground_ssim": 0.3918793187254951,
+      "rendered_background_fraction": 0.13203716793031678,
+      "full_image_psnr_db": 6.46126,
+      "full_image_ssim": 0.177195
+    }
+  },
+  "ornament_comparison": {
+    "finial": {
+      "baseline_detached_bright_px": 225,
+      "after_detached_bright_px": 94,
+      "rgb_mean_abs_change": 2.2449522018432617,
+      "core_brightness_before": 163.93553161621094,
+      "core_brightness_after": 163.91928100585938
+    },
+    "left_rear_minaret": {
+      "baseline_detached_bright_px": 141,
+      "after_detached_bright_px": 84,
+      "rgb_mean_abs_change": 0.8026388883590698,
+      "core_brightness_before": 149.1419219970703,
+      "core_brightness_after": 149.13351440429688
+    },
+    "right_rear_minaret": {
+      "baseline_detached_bright_px": 203,
+      "after_detached_bright_px": 86,
+      "rgb_mean_abs_change": 1.7209947109222412,
+      "core_brightness_before": 144.39109802246094,
+      "core_brightness_after": 144.38722229003906
+    },
+    "dome": {
+      "baseline_detached_bright_px": 0,
+      "after_detached_bright_px": 0,
+      "rgb_mean_abs_change": 0.012128126807510853,
+      "core_brightness_before": 184.0611572265625,
+      "core_brightness_after": 184.06103515625
+    },
+    "facade": {
+      "baseline_detached_bright_px": 1,
+      "after_detached_bright_px": 1,
+      "rgb_mean_abs_change": 0.0,
+      "core_brightness_before": 151.3046875,
+      "core_brightness_after": 151.3046875
+    }
+  },
+  "image": "../../../web/public/results/assets/taj-ornament-cleanup.png",
+  "reproduce": "python -m experiments.reconstruction.surface_landmarks.suppress_taj_flecks previous.sog TRAIN_MASK_DIR output.sog ORBIT_CAMERA_DIR BASELINE_RENDER_DIR",
+  "limits": "The filter only changes opacity. Remaining visible points near the shafts and dome may be model noise or part of actual thin details. The foreground SSIM change remains below 0.0001."
+}

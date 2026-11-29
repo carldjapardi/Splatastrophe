@@ -1,0 +1,65 @@
+{
+  "original_count": 1488403,
+  "retained_count": 1305424,
+  "changed_colors": {
+    "upper_south": 3673,
+    "panel_south": 12609,
+    "frieze_south": 4064,
+    "upper_north": 4266,
+    "panel_north": 12871,
+    "frieze_north": 3394
+  },
+  "roof_removed": 182979,
+  "roof_added": 37156,
+  "pavilion_added": 524195,
+  "total": 1866775,
+  "photo": {
+    "image": "side/4d0755de02be.jpg",
+    "category": "side",
+    "original_name": "La_Porte_de_Brandebourg_(Berlin)_(9621670946).jpg",
+    "source": "https://megascenes.s3.us-west-2.amazonaws.com/images/000/210/commons/Side_views_of_the_Brandenburg_Gate/0/pictures/La_Porte_de_Brandebourg_%28Berlin%29_%289621670946%29.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:La_Porte_de_Brandebourg_(Berlin)_(9621670946).jpg",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "attribution_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/72746018@N00\">Jean-Pierre Dalbéra</a> from Paris, France",
+    "capture_date": "2013-08-23 15:55"
+  },
+  "crown_verified": 44723,
+  "passage_region_verified": 494524,
+  "roof_quarter_metre_grid_z_p05_p50_p95_and_populated_cells": {
+    "before": [
+      [
+        20.16318883895874,
+        20.642170906066895,
+        20.83301944732666
+      ],
+      764
+    ],
+    "after": [
+      [
+        19.978499603271484,
+        20.103899002075195,
+        20.212778568267822
+      ],
+      792
+    ]
+  },
+  "sha256": "a97ee897df7d1ce13e9ee2b81aa1cd512b18b4f20a98f7812d4b70356f6202b9",
+  "date": "2026-11-29",
+  "issue": 63,
+  "previous": "models/brandenburg-gate-surface-b858385f39fa.sog",
+  "asset": "models/brandenburg-gate-surface-a97ee897df7d.sog",
+  "bytes": 10964981,
+  "input_hashes": {
+    "previous_ply": "d41d038a4352c94404c8689ebd7558364234f521b5fbcfb231aa0dc02d002771",
+    "aerial_ply": "abf22d21efd5fe288e03d10152792c21d58c58e37523833e2ef4279960c211b6",
+    "photo_input": "e2132e9e8ba940a13fbb47b342a57b3ff3a6c896b636fe650d2206168cf3674f"
+  },
+  "registered_survey": "3D-Meshmodell Berlin 2025, Berlin Partner für Wirtschaft und Technologie GmbH. Reuse the source tiles catalogued in gate-aerial-tiles.json.",
+  "validation": "Four matching Spirula views of both decoded SOGs and the quarter-metre roof-terrace sampling grid. Protected crown and lower passage counts refer to byte-identical input PLY rows.",
+  "limits": "Portico envelopes use survey dimensions with approximate columns and paving. The far side reuses the opposite photo material. Adjacent detached buildings are outside the model.",
+  "comparison": "../../../web/public/results/assets/gate-side-comparison.jpg",
+  "reproduce": [
+    "python -m experiments.reconstruction.surface_landmarks.refine_gate_sides gate-hybrid.ply gate-survey-normalized.ply 4d0755de02be.jpg gate.ply",
+    "splat-transform v3.12.0 --gpu cpu --sog-version 2 gate.ply gate.sog"
+  ]
+}
