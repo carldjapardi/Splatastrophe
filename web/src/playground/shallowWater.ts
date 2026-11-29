@@ -54,14 +54,14 @@ export class ShallowWater {
 }
 
 export const shoreStation = 270;
-export function coastalWave() {
+export function coastalWave(amplitude = 1.3) {
   const dx = 2;
   const bed = Float64Array.from({ length: 213 }, (_, i) => Math.min(1.9, -4 + Math.max(0, i*dx - 100)*0.026));
   const wave = new ShallowWater(bed, dx);
   for (let i = 0; i < bed.length; i++) {
     const still = wave.depth[i];
     if (!still) continue;
-    const rise = 1.3 * Math.exp(-0.5*((i*dx - 58)/21)**2);
+    const rise = amplitude * Math.exp(-0.5*((i*dx - 58)/21)**2);
     wave.depth[i] += rise;
     wave.discharge[i] = wave.depth[i] * 2*(Math.sqrt(gravity*wave.depth[i]) - Math.sqrt(gravity*still));
   }

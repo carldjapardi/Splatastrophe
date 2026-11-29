@@ -3,7 +3,10 @@ import { createSceneLoader } from '../../../playground/loading';
 import { mountLandmark } from '../../../playground/landmark';
 import { mountViewer } from '../../../playground/viewer';
 
-const select = required<HTMLSelectElement>('building');
+import { scenarioPga, setMagnitude } from '../../../playground/quakeProxy';
+const picker = required<HTMLDetailsElement>('scene-picker');
+const gallery = required<HTMLElement>('scene-gallery');
+const sceneName = required<HTMLElement>('scene-name');
 const reload = required<HTMLButtonElement>('reload');
 const retry = required<HTMLButtonElement>('retry');
 const controls = required<HTMLFieldSetElement>('controls');
@@ -17,7 +20,7 @@ const attribution = required<HTMLElement>('attribution');
 const events = new AbortController();
 const options = { signal: events.signal };
 const loader = createSceneLoader<{ landmark: boolean; dispose(): void }>();
-const initialBuilding = new URLSearchParams(location.search).get('building');
+let selectedId = new URLSearchParams(location.search).get('building');
 let sequence = 0;
 
 async function load() {
@@ -31,13 +34,30 @@ async function load() {
   document.body.dataset.ready = '0';
   document.querySelector('#stage')!.setAttribute('aria-busy', 'true');
   try {
-    const selectedId = select.value || initialBuilding;
+    const requestedId = selectedId;
     const viewer = await loader.replace(async (signal) => {
       const entries = await loadCatalog(signal);
       signal.throwIfAborted();
-      const entry = entries.find((entry) => entry.id === selectedId) ?? entries[0];
-      select.replaceChildren(...entries.map((entry) => new Option(entry.name, entry.id)));
-      select.value = entry.id;
+      const entry = entries.find((entry) => entry.id === requestedId) ?? entries[0];
+      selectedId = entry.id;
+      sceneName.textContent = entry.name;
+      const cards = entries.map(scene => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.scene = scene.id;
+        button.setAttribute('aria-pressed', String(scene.id === entry.id));
+        const image = document.createElement('img');
+        image.src = '/models/previews/'+encodeURIComponent(scene.id)+'.webp';
+        image.alt = '';
+        image.width = 288;
+        image.height = 160;
+        image.loading = 'lazy';
+        const name = document.createElement('span');
+        name.textContent = scene.name;
+        button.append(image,name);
+        return button;
+      });
+      gallery.replaceChildren(...cards);
       description.textContent = entry.description;
       attribution.textContent = entry.attribution;
       if (entry.fixture === 'static-sog') return { landmark: true, ...await mountLandmark(entry, signal) };
@@ -63,9 +83,38 @@ async function load() {
     if (request === sequence) document.querySelector('#stage')!.setAttribute('aria-busy', 'false');
   }
 }
+const magnitude = required<HTMLInputElement>('quake-magnitude');
+const typedMagnitude = required<HTMLInputElement>('quake-number');
+function describeSite() {
+  required<HTMLElement>('quake-site').textContent = '15 km from rupture · reference rock · median peak acceleration '+scenarioPga().toFixed(3)+' g';
+}
+describeSite();
+magnitude.addEventListener('input', () => { typedMagnitude.value = magnitude.value; },options);
+for (const field of [magnitude,typedMagnitude]) {
+  field.addEventListener('change', () => {
+    const input = Number.isFinite(field.valueAsNumber) ? field.valueAsNumber : Number(magnitude.value);
+    magnitude.value = String(input);
+    typedMagnitude.value = magnitude.value;
+    setMagnitude(Number(magnitude.value));
+    describeSite();
+    void load();
+  },options);
+}
 reload.addEventListener('click', () => void load(), options);
 retry.addEventListener('click', () => void load(), options);
-select.addEventListener('change', () => void load(), options);
+gallery.addEventListener('click', event => {
+  const target = event.target;
+  const card = target instanceof Element ? target.closest<HTMLButtonElement>('button[data-scene]') : null;
+  if (!card?.dataset.scene) return;
+  picker.open = false;
+  picker.querySelector('summary')?.focus();
+  if (card.dataset.scene === selectedId && status.dataset.state === 'ready') return;
+  selectedId = card.dataset.scene;
+  const url = new URL(location.href);
+  url.searchParams.set('building',selectedId);
+  history.replaceState(null,'',url);
+  void load();
+},options);
 function dispose() {
   sequence += 1;
   events.abort();

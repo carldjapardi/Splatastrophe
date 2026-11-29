@@ -6,7 +6,7 @@ import type { createLandmarkEarthquake } from './landmarkEarthquake';
 
 type Motion = 'bounce' | 'sway';
 type LandmarkAction = Motion | 'earthquake';
-type Earthquake = Pick<ReturnType<typeof createLandmarkEarthquake>, 'start' | 'update' | 'reset'>;
+type Earthquake = Pick<ReturnType<typeof createLandmarkEarthquake>, 'start' | 'update' | 'reset'> & { status?: (elapsed: number) => string };
 
 const bounceArcs = [.72, .31, .13];
 const swayDuration = 2.2;
@@ -138,7 +138,7 @@ export function bindBuildingMotion(
     elapsed = 0;
     for (const button of Object.values(buttons)) button.setAttribute('aria-disabled', 'true');
     if (next === 'earthquake') earthquake.start();
-    status.textContent = next === 'earthquake' ? earthquakeStatus(0) : next === 'bounce' ? 'Bouncing…' : 'Swaying…';
+    status.textContent = next === 'earthquake' ? (earthquake.status ?? earthquakeStatus)(0) : next === 'bounce' ? 'Bouncing…' : 'Swaying…';
   }
 
   for (const [name, button] of Object.entries(buttons)) {
@@ -150,7 +150,7 @@ export function bindBuildingMotion(
     elapsed += delta;
     if (action === 'earthquake') {
       earthquake.update(elapsed);
-      const phase = earthquakeStatus(elapsed);
+      const phase = (earthquake.status ?? earthquakeStatus)(elapsed);
       if (status.textContent !== phase) status.textContent = phase;
       if (elapsed >= earthquakeDuration) finish();
       return;

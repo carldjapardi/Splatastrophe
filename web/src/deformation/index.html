@@ -18,9 +18,11 @@
   <div class="workspace">
     <aside id="panel" aria-label="Playground controls">
       <section>
-        <p class="eyebrow">Scene</p>
-        <label for="building">Building</label>
-        <div class="building-row"><select id="building"><option value="">Loading catalog…</option></select><button id="reload" type="button">Reload</button></div>
+        <details id="scene-picker">
+          <summary><span>Landmarks</span><strong id="scene-name">Loading gallery…</strong></summary>
+          <div id="scene-gallery" role="group" aria-label="Choose a scene"></div>
+        </details>
+        <button id="reload" type="button" class="reload-scene">Reload scene</button>
         <p id="load-status" role="status" data-state="loading">Loading building…</p>
         <p id="building-description" class="hint"></p>
         <div id="load-error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">Retry loading</button></div>
@@ -31,6 +33,11 @@
           <button id="landmark-bounce" type="button">Bounce</button>
           <button id="landmark-sway" type="button">Sway</button>
           <button id="landmark-motion-reset" type="button">Reset motion</button>
+        </div>
+        <div class="quake-scenario">
+          <label for="quake-magnitude">Earthquake magnitude (Mw)</label>
+          <div class="magnitude-control"><input id="quake-magnitude" type="range" min="4" max="8" step="0.1" value="6.5"><input id="quake-number" aria-label="Type earthquake magnitude" type="number" min="4" max="8" step="0.1" value="6.5"></div>
+          <p class="hint" id="quake-site"></p>
         </div>
         <div class="row" id="earthquake-options">
           <button id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Earthquake</button>
@@ -43,6 +50,8 @@
         </div>
         <p id="landmark-motion-status" class="hint" role="status"></p>
         <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
+        <div class="wave-scenario"><label for="wave-size">Offshore wave height above still water</label>
+        <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select></div>
         <div class="row" id="hazard-actions">
           <button type="button" id="landmark-recording">Shake-table replay</button>
           <button type="button" id="landmark-tsunami">Tsunami</button>

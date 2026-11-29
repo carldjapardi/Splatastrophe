@@ -33,3 +33,16 @@ it('wets the initially dry landmark station then draws down', () => {
   expect(water.depth[i]).toBeLessThan(peak/2);
   expect(Math.min(...water.depth)).toBeGreaterThanOrEqual(0);
 });
+
+import { InundationDamage } from '../src/playground/inundationDamage';
+it('keeps dry zones intact and preserves the release after a strong surge recedes', () => {
+  for (const amplitude of [.65,4]) {
+    const water=coastalWave(amplitude), damage=new InundationDamage(), i=shoreStation/water.dx;
+    for(let t=.2;t<=150;t+=.2) {
+      water.advance(.2);
+      damage.advance(0,water.depth[i],water.discharge[i],t,.2);
+    }
+    expect(damage.count>0).toBe(amplitude===4);
+    expect(damage.releases.slice(48).every(v=>v===1e6)).toBe(true);
+  }
+});

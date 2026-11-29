@@ -90,10 +90,11 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     }
     const fractureTimes = createQuakeTexture(app.graphicsDevice);
     landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
-    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, !!fragments);
+    const bridge = entry.id === 'golden-gate-bridge';
+    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, !!fragments, bridge);
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
-      resource.aabb, preset.rotationX, motion, earthquake, options, fragments?.releaseForSplat);
+      resource.aabb, preset.rotationX, motion, earthquake, options, bridge, fragments?.releaseForSplat);
     const controller = mountLandmarkMotion(app, landmark, motion, options, hazards.motion);
     hazards.bind(controller.reset);
     disposeMotion = () => { hazards.dispose(); controller.dispose(); fractureTimes.destroy(); fragments?.dispose(); };
@@ -101,6 +102,10 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
     const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
+    legend.querySelector('p')!.textContent = bridge ? 'Blue to red shows relative bending across the connected span.' : 'Blue to red shows tensile strain up to the model’s assumed fracture threshold.';
+    document.querySelector('#landmark-earthquake-hint')!.textContent = bridge
+      ? 'Earthquake moves the deck and suspension system together in a simplified span model.'
+      : 'Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.';
     const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
     function setTension(enabled: boolean) {
       tension.setAttribute('aria-pressed', String(enabled));

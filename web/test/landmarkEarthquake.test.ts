@@ -109,3 +109,15 @@ it('keeps the weak case intact and releases cells by tension or loss of support 
   expect(fiberStrain(-1,0,0,.02,0)).toBeCloseTo(.03);
   expect(fiberStrain(1,0,0,.02,0)).toBe(0);
 });
+
+import { setMagnitude, proxyScenario, scenarioPga } from '../src/playground/quakeProxy';
+it('increases reference-site loading and distinguishes intact and damaged scenarios', () => {
+  try {
+    setMagnitude(4);
+    const low=scenarioPga();
+    expect(Number.isFinite(proxyScenario().firstBreak)).toBe(false);
+    setMagnitude(8);
+    expect(scenarioPga()).toBeGreaterThan(low);
+    expect(Number.isFinite(proxyScenario().firstBreak)).toBe(true);
+  } finally { setMagnitude(6.5); }
+});
