@@ -1,0 +1,149 @@
+{
+  "issue": 63,
+  "exports": {
+    "montreal-clock-tower": {
+      "points": 465590,
+      "bytes": 3696302,
+      "sha256": "f965d8e25ba9e7f3d1b5ce5ab5fd9729e478c212c9bd4fa4bbbf49bfc8e70a4f"
+    },
+    "brandenburg-gate": {
+      "points": 1479591,
+      "bytes": 10285528,
+      "sha256": "8b0f053cd46afcb77bead7b72fe6014a56c73fed2883f2b889ade18ebd9f8c98"
+    },
+    "trevi-fountain": {
+      "points": 1307687,
+      "bytes": 9263488,
+      "sha256": "daa6199cbf632be4f2fc97fdb286b740aed80d98f4fc3efde4dad90b731a4d6b"
+    },
+    "westminster": {
+      "points": 1648211,
+      "bytes": 8652300,
+      "sha256": "0fa93925b283c1ca18546fcf96b8e7275458e14c8886ec1de0b5ea7a4e140395"
+    },
+    "taj-mahal": {
+      "points": 1800000,
+      "bytes": 19386502,
+      "sha256": "fd7aa6aed7a9f97f60f53a7498e2a05142ea8696c1a51c0f73acc1883c053e9f"
+    },
+    "reichstag": {
+      "points": 1074659,
+      "bytes": 4940773,
+      "sha256": "f447dd732fa1ae909f1d41dda57aa01a5361acdee05ba428f0d390904767e63d"
+    },
+    "nara-temple": {
+      "points": 1533859,
+      "bytes": 8455635,
+      "sha256": "84ea215371d8bc293f7dfe3400200065126ab265af0795e060903547ab017ef5"
+    },
+    "sather-tower": {
+      "points": 452832,
+      "bytes": 1627401,
+      "sha256": "99ee1e5ad12764d59524dcfe476a661d8951321cebceaac2c154d3609048f526"
+    },
+    "golden-gate-bridge": {
+      "points": 608180,
+      "bytes": 4035693,
+      "sha256": "f9dd8ffddc86e118b34c537bf7bbcdbd1f39b32abc0df541c2dcea54094f6990"
+    },
+    "eiffel-tower": {
+      "points": 1500000,
+      "bytes": 7326812,
+      "sha256": "0392a363531f83649968f2bb3b5d71bbfb38d169a8b491ac1bd7ed1014825260"
+    }
+  },
+  "source_geometry": {
+    "nara-temple": {
+      "sha256": "74bd24d6e6e48b392474444f536bf045f38d41ad95fb353ad81a26cd75930270",
+      "author": "kazugoru (https://sketchfab.com/kazugoru)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/great-buddha-hall-todaiji-temple-nara-78f7cfcf24264b1e8cc8c08fd080ba44",
+      "title": "Great Buddha Hall, Todaiji Temple, Nara: 東大寺大仏殿"
+    },
+    "reichstag": {
+      "sha256": "c063acbf51bbef66828ad737b52768d2e44cd6a29559a3df2e5751f9a43e6040",
+      "author": "lutzibutz (https://sketchfab.com/lutzibutz)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/reichstag-fbx-e5da471dc8cd4eae95877d9ef77a9ed8",
+      "title": "Reichstag Fbx"
+    },
+    "eiffel-tower": {
+      "sha256": "d350a7721837f7c795968af7f5b0f832ef2a6c2ae3e521422c0142c1104f5c3b",
+      "author": "Brian Trepanier (https://sketchfab.com/CMBC)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/eiffel-tower-paris-france-a68b9ffb898d4aa7a44505926a536ce3",
+      "title": "Eiffel Tower, Paris, France",
+      "open_lattice": {
+        "author": "Johnson Martin (https://sketchfab.com/Johnson-Martin)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/eiffel-tower-6830e60d2c1048f2a33e92679664f652",
+        "title": "Eiffel Tower",
+        "sha256": "1943ce2ce2de9edc55979d2ee8ec0df09159680aa0b46057b85dc492a8a61842"
+      }
+    },
+    "sather-tower": {
+      "file": "CA_AlamedaCo_3_2021.npy",
+      "sha256": "e7c755f3368912cb6589f07ed30ac912379a528ae7a02d451c2fa4adda860d24",
+      "preparation": "fetch_survey.py",
+      "returns": 186772
+    },
+    "golden-gate-bridge": {
+      "file": "CA_SanFrancisco_1_B23.npy",
+      "sha256": "825659c4f8654c7274867b9bc9704c1b8be2545dfcf8de1da1a4ccbba7799b9a",
+      "preparation": "fetch_survey.py",
+      "returns": 7502095
+    },
+    "westminster": {
+      "file": "palace-complete.tif",
+      "sha256": "f1889e0bb3df16222d8fe45ad7f7438b8b3912af392490e82a3629b1b5c1de1b",
+      "preparation": "fetch_survey.py"
+    }
+  },
+  "physical_units": "Web assets are Z-up. The three GLB-derived surfaces are divided by the largest sampled axis length. Sather uses 92.45 m per unit, the bridge 2000 m per unit, and Westminster uses the normalization in palace_survey.py. Existing scan camera presets retain their prior units. These are appearance models.",
+  "input_photos": "See web/public/results/assets/catalog-detail-photo-credits.json, taj-detail-photo-credits.json and gate-detail-cameras.json. Taj uses only training views from the previously published split.",
+  "reconstruction": {
+    "montreal-clock-tower": "continuous_surface.py on the 417532-point filled November 28 Clock Tower PLY. Retains the 24 photo textures in the original scan frame.",
+    "trevi-fountain": "continuous_surface.py on the November 29 920k trevi-final.ply. Neighbor compatibility and tangent-plane checks come from the Westmount infill routine. The fountain basin is inferred. No whole-palace rear scan.",
+    "brandenburg-gate": "taj_photo_patches.py --gate applied to the November 28 scan crop filled.ply, using the two poses in gate-detail-cameras.json and both 1600-pixel photos. Residuals at registration width 720 px are in each camera record. No held-out photographic test.",
+    "taj-mahal": "taj_photo_patches.py applied to the 920k Taj transfer PLY. Four train178 registered photos (train_0_06, train_2_21, train_6_13, train_4_00) are sampled at 1920,1450,1450,1080 pixels. First two from original Commons downloads. local_color.py suppresses isolated appearance outliers. Refine on train178 using Spirula Studio in-the-wild with 1100 iterations, SH0, --cap-max 1800000, --scene-center none, --eval-mode filename, --train-resolution-divisor 1, --apply-loss-for-mask 1, --means-lr .000022 --means-lr-final .000003 --scales-lr .001 --scales-lr-final .0001 --quats-lr .0004 --opacities-lr .008 --features-dc-lr .008 --min-renders-per-refine 5000. Local Apple M4 optimization took 209.373 seconds.",
+    "reichstag": "landmark_mesh.py --count 1150000 on the whole attributed CAD export to reich-seed.ply. complete_elevations.py reich applies projected west masonry, repeated east bays and dome ribs. Exterior geometry is a proxy; rear bays are inferred.",
+    "nara-temple": "landmark_mesh.py --count 850000 on the Great Buddha Hall scan to nara-seed.ply. complete_elevations.py nara uses the measured south side, a stepped roof/wall envelope and photograph-derived rear materials. Rear and flank geometry are inferred.",
+    "westminster": "palace_survey.py samples the 2022 UK Environment Agency 1 m composite DSM and derives walls from adjacent height differences. Nine ties register the riverside Domob photo. Interior courts are real survey geometry; unobserved walls reuse a photographed bay.",
+    "sather-tower": "survey_landmarks.py sather fits a square cross-section every 0.15 m within the 2021 USGS survey. Fitted finial, photograph-bound stone, clock and belfry detail. No independent metric photograph.",
+    "golden-gate-bridge": "survey_landmarks.py bridge samples USGS 2023 survey returns, mirrors a sparse tower region, and interpolates suspension hangers. Material colors are assigned. The landfalls outside the 2 km crop are excluded.",
+    "eiffel-tower": "landmark_mesh.py --count 1240000 --bounds -2.24 -1.73 -.11 1.39 1.91 6.3. Barycentric UV colors from the cropped Paris photogrammetry. Fine lattice is only partly resolved. The gallery version uses landmark_mesh.py --count 1500000 on the credited lattice model. eiffel_lattice.py transfers scan color by elevation. Individual beams are architectural model geometry."
+  },
+  "export": "splat-transform 3.12.0 --gpu cpu --sog-version 2 input.ply output.sog. Local Apple M4, no OCF allocation or paid cloud compute in this revision.",
+  "trevi_front_check": {
+    "camera": "Prior published 720 x 480 front orbit frame 0. Rectangle x=[187,532), y=[148,264). Maximum RGB under 65/255 counts dark pixels from both shading and possible holes. This is an appearance comparison, not an alpha measurement.",
+    "old_dark_pixels": 143,
+    "new_dark_pixels": 93
+  },
+  "taj_validation": {
+    "protocol": "The same 21 reserved cameras and foreground masks as the November 29 Taj/Trevi evaluation. Renders use the decoded SOG with sufficient capacity for all splats. Original camera registration used the full capture.",
+    "previous_release": {
+      "views": 21,
+      "foreground_psnr_db": 13.494094836766392,
+      "foreground_ssim": 0.3685314499196552,
+      "rendered_background_fraction": 0.11573975686575497,
+      "full_image_psnr_db": 6.4034,
+      "full_image_ssim": 0.172957
+    },
+    "photo_projection_only": {
+      "views": 21,
+      "foreground_psnr_db": 11.606685927556411,
+      "foreground_ssim": 0.23926907210122972,
+      "rendered_background_fraction": 0.12385268731380131,
+      "full_image_psnr_db": 6.22063,
+      "full_image_ssim": 0.146613
+    },
+    "final": {
+      "views": 21,
+      "foreground_psnr_db": 13.809850565345378,
+      "foreground_ssim": 0.3994330600613639,
+      "rendered_background_fraction": 0.12323398239989082,
+      "full_image_psnr_db": 6.44126,
+      "full_image_ssim": 0.171239
+    }
+  }
+}

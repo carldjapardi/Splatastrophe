@@ -1,0 +1,62 @@
+{
+  "brandenburg-gate": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Berlin_-_0266_-_16052015_-_Brandenburger_Tor.jpg",
+      "creator": "Pierre-Selim Huard",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_2009-07-05_1.jpg",
+      "creator": "Michael F. Mehnert",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "sather-tower": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Berkeley_-_Campanile.jpg",
+      "creator": "roger4336",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:UCBerkeley_Campanile_Sather_Tower.jpg",
+      "creator": "Clifton Coleman",
+      "license": "public domain"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Sather_Tower_from_Memorial_Glade.jpg",
+      "creator": "Coolcaesar",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "reichstag": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Bundestag_Berlin_Deutschland_Reichstagsgeb%C3%A4ude_-_01.jpg",
+      "creator": "Norbert Nagel / Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Reichstagsgeb%C3%A4ude_-_Ostansicht.jpg",
+      "creator": "Heinzi",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "westminster": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg",
+      "creator": "Domob",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "creator": "Environment Agency",
+      "source": "https://www.data.gov.uk/dataset/cf3f1137-c12b-44a1-a835-e80fe4a60b92/lidar-composite-dsm-2022-1m",
+      "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "nara-temple": [
+    {
+      "creator": "*_* (o_0)",
+      "source": "https://www.flickr.com/photos/o_0/13324436665/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  ]
+}

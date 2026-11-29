@@ -34,9 +34,9 @@
       "id": "montreal-clock-tower",
       "name": "Montréal Clock Tower",
       "fixture": "static-sog",
-      "description": "Photo-textured Gaussian splats of the tower shaft and lantern. The lantern and base retain some rough edges.",
+      "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry.",
       "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos.",
-      "asset": "models/montreal-clock-tower-surface-97ef02f1f74a.sog",
+      "asset": "models/montreal-clock-tower-surface-f965d8e25ba9.sog",
       "camera": {
         "target": [
           0,
@@ -51,11 +51,11 @@
     },
     {
       "id": "brandenburg-gate",
-      "name": "Brandenburg Gate",
+      "name": "Brandenburg Gate · Preview",
       "fixture": "static-sog",
-      "description": "Photo-colored scan of the central colonnade and Quadriga. The flanking pavilions fall outside the scan crop.",
-      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/.",
-      "asset": "models/brandenburg-gate-surface-6187554f737a.sog",
+      "description": "The Quadriga, frieze and colonnade use the original scan and two registered photographs. The side pavilions fall outside the survey crop.",
+      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0) and Michael F. Mehnert (CC BY 3.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "asset": "models/brandenburg-gate-surface-8b0f053cd46a.sog",
       "camera": {
         "target": [
           -4.5,
@@ -70,11 +70,11 @@
     },
     {
       "id": "trevi-fountain",
-      "name": "Trevi Fountain",
+      "name": "Trevi Fountain · Preview",
       "fixture": "static-sog",
-      "description": "Photo-textured statuary, columns and arched windows. The reflective basin includes an inferred water surface. The scan has limited side and rear coverage.",
+      "description": "Surface-aligned infill covers small gaps in the stone façade and sculptures. The water surface is inferred. The scan covers the fountain-facing elevation.",
       "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Additional façade and basin photograph by Wilfredor (CC0), https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg. Splatastrophe registered the photograph, sampled the scan and filled the basin.",
-      "asset": "models/trevi-fountain-surface-e5f6354b478e.sog",
+      "asset": "models/trevi-fountain-surface-daa6199cbf63.sog",
       "camera": {
         "target": [
           0,
@@ -89,30 +89,30 @@
     },
     {
       "id": "westminster",
-      "name": "Palace of Westminster",
+      "name": "Palace of Westminster · Preview",
       "fixture": "static-sog",
-      "description": "Partial riverside surface. Spires, rooflines and neighboring structures are fragmented in side and rear views.",
-      "attribution": "PhotoTourism IMC-PT 2020, Palace of Westminster. Mesh fused from calibrated photo depths and sampled into Gaussians by Splatastrophe.",
-      "asset": "models/westminster-surface-edc5aab40b15.sog",
+      "description": "The riverfront, three towers, roofs and courtyards follow a one-metre elevation survey. The riverfront uses a registered photograph. Other walls reuse photographed window bays.",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency, 2022 composite DSM, 1 m. Façade photo by Domob, https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg. Splatastrophe cropped the survey and mapped the photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "asset": "models/westminster-surface-0fa93925b283.sog",
       "camera": {
         "target": [
           0,
           0,
-          2.115
+          0.145
         ],
-        "distance": 16.8,
-        "yaw": -1.5708,
-        "pitch": 0.14,
+        "distance": 1.29,
+        "yaw": 0.05,
+        "pitch": 0.17,
         "rotationX": 0
       }
     },
     {
       "id": "taj-mahal",
-      "name": "Taj Mahal",
+      "name": "Taj Mahal · Preview",
       "fixture": "static-sog",
-      "description": "Photographic detail on the arches and dome. The marble deck and missing portions of two minaret shafts are approximated from the surviving surfaces.",
+      "description": "Photographs supply the dome, arch and minaret detail. The marble deck and portions of two minarets are inferred from surviving surfaces.",
       "attribution": "MegaScenes 113/197 component 0 and Wikimedia Commons contributors. Splatastrophe reconstructed the surface, inferred the platform and portions of two minarets, and refined appearance on 178 calibrated photographs. Photo credits and licenses: https://splatastrophe.vercel.app/results/assets/taj-detail-photo-credits.json.",
-      "asset": "models/taj-mahal-surface-0b8671b46a10.sog",
+      "asset": "models/taj-mahal-surface-fd7aa6aed7a9.sog",
       "camera": {
         "target": [
           0,
@@ -127,39 +127,96 @@
     },
     {
       "id": "reichstag",
-      "name": "Reichstag Building",
+      "name": "Reichstag Building · Preview",
       "fixture": "static-sog",
-      "description": "Photo-colored mesh of the Reichstag’s front façade and towers. Most of the dome and rear walls are missing from the source views.",
-      "attribution": "PhotoTourism IMC-PT 2020, Reichstag Building. Mesh fused from calibrated photo depths and sampled into Gaussians by Splatastrophe.",
-      "asset": "models/reichstag-surface-4eaf390c9194.sog",
+      "description": "An architectural model supplies the full exterior and dome. Front and east photographs supply masonry detail. Parts of the rear repeat photographed window bays.",
+      "attribution": "Architectural model by lutzibutz, https://sketchfab.com/3d-models/e5da471dc8cd4eae95877d9ef77a9ed8 (CC BY 4.0). Façade photos by Norbert Nagel / Wikimedia Commons and Heinzi (CC BY-SA 3.0). Splatastrophe sampled the mesh and retextured the walls and dome. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "asset": "models/reichstag-surface-f447dd732fa1.sog",
       "camera": {
         "target": [
+          0.06,
           0,
-          0,
-          1.598
+          0.15
         ],
-        "distance": 13.39,
-        "yaw": -1.5708,
+        "distance": 1.25,
+        "yaw": 3.1,
         "pitch": 0.14,
         "rotationX": 0
       }
     },
     {
       "id": "nara-temple",
-      "name": "Tōdai-ji (Nara)",
+      "name": "Tōdai-ji (Nara) · Preview",
       "fixture": "static-sog",
-      "description": "The front of the Great Buddha Hall and its rooflines are visible. Most side walls and the rear are missing.",
-      "attribution": "PhotoTourism IMC-PT 2020, Tōdai-ji (Nara). Mesh fused from calibrated photo depths and sampled into Gaussians by Splatastrophe.",
-      "asset": "models/nara-temple-surface-1163fac2bbc6.sog",
+      "description": "The scanned entrance and roof ridges anchor the hall. Rear walls, side walls and roof slopes are inferred from the surviving front and a rear reference photograph.",
+      "attribution": "Great Buddha Hall scan by kazugoru, https://sketchfab.com/3d-models/78f7cfcf24264b1e8cc8c08fd080ba44 (CC BY 4.0). Rear reference by *_*, https://www.flickr.com/photos/o_0/13324436665/ (CC BY 2.0). Splatastrophe sampled the scan and inferred the missing exterior. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "asset": "models/nara-temple-surface-84ea215371d8.sog",
       "camera": {
         "target": [
           0,
           0,
-          3.595
+          0.23
         ],
-        "distance": 20.8,
-        "yaw": -1.5708,
-        "pitch": 0.14,
+        "distance": 1.15,
+        "yaw": -1.53,
+        "pitch": 0.1,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "sather-tower",
+      "name": "Sather Tower (Berkeley Campanile) · Preview",
+      "fixture": "static-sog",
+      "description": "Airborne laser measurements define the shaft and roof. Three photographs supply clock faces, bell openings and stone detail.",
+      "asset": "models/sather-tower-surface-99ee1e5ad127.sog",
+      "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Photos by roger4336 (CC BY-SA 2.0), Clifton Coleman (public domain), and Coolcaesar (CC BY-SA 4.0), via Wikimedia Commons. Splatastrophe fitted survey profiles and rectified photo details. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.49
+        ],
+        "distance": 1.53,
+        "yaw": 0.66,
+        "pitch": 0.055,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "golden-gate-bridge",
+      "name": "Golden Gate Bridge · Preview",
+      "fixture": "static-sog",
+      "description": "A laser survey covers the main span, towers and parts of both approaches. Thin hangers and sparse tower faces are completed from the measured structure. Colors are assigned.",
+      "asset": "models/golden-gate-bridge-surface-f9dd8ffddc86.sog",
+      "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members.",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.057
+        ],
+        "distance": 1.03,
+        "yaw": 1.08,
+        "pitch": 0.22,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "eiffel-tower",
+      "name": "Eiffel Tower · Preview",
+      "fixture": "static-sog",
+      "description": "The iron lattice and viewing platforms follow an architectural model. Elevation bands take their color from a Paris photogrammetry scan.",
+      "asset": "models/eiffel-tower-surface-0392a363531f.sog",
+      "attribution": "Eiffel Tower by Johnson Martin, https://sketchfab.com/3d-models/6830e60d2c1048f2a33e92679664f652. Paris photogrammetry by Brian Trepanier, https://sketchfab.com/3d-models/a68b9ffb898d4aa7a44505926a536ce3. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Splatastrophe sampled the lattice and mapped the scan’s color by height.",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.46
+        ],
+        "distance": 1.55,
+        "yaw": 0.65,
+        "pitch": 0.1,
         "rotationX": 0
       }
     },

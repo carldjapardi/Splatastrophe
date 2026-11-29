@@ -1,0 +1,235 @@
+"""Generate splats from Sather/Golden Gate laser returns or the Westminster DSM."""
+
+import argparse
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+from scipy.ndimage import median_filter
+from scipy.spatial import cKDTree
+
+from experiments.reconstruction.clock_surface_splats import bilinear
+from experiments.reconstruction.westmount_surface.fill_gaps import FIELDS
+from plyfile import PlyData, PlyElement
+
+
+def save(path, pos, normal, color, sigma, thin=0.28):
+    n = len(pos)
+    q = np.column_stack((1 + normal[:, 2], -normal[:, 1], normal[:, 0], np.zeros(n)))
+    size = np.linalg.norm(q, axis=1)
+    q[size < 1e-6] = [0, 1, 0, 0]
+    q /= np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-8)
+    sigma = np.broadcast_to(sigma, (n,))
+    data = np.column_stack(
+        (
+            pos,
+            (np.clip(color, 0, 1) - 0.5) / 0.28209479,
+            np.full(n, 3.6),
+            np.log(sigma),
+            np.log(sigma),
+            np.log(sigma * thin),
+            q,
+        )
+    ).astype("<f4")
+    PlyData(
+        [PlyElement.describe(data.view([(k, "<f4") for k in FIELDS]).ravel(), "vertex")]
+    ).write(path)
+    print(path.name, n, "bounds", pos.min(0), pos.max(0), flush=True)
+
+
+def sample_image(photo, xy, width):
+    a = np.asarray(Image.open(photo).convert("RGB"))
+    scale = a.shape[1] / width
+    return (
+        bilinear(
+            a,
+            np.clip(xy[:, 0] * scale, 0, a.shape[1] - 1.001),
+            np.clip(xy[:, 1] * scale, 0, a.shape[0] - 1.001),
+        )
+        / 255.0
+    )
+
+
+def sather(root, path):
+    cloud = np.load(root / "CA_AlamedaCo_3_2021.npy")
+    a = np.deg2rad(16)
+    axis = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+    xy = (cloud[:, :2] - [-2.16, -0.18]) @ axis
+    z = cloud[:, 2]
+    # Median cross sections from the four surveyed faces, preserving the
+    # shoulder, bell chamber and pyramid. Trees are outside the shaft crop.
+    height = np.arange(98.5, 190.95, 0.15)
+    widths = []
+    for level in height:
+        band = xy[(abs(z - level) < 0.35) & (abs(xy).max(axis=1) < 6.4)]
+        if len(band) < 12:
+            widths.append(np.nan)
+            continue
+        widths.append(np.quantile(abs(band).max(axis=1), 0.66))
+    widths = np.array(widths)
+    known = np.isfinite(widths)
+    widths = np.interp(height, height[known], widths[known])
+    widths = median_filter(widths, 5)
+    # The upper finial is narrower than a typical laser footprint.
+    widths[height > 186] = np.interp(
+        height[height > 186], [186, 190.95], [widths[height <= 186][-1], 0.06]
+    )
+    u = np.tile((np.arange(185) + 0.5) / 185, len(height))
+    h = np.repeat(height, 185)
+    half = np.repeat(widths, 185)
+    positions = []
+    normals = []
+    colors = []
+    # Perspective-rectified detail from opposite camera directions. The lower
+    # shaft, which is obscured by trees in the close views, uses the axial photo.
+    for face in range(4):
+        angle = face * np.pi / 2
+        n = np.array([np.cos(angle), np.sin(angle), 0])
+        t = np.array([-n[1], n[0], 0])
+        pos = half[:, None] * n + (u * 2 - 1)[:, None] * half[:, None] * t
+        pos[:, 2] = h - 98.5
+        # Coordinates on the axial reference, measured at the shaft, bell and roof bands.
+        ys = np.interp(
+            h,
+            [98.5, 147, 159, 166, 171.5, 187, 190.95],
+            [468, 240, 175, 140, 99, 40, 24],
+        )
+        center = np.interp(h, [98.5, 171, 191], [294, 292, 293])
+        rad = np.interp(h, [98.5, 159, 171, 187, 191], [28, 25, 23, 5, 0.5])
+        col = sample_image(
+            root / "campanile-ref.jpg",
+            np.c_[center + (u * 2 - 1) * rad * 0.94, ys],
+            507,
+        )
+        # Correct the blue cast of the historical scan using the white shaft.
+        col = np.clip(col * [1.12, 1.01, 0.88], 0, 1)
+        # Larger modern photographs resolve the clock hands and bell arches.
+        if face in (0, 1):
+            src = root / "sather-ref.jpg"
+            w = 438
+            left = (
+                np.array([[159, 253], [209, 226], [214, 104], [169, 133]], "f")
+                if face == 0
+                else np.array([[209, 226], [260, 251], [257, 133], [214, 104]], "f")
+            )
+        else:
+            src = root / "sather-side-ref.jpg"
+            w = 820
+            left = (
+                np.array([[383, 222], [407, 231], [407, 147], [383, 159]], "f")
+                if face == 2
+                else np.array([[407, 231], [433, 218], [433, 158], [407, 147]], "f")
+            )
+        lo = 149 if face in (2, 3) else 146
+        H = cv2.getPerspectiveTransform(
+            np.float32([[0, lo], [1, lo], [1, 171.5], [0, 171.5]]), left
+        )
+        pix = cv2.perspectiveTransform(np.c_[u, h].astype("f")[None], H)[0]
+        detail = sample_image(src, pix, w)
+        source_region = (h >= lo) & (h <= 171.5)
+        col[source_region] = detail[source_region]
+        # Use the survey to distinguish the open belfry from its darker mullions.
+        open_bell = (h > 162.8) & (h < 168.3) & (col.mean(1) < 0.23)
+        keep = ~open_bell
+        col = 0.89 * col + 0.11 * np.mean(col, axis=1, keepdims=True)
+        normal = np.tile(n, (len(pos), 1))
+        positions.append(pos[keep])
+        normals.append(normal[keep])
+        colors.append(col[keep])
+    p = np.concatenate(positions) / 92.45
+    save(path, p, np.concatenate(normals), np.concatenate(colors), 0.00122)
+
+
+def bridge(root, path):
+    data = np.load(root / "CA_SanFrancisco_1_B23.npy", mmap_mode="r")
+    # Survey coordinates in metres. The north pier has the strongest return
+    # coverage. Its opposite faces support the symmetry completion on the south pier.
+    east, north, z = data[:, :3].T
+    long = (north - 0.105 * east) / np.sqrt(1 + 0.105**2)
+    across = (east + 0.105 * north + 16.1) / np.sqrt(1 + 0.105**2)
+    # Center the tower/cable planes on the better sampled northern approach.
+    across -= 0.013 * long - 8.0
+    stations = np.arange(0, 1005, 5)
+    heights = []
+    for station in stations:
+        strip = (abs(long - station) < 3) & (abs(across) < 9) & (z > 55) & (z < 89)
+        heights.append(np.median(z[strip]) if np.any(strip) else np.nan)
+    valid = np.isfinite(heights)
+    profile = median_filter(
+        np.interp(stations, stations[valid], np.asarray(heights)[valid]), 7
+    )
+
+    def deck_height(x):
+        return np.interp(abs(x), stations, profile)
+
+    main = np.abs(long) < 1000
+    deck = deck_height(long)
+    pier = (np.abs(np.abs(long) - 631) < 20) & (np.abs(across) < 19)
+    structural = (
+        main
+        & (np.abs(across) < 17.5)
+        & (z < 235)
+        & ((z > deck - 15) | (pier & (z > 1)))
+        & (data[:, 4] != 7)
+        & (data[:, 4] != 18)
+    )
+    points = np.column_stack((long[structural], across[structural], z[structural]))
+    intensity = data[structural, 3]
+    # Equalize spatial support before deriving normals. Duplicated flight lines
+    # otherwise make the dense northern deck saturate relative to the south.
+    cell = np.floor(points / [0.73, 0.45, 0.55]).astype("i")
+    _, ids = np.unique(cell, axis=0, return_index=True)
+    p = points[ids]
+    i = intensity[ids]
+    north_side = p[:, 0] > 0
+    opposite = p[north_side].copy()
+    opposite[:, 0] *= -1
+    missing = cKDTree(p).query(opposite, k=1, workers=2)[0] > 1.35
+    p = np.vstack([p, opposite[missing]])
+    i = np.r_[i, i[north_side][missing]]
+    # Estimate the local tangent from neighbouring measured returns.
+    tree = cKDTree(p)
+    normals = []
+    for part in np.array_split(p, max(1, len(p) // 12000)):
+        _, idx = tree.query(part, k=12, workers=2)
+        delta = p[idx] - p[idx].mean(1, keepdims=True)
+        normals.append(
+            np.linalg.eigh(np.einsum("nki,nkj->nij", delta, delta))[1][:, :, 0]
+        )
+    n = np.concatenate(normals)
+    deck = deck_height(p[:, 0])
+    road = (abs(p[:, 1]) < 13.5) & (abs(p[:, 2] - deck) < 2.8) & (abs(n[:, 2]) > 0.65)
+    concrete = (p[:, 2] < 29) & (abs(abs(p[:, 0]) - 631) < 25)
+    color = np.tile([0.84, 0.32, 0.18], (len(p), 1))
+    color[road] = [0.275, 0.28, 0.29]
+    color[concrete] = [0.54, 0.53, 0.48]
+    fac = (0.90 + 0.13 * np.clip(i / 48000, 0, 1)) * (0.9 + 0.1 * abs(n[:, 2]))
+    color *= fac[:, None]
+    # Survey returns miss thin vertical hangers between flight lines. Reconstruct
+    # the repeated hangers on both edges from the measured cable and deck profile.
+    added = []
+    for x in np.arange(-981, 982, 15.5):
+        ab = abs(x)
+        top = 87 + 140 * (ab / 631) ** 2 if ab <= 631 else 227 - 158 * (ab - 631) / 360
+        bot = deck_height(x)
+        for y in (-13.8, 13.8):
+            zline = np.arange(bot, top, 0.50)
+            added.append(np.c_[np.full(len(zline), x), np.full(len(zline), y), zline])
+    wire = np.vstack(added)
+    p = np.vstack((p, wire))
+    n = np.vstack((n, np.tile([0, 1, 0], (len(wire), 1))))
+    color = np.vstack((color, np.tile([0.70, 0.27, 0.18], (len(wire), 1))))
+    sigma = (
+        np.r_[np.full(len(color) - len(wire), 0.64), np.full(len(wire), 0.42)] / 2000
+    )
+    save(path, p / 2000, n, color, sigma, 0.65)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("scene", choices=["sather", "bridge"])
+    ap.add_argument("root", type=Path)
+    ap.add_argument("output", type=Path)
+    args = ap.parse_args()
+    {"bridge": bridge, "sather": sather}[args.scene](args.root, args.output)
