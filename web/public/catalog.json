@@ -186,8 +186,8 @@
       "id": "golden-gate-bridge",
       "name": "Golden Gate Bridge · Preview",
       "fixture": "static-sog",
-      "description": "The main span and towers follow a USGS laser survey, with steel color sampled from both sides. The model interpolates thin hangers and portions of the south tower.",
-      "asset": "models/golden-gate-bridge-surface-df4538a2e430.sog",
+      "description": "The roadway follows measured laser cross-sections. Continuous truss rails and hangers follow the surveyed cable profile, with steel color from opposite shores. Sparse parts of the south tower use symmetry.",
+      "asset": "models/golden-gate-bridge-surface-1c50ac0c49f6.sog",
       "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
       "camera": {
         "target": [
@@ -196,8 +196,8 @@
           0.057
         ],
         "distance": 1.03,
-        "yaw": 1.38,
-        "pitch": 0.22,
+        "yaw": 1.2,
+        "pitch": 0.32,
         "rotationX": 0
       }
     },

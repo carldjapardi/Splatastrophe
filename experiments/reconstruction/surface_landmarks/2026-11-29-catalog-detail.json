@@ -42,9 +42,9 @@
       "sha256": "40829d2c2a70cdb6edc301cb6bfe234b992b83003a7c7496df4e95d6a263aaa1"
     },
     "golden-gate-bridge": {
-      "points": 608180,
-      "bytes": 4139911,
-      "sha256": "df4538a2e430f8b6725c8823a5972b66692796dcd1f7111c86cd41648b507fb5"
+      "points": 851246,
+      "bytes": 4257854,
+      "sha256": "1c50ac0c49f6f582e9060d59c388643ec4c6339ad597833ebadefccbea11dc6d"
     },
     "eiffel-tower": {
       "points": 1572417,
@@ -109,7 +109,7 @@
     "nara-temple": "landmark_mesh.py --count 850000 on the Great Buddha Hall scan to nara-seed.ply. complete_elevations.py nara uses the measured south side, a stepped roof/wall envelope and photograph-derived rear materials. Rear and flank geometry are inferred.",
     "westminster": "palace_survey.py samples the 2022 UK Environment Agency 1 m composite DSM and derives walls from adjacent height differences. Nine ties register the riverside Domob photo. Interior courts are real survey geometry; unobserved walls reuse a photographed bay.",
     "sather-tower": "Survey section fits with four independent photo mappings from sather-exterior-views.json. See exterior_transfers.",
-    "golden-gate-bridge": "USGS registered in north-west-up coordinates. project_exterior_views.py maps the visible painted steel back to original photographs. Mirrored sparse survey regions and interpolated hangers remain.",
+    "golden-gate-bridge": "USGS registered in north-west-up coordinates. project_exterior_views.py maps the visible painted steel back to original photographs. Mirrored sparse survey regions and interpolated hangers remain. Deck infill uses survey height cross sections, a 27 m deck width and 15.24 m suspender spacing. Reference: https://www.goldengate.org/exhibits/hanging-the-roadway-deck/",
     "eiffel-tower": "Photo survey + modeled lattice. Project northwest/southeast photographs onto visible ironwork with project_exterior_views.py, then register scan points to the lattice with fuse_eiffel_scan.py."
   },
   "export": "splat-transform 3.12.0 --gpu cpu --sog-version 2 input.ply output.sog. Local Apple M4, no OCF allocation or paid cloud compute in this revision.",
@@ -259,8 +259,8 @@
   },
   "exterior_transfers": {
     "golden-gate-bridge": {
-      "points": 608180,
-      "photo_colored": 187410,
+      "points": 851246,
+      "photo_colored": 201376,
       "cameras": [
         {
           "source": "https://commons.wikimedia.org/wiki/File:Cleaning_oil_spill_in_San_Francisco_1.jpg",
@@ -272,7 +272,7 @@
             0.3626022898729552,
             0.008093075090589033
           ],
-          "samples": 74382
+          "samples": 76955
         },
         {
           "source": "https://commons.wikimedia.org/wiki/File:2008-10-08_Stinson_Beach_and_Muirwoods_05.jpg",
@@ -296,7 +296,7 @@
             -0.2172866623473898,
             2.759365897676788e-17
           ],
-          "samples": 129474
+          "samples": 140457
         },
         {
           "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_09_2017_6174.jpg",
@@ -308,7 +308,7 @@
             -0.047234277858294614,
             0.03358052403425487
           ],
-          "samples": 29022
+          "samples": 29036
         }
       ]
     },

@@ -236,21 +236,77 @@ def bridge(root, path):
     color[concrete] = [0.54, 0.53, 0.48]
     fac = (0.90 + 0.13 * np.clip(i / 48000, 0, 1)) * (0.9 + 0.1 * abs(n[:, 2]))
     color *= fac[:, None]
-    # Survey returns miss thin vertical hangers between flight lines. Reconstruct
-    # the repeated hangers on both edges from the measured cable and deck profile.
-    added = []
-    for x in np.arange(-981, 982, 15.5):
-        ab = abs(x)
-        top = 87 + 140 * (ab / 631) ** 2 if ab <= 631 else 227 - 158 * (ab - 631) / 360
-        bot = deck_height(x)
-        for y in (-13.8, 13.8):
-            zline = np.arange(bot, top, 0.50)
-            added.append(np.c_[np.full(len(zline), x), np.full(len(zline), y), zline])
-    wire = np.vstack(added)
-    p = np.vstack((p, wire))
-    n = np.vstack((n, np.tile([0, 1, 0], (len(wire), 1))))
-    color = np.vstack((color, np.tile([0.70, 0.27, 0.18], (len(wire), 1))))
-    sigma = np.r_[np.full(len(color) - len(wire), 1.24), np.full(len(wire), 1.0)] / 2000
+    # Follow the observed north cable elevations through both spans. A straight
+    # interpolation to the end anchor left suspenders sticking above the cable.
+    nodes = np.unique(np.r_[np.arange(0, 994, 15.24), 630.5, 989])
+    heights = []
+    for station in nodes:
+        strip = (
+            (abs(long - station) < 5)
+            & (abs(across) > 7)
+            & (abs(across) < 18)
+            & (z < 230)
+        )
+        sample = z[strip]
+        heights.append(np.quantile(sample, 0.992) if len(sample) > 30 else np.nan)
+    heights = np.asarray(heights)
+    good = np.isfinite(heights)
+    heights = np.interp(nodes, nodes[good], heights[good])
+
+    def cable_height(x):
+        return np.interp(np.abs(x), nodes, heights)
+
+    # Remove stray aerial returns above the measured silhouette and underneath
+    # the road away from piers. Leave headroom for real street furniture.
+    keep = (p[:, 2] <= np.maximum(cable_height(p[:, 0]) + 2.5, deck + 5)) & (
+        (p[:, 2] >= deck - 10) | (abs(abs(p[:, 0]) - 631) < 21)
+    )
+    p, n, color = p[keep], n[keep], color[keep]
+    radii = [np.full(len(p), 0.92)]
+    positions = [p]
+    directions = [n]
+    colors = [color]
+
+    def add(x, y, h, rgb, normal, radius):
+        x, y, h = np.broadcast_arrays(x, y, h)
+        points = np.column_stack((x.ravel(), y.ravel(), h.ravel()))
+        positions.append(points)
+        directions.append(np.broadcast_to(normal, points.shape))
+        colors.append(np.broadcast_to(rgb, points.shape))
+        radii.append(np.full(len(points), radius))
+
+    # Deck depth and crown follow the survey. Underlay the observed road with a
+    # continuous tangent surface, using the district's 27 m total deck width.
+    x, y = np.meshgrid(np.arange(-988, 988.1, 0.60), np.arange(-13.5, 13.51, 0.42))
+    pavement = deck_height(x) + 0.05 - 0.13 * (abs(y) / 13.5) ** 2
+    road = np.broadcast_to([0.31, 0.315, 0.32], (x.size, 3)).copy()
+    road[abs(y.ravel()) > 9.5] = [0.59, 0.57, 0.54]
+    add(x, y, pavement, road, [0, 0, 1], 0.52)
+    # Keep asphalt samples above the underlay; suppress orange survey specks on
+    # the travelled surface (vehicles and shadows have inconsistent return normals).
+    is_road = (abs(p[:, 1]) < 9.45) & (abs(p[:, 2] - deck_height(p[:, 0])) < 1.15)
+    colors[0][is_road] = [0.31, 0.315, 0.32]
+    orange = [0.72, 0.255, 0.145]
+    u = np.arange(-988, 988.01, 0.46)
+    for side in (-1, 1):
+        across_side = side * 13.25
+        add(u, across_side, cable_height(u), orange, [0, side, 0], 0.79)
+        for offset, radius in [(1.18, 0.40), (-0.6, 0.58), (-7.1, 0.52)]:
+            add(u, across_side, deck_height(u) + offset, orange, [0, side, 0], radius)
+        for station in np.arange(-64, 65) * 15.24:
+            h0 = deck_height(station)
+            line = np.arange(h0 + 0.45, cable_height(station), 0.4)
+            add(station, across_side, line, orange, [0, side, 0], 0.52)
+            # Triangular observed truss pattern; retain open bays between members.
+            t = np.linspace(0, 1, 28)
+            for offset, dz in [(0, -6.5), (7.62, 6.5)]:
+                xs = station + offset + 7.62 * t
+                h = deck_height(xs) + (-0.6 if dz < 0 else -7.1) + dz * t
+                add(xs, across_side, h, orange, [0, side, 0], 0.48)
+    p = np.concatenate(positions)
+    n = np.concatenate(directions).copy()
+    color = np.concatenate(colors)
+    sigma = np.concatenate(radii) / 2000
     # North, west, up is a right-handed frame for georeferenced photo projection.
     p[:, 1] *= -1
     n[:, 1] *= -1
