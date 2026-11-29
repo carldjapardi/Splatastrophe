@@ -1,0 +1,149 @@
+{
+  "issue": 63,
+  "date": "2026-11-29",
+  "scope": "Appearance on the surviving Trevi facade and a rejected Taj exposure-filter experiment.",
+  "compute": "Local CPU and Metal; no paid compute.",
+  "validation": {
+    "camera": "Existing 720 x 480 catalog orbit, camera eval_00. Zero-iteration Spirula 3dgs renders of decoded SOG v2, identity scene center, no eval alignment, cap 3000000. Black and white background colors [0,0,0] and [1,1,1], otherwise identical for each source.",
+    "transparency": "Count pixels where the median channel difference between the two 8-bit RGB renders exceeds 13 or 128 levels. Interior rectangles deliberately exclude silhouettes. These counts do not measure whole-building coverage.",
+    "color": "Blue-cast criterion: B > R + 8 and B > G + 2 in black-background 8-bit render. Luminance uses Rec.709 coefficients. Detail RMS uses the residual from a 1.2-pixel Gaussian blur. Edge gradient is the 95th percentile of max(abs(Sobel_x), abs(Sobel_y)) after blurring.",
+    "regions": {
+      "Trevi masonry": {
+        "region_xyxy": [
+          160,
+          164,
+          557,
+          272
+        ],
+        "pixels": 42876,
+        "background_delta_above_13": 0,
+        "background_delta_above_128": 0,
+        "before": {
+          "blue_cast_pixels": 154,
+          "luminance_detail_rms": 11.091544151306152,
+          "mean_luminance": 166.85357666015625,
+          "edge_gradient_95th": 135.69435119628906
+        },
+        "after": {
+          "blue_cast_pixels": 109,
+          "luminance_detail_rms": 11.092388153076172,
+          "mean_luminance": 166.85154724121094,
+          "edge_gradient_95th": 135.78256225585938
+        }
+      },
+      "Trevi upper cornice": {
+        "region_xyxy": [
+          183,
+          135,
+          527,
+          156
+        ],
+        "pixels": 7224,
+        "background_delta_above_13": 0,
+        "background_delta_above_128": 0,
+        "before": {
+          "blue_cast_pixels": 145,
+          "luminance_detail_rms": 13.301900863647461,
+          "mean_luminance": 147.1033935546875,
+          "edge_gradient_95th": 142.5223846435547
+        },
+        "after": {
+          "blue_cast_pixels": 95,
+          "luminance_detail_rms": 13.30086612701416,
+          "mean_luminance": 147.1021728515625,
+          "edge_gradient_95th": 142.5432586669922
+        }
+      },
+      "Taj dome": {
+        "region_xyxy": [
+          320,
+          130,
+          395,
+          180
+        ],
+        "pixels": 3750,
+        "background_delta_above_13": 5,
+        "background_delta_above_128": 0,
+        "before": {
+          "blue_cast_pixels": 0,
+          "luminance_detail_rms": 3.9946181774139404,
+          "mean_luminance": 191.69778442382812,
+          "edge_gradient_95th": 33.75383758544922
+        },
+        "after": {
+          "blue_cast_pixels": 0,
+          "luminance_detail_rms": 3.818405866622925,
+          "mean_luminance": 191.76918029785156,
+          "edge_gradient_95th": 32.27812576293945
+        }
+      },
+      "Taj facade": {
+        "region_xyxy": [
+          205,
+          304,
+          512,
+          412
+        ],
+        "pixels": 33156,
+        "background_delta_above_13": 0,
+        "background_delta_above_128": 0,
+        "before": {
+          "blue_cast_pixels": 0,
+          "luminance_detail_rms": 6.996754169464111,
+          "mean_luminance": 154.80528259277344,
+          "edge_gradient_95th": 70.5009765625
+        },
+        "after": {
+          "blue_cast_pixels": 0,
+          "luminance_detail_rms": 6.699591159820557,
+          "mean_luminance": 154.95301818847656,
+          "edge_gradient_95th": 70.96981048583984
+        }
+      }
+    },
+    "asset_geometry": "For both candidates the SOG v2 means, quaternion and scale WebP payloads match the baseline byte-for-byte, and sh0.webp alpha is pixel-identical.",
+    "comparison": "2026-11-29-stone-color-comparison.jpg"
+  },
+  "trevi": {
+    "decision": "Adopt targeted chroma correction.",
+    "previous": "models/trevi-fountain-surface-daa6199cbf63.sog",
+    "asset": "models/trevi-fountain-surface-5e8180f94f85.sog",
+    "sha256": "5e8180f94f8508e7a9fa8a6e136ede98b90b769b62051116267bf04babb4722a",
+    "bytes": 9271421,
+    "splats": 1307687,
+    "corrected_input_samples": 17508,
+    "photo": "Wilfredor, Fontaine Trevi - Rome cut version.jpg, CC0, https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg",
+    "photo_sha256": "222efffc02af57003d371bb8bad06ec692075751040c411c2eb72932235a5cdd",
+    "camera": "trevi-detail-camera.json, same previously fitted source view. No new held-out Trevi photo.",
+    "regenerate": "python -m experiments.reconstruction.surface_landmarks.refine_stone_color trevi trevi.ply output.ply --photo source.jpg --calibration experiments/reconstruction/surface_landmarks/trevi-detail-camera.json",
+    "source_ply_sha256": "b71408f4094c2151fa06ccc5f17a5d4fb298ce851e2012cb207c9221528c5a46",
+    "pack": "splat-transform v3.12.0 --gpu cpu --sog-version 2 output.ply output.sog",
+    "limits": "Only camera-visible stone with warm reference pixels qualifies. Blue material elsewhere and missing reverse geometry remain."
+  },
+  "taj": {
+    "decision": "Reject smoothing. Facade and dome RMS fell but the 21-photo comparison worsened. The existing catalog asset is retained.",
+    "regenerate_trial": "python -m experiments.reconstruction.surface_landmarks.refine_stone_color taj taj-grounded.ply output.ply",
+    "source_ply_sha256": "c832d95a2e8150230ec0f23df18095fbb1d65d4e18711ed7641bc6ae66fec08d",
+    "selected_outliers": 79955,
+    "changed_colors": 80204,
+    "validation": "Same 21 reserved photographs and foreground masks as November 29 Taj detail record.",
+    "scores": {
+      "production": {
+        "views": 21,
+        "foreground_psnr_db": 13.710215930340379,
+        "foreground_ssim": 0.3919397784130914,
+        "rendered_background_fraction": 0.13214632487055178,
+        "full_image_psnr_db": 6.46328,
+        "full_image_ssim": 0.177255
+      },
+      "regenerated": {
+        "views": 21,
+        "foreground_psnr_db": 13.683843174297113,
+        "foreground_ssim": 0.3851510485013326,
+        "rendered_background_fraction": 0.13215453278022027,
+        "full_image_psnr_db": 6.46236,
+        "full_image_ssim": 0.176421
+      }
+    }
+  }
+}

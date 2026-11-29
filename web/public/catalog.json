@@ -72,9 +72,9 @@
       "id": "trevi-fountain",
       "name": "Trevi Fountain · Preview",
       "fixture": "static-sog",
-      "description": "Surface-aligned infill covers small gaps in the stone façade and sculptures. The water surface is inferred. The scan covers the fountain-facing elevation.",
+      "description": "Surface-aligned infill covers small gaps in the stone façade and sculptures. The water surface is inferred. The scan covers the fountain-facing elevation. A registered photograph supplies stone color on blue-tinted patches of the façade.",
       "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Additional façade and basin photograph by Wilfredor (CC0), https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome_cut_version.jpg. Splatastrophe registered the photograph, sampled the scan and filled the basin.",
-      "asset": "models/trevi-fountain-surface-daa6199cbf63.sog",
+      "asset": "models/trevi-fountain-surface-5e8180f94f85.sog",
       "camera": {
         "target": [
           0,
