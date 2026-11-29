@@ -269,6 +269,8 @@ The deployed playground has seven selectable photo assets. The Results page sepa
 
 For Clock Tower, pruning with a dense point-cloud prior reduced haze and removed some intact details. Shrinking splat axes using 24 training-view silhouettes reduced held-out bright exterior pixels from 0.130% to 0.086%, with foreground PSNR changing from 19.99 to 19.94 dB. Projecting the 24 original training photos onto the published photogrammetry mesh and placing 300,000 thin Gaussians on the mesh produced the cleanest outline across eight matched close angles. The surface retains rough details around the lantern and base. The source mesh uses the full upstream capture, so this variant is a visually evaluated reference. [Source, transforms, and results](../experiments/reconstruction/2026-11-28-gallery-reconstruction-comparison.json)
 
+The playground's Montréal Clock Tower entry loads those photo-textured surface splats. The comparison page uses the same SOG and retains the earlier masked run as a baseline. Promote sharper candidates from Results into the main selector after a close full-orbit review and a browser load, motion, and scene-switch check. Use the same landmark ID when replacing an asset and update its attribution and scope. [Catalog promotion issue](https://github.com/carldjapardi/Splatastrophe/issues/54)
+
 For the next matched benchmark, reconstruct a second landmark with a surface estimated from training images only. Compare its photo-textured splats, a calibrated masked Gaussian fit, and Astra with the same train and evaluation split. Check foreground detail and background leakage from each direction, then inspect the close orbit before shipping a replacement.
 
 ### November 28, 2026 — Label visible parts and validate mechanics separately

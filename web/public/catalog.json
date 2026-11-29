@@ -155,9 +155,9 @@
       "id": "montreal-clock-tower",
       "name": "Montréal Clock Tower",
       "fixture": "static-sog",
-      "description": "The main tower shaft and lantern, reconstructed from drone photographs taken around the tower.",
-      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe reconstruction with foreground masking.",
-      "asset": "models/montreal-clock-tower.sog",
+      "description": "Photo-textured Gaussian splats of the tower shaft and lantern. The lantern and base retain some rough edges.",
+      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos.",
+      "asset": "models/clock-photo-surface.sog",
       "camera": {
         "target": [
           0,
