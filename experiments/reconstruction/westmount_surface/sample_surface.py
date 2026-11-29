@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 
-def sample(mesh, count, seed):
-    triangles = np.fromfile(mesh, dtype="<f4").reshape(-1, 3, 6)
+def sample_triangles(triangles, count, seed):
+    """Interpolate photo color and normals on area-weighted mesh samples."""
     vertices = triangles[:, :, :3]
     cross = np.cross(vertices[:, 1] - vertices[:, 0], vertices[:, 2] - vertices[:, 0])
     double_area = np.linalg.norm(cross, axis=1)
@@ -23,12 +23,18 @@ def sample(mesh, count, seed):
     faces = triangles[choice]
     points = faces[:, 0] + u[:, None]*(faces[:, 1]-faces[:, 0]) + v[:, None]*(faces[:, 2]-faces[:, 0])
     normals = cross[choice] / double_area[choice, None]
+    return points, normals, area
+
+
+def sample(mesh, count, seed):
+    triangles = np.fromfile(mesh, dtype="<f4").reshape(-1, 3, 6)
+    points, normals, area = sample_triangles(triangles, count, seed)
     points[:, 0] += 1.1
     points[:, 1] -= 5.2
     return points, normals, area
 
 
-def export(points, normals, area, output):
+def export(points, normals, area, output, *, normal_sigma=0.00035):
     count = len(points)
     fields = (
         "x y z f_dc_0 f_dc_1 f_dc_2 opacity scale_0 scale_1 scale_2 rot_0 rot_1 rot_2 rot_3"
@@ -38,7 +44,7 @@ def export(points, normals, area, output):
     rows[:, 3:6] = (np.clip(points[:, 3:], 0, 1) - 0.5) / 0.28209479177387814
     rows[:, 6] = 2.7
     rows[:, 7:9] = np.log(0.64*np.sqrt(area/count))
-    rows[:, 9] = np.log(0.00035)
+    rows[:, 9] = np.log(normal_sigma)
     q = np.column_stack((1+normals[:, 2], -normals[:, 1], normals[:, 0], np.zeros(count)))
     length = np.linalg.norm(q, axis=1)
     opposite = length < 1e-6

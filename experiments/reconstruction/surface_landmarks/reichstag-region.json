@@ -1,0 +1,35 @@
+{
+  "basis_rows": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      -1,
+      0
+    ]
+  ],
+  "origin": [
+    0.0,
+    -0.09999999999999998,
+    10.175
+  ],
+  "min": [
+    -5.15,
+    -2.475,
+    -1.7000000000000002
+  ],
+  "max": [
+    5.15,
+    2.475,
+    1.7000000000000002
+  ],
+  "source_crop": "experiments/reconstruction/2026-11-22-additional-landmarks.json \u2014 reichstag browser crop in source units"
+}

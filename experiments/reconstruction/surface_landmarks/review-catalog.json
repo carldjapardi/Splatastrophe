@@ -1,0 +1,107 @@
+{
+  "trevi-fountain": {
+    "camera": {
+      "target": [
+        0,
+        0,
+        12
+      ],
+      "distance": 45,
+      "yaw": 3.14159,
+      "pitch": 0.1,
+      "rotationX": 0
+    },
+    "description": "Photo-colored mesh of the fountain and palace façade. The side views show gaps around the pool.",
+    "attribution": "Miguel Bandera, Fontana di Trevi photogrammetry scan, CC BY 4.0. Sampled into Gaussians by Splatastrophe."
+  },
+  "brandenburg-gate": {
+    "camera": {
+      "target": [
+        -4.5,
+        -21.1,
+        12.8
+      ],
+      "distance": 57,
+      "yaw": 1.57,
+      "pitch": 0.1,
+      "rotationX": 0
+    },
+    "description": "Photo-colored scan of the central colonnade and Quadriga. The flanking pavilions fall outside the scan crop.",
+    "attribution": "Fovea, from CyArk and the University of Stuttgart IfP capture. Open Heritage 3D DOI 10.26301/d51v-fq77."
+  },
+  "taj-mahal": {
+    "camera": {
+      "target": [
+        0,
+        -0.08,
+        0.78
+      ],
+      "distance": 3.45,
+      "yaw": 1.5708,
+      "pitch": 0.13,
+      "rotationX": 0
+    },
+    "description": "Photo-colored mesh from 96 calibrated photographs. The lower platform and parts of the minarets are incomplete.",
+    "attribution": "MegaScenes scene 113/197 component 0, Wikimedia Commons photographs under per-image licenses. Dense stereo and Gaussian conversion by Splatastrophe."
+  },
+  "montreal-clock-tower": {
+    "camera": {
+      "target": [
+        0,
+        0,
+        0.53
+      ],
+      "distance": 1.65,
+      "yaw": 0,
+      "pitch": 0.14,
+      "rotationX": 0
+    },
+    "description": "Photo-textured Gaussian splats of the tower shaft and lantern. The lantern and base retain some rough edges.",
+    "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos."
+  },
+  "westminster": {
+    "camera": {
+      "target": [
+        0,
+        0,
+        2.115
+      ],
+      "distance": 16.8,
+      "yaw": -1.5708,
+      "pitch": 0.14,
+      "rotationX": 0
+    },
+    "attribution": "PhotoTourism IMC-PT 2020, Palace of Westminster. Mesh fused from calibrated photo depths and sampled into Gaussians by Splatastrophe.",
+    "description": "Partial riverside surface. Spires, rooflines and neighboring structures are fragmented in side and rear views."
+  },
+  "reichstag": {
+    "camera": {
+      "target": [
+        0,
+        0,
+        1.598
+      ],
+      "distance": 13.39,
+      "yaw": -1.5708,
+      "pitch": 0.14,
+      "rotationX": 0
+    },
+    "attribution": "PhotoTourism IMC-PT 2020, Reichstag Building. Mesh fused from calibrated photo depths and sampled into Gaussians by Splatastrophe.",
+    "description": "Photo-colored mesh of the Reichstag’s front façade and towers. Most of the dome and rear walls are missing from the source views."
+  },
+  "nara-temple": {
+    "camera": {
+      "target": [
+        0,
+        0,
+        3.595
+      ],
+      "distance": 20.8,
+      "yaw": -1.5708,
+      "pitch": 0.14,
+      "rotationX": 0
+    },
+    "attribution": "PhotoTourism IMC-PT 2020, Tōdai-ji (Nara). Mesh fused from calibrated photo depths and sampled into Gaussians by Splatastrophe.",
+    "description": "The front of the Great Buddha Hall and its rooflines are visible. Most side walls and the rear are missing."
+  }
+}

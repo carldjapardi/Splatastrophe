@@ -1,0 +1,35 @@
+{
+  "basis_rows": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      -1,
+      0
+    ]
+  ],
+  "origin": [
+    -1.0499999999999998,
+    0.75,
+    8.0
+  ],
+  "min": [
+    -5.45,
+    -7.0,
+    -2.25
+  ],
+  "max": [
+    5.45,
+    7.0,
+    2.25
+  ],
+  "source_crop": "experiments/reconstruction/2026-11-21-landmark-review.json \u2014 westminster browser crop in source units"
+}

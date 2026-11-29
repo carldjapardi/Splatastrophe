@@ -1,0 +1,223 @@
+{
+  "issue": "https://github.com/carldjapardi/Splatastrophe/issues/63",
+  "date_local": "2026-11-28",
+  "scene": "Taj Mahal exterior, MegaScenes 113/197 component 0",
+  "source": "https://megascenes.github.io/",
+  "split": "taj-photo-split.json",
+  "coordinate_frame": "Z-up uncalibrated SfM units. See taj-region.json.",
+  "sparse": {
+    "training_images": 96,
+    "held_out_images": 21,
+    "sparse_points": 25534,
+    "median_training_point_reprojection_error_px": 0.955
+  },
+  "reconstruction": {
+    "package": "pycolmap-cuda12 4.2.1",
+    "max_image_size": 1024,
+    "stereo_sources_per_view": 8,
+    "patch_match_iterations": 4,
+    "geometric_consistency": true,
+    "fusion_min_pixels": 3,
+    "fused_points": 589529,
+    "poisson_depth": 10,
+    "poisson_trim": 6,
+    "mesh_faces": 2123668,
+    "mesh_faces_after_crop_and_support": 2050240,
+    "dense_support_radius": 0.035,
+    "sampled_area_square_sfm_units": 9.93,
+    "splat_count": 500000,
+    "seed": 20261128
+  },
+  "compute": {
+    "ocf_depth_job": 39361,
+    "depth_job_elapsed_seconds": 1147,
+    "gpu": "NVIDIA RTX A6000",
+    "first_output_error": "PyCOLMAP stereo_fusion defaulted to a COLMAP binary directory. Explicit PLY output corrected this.",
+    "ocf_cpu_recovery_job": 39363,
+    "cpu_recovery_elapsed_seconds": 52,
+    "cpu_recovery_status": "COMPLETED",
+    "cpu_recovery_resources": "4 cores and 12 GB RAM. Reused 96 geometric depth maps."
+  },
+  "artifacts": {
+    "cloud": {
+      "name": "fused.ply",
+      "bytes": 15917517,
+      "sha256": "3d37197213d8084dc12c69b51617d150ea2add6000f9ddb08ca7c7ec770705cd"
+    },
+    "mesh": {
+      "name": "surface.ply",
+      "bytes": 54207298,
+      "sha256": "008f8234c579e3d45b557ad7ec53d3bec0a00ca375f72275126ffe7530743bc2"
+    },
+    "ply": {
+      "name": "taj-surface.ply",
+      "bytes": 28000362,
+      "sha256": "2d172a12719717979497949671b55f978cedeae988923c3d7652c8bfd85479ea"
+    },
+    "sog": {
+      "name": "taj-surface.sog",
+      "bytes": 3560764,
+      "sha256": "b324c524091fa2cd9f8b6025aeb35307099055e765b7e85a7e81979ceb647a64"
+    }
+  },
+  "evaluation": {
+    "policy": "Same 21 real photos, cameras and foreground masks as the prior calibrated comparison. Raw renders without color correction. The upstream pose fitting used the original held-out images. The dense reconstruction uses only training-view pixels.",
+    "views": 21,
+    "foreground_psnr_db": 13.22731689087706,
+    "foreground_ssim": 0.28400982171297073,
+    "rendered_background_fraction": 0.07323992021683073,
+    "full_image_psnr_db": 6.21766,
+    "full_image_ssim": 0.136278,
+    "per_view": [
+      {
+        "filename": "eval_0_08.jpg",
+        "sector": 0,
+        "foreground_psnr_db": 14.1987113873748,
+        "foreground_ssim": 0.357414573431015,
+        "rendered_background_fraction": 0.009106417489914774
+      },
+      {
+        "filename": "eval_0_17.jpg",
+        "sector": 0,
+        "foreground_psnr_db": 15.093058071678204,
+        "foreground_ssim": 0.34939607977867126,
+        "rendered_background_fraction": 0.006022476579257747
+      },
+      {
+        "filename": "eval_0_23.jpg",
+        "sector": 0,
+        "foreground_psnr_db": 17.54946786846026,
+        "foreground_ssim": 0.32238590717315674,
+        "rendered_background_fraction": 0.002779650547455565
+      },
+      {
+        "filename": "eval_1_08.jpg",
+        "sector": 1,
+        "foreground_psnr_db": 12.768311936576966,
+        "foreground_ssim": 0.25080910325050354,
+        "rendered_background_fraction": 0.007407496809194348
+      },
+      {
+        "filename": "eval_1_17.jpg",
+        "sector": 1,
+        "foreground_psnr_db": 9.54640666009145,
+        "foreground_ssim": 0.3030445873737335,
+        "rendered_background_fraction": 0.011236747019238616
+      },
+      {
+        "filename": "eval_1_23.jpg",
+        "sector": 1,
+        "foreground_psnr_db": 8.373920588785666,
+        "foreground_ssim": 0.1650880128145218,
+        "rendered_background_fraction": 0.010605073632816066
+      },
+      {
+        "filename": "eval_2_08.jpg",
+        "sector": 2,
+        "foreground_psnr_db": 15.542461386665028,
+        "foreground_ssim": 0.29241153597831726,
+        "rendered_background_fraction": 0.008170788926871774
+      },
+      {
+        "filename": "eval_2_17.jpg",
+        "sector": 2,
+        "foreground_psnr_db": 13.895820145502366,
+        "foreground_ssim": 0.2758581340312958,
+        "rendered_background_fraction": 0.02279602458276871
+      },
+      {
+        "filename": "eval_2_23.jpg",
+        "sector": 2,
+        "foreground_psnr_db": 17.41794930400504,
+        "foreground_ssim": 0.3609585464000702,
+        "rendered_background_fraction": 0.023993843384573242
+      },
+      {
+        "filename": "eval_3_08.jpg",
+        "sector": 3,
+        "foreground_psnr_db": 11.273666077004007,
+        "foreground_ssim": 0.29842981696128845,
+        "rendered_background_fraction": 0.0025041144648045924
+      },
+      {
+        "filename": "eval_3_17.jpg",
+        "sector": 3,
+        "foreground_psnr_db": 14.165250911570098,
+        "foreground_ssim": 0.29099807143211365,
+        "rendered_background_fraction": 0.009765846383296048
+      },
+      {
+        "filename": "eval_4_08.jpg",
+        "sector": 4,
+        "foreground_psnr_db": 15.085471478581148,
+        "foreground_ssim": 0.36423954367637634,
+        "rendered_background_fraction": 0.1703241153731787
+      },
+      {
+        "filename": "eval_4_17.jpg",
+        "sector": 4,
+        "foreground_psnr_db": 13.522052231258915,
+        "foreground_ssim": 0.33122292160987854,
+        "rendered_background_fraction": 0.5520304568527918
+      },
+      {
+        "filename": "eval_5_08.jpg",
+        "sector": 5,
+        "foreground_psnr_db": 17.033171629264118,
+        "foreground_ssim": 0.28971067070961,
+        "rendered_background_fraction": 0.1546575360471077
+      },
+      {
+        "filename": "eval_5_17.jpg",
+        "sector": 5,
+        "foreground_psnr_db": 10.088871354959817,
+        "foreground_ssim": 0.11521304398775101,
+        "rendered_background_fraction": 0.03808906712431921
+      },
+      {
+        "filename": "eval_6_08.jpg",
+        "sector": 6,
+        "foreground_psnr_db": 8.130771292109337,
+        "foreground_ssim": 0.2674490511417389,
+        "rendered_background_fraction": 0.01471430002432707
+      },
+      {
+        "filename": "eval_6_17.jpg",
+        "sector": 6,
+        "foreground_psnr_db": 11.16909581524596,
+        "foreground_ssim": 0.24615147709846497,
+        "rendered_background_fraction": 0.014166688971395142
+      },
+      {
+        "filename": "eval_6_23.jpg",
+        "sector": 6,
+        "foreground_psnr_db": 12.812168784766582,
+        "foreground_ssim": 0.319003164768219,
+        "rendered_background_fraction": 0.027596383035072454
+      },
+      {
+        "filename": "eval_7_08.jpg",
+        "sector": 7,
+        "foreground_psnr_db": 12.873473990536812,
+        "foreground_ssim": 0.23930346965789795,
+        "rendered_background_fraction": 0.07748940775114176
+      },
+      {
+        "filename": "eval_7_17.jpg",
+        "sector": 7,
+        "foreground_psnr_db": 14.655124585319179,
+        "foreground_ssim": 0.2993297278881073,
+        "rendered_background_fraction": 0.11943575717290153
+      },
+      {
+        "filename": "eval_7_23.jpg",
+        "sector": 7,
+        "foreground_psnr_db": 12.578429208662516,
+        "foreground_ssim": 0.22578881680965424,
+        "rendered_background_fraction": 0.25514613238101863
+      }
+    ],
+    "orbit": "24 matched synthetic views. The dome, side arches and minarets are more clearly defined with less haze. The lower platform remains incomplete and the dome finial and several minarets have holes or truncation.",
+    "status": "Comparison candidate. PLY orbit and held-out renders verified offline, the SOG archive passed integrity checks."
+  }
+}
