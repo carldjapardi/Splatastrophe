@@ -2,153 +2,32 @@
   "schemaVersion": 1,
   "buildings": [
     {
-      "id": "brandenburg-gate",
-      "name": "Brandenburg Gate",
+      "id": "westmount-city-hall",
+      "name": "Westmount City Hall",
       "fixture": "static-sog",
-      "description": "Photo reconstruction. Drag to orbit and scroll to zoom.",
-      "attribution": "PhotoTourism IMC-PT 2020 / Brandenburg Gate. NeRF-W split, masked Spirula reconstruction.",
-      "asset": "models/brandenburg-spirula.sog",
-      "camera": {
-        "target": [
-          0.04,
-          0.34,
-          -0.005
-        ],
-        "distance": 0.31,
-        "yaw": -1.5707963267948966,
-        "pitch": 0.1,
-        "rotationX": 180
-      },
-      "motion": {
-        "base": [0.038, 0.332, -0.09],
-        "halfWidth": 0.091,
-        "halfDepth": 0.025,
-        "bounceHeight": 0.036
-      }
-    },
-    {
-      "id": "trevi-fountain",
-      "name": "Trevi Fountain",
-      "fixture": "static-sog",
-      "description": "Photo reconstruction. Drag to orbit and scroll to zoom.",
-      "attribution": "PhotoTourism IMC-PT 2020 / Trevi Fountain. NeRF-W split, 2,000-step full-resolution Spirula reconstruction.",
-      "asset": "models/trevi-fountain.sog",
+      "description": "Photo-colored Gaussian splats show the front, rear, and both ends of City Hall. A tree obscures part of one corner.",
+      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Westmount City Hall Metashape mesh from drone photographs (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled and cropped the photo-colored surface.",
+      "asset": "models/westmount-city-hall.sog",
       "camera": {
         "target": [
           0,
-          8.4,
-          0.12
-        ],
-        "distance": 13.4,
-        "yaw": -1.5707963267948966,
-        "pitch": 0.06,
-        "rotationX": -90
-      },
-      "motion": {
-        "base": [0.04, 7.87, -3.15],
-        "halfWidth": 7.05,
-        "halfDepth": 3.3,
-        "bounceHeight": 1.02
-      }
-    },
-    {
-      "id": "westminster",
-      "name": "Palace of Westminster",
-      "fixture": "static-sog",
-      "description": "Photo reconstruction with partial side and ground coverage. Drag to orbit and scroll to zoom.",
-      "attribution": "PhotoTourism IMC-PT 2020 / Palace of Westminster. Project holdout, 2,000-step full-resolution Spirula reconstruction.",
-      "asset": "models/westminster.sog",
-      "camera": {
-        "target": [
-          -0.7,
-          6.45,
-          -0.75
-        ],
-        "distance": 8.9,
-        "yaw": -1.72,
-        "pitch": 0.1,
-        "rotationX": -90
-      },
-      "motion": {
-        "base": [-0.56, 6.07, -1.49],
-        "halfWidth": 3.63,
-        "halfDepth": 4.52,
-        "bounceHeight": 0.31
-      }
-    },
-    {
-      "id": "taj-mahal",
-      "name": "Taj Mahal",
-      "fixture": "static-sog",
-      "description": "Photo reconstruction with partial side and ground coverage. Drag to orbit and scroll to zoom.",
-      "attribution": "PhotoTourism IMC-PT 2020 / Taj Mahal. Project holdout, 2,000-step full-resolution Spirula reconstruction.",
-      "asset": "models/taj-mahal.sog",
-      "camera": {
-        "target": [
-          0.15,
-          10.5,
-          -0.45
-        ],
-        "distance": 6.6,
-        "yaw": -1.5707963267948966,
-        "pitch": 0.1,
-        "rotationX": -90
-      },
-      "motion": {
-        "base": [0.21, 10.39, -0.91],
-        "halfWidth": 2.4,
-        "halfDepth": 1.95,
-        "bounceHeight": 0.32
-      }
-    },
-    {
-      "id": "reichstag",
-      "name": "Reichstag Building",
-      "fixture": "static-sog",
-      "description": "The crop keeps the dome and towers. Fading broad sky splats reduces haze, and higher opacity on dense stonework makes the facade clearer. Rear coverage is limited.",
-      "attribution": "PhotoTourism IMC-PT 2020 / Reichstag. Project holdout, 3,000-step full-resolution Spirula reconstruction.",
-      "asset": "models/reichstag.sog",
-      "camera": {
-        "target": [
           0,
-          9.9,
-          0
+          1.12
         ],
-        "distance": 12.5,
-        "yaw": -1.5707963267948966,
-        "pitch": 0.06,
-        "rotationX": -90
+        "distance": 11.6,
+        "yaw": 0.18,
+        "pitch": 0.21,
+        "rotationX": 0
       },
       "motion": {
-        "base": [0.04, 9.22, -1.49],
-        "halfWidth": 4.54,
-        "halfDepth": 1.18,
-        "bounceHeight": 0.42
-      }
-    },
-    {
-      "id": "nara-temple",
-      "name": "Tōdai-ji (Nara)",
-      "fixture": "static-sog",
-      "description": "The crop preserves both gold roof ornaments and removes most of the courtyard. Sky haze was reduced and dense detail on the Great Buddha Hall was made more opaque. Rear coverage is limited.",
-      "attribution": "PhotoTourism IMC-PT 2020 / Temple in Nara. Project holdout, 6,000-step full-resolution Spirula reconstruction.",
-      "asset": "models/nara-temple.sog",
-      "camera": {
-        "target": [
-          1.8,
-          13,
-          -0.35
+        "base": [
+          0,
+          0,
+          0.02
         ],
-        "distance": 15,
-        "yaw": -1.5707963267948966,
-        "pitch": 0.08,
-        "rotationX": -90
-      },
-      "motion": {
-        "base": [1.32, 14, -3.01],
-        "halfWidth": 6.45,
-        "halfDepth": 3.48,
-        "bounceHeight": 0.86
+        "halfWidth": 2.6,
+        "halfDepth": 3.9,
+        "bounceHeight": 0.3
       }
     },
     {
@@ -181,28 +60,177 @@
       }
     },
     {
-      "id": "westmount-city-hall",
-      "name": "Westmount City Hall",
+      "id": "brandenburg-gate",
+      "name": "Brandenburg Gate",
       "fixture": "static-sog",
-      "description": "Photo-colored Gaussian splats show the front, rear, and both ends of City Hall. A tree obscures part of one corner.",
-      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Westmount City Hall Metashape mesh from drone photographs (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled and cropped the photo-colored surface.",
-      "asset": "models/westmount-city-hall.sog",
+      "description": "Photo reconstruction. Drag to orbit and scroll to zoom.",
+      "attribution": "PhotoTourism IMC-PT 2020 / Brandenburg Gate. NeRF-W split, masked Spirula reconstruction.",
+      "asset": "models/brandenburg-spirula.sog",
+      "camera": {
+        "target": [
+          0.04,
+          0.34,
+          -0.005
+        ],
+        "distance": 0.31,
+        "yaw": -1.5707963267948966,
+        "pitch": 0.1,
+        "rotationX": 180
+      },
+      "motion": {
+        "base": [
+          0.038,
+          0.332,
+          -0.09
+        ],
+        "halfWidth": 0.091,
+        "halfDepth": 0.025,
+        "bounceHeight": 0.036
+      }
+    },
+    {
+      "id": "trevi-fountain",
+      "name": "Trevi Fountain",
+      "fixture": "static-sog",
+      "description": "Photo reconstruction. Drag to orbit and scroll to zoom.",
+      "attribution": "PhotoTourism IMC-PT 2020 / Trevi Fountain. NeRF-W split, 2,000-step full-resolution Spirula reconstruction.",
+      "asset": "models/trevi-fountain.sog",
       "camera": {
         "target": [
           0,
-          0,
-          1.12
+          8.4,
+          0.12
         ],
-        "distance": 11.6,
-        "yaw": 0.18,
-        "pitch": 0.21,
-        "rotationX": 0
+        "distance": 13.4,
+        "yaw": -1.5707963267948966,
+        "pitch": 0.06,
+        "rotationX": -90
       },
       "motion": {
-        "base": [0, 0, 0.02],
-        "halfWidth": 2.6,
-        "halfDepth": 3.9,
-        "bounceHeight": 0.3
+        "base": [
+          0.04,
+          7.87,
+          -3.15
+        ],
+        "halfWidth": 7.05,
+        "halfDepth": 3.3,
+        "bounceHeight": 1.02
+      }
+    },
+    {
+      "id": "westminster",
+      "name": "Palace of Westminster",
+      "fixture": "static-sog",
+      "description": "Photo reconstruction with partial side and ground coverage. Drag to orbit and scroll to zoom.",
+      "attribution": "PhotoTourism IMC-PT 2020 / Palace of Westminster. Project holdout, 2,000-step full-resolution Spirula reconstruction.",
+      "asset": "models/westminster.sog",
+      "camera": {
+        "target": [
+          -0.7,
+          6.45,
+          -0.75
+        ],
+        "distance": 8.9,
+        "yaw": -1.72,
+        "pitch": 0.1,
+        "rotationX": -90
+      },
+      "motion": {
+        "base": [
+          -0.56,
+          6.07,
+          -1.49
+        ],
+        "halfWidth": 3.63,
+        "halfDepth": 4.52,
+        "bounceHeight": 0.31
+      }
+    },
+    {
+      "id": "taj-mahal",
+      "name": "Taj Mahal",
+      "fixture": "static-sog",
+      "description": "Photo reconstruction with partial side and ground coverage. Drag to orbit and scroll to zoom.",
+      "attribution": "PhotoTourism IMC-PT 2020 / Taj Mahal. Project holdout, 2,000-step full-resolution Spirula reconstruction.",
+      "asset": "models/taj-mahal.sog",
+      "camera": {
+        "target": [
+          0.15,
+          10.5,
+          -0.45
+        ],
+        "distance": 6.6,
+        "yaw": -1.5707963267948966,
+        "pitch": 0.1,
+        "rotationX": -90
+      },
+      "motion": {
+        "base": [
+          0.21,
+          10.39,
+          -0.91
+        ],
+        "halfWidth": 2.4,
+        "halfDepth": 1.95,
+        "bounceHeight": 0.32
+      }
+    },
+    {
+      "id": "reichstag",
+      "name": "Reichstag Building",
+      "fixture": "static-sog",
+      "description": "The crop keeps the dome and towers. Fading broad sky splats reduces haze, and higher opacity on dense stonework makes the facade clearer. Rear coverage is limited.",
+      "attribution": "PhotoTourism IMC-PT 2020 / Reichstag. Project holdout, 3,000-step full-resolution Spirula reconstruction.",
+      "asset": "models/reichstag.sog",
+      "camera": {
+        "target": [
+          0,
+          9.9,
+          0
+        ],
+        "distance": 12.5,
+        "yaw": -1.5707963267948966,
+        "pitch": 0.06,
+        "rotationX": -90
+      },
+      "motion": {
+        "base": [
+          0.04,
+          9.22,
+          -1.49
+        ],
+        "halfWidth": 4.54,
+        "halfDepth": 1.18,
+        "bounceHeight": 0.42
+      }
+    },
+    {
+      "id": "nara-temple",
+      "name": "Tōdai-ji (Nara)",
+      "fixture": "static-sog",
+      "description": "The crop preserves both gold roof ornaments and removes most of the courtyard. Sky haze was reduced and dense detail on the Great Buddha Hall was made more opaque. Rear coverage is limited.",
+      "attribution": "PhotoTourism IMC-PT 2020 / Temple in Nara. Project holdout, 6,000-step full-resolution Spirula reconstruction.",
+      "asset": "models/nara-temple.sog",
+      "camera": {
+        "target": [
+          1.8,
+          13,
+          -0.35
+        ],
+        "distance": 15,
+        "yaw": -1.5707963267948966,
+        "pitch": 0.08,
+        "rotationX": -90
+      },
+      "motion": {
+        "base": [
+          1.32,
+          14,
+          -3.01
+        ],
+        "halfWidth": 6.45,
+        "halfDepth": 3.48,
+        "bounceHeight": 0.86
       }
     },
     {

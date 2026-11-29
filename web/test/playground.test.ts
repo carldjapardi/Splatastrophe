@@ -45,10 +45,10 @@ describe('building catalog', () => {
 
   it('loads camera presets for local landmark assets and rejects unsupported paths', () => {
     const entries = parseCatalog(catalog);
-    expect(entries[0]).toMatchObject({ id: 'brandenburg-gate', fixture: 'static-sog', camera: { distance: .31 } });
+    expect(entries[0]).toMatchObject({ id: 'westmount-city-hall', fixture: 'static-sog', camera: { distance: 11.6 } });
     expect(entries.filter(value => value.fixture === 'static-sog').map(entry => entry.id)).toEqual([
+      'westmount-city-hall', 'montreal-clock-tower',
       'brandenburg-gate', 'trevi-fountain', 'westminster', 'taj-mahal', 'reichstag', 'nara-temple',
-      'montreal-clock-tower', 'westmount-city-hall',
     ]);
     const landmark = catalog.buildings[0];
     for (const asset of ['https://example.com/trevi.sog', 'models/../trevi.sog', 'models/trevi.ply']) {
@@ -60,8 +60,8 @@ describe('building catalog', () => {
     const entries = parseCatalog(catalog);
     const landmarks = entries.filter(value => value.fixture === 'static-sog');
     expect(landmarks.every(value => value.motion?.bounceHeight && value.motion.bounceHeight > 0)).toBe(true);
-    const gate = catalog.buildings[0];
-    const invalid = { ...gate, motion: { ...gate.motion, halfWidth: 0 } };
+    const landmark = catalog.buildings[0];
+    const invalid = { ...landmark, motion: { ...landmark.motion, halfWidth: 0 } };
     expect(() => parseCatalog({ schemaVersion: 1, buildings: [invalid] })).toThrow(/motion.halfWidth/);
   });
 
