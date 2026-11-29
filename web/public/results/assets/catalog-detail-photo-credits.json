@@ -51,6 +51,11 @@
       "creator": "Environment Agency",
       "source": "https://www.data.gov.uk/dataset/cf3f1137-c12b-44a1-a835-e80fe4a60b92/lidar-composite-dsm-2022-1m",
       "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Palace_of_Westminster,_March_2015.jpg",
+      "creator": "Carlos Cunha",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
   "nara-temple": [
@@ -58,6 +63,11 @@
       "creator": "*_* (o_0)",
       "source": "https://www.flickr.com/photos/o_0/13324436665/",
       "license": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BB%8F%E6%AE%BF%E5%BE%8C%E3%82%8D%E5%A7%BF_-_panoramio.jpg",
+      "creator": "Tamachatora",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
     }
   ],
   "eiffel-tower": [

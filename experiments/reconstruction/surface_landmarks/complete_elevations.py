@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+import cv2
 import numpy as np
 from plyfile import PlyData
 from scipy.spatial import cKDTree
@@ -29,7 +30,45 @@ def load(path):
     return pos, normal, rgb
 
 
-def nara(root, out):
+def north_roof_color(photo, along, altitude):
+    # Rectify the visible north roof between its surveyed-model eave and ridge.
+    levels = [0.322, 0.472]
+    left, right = [
+        np.interp(altitude, levels, edge) for edge in ([113, 252], [540, 383])
+    ]
+    center_y = np.interp(altitude, levels, [297, 198])
+    # The outer tips turn up on this elevation. The north camera looks south.
+    u = (1 - along) * 0.5
+    px = left + (right - left) * u
+    py = center_y - 32 * abs(along) ** 3 * np.clip((0.472 - altitude) / 0.150, 0, 1)
+    # Hand-traced contiguous slate between the cherry branches in the original.
+    mask = np.zeros((525, 700), np.uint8)
+    outline = [
+        [145, 283],
+        [155, 260],
+        [246, 208],
+        [257, 201],
+        [380, 201],
+        [399, 219],
+        [404, 232],
+        [436, 241],
+        [450, 255],
+        [466, 275],
+        [470, 291],
+        [205, 292],
+        [197, 286],
+        [168, 289],
+    ]
+    cv2.fillPoly(mask, [np.asarray(outline, np.int32)], 1)
+    keep = mask[np.rint(py).astype(int), np.rint(px).astype(int)].astype(bool)
+    distance = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
+    feather = np.minimum(
+        1, distance[np.rint(py[keep]).astype(int), np.rint(px[keep]).astype(int)] / 16
+    )
+    return keep, feather[:, None], sample_image(photo, np.c_[px[keep], py[keep]], 700)
+
+
+def nara(root, out, north_photo=None):
     p, n, c = load(root / "nara-seed.ply")
     p[:, :2] -= [-0.060, 0.157]
     # Major roof/wall breaks come from quantiles of the scanned south elevation.
@@ -79,6 +118,7 @@ def nara(root, out):
     pts = [p[keep]]
     ns = [n[keep]]
     cols = [c[keep]]
+    photographed = 0
     for first, second in zip(rings[:-1], rings[1:]):
         z0, w0, d0 = first
         z1, w1, d1 = second
@@ -111,6 +151,12 @@ def nara(root, out):
                 uv = np.c_[386 + ((s * 8) % 1) * 51, 347 - (z - 0.038) / 0.110 * 21]
                 actual = sample_image(root / "temple-rear-ref.jpg", uv, 787)
                 color = 0.80 * actual + 0.20 * color
+            if north_photo is not None and face == 2 and 0.322 <= z0 < 0.472:
+                clear, feather, actual = north_roof_color(
+                    north_photo, x / w, z0 + (z1 - z0) * t
+                )
+                color[clear] += feather * (actual - color[clear])
+                photographed += int(clear.sum())
             if face == 0:
                 # Expose the measured gable. Fill only unsupported south samples.
                 valid = tree.query(pp, workers=2)[0] > 0.0026
@@ -123,6 +169,8 @@ def nara(root, out):
             pts.append(pp[valid])
             ns.append(norm[valid])
             cols.append(color[valid])
+    if north_photo is not None:
+        print("North roof photograph samples:", photographed)
     pts = np.vstack(pts)
     save(out, pts, np.vstack(ns), np.vstack(cols), 0.00118, 0.36)
 
@@ -191,5 +239,11 @@ if __name__ == "__main__":
     ap.add_argument("scene", choices=["nara", "reich"])
     ap.add_argument("root", type=Path)
     ap.add_argument("output", type=Path)
+    ap.add_argument("--north-photo", type=Path)
     a = ap.parse_args()
-    {"nara": nara, "reich": reich}[a.scene](a.root, a.output)
+    if a.scene == "nara":
+        nara(a.root, a.output, a.north_photo)
+    elif a.north_photo is not None:
+        ap.error("--north-photo applies to nara")
+    else:
+        reich(a.root, a.output)
