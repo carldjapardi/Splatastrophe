@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "dataset": "https://zenodo.org/records/11578",
+  "data_file": "Conventional_Meas_Postprocessed_Test_1.txt",
+  "data_sha256": "23aa8b27d951053aa631d57c245e504d37495a2b971d94030aa9350e6cf1ddaf",
+  "study": "https://doi.org/10.1007/s10518-015-9752-z",
+  "test": 1,
+  "sample_rate_hz": 1024,
+  "common_finite_samples": 42001,
+  "duration_s": 41.015625,
+  "measured_ground_acceleration_peak_g": 0.0767384,
+  "input_channel": "Acc_ShakeTable",
+  "response_channels": [
+    "DTOP",
+    "Vb,ACC"
+  ],
+  "model": "Four equal-stiffness shear stories using published floor masses",
+  "one_degree_baseline": "Unit-participation oscillator with the same first period and damping",
+  "solver": "SciPy continuous-time linear system with piecewise-linear ground acceleration",
+  "assumptions": {
+    "floor_mass_kg": [
+      17500.0,
+      17500.0,
+      17500.0,
+      16400.0
+    ],
+    "pretest_period_s": 0.13,
+    "story_stiffness_N_per_m": 329781559.28111637,
+    "assumed_damping_ratio_lowest_and_highest_modes": 0.05,
+    "rayleigh_coefficients_mass_then_stiffness": [
+      4.071790271525231,
+      0.000325954133560255
+    ],
+    "response_channels_used_to_fit": false
+  },
+  "floor_mode_periods_s": [
+    0.12999999999999998,
+    0.045278327809384324,
+    0.029690979673872086,
+    0.024310140950015154
+  ],
+  "one_degree_roof_displacement_mm": {
+    "root_mean_square_error": 0.0863676611122549,
+    "peak_measured": 0.714616,
+    "peak_predicted": 0.46226434422024915,
+    "correlation": 0.6006884192388516,
+    "relative_peak_bias": -0.35312903122761163
+  },
+  "four_story_roof_displacement_mm": {
+    "root_mean_square_error": 0.08582048006645479,
+    "peak_measured": 0.714616,
+    "peak_predicted": 0.5784824088258844,
+    "correlation": 0.596123661923543,
+    "relative_peak_bias": -0.1904989409334742
+  },
+  "four_story_base_shear_kN": {
+    "root_mean_square_error": 5.475924399822499,
+    "peak_measured": 49.5543,
+    "peak_predicted": 66.30561081853789,
+    "correlation": 0.7258525231624531,
+    "relative_peak_bias": 0.33803950047801884
+  },
+  "limits": [
+    "The exercise uses the mild calibration run and linear elastic models.",
+    "The models do not simulate cracking, inelastic drift, or detached debris.",
+    "Tests 8 and 9 remain reserved for nonlinear benchmark evaluation."
+  ]
+}
