@@ -55,7 +55,18 @@ export function simulateProxy(strength = 1, hz = 240) {
 }
 
 let reference: ReturnType<typeof simulateProxy> | undefined;
-export function proxyScenario() { return reference ??= simulateProxy(); }
+// BSSA14 median PGA in g, global strike-slip scenario, Rjb 15 km, Vs30 760 m/s.
+const pgaCurve = [0.006414, 0.010108, 0.016031, 0.025585, 0.041092, 0.066416, 0.108027, 0.118236, 0.129409, 0.141639, 0.155023, 0.169673, 0.185708, 0.203257, 0.222465, 0.243488, 0.266498];
+let magnitude = 6.5;
+export function setMagnitude(value: number) {
+  magnitude = Number.isFinite(value) ? Math.max(4,Math.min(8,value)) : 6.5;
+  reference = undefined;
+}
+export function scenarioPga() {
+  const i = (magnitude-4)*4, lo = Math.floor(i), hi = Math.min(lo+1,pgaCurve.length-1);
+  return pgaCurve[lo]+(pgaCurve[hi]-pgaCurve[lo])*(i-lo);
+}
+export function proxyScenario() { return reference ??= simulateProxy(scenarioPga()/pgaCurve[10]); }
 
 export function proxyCell(x: number, y: number, z: number) {
   const index = (u: number, n: number) => Math.max(0, Math.min(n-1, Math.floor(u*n)));

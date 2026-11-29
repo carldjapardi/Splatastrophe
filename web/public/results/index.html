@@ -36,6 +36,15 @@
     </section>
     <section class="study" id="progress" aria-labelledby="progress-title">
       <h2 id="progress-title">Project updates</h2>
+      <article id="hazard-update">
+        <h3><time datetime="2026-11-29">November 29, 2026</time> · Earthquake magnitude and tsunami playback</h3>
+        <p>Open <strong>Landmarks</strong> in the playground’s left panel and click a model image. Set an earthquake magnitude from 4.0 to 8.0 with the slider or keyboard. At the same assumed distance of 15 km and reference rock conditions, median peak acceleration rises from 0.006 g to 0.266 g across that range. The Golden Gate Bridge now sways as a continuous span. Its colors show illustrative bending.</p>
+        <p>Four tsunami settings drive water across an idealized coastline. The model tracks depth and flow speed to determine when submerged fragments release. In the shoreline regression test the 0.65 m offshore pulse left the model intact and the 4 m pulse released fragments. The 7 m example below shows how the water advances and withdraws in the viewer.</p>
+        <figure class="benchmark-orbit"><video controls playsinline preload="none" poster="assets/idealized-tsunami.webp" aria-label="Extreme surge and drawdown in the City Hall playground"><source src="assets/idealized-tsunami.mp4" type="video/mp4"></video>
+        <figcaption>Westmount City Hall on an assumed coast. Fragment resistance and foundations are illustrative. This scene cannot predict damage to the actual landmark.</figcaption></figure>
+        <p>A separate overnight experiment compared 102 ground-motion scenarios and 34 synthetic fracture runs. At the closest, softer site the test fixture broke zero bonds at Mw 4 and 35 at Mw 8. A small-motion laboratory check gave a modeled peak roof displacement of 0.58 mm against 0.72 mm measured. Structural drawings and site-specific records would be needed to test real landmark collapse.</p>
+        <p><a href="https://pubs.usgs.gov/publication/70048353">Ground-motion equations</a> · <a href="https://www.noaa.gov/jetstream/tsunamis/tsunami-inundation">NOAA inundation physics</a> · <a href="https://zenodo.org/records/11578">Shake-table measurements</a></p>
+      </article>
       <article id="photo-elevations-update">
         <h3><time datetime="2026-11-29">November 29, 2026</time> · Two photographed elevations</h3>
         <p>A photograph taken from the south garden supplied stone and window detail to 23,126 samples at Westminster. A rear photograph of Tōdai-ji supplied tile detail to 55,702 samples on the north roof. These changes refine color on the existing geometry. Parts of the temple’s back wall still use inferred geometry.</p>
@@ -49,6 +58,7 @@
         <figure class="benchmark-orbit"><img loading="lazy" src="assets/three-landmarks-front-rear.jpg" width="940" height="780" alt="Opposite views of the Campanile, Golden Gate Bridge, and Eiffel Tower"></figure>
         <p><a href="../?building=golden-gate-bridge">Orbit the bridge</a> · <a href="../?building=sather-tower">Campanile</a> · <a href="../?building=eiffel-tower">Eiffel Tower</a></p>
       </article>
+      <p><time datetime="2026-11-29">November 29, 2026</time> · Queued after the gallery and hazard updates: a movable-light experiment comparing ray-traced shadows on a photographic landmark with the existing lighting method. <a href="https://github.com/carldjapardi/Splatastrophe/issues/73">Lighting experiment</a></p>
     </section>
     <section class="study" id="astra-benchmark" aria-labelledby="astra-title">
       <h2 id="astra-title">Can Astra reconstruct a landmark on its own?</h2>
