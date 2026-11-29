@@ -1,29 +1,61 @@
-import { Color, CULLFACE_NONE, Entity, Mesh, MeshInstance, StandardMaterial, Vec3 } from 'playcanvas';
-import type { Application } from 'playcanvas';
+import { createCoastalSpray } from './coastalSpray';
+import debrisShader from './waterDebris.glsl?raw';
+import { InundationDamage, exposureRows, heightBands, resistanceBands } from './inundationDamage';
+import { ADDRESS_CLAMP_TO_EDGE, FILTER_NEAREST, PIXELFORMAT_RGBA32F, Texture, BLEND_NORMAL, CULLFACE_NONE, Entity, Mesh, MeshInstance, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SEMANTIC_TEXCOORD1, ShaderMaterial, Vec3 } from 'playcanvas';
+import vertexGLSL from './coastalSurface.vert?raw';
+import fragmentGLSL from './coastalSurface.frag?raw';
+import type { Application, GSplatComponent } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
 import { coastalWave, shoreStation } from './shallowWater';
 
-export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec) {
-  const water = coastalWave();
+export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, amplitude: number, bridge: boolean, splats: GSplatComponent, rotation: number) {
+  const water = coastalWave(amplitude);
   const timeScale = 8;
-  const scale = 2 * Math.max(spec.halfWidth, spec.halfDepth) / 45;
+  const scale = bridge ? 1 / 2000 : 2 * Math.max(spec.halfWidth, spec.halfDepth) / 45;
+  const damage = new InundationDamage();
+  const releaseMap = bridge ? undefined : new Texture(app.graphicsDevice, {
+    name: 'Wet fragment release times', width: heightBands*resistanceBands, height: exposureRows,
+    format: PIXELFORMAT_RGBA32F, mipmaps: false, minFilter: FILTER_NEAREST, magFilter: FILTER_NEAREST,
+    addressU: ADDRESS_CLAMP_TO_EDGE, addressV: ADDRESS_CLAMP_TO_EDGE,
+  });
+  const tilt = rotation*Math.PI/180, halfDepth = spec.halfDepth/scale;
+  const pose = new Float32Array([Math.sin(tilt),Math.cos(tilt),halfDepth,0]);
+  function uploadDamage() {
+    if (!releaseMap) return;
+    const data = releaseMap.lock() as Float32Array;
+    damage.releases.forEach((t,i) => data[4*i] = t);
+    releaseMap.unlock();
+    damage.changed = false;
+  }
+  if (releaseMap) {
+    uploadDamage();
+    splats.setParameter('uFloodRelease',releaseMap);
+    splats.setParameter('uFloodOrigin',new Float32Array([...spec.base,scale]));
+    splats.setParameter('uFloodPose',pose);
+    splats.setWorkBufferModifier({glsl:debrisShader});
+  }
   const [bx, by, bz] = spec.base;
   const at = shoreStation / water.dx;
   const shoreBed = water.bed[at];
-  const columns = 24;
+  const halfWidth = bridge ? 1350 : 74;
+  const spray = createCoastalSpray(app,spec,scale,halfWidth);
+  const columns = 65;
   const rows = water.bed.length;
   const positions = new Float32Array(rows * columns * 3);
-  const travel = new Float32Array(rows);
-  const colors = new Uint8Array(rows * columns * 4);
+  const coordinates = new Float32Array(rows * columns * 2);
+  const hydraulics = new Float32Array(coordinates.length);
   const indices = new Uint16Array((rows - 1)*(columns - 1)*6);
   const mesh = new Mesh(app.graphicsDevice);
   mesh.clear(true, true);
-  const material = new StandardMaterial();
-  material.useLighting = false;
-  material.diffuse = Color.BLACK;
-  material.emissive = Color.WHITE;
-  material.emissiveVertexColor = true;
+  const material = new ShaderMaterial({
+    uniqueName: 'Coastal runup', vertexGLSL, fragmentGLSL,
+    attributes: {vertex_position: SEMANTIC_POSITION, vertex_texCoord0: SEMANTIC_TEXCOORD0, vertex_texCoord1: SEMANTIC_TEXCOORD1},
+  });
+  material.blendType = BLEND_NORMAL;
+  material.depthWrite = true;
   material.cull = CULLFACE_NONE;
+  material.setParameter('halfCoastWidth',halfWidth);
+  material.setParameter('footprint',new Float32Array([spec.halfWidth/scale,spec.halfDepth/scale]));
   material.update();
   const surface = new Entity('Idealized nearshore water');
   const anchor = new Vec3();
@@ -31,27 +63,29 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec) 
   let peakDepth = 0;
   water.advance(time);
 
-  function draw(dt: number) {
+  function draw() {
     let count = 0, front = 0;
     for (let i = 0; i < rows; i++) {
       const h = water.depth[i], z = water.bed[i] + h;
       if (h > 0.025) {
         front = i;
-        travel[i] += dt * water.discharge[i] / h;
       }
       for (let j = 0; j < columns; j++) {
         const k = i*columns + j;
-        const cross = (j/(columns-1) - 0.5)*145;
+        const cross = (j/(columns-1) - 0.5)*2*halfWidth;
         positions[3*k] = bx + scale * cross;
-        positions[3*k+1] = by + scale * (i*water.dx - shoreStation);
-        positions[3*k+2] = bz + scale * (z - shoreBed);
-        // Surface glints show direction of travel. Only the solver sets the water height.
-        const glint = 0.5 + 0.5*Math.sin(i*0.72 - travel[i]*0.36 + 1.4*Math.sin(cross*.10 + i*.15));
-        const foam = Math.max(0,1-h/.38);
-        colors[4*k] = 19 + 15*glint + 128*foam;
-        colors[4*k+1] = 90 + 24*glint + 74*foam;
-        colors[4*k+2] = 119 + 23*glint + 54*foam;
-        colors[4*k+3] = 255;
+        const station = i*water.dx;
+        const crossWave = Math.sin(cross*.073 + .8*Math.sin(cross*.032)) + .5*Math.cos(cross*.143);
+        positions[3*k+1] = by + scale * (station - shoreStation + crossWave*1.6);
+        const speed = h>.045 ? water.discharge[i]/h : 0;
+        const chop = Math.min(.18*h,.075+.045*Math.abs(speed));
+        const surfaceRipple = .55*Math.sin(.45*cross+.63*station-.92*time+crossWave)
+          + .3*Math.sin(-.77*cross+.42*station-1.32*time) + .15*Math.sin(.31*cross-.83*station+.8*time);
+        positions[3*k+2] = bz + scale * (z - shoreBed + chop*surfaceRipple);
+        coordinates[2*k] = cross;
+        coordinates[2*k+1] = station;
+        hydraulics[2*k] = h;
+        hydraulics[2*k+1] = speed;
         if (i && j && (h > .015 || water.depth[i-1] > .015)) {
           const a = k-columns-1, b = k-columns, c = k-1;
           indices[count++] = a; indices[count++] = b; indices[count++] = k;
@@ -59,26 +93,47 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec) 
         }
       }
     }
+    const leading=Math.max(0,front-1);
+    const frontVelocity=water.depth[leading]>.025 ? water.discharge[leading]/water.depth[leading] : 0;
+    const contactVelocity=water.depth[at]>.025 ? water.discharge[at]/water.depth[at] : 0;
+    spray.update(leading*water.dx-shoreStation,water.bed[leading]+water.depth[leading]-shoreBed,
+      frontVelocity,time,water.depth[at],bridge ? 0 : contactVelocity);
     mesh.setPositions(positions);
-    mesh.setColors32(colors);
+    mesh.setUvs(0,coordinates);
+    mesh.setUvs(1,hydraulics);
+    material.setParameter('waterTime', time);
     mesh.setIndices(indices.subarray(0,count));
     mesh.update();
     anchor.set(bx + spec.halfWidth*0.72, by + scale*(front*water.dx-shoreStation),
       bz + scale*(water.bed[front] + water.depth[front] - shoreBed));
   }
-  draw(0);
+  draw();
   surface.addComponent('render', {meshInstances:[new MeshInstance(mesh,material)],castShadows:false,receiveShadows:false});
   app.root.addChild(surface);
   return {
     anchor,
     advance(delta: number) {
       const dt = Math.min(150-time, delta*timeScale);
-      water.advance(dt);
-      time += dt;
+      // Sample contact with bounded timesteps even when playback drops frames.
+      let remaining=dt;
+      while (remaining > 1e-7) {
+        const step=Math.min(.2,remaining);
+        water.advance(step);
+        time+=step;
+        remaining-=step;
+        if (releaseMap) for (let row=0;row<exposureRows;row++) {
+          const y=halfDepth*(2*(row+.5)/exposureRows-1);
+          const i=Math.max(0,Math.min(rows-1,Math.round((shoreStation+y)/water.dx)));
+          damage.advance(row,water.depth[i],water.discharge[i],time,step);
+        }
+      }
+      if (damage.changed) uploadDamage();
+      pose[3]=time;
+      if (releaseMap) splats.setParameter('uFloodPose',pose);
       peakDepth = Math.max(peakDepth,water.depth[at]);
-      draw(dt);
-      return {time,depth:water.depth[at],receding:peakDepth > .1 && water.depth[at] < 0.85*peakDepth};
+      draw();
+      return {time,damaged:damage.count>0,depth:water.depth[at],discharge:water.discharge[at],scale,receding:peakDepth > .1 && water.depth[at] < 0.85*peakDepth};
     },
-    dispose() { surface.destroy(); mesh.destroy(); material.destroy(); },
+    dispose() { if (releaseMap) { splats.setWorkBufferModifier(null); releaseMap.destroy(); } spray.dispose(); surface.destroy(); mesh.destroy(); material.destroy(); },
   };
 }

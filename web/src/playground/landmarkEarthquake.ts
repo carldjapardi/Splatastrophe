@@ -1,16 +1,18 @@
 import { BoundingBox, Mat4 } from 'playcanvas';
 import type { GSplatComponent } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
+import bridgeShader from './bridgeEarthquake.glsl?raw';
 import earthquakeShader from './landmarkEarthquake.glsl?raw';
 
 import { grid, proxyScenario, quakeDuration } from './quakeProxy';
 export const earthquakeDuration = quakeDuration;
 
-export function earthquakeStatus(elapsed: number) {
+export function earthquakeStatus(elapsed: number, bridge = false) {
+  if (elapsed >= earthquakeDuration) return 'Shaking complete. Replay or reset motion.';
+  if (bridge) return 'Suspended span swaying…';
   if (elapsed < proxyScenario().firstBreak) return 'Ground shaking…';
   if (elapsed < 3.65) return 'Building breaking apart…';
-  if (elapsed < earthquakeDuration) return 'Debris settling…';
-  return 'Shaking complete. Replay or reset motion.';
+  return 'Debris settling…';
 }
 
 export function createLandmarkEarthquake(
@@ -19,8 +21,9 @@ export function createLandmarkEarthquake(
   rotationX: number,
   motion: LandmarkMotionSpec,
   rubble = false,
+  bridge = false,
 ) {
-  const shader = rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader : earthquakeShader;
+  const shader = bridge ? bridgeShader : rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader : earthquakeShader;
   const scenario = proxyScenario();
   const frame = new Float32Array(4);
   splats.setParameter('uQuakeGrid', new Float32Array([grid.x, grid.y, grid.z]));

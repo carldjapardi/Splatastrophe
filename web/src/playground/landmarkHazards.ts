@@ -1,14 +1,15 @@
 import { BoundingBox, Mat4 } from 'playcanvas';
 import type { Application, CameraComponent, GSplatComponent, Vec3 } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
-import { earthquakeDuration } from './landmarkEarthquake';
+import { earthquakeDuration, earthquakeStatus } from './landmarkEarthquake';
 import type { createLandmarkEarthquake } from './landmarkEarthquake';
 import { createGuide } from './hazardGuide';
 import { createLandmarkWater } from './landmarkWater';
+import { proxyScenario } from './quakeProxy';
 import table from './tableRecording.json';
 
 const nist = 'https://www.nist.gov/programs-projects/collapse-assessment-buildings-under-seismic-loading';
-const noaa = 'https://www.tsunami.gov/php/tsunami_science.php';
+const noaa = 'https://www.noaa.gov/jetstream/tsunamis/tsunami-inundation';
 const recordedShader = `
 uniform vec4 uRecordedShift;
 void modifySplatCenter(inout vec3 center) {
@@ -21,13 +22,14 @@ void modifySplatColor(vec3 center, inout vec4 color) {}
 
 export function createLandmarkHazards(app: Application, camera: CameraComponent, splats: GSplatComponent,
   centers: Float32Array | null, bounds: BoundingBox, rotation: number, spec: LandmarkMotionSpec,
-  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
+  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, bridge = false, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
   const world = new BoundingBox();
   world.setFromTransformedAabb(bounds,new Mat4().setFromEulerAngles(rotation,0,0));
   const height = Math.max(.001,world.getMax().z-spec.base[2]);
   const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat);
   const roof = guide.sample(.8,0);
   const base = guide.sample(.04,0);
+  const span = bridge ? guide.sample(.4,0) : undefined;
   const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
   const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
   const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
@@ -42,12 +44,19 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     if (status.textContent !== message) status.textContent = message;
   }
   function quakeNote(time: number) {
+    if (bridge) {
+      anchor = span!;
+      guide.show({title:time < earthquakeDuration ? 'The suspended span sways' : 'Span motion complete',
+        body:'The deck and suspension system move together in an illustrative bending mode. The heat map shows relative bending across the width. Predicting actual bridge damage requires a structural model and a site ground-motion record.',
+        source:'Golden Gate Bridge District · suspension system',url:'https://www.goldengate.org/exhibits/how-the-bridge-spans-the-golden-gate/'}, 'Connected span · illustrative motion');
+      return;
+    }
     let title: string, body: string;
     const event = guide.fracture(time);
     anchor = event?.point ?? (time < 1 ? roof : base);
     if (time >= earthquakeDuration) {
       title='Shaking complete';
-      body=releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
+      body=!Number.isFinite(proxyScenario().firstBreak) ? 'The sway subsided and all fragments remained attached at this magnitude.' : releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
         : 'The remaining cells stayed attached in this model. The falling and settling paths use approximate ground contact.';
     } else if (event?.phase === 'support') {
       title='A fragment loses support';
@@ -63,7 +72,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       body='A horizontal pulse drives a damped bending model. The assumed stiffness and mass determine how the upper structure follows the base.';
     } else {
       title='The response decays';
-      body='Damping reduces the sway. Detached cells rotate and fall onto an approximate ground plane.';
+      body=time<proxyScenario().firstBreak ? 'Damping reduces the sway. The model has kept its connections intact so far.' : 'Damping reduces the sway. Detached fragments fall and settle onto an approximate ground plane.';
     }
     guide.show({title,body,source:'NIST · how collapse is assessed',url:nist},'Illustrative structural model');
   }
@@ -77,6 +86,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     quake.reset();
   }
   const motion = {
+    status: (time: number) => earthquakeStatus(time,bridge),
     start() { mode='quake'; quake.start(); quakeNote(0); },
     update(time: number) { quake.update(time); quakeNote(time); },
     reset,
@@ -101,8 +111,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     const sample=water!.advance(delta);
     anchor=water!.anchor;
     const wet=sample.depth > .025;
-    const title=sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
-    const body=sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
+    const title=sample.damaged ? 'Floodwater dislodges exposed pieces' : sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
+    const body=sample.damaged ? 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.' : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
       : wet ? 'The dry shelf is now wet. The depth is computed along one shoreline transect. Flow around individual walls is outside this model.'
       : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
     guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
@@ -123,7 +133,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     },options);
     document.querySelector('#landmark-tsunami')!.addEventListener('click',() => {
       resetMotion(); mode='water'; running=true; tension.disabled=true; legend.hidden=true;
-      water=createLandmarkWater(app,spec); stepWater(0);
+      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation); stepWater(0);
     },options);
   }
   return { motion,bind,dispose() { reset(); playback.off(); } };
