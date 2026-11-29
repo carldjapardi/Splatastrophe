@@ -1,0 +1,130 @@
+import { BoundingBox, Mat4 } from 'playcanvas';
+import type { Application, CameraComponent, GSplatComponent, Vec3 } from 'playcanvas';
+import type { LandmarkMotionSpec } from './catalog';
+import { earthquakeDuration } from './landmarkEarthquake';
+import type { createLandmarkEarthquake } from './landmarkEarthquake';
+import { createGuide } from './hazardGuide';
+import { createLandmarkWater } from './landmarkWater';
+import table from './tableRecording.json';
+
+const nist = 'https://www.nist.gov/programs-projects/collapse-assessment-buildings-under-seismic-loading';
+const noaa = 'https://www.tsunami.gov/php/tsunami_science.php';
+const recordedShader = `
+uniform vec4 uRecordedShift;
+void modifySplatCenter(inout vec3 center) {
+    float level = clamp((center.z - uRecordedShift.x) / uRecordedShift.y, 0.0, 1.0);
+    center.x += uRecordedShift.z + level*uRecordedShift.w;
+}
+void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout vec4 rotation, inout vec3 scale) {}
+void modifySplatColor(vec3 center, inout vec4 color) {}
+`;
+
+export function createLandmarkHazards(app: Application, camera: CameraComponent, splats: GSplatComponent,
+  centers: Float32Array | null, bounds: BoundingBox, rotation: number, spec: LandmarkMotionSpec,
+  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
+  const world = new BoundingBox();
+  world.setFromTransformedAabb(bounds,new Mat4().setFromEulerAngles(rotation,0,0));
+  const height = Math.max(.001,world.getMax().z-spec.base[2]);
+  const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat);
+  const roof = guide.sample(.8,0);
+  const base = guide.sample(.04,0);
+  const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
+  const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
+  const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
+  let mode: 'quake' | 'water' | 'record' | null = null;
+  let anchor: Vec3 = roof;
+  let water: ReturnType<typeof createLandmarkWater> | undefined;
+  let elapsed = 0;
+  let running = false;
+  const shift = new Float32Array([spec.base[2],height,0,0]);
+
+  function setStatus(message: string) {
+    if (status.textContent !== message) status.textContent = message;
+  }
+  function quakeNote(time: number) {
+    let title: string, body: string;
+    const event = guide.fracture(time);
+    anchor = event?.point ?? (time < 1 ? roof : base);
+    if (time >= earthquakeDuration) {
+      title='Shaking complete';
+      body=releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
+        : 'The remaining cells stayed attached in this model. The falling and settling paths use approximate ground contact.';
+    } else if (event?.phase === 'support') {
+      title='A fragment loses support';
+      body='The model released the support below this fragment. The marker shows where the fragment started before it fell.';
+    } else if (event?.phase === 'fracture') {
+      title='A fragment reaches its strain limit';
+      body='Bending reached the assumed strain limit at this fragment’s support. The marker shows where the fragment started.';
+    } else if (event?.phase === 'strain') {
+      title='Bending stretches one face';
+      body='As the base moves, the upper structure lags. Bending stretches one face and compresses the other. The marker follows a stretched surface sample.';
+    } else if (time < 1) {
+      title='The ground starts moving';
+      body='A horizontal pulse drives a damped bending model. The assumed stiffness and mass determine how the upper structure follows the base.';
+    } else {
+      title='The response decays';
+      body='Damping reduces the sway. Detached cells rotate and fall onto an approximate ground plane.';
+    }
+    guide.show({title,body,source:'NIST · how collapse is assessed',url:nist},'Illustrative structural model');
+  }
+  function reset() {
+    if (mode === 'record') splats.setWorkBufferModifier(null);
+    water?.dispose(); water=undefined;
+    mode=null; running=false; elapsed=0;
+    tension.disabled=false;
+    legend.hidden=tension.getAttribute('aria-pressed') !== 'true';
+    guide.hide();
+    quake.reset();
+  }
+  const motion = {
+    start() { mode='quake'; quake.start(); quakeNote(0); },
+    update(time: number) { quake.update(time); quakeNote(time); },
+    reset,
+  };
+  function stepRecord(time: number) {
+    const phase = Math.min(time*table.sampleRate, table.samples.length-1);
+    const i=Math.floor(phase), mix=phase-i;
+    const a=table.samples[i], b=table.samples[Math.min(i+1,table.samples.length-1)];
+    const ground=a[1]+mix*(b[1]-a[1]), drift=a[2]+mix*(b[2]-a[2]);
+    // Shared display gain preserves the ratio of roof drift to base displacement.
+    shift[2]=ground*height*.018; shift[3]=drift*height*.018;
+    splats.setParameter('uRecordedShift',shift);
+    running=phase < table.samples.length-1;
+    setStatus(running ? 'Playing the measured shake-table record.' : 'Recorded shaking complete.');
+    guide.show({title:running ? 'Recorded roof response' : 'Shake-table replay complete',
+      body:'Table and roof motion come from a four-storey laboratory specimen. Motion is enlarged on this landmark. Intermediate heights are interpolated.',
+      source:'Tondelli et al. · Test 1 · CC BY-SA 4.0',url:table.source},
+      'Table '+ground.toFixed(2)+' mm · Roof drift '+drift.toFixed(2)+' mm');
+    anchor=roof;
+  }
+  function stepWater(delta: number) {
+    const sample=water!.advance(delta);
+    anchor=water!.anchor;
+    const wet=sample.depth > .025;
+    const title=sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
+    const body=sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
+      : wet ? 'The dry shelf is now wet. The depth is computed along one shoreline transect. Flow around individual walls is outside this model.'
+      : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
+    guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
+      'Idealized coast · '+sample.time.toFixed(0)+' s · '+sample.depth.toFixed(2)+' m at landmark · 8×');
+    running=sample.time < 150;
+    setStatus(running ? 'Tsunami moving across an idealized coast.' : 'Tsunami playback complete.');
+  }
+  const playback=app.on('update',(dt: number) => {
+    if (!mode) return;
+    if (running && mode==='record') { elapsed+=dt; stepRecord(elapsed); }
+    if (running && mode==='water') stepWater(dt);
+    guide.aim(anchor);
+  });
+  function bind(resetMotion: () => void) {
+    document.querySelector('#landmark-recording')!.addEventListener('click',() => {
+      resetMotion(); mode='record'; running=true; tension.disabled=true; legend.hidden=true;
+      splats.setWorkBufferModifier({glsl:recordedShader}); stepRecord(0);
+    },options);
+    document.querySelector('#landmark-tsunami')!.addEventListener('click',() => {
+      resetMotion(); mode='water'; running=true; tension.disabled=true; legend.hidden=true;
+      water=createLandmarkWater(app,spec); stepWater(0);
+    },options);
+  }
+  return { motion,bind,dispose() { reset(); playback.off(); } };
+}

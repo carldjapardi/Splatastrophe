@@ -1,0 +1,55 @@
+{
+  "issue": "https://github.com/carldjapardi/Splatastrophe/issues/63",
+  "date_local": "2026-11-28",
+  "source": {
+    "creator": "Miguel Bandera",
+    "title": "Fontana di Trevi photogrammetry scan",
+    "release": "Objaverse 1.0 glbs/000-130/60b0cdcb08e04d779dbe9c98da17185f.glb",
+    "listing": "https://sketchfab.com/3d-models/fontana-di-trevi-photogrammetry-scan-60b0cdcb08e04d779dbe9c98da17185f",
+    "license_label": "CC BY 4.0 (embedded in GLB)",
+    "sha256": "dd8fb5e1d29c1f32a28915e43f8e5156f87c8715f6a5065aa8cd7b98ff954388",
+    "camera_provenance": "Upstream video and additional public image sources reported by author. No registered photos or upstream split in the GLB."
+  },
+  "conversion": {
+    "rotation": "glTF Y-up to +Z by +90 degrees about X, after scene-node transforms",
+    "crop_min": [
+      -14.3,
+      -17,
+      -7.5
+    ],
+    "crop_max": [
+      15.2,
+      17,
+      17.6
+    ],
+    "scale": "Native, uncalibrated scene units",
+    "max_edge": 0.35,
+    "triangles_kept": 1329781,
+    "source_triangles": 1334155,
+    "sampled_area_square_scene_units": 1887.83,
+    "seed": 20261128,
+    "splat_count": 500000,
+    "compute": "Local CPU for mesh conversion and SOG export, local Apple M4 Metal for orbit renders",
+    "reproduce": [
+      "python -m experiments.reconstruction.surface_landmarks.sample_glb trevi-bandera.glb trevi-surface.ply --min -14.3 -17 -7.5 --max 15.2 17 17.6 --max-edge .35",
+      "splat-transform --gpu cpu --sog-version 2 trevi-surface.ply trevi-surface.sog"
+    ]
+  },
+  "artifacts": {
+    "ply": {
+      "name": "trevi-surface.ply",
+      "sha256": "994e39de1168d826592471bb18395ad5f0dc59880462f83b12ba5d09850e8032",
+      "bytes": 28000362
+    },
+    "sog": {
+      "name": "trevi-surface.sog",
+      "sha256": "af45f544b06b446d83ed59313dbb3dd706d39da9db995b81c51f3a620ed12990",
+      "bytes": 3511773
+    }
+  },
+  "review": {
+    "views": "Eight evenly spaced render cameras and Chrome orbit, earthquake and reset against the packed SOG on a local preview.",
+    "limitations": "Clear central facade and statuary, holes at the facade margin and pool, incomplete side surfaces and reconstructed closure on the reverse.",
+    "status": "Comparison candidate. Public catalog remains on the existing reconstruction."
+  }
+}

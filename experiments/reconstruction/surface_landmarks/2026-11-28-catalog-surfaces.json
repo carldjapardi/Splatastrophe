@@ -1,0 +1,91 @@
+{
+  "purpose": "Local surface review, 2026-11-28. Upstream SfM and supplied IMC depth maps used all registered views. Orbit review measures visible coverage only.",
+  "method": "Area-sampled photo-colored triangles plus local tangent-space Gaussian infill. Montréal reuses the aligned photo-textured mesh export. Units are the source reconstruction units.",
+  "packing": "splat-transform 3.12.0, --gpu cpu --sog-version 2",
+  "render_review": "Eight equally spaced azimuths at the catalog elevation after decoding the SOG. Zero training iterations.",
+  "ocf_cost": "Used the OCF shared cluster. Billed cost unavailable.",
+  "imc_reproduction": [
+    "python -m experiments.reconstruction.surface_landmarks.imc_surface DENSE REGION OUTPUT",
+    "python -m experiments.reconstruction.surface_landmarks.sample_mesh OUTPUT/surface.ply OUTPUT/fused.ply REGION OUTPUT/splats.ply --max-gap MAX_GAP_FROM_FUSION_JSON",
+    "python experiments/reconstruction/westmount_surface/fill_gaps.py OUTPUT/splats.ply OUTPUT/filled.ply",
+    "splat-transform --gpu cpu --sog-version 2 OUTPUT/filled.ply OUTPUT/filled.sog"
+  ],
+  "models": {
+    "trevi-fountain": {
+      "gaussians": 687296,
+      "packed_bytes": 4848141,
+      "sog_sha256": "ce51572c33bd7ca1e9357f63ed327ffc174fc42914b73a36dc265a555ea46a5c",
+      "coverage": "Photo-colored mesh of the fountain and palace façade. The side views show gaps around the pool.",
+      "source_record": "2026-11-28-trevi-surface.json"
+    },
+    "brandenburg-gate": {
+      "gaussians": 748591,
+      "packed_bytes": 5145650,
+      "sog_sha256": "6187554f737a23aa0c565ce4edcde2ca632a2e6fc01497db53e3fcfef3c5c194",
+      "coverage": "Photo-colored scan of the central colonnade and Quadriga. The flanking pavilions fall outside the scan crop.",
+      "source_record": "2026-11-28-gate-surface.json"
+    },
+    "taj-mahal": {
+      "gaussians": 804924,
+      "packed_bytes": 5866869,
+      "sog_sha256": "e8173361ecf5773b1297fcdfa51e6603f540a983d4aa9a075211d42f923506aa",
+      "coverage": "Photo-colored mesh from 96 calibrated photographs. The lower platform and parts of the minarets are incomplete.",
+      "source_record": "2026-11-28-taj-surface.json"
+    },
+    "montreal-clock-tower": {
+      "gaussians": 417532,
+      "packed_bytes": 3236161,
+      "sog_sha256": "97ef02f1f74a20d14319e202c9dc5f8d794b52a6a3f4638d8fc9e7470ea81deb",
+      "coverage": "Photo-textured Gaussian splats of the tower shaft and lantern. The lantern and base retain some rough edges.",
+      "source_record": "../2026-11-28-gallery-reconstruction-comparison.json"
+    },
+    "westminster": {
+      "gaussians": 656989,
+      "packed_bytes": 4628417,
+      "sog_sha256": "edc5aab40b151076ddb206efbb0a0663bb9f2d23cc2154aad5f3d9a0c48082d2",
+      "coverage": "Partial riverside surface. Spires, rooflines and neighboring structures are fragmented in side and rear views.",
+      "registered_photos": 983,
+      "voxel_size": 0.03888888888888889,
+      "fused_samples": 75383,
+      "max_gap": 0.07,
+      "source_config": "configs/scenes/westminster.json",
+      "archive_sha256": "78052730f17e1a82f2cc5c4c1df62a7b070b6df61eeaabccc51f1640953278d6",
+      "crop": "westminster-region.json",
+      "split": "westminster-photo-split.json",
+      "ocf_cpu_job": 39365,
+      "retained_triangles": 470295
+    },
+    "reichstag": {
+      "gaussians": 824342,
+      "packed_bytes": 5476368,
+      "sog_sha256": "4eaf390c91947c3bed1bf72f0340849c2d35dad5055cafc681dee87ca6123cc1",
+      "coverage": "Photo-colored mesh of the Reichstag’s front façade and towers. Most of the dome and rear walls are missing from the source views.",
+      "registered_photos": 75,
+      "voxel_size": 0.02861111111111111,
+      "fused_samples": 93834,
+      "max_gap": 0.051500000000000004,
+      "source_config": "configs/scenes/reichstag.json",
+      "archive_sha256": "695b534b22dc800e09295a6809461dbc375fe1b9be9ded2f235036eca00fc50d",
+      "crop": "reichstag-region.json",
+      "split": "reichstag-photo-split.json",
+      "ocf_cpu_job": 39364,
+      "retained_triangles": 336989
+    },
+    "nara-temple": {
+      "gaussians": 749658,
+      "packed_bytes": 5152734,
+      "sog_sha256": "1163fac2bbc6be9e396c6482aed2cb2ccb048e1f99e122585af2e032daacf4fc",
+      "coverage": "The front of the Great Buddha Hall and its rooflines are visible. Most side walls and the rear are missing.",
+      "registered_photos": 904,
+      "voxel_size": 0.044444444444444446,
+      "fused_samples": 287180,
+      "max_gap": 0.08,
+      "source_config": "configs/scenes/nara-temple.json",
+      "archive_sha256": "af10fec1ece4bd1086898447a71b79ddf2c47ff4c7b52758f06b98bf5f1af84a",
+      "crop": "nara-temple-region.json",
+      "split": "nara-temple-photo-split.json",
+      "ocf_cpu_job": 39366,
+      "retained_triangles": 620735
+    }
+  }
+}

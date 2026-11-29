@@ -6,7 +6,7 @@ import type { createLandmarkEarthquake } from './landmarkEarthquake';
 
 type Motion = 'bounce' | 'sway';
 type LandmarkAction = Motion | 'earthquake';
-type Earthquake = ReturnType<typeof createLandmarkEarthquake>;
+type Earthquake = Pick<ReturnType<typeof createLandmarkEarthquake>, 'start' | 'update' | 'reset'>;
 
 const bounceArcs = [.72, .31, .13];
 const swayDuration = 2.2;
@@ -97,12 +97,13 @@ export function mountLandmarkMotion(
     material.opacity = 1 - .65 * separation;
   }
   const motion = bindBuildingMotion(app, spec, place, options, earthquake);
-  return () => {
+  const dispose = () => {
     motion.dispose();
     shadow.destroy();
     material.destroy();
     texture.destroy();
   };
+  return { reset: motion.reset, dispose };
 }
 
 export function bindBuildingMotion(

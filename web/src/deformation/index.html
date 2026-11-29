@@ -30,13 +30,26 @@
         <div class="row">
           <button id="landmark-bounce" type="button">Bounce</button>
           <button id="landmark-sway" type="button">Sway</button>
-          <button id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Earthquake</button>
+          <button id="landmark-motion-reset" type="button">Reset motion</button>
         </div>
-        <button id="landmark-motion-reset" type="button">Reset motion</button>
+        <div class="row" id="earthquake-options">
+          <button id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Earthquake</button>
+          <button id="landmark-tension" type="button" aria-pressed="false" aria-controls="landmark-tension-legend">Tension heat map</button>
+        </div>
+        <div id="landmark-tension-legend" hidden>
+          <div class="tension-ramp" aria-hidden="true"></div>
+          <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
+          <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
+        </div>
         <p id="landmark-motion-status" class="hint" role="status"></p>
-        <p id="landmark-earthquake-hint" class="hint">Earthquake plays a scripted collapse of the reconstruction.</p>
+        <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
+        <div class="row" id="hazard-actions">
+          <button type="button" id="landmark-recording">Shake-table replay</button>
+          <button type="button" id="landmark-tsunami">Tsunami</button>
+        </div>
       </fieldset>
-      <section id="landmark-controls" hidden>
+      <section id="landmark-controls" aria-label="Landmark display" hidden>
+        <button id="landmark-gap-fill" type="button" aria-pressed="false" title="Use nearby colors to fill small gaps in the splat">Fill small gaps</button>
         <button id="landmark-reset" type="button">Reset view</button>
       </section>
       <fieldset id="controls" disabled>
@@ -69,7 +82,15 @@
       </fieldset>
       <footer><p id="tower-details" class="hint">Scripted bending and toy rigid-body impact. Approximate proxy lighting. Final reconstruction adapters are deferred.</p><p id="attribution" class="hint"></p></footer>
     </aside>
-    <main id="stage" aria-label="Interactive building viewport" aria-busy="true"><canvas id="view" aria-label="Building viewer: drag to orbit, scroll to zoom"></canvas><div class="viewport-note" id="tower-note">PROCEDURAL GAUSSIANS <span>Y ↑ · meters</span></div></main>
+    <main id="stage" aria-label="Interactive building viewport" aria-busy="true"><canvas id="view" aria-label="Building viewer: drag to orbit, scroll to zoom"></canvas><div class="viewport-note" id="tower-note">PROCEDURAL GAUSSIANS <span>Y ↑ · meters</span></div>
+      <div id="hazard-guide" hidden>
+        <div class="guide-leader" hidden></div><div class="guide-point" hidden></div>
+        <aside class="guide-card" aria-label="Event explanation">
+          <button class="guide-toggle" type="button" aria-expanded="true" aria-controls="guide-content">Event notes</button>
+          <div id="guide-content"><div role="status" aria-live="polite" aria-atomic="true"><h2></h2><p></p></div><output aria-live="off"></output><a class="guide-source"></a></div>
+        </aside>
+      </div>
+    </main>
   </div>
   <script type="module" src="/src/demo/main.ts"></script>
 </body>
