@@ -6,7 +6,7 @@ import { fiberStrain, proxyCell, proxyScenario } from './quakeProxy';
 
 export interface Note { title: string; body: string; source: string; url: string; }
 export function createGuide(camera: CameraComponent, centers: Float32Array | null, rotation: number,
-  spec: LandmarkMotionSpec, height: number, options: AddEventListenerOptions) {
+  spec: LandmarkMotionSpec, height: number, options: AddEventListenerOptions, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
   const overlay = document.querySelector<HTMLElement>('#hazard-guide')!;
   const card = overlay.querySelector<HTMLElement>('.guide-card')!;
   const toggle = overlay.querySelector<HTMLButtonElement>('button')!;
@@ -18,17 +18,22 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
   const screen = new Vec3();
   const points: Vec3[] = [];
   const orient = new Mat4().setFromEulerAngles(rotation,0,0);
+  let stride = 3;
   if (centers) {
-    const stride = 3*Math.max(1,Math.floor(centers.length/3/512));
+    stride = 3*Math.max(1,Math.floor(centers.length/3/512));
     for (let i=0; i+2<centers.length; i+=stride) {
       points.push(orient.transformPoint(new Vec3(centers[i],centers[i+1],centers[i+2])));
     }
   }
-  const surface = points.map(point => {
+  const surface = points.map((point, index) => {
     const x = (point.x-spec.base[0])/spec.halfWidth;
     const y = (point.y-spec.base[1])/spec.halfDepth;
     const z = (point.z-spec.base[2])/height;
-    return {point, x, y, z, cell: proxyCell(x,y,z)};
+    const cell = proxyCell(x,y,z);
+    const release = releaseForSplat?.(index * stride / 3) ?? {
+      time: proxyScenario().release[cell], supportLost: !!proxyScenario().supportLost[cell],
+    };
+    return {point, x, y, z, release};
   }).filter(p => p.z > .045 && p.z <= 1);
   toggle.addEventListener('click', () => {
     content.hidden = !content.hidden;
@@ -42,14 +47,14 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
       let nearest: typeof surface[number] | undefined, closest = Infinity;
       let hottest: typeof nearest, maximum = 0;
       for (const p of surface) {
-        const difference = time-model.release[p.cell];
+        const difference = time-p.release.time;
         if (difference >= 0 && difference < closest) { nearest=p; closest=difference; }
         if (difference >= 0) continue;
         const strain = fiberStrain(p.x,p.y,p.z,frame[2],frame[3]);
         if (strain > maximum) { hottest=p; maximum=strain; }
       }
       if (nearest && closest < .18) {
-        return {point:nearest.point, phase:model.supportLost[nearest.cell] ? 'support' : 'fracture'} as const;
+        return {point:nearest.point, phase:nearest.release.supportLost ? 'support' : 'fracture'} as const;
       }
       if (hottest && maximum > .001) return {point:hottest.point,phase:'strain'} as const;
       return undefined;

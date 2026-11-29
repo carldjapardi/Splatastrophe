@@ -2,6 +2,7 @@ import { Application, Asset, Color, Entity, FILLMODE_NONE, RESOLUTION_AUTO, Vec3
 import type { LandmarkEntry } from './catalog';
 import { inferLandmarkMotion, mountLandmarkMotion } from './landmarkMotion';
 import { createLandmarkEarthquake } from './landmarkEarthquake';
+import { loadWestmountFragments } from './westmountFragments';
 import { createQuakeTexture } from './quakeTexture';
 import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
@@ -29,7 +30,8 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   try {
     const response = await fetch(`${import.meta.env.BASE_URL}${entry.asset}`, { signal });
     if (!response.ok) throw new Error(`${entry.name} download failed (HTTP ${response.status})`);
-    objectUrl = URL.createObjectURL(await response.blob());
+    const source = await response.blob();
+    objectUrl = URL.createObjectURL(source);
     signal.throwIfAborted();
 
     const preset = entry.camera;
@@ -75,15 +77,26 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const resource = asset.resource;
     if (!resource) throw new Error(`${entry.name} loaded without a Gaussian splat resource`);
     const motion = entry.motion ?? inferLandmarkMotion(resource.aabb, preset.rotationX);
+    // The authored fracture map is in the Westmount SOG's unrotated, Z-up coordinates.
+    let fragments: Awaited<ReturnType<typeof loadWestmountFragments>> | undefined;
+    if (entry.id === 'westmount-city-hall' && preset.rotationX === 0) {
+      try {
+        fragments = await loadWestmountFragments(app.graphicsDevice, landmark.gsplat!, source, motion,
+          Math.max(.001, resource.aabb.getMax().z-motion.base[2]), signal);
+      } catch (error) {
+        signal.throwIfAborted();
+        console.warn('Using the standard earthquake groups for this asset.', error);
+      }
+    }
     const fractureTimes = createQuakeTexture(app.graphicsDevice);
     landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
-    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion);
+    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, !!fragments);
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
-      resource.aabb, preset.rotationX, motion, earthquake, options);
+      resource.aabb, preset.rotationX, motion, earthquake, options, fragments?.releaseForSplat);
     const controller = mountLandmarkMotion(app, landmark, motion, options, hazards.motion);
     hazards.bind(controller.reset);
-    disposeMotion = () => { hazards.dispose(); controller.dispose(); fractureTimes.destroy(); };
+    disposeMotion = () => { hazards.dispose(); controller.dispose(); fractureTimes.destroy(); fragments?.dispose(); };
 
     const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;

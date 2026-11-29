@@ -8,6 +8,20 @@ uniform vec3 uQuakeGrid;
 uniform float uQuakeStrainLimit;
 uniform sampler2D uQuakeBreaks;
 
+#ifdef WESTMOUNT_RUBBLE
+uniform highp sampler2D uRubbleIds;
+uniform highp sampler2D uRubbleShapes;
+ivec2 rubbleIds() {
+    uint index = splat.index;
+    vec4 bytes = round(texelFetch(uRubbleIds, ivec2(int(index % 1024u), int(index / 1024u)), 0) * 255.0);
+    return ivec2(bytes.xz + 256.0 * bytes.yw);
+}
+vec4 rubbleShape(int id, int field) {
+    int offset = 2 * id + field;
+    return texelFetch(uRubbleShapes, ivec2(offset % 256, offset / 256), 0);
+}
+#endif
+
 vec4 quakeRotation;
 float quakeDust;
 float quakeTension;
@@ -53,14 +67,25 @@ void modifySplatCenter(inout vec3 center) {
     float foundation = 0.045 * height;
     if (local.z <= foundation) return;
 
-    vec3 cell = quakeCell(local, height);
-    vec3 pivot = (cell + 0.5) * uQuakeCell - vec3(uQuakeHalfSpan, 0.0);
+    #ifdef WESTMOUNT_RUBBLE
+        ivec2 pieces = rubbleIds();
+        vec3 pivot = rubbleShape(pieces.x, 0).xyz - uQuakeBaseHeight.xyz;
+        vec3 extents = rubbleShape(pieces.x, 1).xyz;
+        float release = rubbleShape(pieces.x, 0).w;
+        vec3 seed = vec3(float(pieces.x % 29), float(pieces.x / 29), 1.0);
+        vec3 restPivot = pivot;
+    #else
+        vec3 cell = quakeCell(local, height);
+        vec3 pivot = (cell + 0.5) * uQuakeCell - vec3(uQuakeHalfSpan, 0.0);
+        vec3 extents = uQuakeCell * vec3(0.53, 0.53, 0.52);
+        vec3 seed = cell;
+        float release = quakeRelease(cell);
+    #endif
 
-    float delay = quakeHash(cell, vec3(18.1, 9.2, 57.4));
-    float drift = quakeHash(cell, vec3(12.9, 78.2, 37.7));
-    float roll = quakeHash(cell, vec3(61.7, 15.6, 11.9));
+    float delay = quakeHash(seed, vec3(18.1, 9.2, 57.4));
+    float drift = quakeHash(seed, vec3(12.9, 78.2, 37.7));
+    float roll = quakeHash(seed, vec3(61.7, 15.6, 11.9));
     float elevation = clamp(pivot.z / height, 0.0, 1.0);
-    float release = quakeRelease(cell);
     if (uQuakeShowTension > 0.5) {
         quakeTension = quakeRelativeTension(local, release, height);
     }
@@ -74,6 +99,9 @@ void modifySplatCenter(inout vec3 center) {
 
     float drop = max(0.02 * height, pivot.z - height * (0.10 + 0.12 * elevation + 0.08 * delay));
     float gravity = 1.65 * height;
+    #ifdef WESTMOUNT_RUBBLE
+        drop = max(0.0, pivot.z - extents.z);
+    #endif
     float impactTime = sqrt(2.0 * drop / gravity);
     float airborne = min(fallTime, impactTime);
     float groundTime = max(0.0, fallTime - impactTime);
@@ -83,6 +111,9 @@ void modifySplatCenter(inout vec3 center) {
 
     vec2 direction = normalize(vec2(2.0 * drift - 1.0, (roll < 0.48 ? -1.0 : 1.0) * (0.32 + delay)));
     float speed = height * (0.09 + 0.30 * elevation) * (0.7 + 0.6 * drift);
+    #ifdef WESTMOUNT_RUBBLE
+        speed *= 0.55 + 0.30 * delay;
+    #endif
     // Hold a permanent rotated pose and taper the ground slide to a stop.
     float turn = smoothstep(0.0, impactTime + 0.40, fallTime);
     float angle = turn * (roll * 2.4 - 1.2 + (roll < 0.5 ? -0.46 : 0.46));
@@ -93,11 +124,33 @@ void modifySplatCenter(inout vec3 center) {
     // The projected fragment extents keep most rubble above the ground plane.
     float bottom = min(pivot.z, dot(
         abs(quakeTurn(vec4(-quakeRotation.xyz, quakeRotation.w), vec3(0.0, 0.0, 1.0))),
-        uQuakeCell * vec3(0.53, 0.53, 0.52)
+        extents
     ));
     pivot.z = max(bottom, pivot.z - 0.5 * gravity * airborne * airborne + lift);
     center = uQuakeBaseHeight.xyz + pivot + offset;
     center.xy += shake + direction * speed * (airborne + slide);
+    #ifdef WESTMOUNT_RUBBLE
+        // Children follow their parent rigidly until contact. Ease into each
+        // chip's own resting pose to keep the impact frame continuous.
+        if (pieces.y != pieces.x && groundTime > 0.0) {
+            float settle = smoothstep(0.0, 0.48, groundTime);
+            vec3 chipPivot = rubbleShape(pieces.y, 0).xyz - uQuakeBaseHeight.xyz;
+            vec3 chipExtent = rubbleShape(pieces.y, 1).xyz;
+            vec3 hashSeed = vec3(float(pieces.y % 31), float(pieces.y / 31), 2.0);
+            float azimuth = 6.283185 * quakeHash(hashSeed, vec3(6.9, 19.1, 42.7));
+            vec2 scatter = vec2(cos(azimuth), sin(azimuth));
+            float spin = settle * (quakeHash(hashSeed, vec3(2.5, 47.1, 9.7)) - 0.5) * 2.8;
+            vec4 chipTurn = vec4(vec3(-scatter.y, scatter.x, 0.0) * sin(0.5*spin), cos(0.5*spin));
+            vec3 chipOffset = quakeTurn(quakeRotation, local - chipPivot);
+            vec3 chipCenter = pivot + quakeTurn(quakeRotation, chipPivot - restPivot);
+            quakeRotation = quatMul(chipTurn, quakeRotation);
+            float chipBottom = dot(abs(quakeTurn(vec4(-quakeRotation.xyz, quakeRotation.w),
+                vec3(0.0, 0.0, 1.0))), chipExtent);
+            center += quakeTurn(chipTurn, chipOffset) - chipOffset;
+            center.xy += settle * scatter * min(0.10*height, length(extents)*0.9);
+            center.z += settle * (chipBottom - chipCenter.z);
+        }
+    #endif
     quakeDust = 0.13 * sin(3.14159 * clamp(groundTime / 0.65, 0.0, 1.0));
 }
 
@@ -118,7 +171,11 @@ void modifySplatColor(vec3 center, inout vec4 color) {
         float height = uQuakeBaseHeight.w;
         float foundation = 0.045 * height;
         if (local.z > foundation) {
-            float release = quakeRelease(quakeCell(local, height));
+            #ifdef WESTMOUNT_RUBBLE
+                float release = rubbleShape(rubbleIds().x, 0).w;
+            #else
+                float release = quakeRelease(quakeCell(local, height));
+            #endif
             quakeTension = quakeRelativeTension(local, release, height);
         }
     #endif
