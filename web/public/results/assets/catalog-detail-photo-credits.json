@@ -160,6 +160,13 @@
       "adaptation": "Rectified crop of the west ground floor, with occluders excluded."
     },
     {
+      "source": "https://developers.google.com/maps/documentation/tile/streetview",
+      "creator": "© Google",
+      "reuse": "Used with permission for the Splatastrophe reconstruction.",
+      "capture": "Via Poli, Rome, August 2020. Two camera positions supply west-elevation color. A third supports evaluation.",
+      "adaptation": "Registered and masked panorama color projected onto the measured west wall."
+    },
+    {
       "source": "https://geoportale.regione.lazio.it/catalogue/csw_to_extra_format/r_lazio:92b0f7e3-3b75-4feb-ac5e-2382/ortofoto-agea-v-2020.html",
       "creator": "AGEA and Regione Lazio",
       "license": "https://creativecommons.org/licenses/by/4.0/",
