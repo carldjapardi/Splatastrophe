@@ -34,9 +34,9 @@
       "id": "montreal-clock-tower",
       "name": "Montréal Clock Tower",
       "fixture": "static-sog",
-      "description": "Photo-textured Gaussian splats of the tower shaft and lantern. The lantern and base retain some rough edges.",
+      "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry.",
       "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos.",
-      "asset": "models/montreal-clock-tower-surface-97ef02f1f74a.sog",
+      "asset": "models/montreal-clock-tower-surface-f965d8e25ba9.sog",
       "camera": {
         "target": [
           0,
@@ -129,18 +129,18 @@
       "id": "reichstag",
       "name": "Reichstag Building",
       "fixture": "static-sog",
-      "description": "Photo-colored mesh of the Reichstag’s front façade and towers. Most of the dome and rear walls are missing from the source views.",
-      "attribution": "PhotoTourism IMC-PT 2020, Reichstag Building. Mesh fused from calibrated photo depths and sampled into Gaussians by Splatastrophe.",
-      "asset": "models/reichstag-surface-4eaf390c9194.sog",
+      "description": "The 2025 Berlin aerial photographs supply the west portico, east façade, roof and courtyards. Street-level details under overhangs have less coverage.",
+      "attribution": "3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH. Splatastrophe cropped the geographically registered textured survey and sampled it as Gaussians. https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
+      "asset": "models/reichstag-surface-c67fc59c2b06.sog",
       "camera": {
         "target": [
           0,
           0,
-          1.598
+          0.17
         ],
-        "distance": 13.39,
-        "yaw": -1.5708,
-        "pitch": 0.14,
+        "distance": 1.32,
+        "yaw": 3.04,
+        "pitch": 0.18,
         "rotationX": 0
       }
     },
