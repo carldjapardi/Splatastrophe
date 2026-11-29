@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "annotation": "Codex traced approximate dial bounding boxes on the 12 original held-out photographs before inference. Render dials use approximate boxes fixed in the previous pilot. Coordinates are XYXY pixels in resized RGB inputs, with no crop for inference.",
+  "photo_resize": [
+    1600,
+    1200
+  ],
+  "render_size": [
+    720,
+    960
+  ],
+  "photos": [
+    {
+      "name": "DJI_0640.JPG",
+      "output": "eval_00_02.jpg",
+      "azimuth": 356.64006061097945,
+      "sector": 0,
+      "height": 0.24009137444456452
+    },
+    {
+      "name": "DJI_0554.JPG",
+      "output": "eval_01_02.jpg",
+      "azimuth": 29.29099033378911,
+      "sector": 1,
+      "height": 0.08280703025164096
+    },
+    {
+      "name": "DJI_0563.JPG",
+      "output": "eval_02_02.jpg",
+      "azimuth": 62.36504848440966,
+      "sector": 2,
+      "height": 0.10669054111677687
+    },
+    {
+      "name": "DJI_0658.JPG",
+      "output": "eval_03_02.jpg",
+      "azimuth": 88.88429672449841,
+      "sector": 3,
+      "height": 0.27794637437450964
+    },
+    {
+      "name": "DJI_0578.JPG",
+      "output": "eval_04_02.jpg",
+      "azimuth": 123.40170797884547,
+      "sector": 4,
+      "height": 0.10196336601543338
+    },
+    {
+      "name": "DJI_0584.JPG",
+      "output": "eval_05_02.jpg",
+      "azimuth": 151.56325433391586,
+      "sector": 5,
+      "height": 0.08647778721531685
+    },
+    {
+      "name": "DJI_0591.JPG",
+      "output": "eval_06_02.jpg",
+      "azimuth": 178.86047021393227,
+      "sector": 6,
+      "height": 0.10867657921994772
+    },
+    {
+      "name": "DJI_0683.JPG",
+      "output": "eval_07_02.jpg",
+      "azimuth": 208.6424214457236,
+      "sector": 7,
+      "height": 0.24890786161344247
+    },
+    {
+      "name": "DJI_0690.JPG",
+      "output": "eval_08_02.jpg",
+      "azimuth": 239.68009963418032,
+      "sector": 8,
+      "height": 0.2829043502007376
+    },
+    {
+      "name": "DJI_0617.JPG",
+      "output": "eval_09_02.jpg",
+      "azimuth": 268.1890336499335,
+      "sector": 9,
+      "height": 0.1967166272889022
+    },
+    {
+      "name": "DJI_0626.JPG",
+      "output": "eval_10_02.jpg",
+      "azimuth": 303.5424059888202,
+      "sector": 10,
+      "height": 0.2311411008347261
+    },
+    {
+      "name": "DJI_0634.JPG",
+      "output": "eval_11_02.jpg",
+      "azimuth": 332.47889218879436,
+      "sector": 11,
+      "height": 0.24408384840666317
+    }
+  ],
+  "reference_boxes": {
+    "photo-00": [
+      [
+        666,
+        351,
+        732,
+        428
+      ],
+      [
+        754,
+        353,
+        783,
+        426
+      ]
+    ],
+    "photo-01": [
+      [
+        852,
+        418,
+        889,
+        488
+      ],
+      [
+        910,
+        418,
+        967,
+        486
+      ]
+    ],
+    "photo-02": [
+      [
+        881,
+        334,
+        971,
+        425
+      ]
+    ],
+    "photo-03": [
+      [
+        750,
+        454,
+        848,
+        561
+      ],
+      [
+        885,
+        450,
+        921,
+        553
+      ]
+    ],
+    "photo-04": [
+      [
+        801,
+        357,
+        842,
+        445
+      ],
+      [
+        869,
+        358,
+        950,
+        449
+      ]
+    ],
+    "photo-05": [
+      [
+        797,
+        353,
+        890,
+        447
+      ]
+    ],
+    "photo-06": [
+      [
+        715,
+        369,
+        789,
+        457
+      ],
+      [
+        816,
+        370,
+        854,
+        455
+      ]
+    ],
+    "photo-07": [
+      [
+        550,
+        406,
+        592,
+        489
+      ],
+      [
+        619,
+        408,
+        691,
+        492
+      ]
+    ],
+    "photo-08": [
+      [
+        577,
+        399,
+        654,
+        478
+      ]
+    ],
+    "photo-09": [
+      [
+        636,
+        361,
+        701,
+        440
+      ],
+      [
+        727,
+        359,
+        761,
+        440
+      ]
+    ],
+    "photo-10": [
+      [
+        621,
+        355,
+        651,
+        430
+      ],
+      [
+        675,
+        355,
+        740,
+        431
+      ]
+    ],
+    "photo-11": [
+      [
+        650,
+        354,
+        725,
+        430
+      ]
+    ],
+    "render-01": [
+      [
+        290,
+        315,
+        307,
+        385
+      ],
+      [
+        332,
+        309,
+        397,
+        387
+      ]
+    ],
+    "render-03": [
+      [
+        301,
+        318,
+        319,
+        387
+      ],
+      [
+        342,
+        311,
+        410,
+        388
+      ]
+    ],
+    "render-05": [
+      [
+        317,
+        316,
+        334,
+        386
+      ],
+      [
+        354,
+        309,
+        423,
+        388
+      ]
+    ],
+    "render-07": [
+      [
+        298,
+        316,
+        316,
+        384
+      ],
+      [
+        342,
+        309,
+        411,
+        387
+      ]
+    ]
+  },
+  "primary_box_score": 0.25,
+  "diagnostic_box_score": 0.15,
+  "match_iou": 0.5
+}
