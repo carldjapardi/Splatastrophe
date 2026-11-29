@@ -1,0 +1,82 @@
+[
+  {
+    "name": "28 m from center at 0°",
+    "lat": 27.175402,
+    "lng": 78.04213
+  },
+  {
+    "name": "28 m from center at 45°",
+    "lat": 27.1753282,
+    "lng": 78.0423299
+  },
+  {
+    "name": "28 m from center at 90°",
+    "lat": 27.17515,
+    "lng": 78.0424127
+  },
+  {
+    "name": "28 m from center at 135°",
+    "lat": 27.1749718,
+    "lng": 78.0423299
+  },
+  {
+    "name": "28 m from center at 180°",
+    "lat": 27.174898,
+    "lng": 78.04213
+  },
+  {
+    "name": "28 m from center at 225°",
+    "lat": 27.1749718,
+    "lng": 78.0419301
+  },
+  {
+    "name": "28 m from center at 270°",
+    "lat": 27.17515,
+    "lng": 78.0418473
+  },
+  {
+    "name": "28 m from center at 315°",
+    "lat": 27.1753282,
+    "lng": 78.0419301
+  },
+  {
+    "name": "75 m from center at 0°",
+    "lat": 27.1758249,
+    "lng": 78.04213
+  },
+  {
+    "name": "75 m from center at 45°",
+    "lat": 27.1756272,
+    "lng": 78.0426655
+  },
+  {
+    "name": "75 m from center at 90°",
+    "lat": 27.17515,
+    "lng": 78.0428873
+  },
+  {
+    "name": "75 m from center at 135°",
+    "lat": 27.1746728,
+    "lng": 78.0426655
+  },
+  {
+    "name": "75 m from center at 180°",
+    "lat": 27.1744751,
+    "lng": 78.04213
+  },
+  {
+    "name": "75 m from center at 225°",
+    "lat": 27.1746728,
+    "lng": 78.0415945
+  },
+  {
+    "name": "75 m from center at 270°",
+    "lat": 27.17515,
+    "lng": 78.0413727
+  },
+  {
+    "name": "75 m from center at 315°",
+    "lat": 27.1756272,
+    "lng": 78.0415945
+  }
+]
