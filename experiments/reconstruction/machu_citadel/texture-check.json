@@ -1,0 +1,16 @@
+{
+  "ROI": "Common nonbackground middle city in the fitted Martin St-Amant camera; rows .57\u2013.78, columns .27\u2013.78. This in-sample appearance comparison includes broad alignment differences.",
+  "pixels": 46944,
+  "release": {
+    "highpass_mean_absolute": 6.6071648597717285,
+    "pearson_versus_fitted_source": 0.10351464556917143
+  },
+  "palette_only": {
+    "highpass_mean_absolute": 4.825069427490234,
+    "pearson_versus_fitted_source": 0.0006483996881433733
+  },
+  "photograph": {
+    "highpass_mean_absolute": 19.302188873291016,
+    "pearson_versus_fitted_source": 1.0
+  }
+}

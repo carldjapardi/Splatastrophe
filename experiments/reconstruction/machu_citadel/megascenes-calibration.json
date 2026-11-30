@@ -1,0 +1,270 @@
+{
+  "dataset": "MegaScenes 260/338, COLMAP component 0",
+  "source": "https://github.com/MegaScenes/dataset",
+  "model_url": "https://megascenes.s3.us-west-2.amazonaws.com/reconstruct/260/338/colmap/0/",
+  "input_sha256": {
+    "cameras.bin": "cc455cf2c847ed59bd679d91829c750e33e19fc6b8948a65b8c26887a29eccb1",
+    "images.bin": "2d3f214aeca72cb29b7cd04c7676a66f1a40eadbd26953ec852feddba989d05c",
+    "points3D.bin": "fcb275dc5968a390e4517bae91bcdffb762d23b69cd24e15522d90c77bdb3b18"
+  },
+  "registered_cameras": 1895,
+  "sparse_tie_points": 204671,
+  "exif_gps_camera_observations": 981,
+  "distinct_gps_locations_rounded_to_m": 222,
+  "gps_fit": {
+    "distinct_location_inliers_20m": 73,
+    "distinct_location_inliers_10m": 53,
+    "distinct_location_inliers_5m": 28,
+    "median_inlier_error_m": 6.269
+  },
+  "ministry_world": "East, north, up metres with longitude/latitude origin [-72.54524,-13.16343], Z is elevation minus 2400 m.",
+  "fit": "Estimate a RANSAC GPS similarity, then fit a trimmed 3D similarity against 2,080,000 Ministry model samples. Every fifth qualified tie point inside 3 m horizontally of the Ministry data is excluded from ICP.",
+  "heldout_surface_fit": {
+    "reserved": 19391,
+    "median_before": 4.468759503547275,
+    "median_after": 3.688463802095451,
+    "within1": 3149,
+    "within2": 5742,
+    "scale": 35.0487576137021,
+    "R": [
+      [
+        0.9967182782564502,
+        0.06519169039352446,
+        -0.04798663660992273
+      ],
+      [
+        0.04987892849497652,
+        -0.027715032129511957,
+        0.9983706573644148
+      ],
+      [
+        0.06375551961744917,
+        -0.9974878046862005,
+        -0.030875770769554653
+      ]
+    ],
+    "t": [
+      47.5230732924142,
+      -98.08269008367452,
+      57.03719016999196
+    ]
+  },
+  "southern_overlook": {
+    "id": 4102,
+    "name": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg",
+    "width": 1800,
+    "height": 1757,
+    "model": "SIMPLE_RADIAL",
+    "params": [
+      1687.398043356285,
+      900.0,
+      878.5,
+      -0.0012375635662960115
+    ],
+    "K": [
+      [
+        1687.398043356285,
+        0.0,
+        900.0
+      ],
+      [
+        0.0,
+        1687.398043356285,
+        878.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "eye": [
+      23.501328648102657,
+      -227.8384713979734,
+      86.91770379438726
+    ],
+    "world_to_camera_rotation": [
+      [
+        0.997236056478426,
+        0.07143111601560187,
+        0.02044121630734633
+      ],
+      [
+        0.024571608322496316,
+        -0.057431536668391264,
+        -0.9980470202652546
+      ],
+      [
+        -0.07011764202969123,
+        0.9957907482301055,
+        -0.05902797654945682
+      ]
+    ],
+    "native_xyz_to_pixel": "q=(xyz-eye) @ world_to_camera_rotation.T; COLMAP camera.img_from_cam(q), then scale from reported image size.",
+    "reprojected_controls_700_683": [
+      [
+        366.78652359137845,
+        181.7917760505886
+      ],
+      [
+        161.9464945860133,
+        309.04166408425914
+      ],
+      [
+        222.44424193278755,
+        403.3121132559573
+      ],
+      [
+        263.11431426133464,
+        380.4083451148403
+      ],
+      [
+        268.3959350829495,
+        424.8057463214377
+      ],
+      [
+        516.033745631132,
+        520.425846070579
+      ]
+    ],
+    "registered_feature_count": 988,
+    "error_against_hand_controls_px": [
+      38.88686700958561,
+      13.448969587245903,
+      12.552388276878473,
+      10.219758195154315,
+      26.24332200836979,
+      99.72247158617786
+    ]
+  },
+  "decision": "No direct masonry drape or unregistered cloud in the production SOG. The global registration cannot support pixel-accurate transfer on individual masonry walls.",
+  "caveat": "Independent nearby survey surface distances can underestimate correspondence error when tessellation and roof outlines differ. The southernmost marked city point still misses by about 100 pixels in the known photographer\u2019s 700-pixel view.",
+  "stereo_pilot": {
+    "reference": 4102,
+    "train": [
+      4180,
+      4141,
+      4358,
+      995,
+      4049,
+      408,
+      74
+    ],
+    "holdout": [
+      4421,
+      254,
+      4367
+    ],
+    "reference_sparse_anchors": 384,
+    "withheld_tie_points": 95,
+    "median_depth_error_before": 0.9199425488444035,
+    "median_depth_error_after": 1.3295476299977054,
+    "pixels": 72323,
+    "crop": [
+      138,
+      548,
+      983,
+      886
+    ],
+    "photometric_checks": {
+      "4421": {
+        "n": 70921,
+        "before": 0.6178602576255798,
+        "after": 0.6025683283805847
+      },
+      "254": {
+        "n": 43243,
+        "before": 0.7261483073234558,
+        "after": 0.6533560156822205
+      },
+      "4367": {
+        "n": 72323,
+        "before": 0.7279865145683289,
+        "after": 0.6834825277328491
+      }
+    },
+    "method": "Multi-view plane sweep around an image-space sparse depth interpolation, using independent local contrast costs. Reference 4102 plus seven source images; three image poses reserved. One fifth of visible reference tie points withheld from its depth prior. Depth is in approximate metric units from the GPS/survey similarity.",
+    "pointcloud_sha256": "f06943c7637d9397e7b46a3bdc6992411d7ab98bab37e85678bf464f5603778a",
+    "scope": "72,323 points observed from the southern overlook, covering one visible sector of the ruins. No inferred rear or full-site asset.",
+    "result": "Photometric disagreement decreased on all three independent views. The depth error at 95 held-out tie points increased from 0.92 to 1.33 m. Excluded from production.",
+    "sources": [
+      {
+        "id": 4102,
+        "file": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg",
+        "author": "Martin St-Amant (S23678)",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "id": 4180,
+        "file": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/Machu_Picchu_-_panoramio_(13).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_-_panoramio_(13).jpg",
+        "author": "Pavel \u0160pindler",
+        "license": "CC BY 3.0"
+      },
+      {
+        "id": 4421,
+        "file": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/Sunset_across_Machu_Picchu.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_across_Machu_Picchu.jpg",
+        "author": "audrey_sel",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "id": 4141,
+        "file": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/Machu_Picchu_(Peru)_(15093839205).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_(Peru)_(15093839205).jpg",
+        "author": "Thiago Melo from Bras\u00edlia, Brasil",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "id": 4358,
+        "file": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/Magical_peru_(6903011042).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Magical_peru_(6903011042).jpg",
+        "author": "Christopher Michel\n",
+        "license": "CC BY 2.0"
+      },
+      {
+        "id": 254,
+        "file": "commons/2010_at_Machu_Picchu/0/pictures/Machu_Picchu_and_Sacred_Valley_Peru_(4876222250).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_and_Sacred_Valley_Peru_(4876222250).jpg",
+        "author": "David Berkowitz from New York, NY, USA",
+        "license": "CC BY 2.0"
+      },
+      {
+        "id": 995,
+        "file": "commons/2015_at_Machu_Picchu/0/pictures/Machu_Picchu,_Per\u00fa,_2015-07-30,_DD_37.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_37.jpg",
+        "author": "Diego Delso\n",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "id": 4049,
+        "file": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/El_perfil_de_machu_picchu_......encontrado_en_el_1911_-_panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:El_perfil_de_machu_picchu_......encontrado_en_el_1911_-_panoramio.jpg",
+        "author": "boskimano",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "id": 408,
+        "file": "commons/2012_at_Machu_Picchu/0/pictures/Peru_-_Machu_Picchu_065_(7181915099).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Peru_-_Machu_Picchu_065_(7181915099).jpg",
+        "author": "McKay Savage from London, UK",
+        "license": "CC BY 2.0"
+      },
+      {
+        "id": 4367,
+        "file": "commons/Views_of_Machu_Picchu_with_Huayna_Picchu_in_the_background/0/pictures/Ma\u0109upik\u0109uo_2014-08-06_152_27.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Ma%C4%89upik%C4%89uo_2014-08-06_152_27.jpg",
+        "author": "RG72",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "id": 74,
+        "file": "commons/2002_at_Machu_Picchu/0/pictures/Machu_Picchu,_Peru_-_Flickr_-_exfordy.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Peru_-_Flickr_-_exfordy.jpg",
+        "author": "Brian Snelson from Hockley, Essex, England",
+        "license": "CC BY 2.0"
+      }
+    ]
+  }
+}

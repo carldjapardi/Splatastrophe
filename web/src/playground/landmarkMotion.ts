@@ -1,5 +1,5 @@
-import { BLEND_NORMAL, BoundingBox, CULLFACE_NONE, Entity, Mat4, StandardMaterial, Texture } from 'playcanvas';
-import type { Application } from 'playcanvas';
+import { BLEND_NORMAL, BoundingBox, CULLFACE_NONE, Entity, Layer, Mat4, StandardMaterial, Texture } from 'playcanvas';
+import type { Application, CameraComponent } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
 import { earthquakeDuration, earthquakeStatus } from './landmarkEarthquake';
 import type { createLandmarkEarthquake } from './landmarkEarthquake';
@@ -47,6 +47,7 @@ export function inferLandmarkMotion(assetBounds: BoundingBox, rotationX: number)
 export function mountLandmarkMotion(
   app: Application,
   landmark: Entity,
+  camera: CameraComponent,
   spec: LandmarkMotionSpec,
   options: AddEventListenerOptions,
   earthquake: Earthquake,
@@ -82,10 +83,14 @@ export function mountLandmarkMotion(
   material.depthWrite = false;
   material.cull = CULLFACE_NONE;
   material.update();
+  // Composite the lift cue behind every splat, even at grazing camera angles.
+  const shadowLayer = new Layer({ name: 'Landmark ground' });
+  app.scene.layers.insertTransparent(shadowLayer, 0);
+  camera.layers = [...camera.layers, shadowLayer.id];
   const shadow = new Entity('Landmark contact shadow');
   shadow.setLocalPosition(x, y, z);
   shadow.setLocalEulerAngles(90, 0, 0);
-  shadow.addComponent('render', { type: 'plane', material, castShadows: false, receiveShadows: false });
+  shadow.addComponent('render', { type: 'plane', material, layers: [shadowLayer.id], castShadows: false, receiveShadows: false });
   app.root.addChild(shadow);
 
   function place(lift: number, angle: number) {
@@ -94,12 +99,15 @@ export function mountLandmarkMotion(
     const separation = Math.min(lift / spec.bounceHeight, 1);
     const spread = 1 + .12 * separation;
     shadow.setLocalScale(2.6 * spec.halfWidth * spread, 1, 4 * spec.halfDepth * spread);
-    material.opacity = 1 - .65 * separation;
+    shadow.enabled = lift > 0;
+    material.opacity = .38 * Math.min(separation * 8, 1) * (1 - .65 * separation);
   }
   const motion = bindBuildingMotion(app, spec, place, options, earthquake);
   const dispose = () => {
     motion.dispose();
     shadow.destroy();
+    camera.layers = camera.layers.filter(id => id !== shadowLayer.id);
+    app.scene.layers.removeTransparent(shadowLayer);
     material.destroy();
     texture.destroy();
   };

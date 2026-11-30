@@ -1,0 +1,70 @@
+[
+  {
+    "camera": {
+      "lat": -13.16493756321682,
+      "lng": -72.54508832237732,
+      "heading": 253.62811,
+      "tilt": 85.80938,
+      "roll": 357.83118,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2015-08",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 4.881940228662697,
+    "heading": 357.4382040804447,
+    "focal": 787.3166751664497,
+    "dist": 197.86277472420556
+  },
+  {
+    "camera": {
+      "lat": -13.163969638467858,
+      "lng": -72.54553957430294,
+      "heading": 16.494606,
+      "tilt": 81.180595,
+      "roll": 356.9714,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2015-08",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 9.733282765423372,
+    "heading": 23.96387320279443,
+    "focal": 787.3166751664497,
+    "dist": 98.52443265077507
+  },
+  {
+    "camera": {
+      "lat": -13.162371839001802,
+      "lng": -72.54561211708521,
+      "heading": 173.53941,
+      "tilt": 90.26029,
+      "roll": 359.88144,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2015-08",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 9.605038775257768,
+    "heading": 151.35615482330152,
+    "focal": 787.3166751664497,
+    "dist": 99.86538846075736
+  },
+  {
+    "camera": {
+      "lat": -13.162405314544271,
+      "lng": -72.54474540579446,
+      "heading": 322.5171,
+      "tilt": 90.67534,
+      "roll": 351.66702,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2015-08",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 10.01593557675431,
+    "heading": 208.715259123933,
+    "focal": 787.3166751664497,
+    "dist": 95.68902787776778
+  }
+]

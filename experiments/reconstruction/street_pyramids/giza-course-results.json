@@ -1,0 +1,226 @@
+{
+  "scene": "Great Pyramid of Giza",
+  "geometry": "Petrie Plate VIII northeast levels in inches \u00d7 .0254; 203 distinct courses. Ideal square outlines and mean slope; individual block depth unknown.",
+  "faces": [
+    {
+      "face": "north",
+      "cameras": [
+        0,
+        6,
+        1
+      ],
+      "direct": 924166,
+      "unobserved": 25314,
+      "total": 949480
+    },
+    {
+      "face": "east",
+      "cameras": [
+        2,
+        7
+      ],
+      "direct": 910334,
+      "unobserved": 39146,
+      "total": 949480
+    },
+    {
+      "face": "south",
+      "cameras": [
+        8,
+        10,
+        7
+      ],
+      "direct": 904477,
+      "unobserved": 45003,
+      "total": 949480
+    },
+    {
+      "face": "west",
+      "cameras": [
+        12,
+        10,
+        4
+      ],
+      "direct": 949456,
+      "unobserved": 24,
+      "total": 949480
+    }
+  ],
+  "splats": 3800836,
+  "summit_unobserved": 2916,
+  "heldout": 11,
+  "check": {
+    "wide": {
+      "old": {
+        "rgb_mae": 19.821635801782975,
+        "silhouette_iou": 0.9224917130074085,
+        "high_frequency_contrast": 4.49483585357666
+      },
+      "new": {
+        "rgb_mae": 19.344560295828607,
+        "silhouette_iou": 0.9279036285105065,
+        "high_frequency_contrast": 5.693184852600098
+      },
+      "photo_contrast": 11.795074462890625,
+      "pixels": 44981
+    },
+    "detail": {
+      "old": {
+        "rgb_mae": 19.386558479024167,
+        "silhouette_iou": 0.965576946361545,
+        "high_frequency_contrast": 2.568544626235962
+      },
+      "new": {
+        "rgb_mae": 18.36975550536541,
+        "silhouette_iou": 0.9741846622750359,
+        "high_frequency_contrast": 3.8404226303100586
+      },
+      "photo_contrast": 6.804192543029785,
+      "pixels": 310818
+    },
+    "sha256": "910c0616caee4a53a80530e53191eeb516654992d07848bf4b3b967b1a7d1008"
+  },
+  "panorama_records": {
+    "0": {
+      "camera": {
+        "lat": 29.980636910030025,
+        "lng": 31.134222086372432,
+        "date": "2013-06",
+        "heading": 261.20428,
+        "tilt": 85.73277,
+        "roll": 0.47196683,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "2": {
+      "camera": {
+        "lat": 29.97842595207169,
+        "lng": 31.135833585418197,
+        "date": "2013-06",
+        "heading": 350.34775,
+        "tilt": 85.113625,
+        "roll": 358.77902,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "8": {
+      "camera": {
+        "lat": 29.977223541958526,
+        "lng": 31.134275130145596,
+        "date": "2013-06",
+        "heading": 108.23101,
+        "tilt": 87.28195,
+        "roll": 0.96690035,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "4": {
+      "camera": {
+        "lat": 29.97917885443817,
+        "lng": 31.132788402660708,
+        "date": "2013-06",
+        "heading": 181.15486,
+        "tilt": 87.907104,
+        "roll": 357.06567,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "10": {
+      "camera": {
+        "lat": 29.977635490647522,
+        "lng": 31.13252287831517,
+        "date": "2013-06",
+        "heading": 100.94971,
+        "tilt": 86.135605,
+        "roll": 1.508179,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "11": {
+      "camera": {
+        "lat": 29.97731940469072,
+        "lng": 31.13216323983258,
+        "date": "2013-06",
+        "heading": 225.02078,
+        "tilt": 83.574234,
+        "roll": 358.95078,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "1": {
+      "camera": {
+        "lat": 29.980488351870044,
+        "lng": 31.135088065725796,
+        "date": "2013-06",
+        "heading": 289.40042,
+        "tilt": 95.68726,
+        "roll": 1.3527135,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "6": {
+      "camera": {
+        "lat": 29.98049884994291,
+        "lng": 31.133308300323563,
+        "date": "2013-06",
+        "heading": 242.24336,
+        "tilt": 88.539734,
+        "roll": 0.59258544,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "7": {
+      "camera": {
+        "lat": 29.976502557850345,
+        "lng": 31.13608262845233,
+        "date": "2013-06",
+        "heading": 129.86786,
+        "tilt": 81.94164,
+        "roll": 359.88385,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    },
+    "12": {
+      "camera": {
+        "lat": 29.977845301206944,
+        "lng": 31.130223704338107,
+        "date": "2013-06",
+        "heading": 91.40309,
+        "tilt": 87.74109,
+        "roll": 358.8937,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "zoom": 5
+    }
+  },
+  "split": "Cameras 0,1,2,4,6,7,8,10,12 source material. Camera 11 reserved for evaluation."
+}

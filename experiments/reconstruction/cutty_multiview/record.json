@@ -1,0 +1,243 @@
+{
+  "asset": "cutty-sark-measured.sog",
+  "sha256": "fd4d1633a536b0414076f3a66da7cebbb7d849a3b77014673c3bff366c8c7123",
+  "bytes": 3235146,
+  "splats": 791899,
+  "pools": {
+    "indexed_commons": 1041,
+    "indexed_openverse_flickr": 700,
+    "indexed_total": 1741,
+    "downloaded_commons": 955,
+    "downloaded_flickr": 696,
+    "downloaded_total": 1651,
+    "visually_plausible_before_dedup": 878,
+    "excluded_duplicate_copies": 147,
+    "visually_eligible_unique": 731,
+    "training_pool": 663,
+    "reserved_pool": 68,
+    "external_used_for_reconstruction": 74,
+    "external_contributing_directly": 49,
+    "distinct_heldout_resections": 3,
+    "existing_google_panorama_inputs": 5,
+    "existing_google_reserved": 1,
+    "registered_exterior_cameras": 62
+  },
+  "components": {
+    "registered_rigging": 259211,
+    "surveyed_hull": 333013,
+    "weather_deck_and_deckhouses": 116981,
+    "bowsprit_and_fore_stays": 30518,
+    "additional_verified_lines": 23676,
+    "corroborated_fine_panorama_rigging": 28500
+  },
+  "rigging": {
+    "yards": 15,
+    "verified_lower_shrouds": 24,
+    "additional_running_rigging_lines": 14,
+    "external_registered_cameras": 60,
+    "google_registered_in_exterior_sfm": 2
+  },
+  "survey": {
+    "year": 1922,
+    "length_m": 68.23328213448232,
+    "beam_m": 10.969996619280813,
+    "source": "https://www.loc.gov/resource/gdc.00271666226/?sp=62",
+    "museum_record": "https://www.rmg.co.uk/collections/objects/rmgc-object-388456",
+    "museum_deck_map": "https://www.rmg.co.uk/file/11435/download?token=hd2IyAFg"
+  },
+  "surface_color": {
+    "registered_lower_hull_points": 42373,
+    "registered_upper_hull_points": 51338,
+    "direct_weather_deck_plank_points": 13970,
+    "deck_floor_points": 83687
+  },
+  "external_geometry_checks": {
+    "111": {
+      "full_size": [
+        1280,
+        853
+      ],
+      "at_preview_size": [
+        615,
+        410
+      ],
+      "geometric_landmarks": {
+        "stern-sheer": 6.043478192215675,
+        "bow-sheer": 6.623740873209595,
+        "bowsprit-tip": 4.715936697786092
+      },
+      "before": {
+        "median_distance_to_bowsprit_px": 28.258990383396114,
+        "p90_distance_px": 31.61079121203976,
+        "hit_within_5_px": 0,
+        "n": 60
+      },
+      "after": {
+        "median_distance_to_bowsprit_px": 0.0813122439553211,
+        "p90_distance_px": 1.7959354230659246,
+        "hit_within_5_px": 60,
+        "n": 60
+      }
+    },
+    "813": {
+      "full_size": [
+        1280,
+        853
+      ],
+      "at_preview_size": [
+        615,
+        410
+      ],
+      "geometric_landmarks": {
+        "stern-sheer": 26.324001572563848,
+        "bow-sheer": 10.63791012661034,
+        "bowsprit-tip": 16.238076318927554
+      },
+      "before": {
+        "median_distance_to_bowsprit_px": 201.18373983411794,
+        "p90_distance_px": 286.9771183281591,
+        "hit_within_5_px": 0,
+        "n": 60
+      },
+      "after": {
+        "median_distance_to_bowsprit_px": 14.50878529532455,
+        "p90_distance_px": 14.738321732369254,
+        "hit_within_5_px": 8,
+        "n": 60
+      }
+    }
+  },
+  "rig_mask_checks": [
+    {
+      "photo": 111,
+      "observed_skeleton_pixels": 3641,
+      "before": {
+        "precision": 0.6532172995780591,
+        "recall": 0.572919527602307,
+        "f1": 0.6104391262050642
+      },
+      "candidate": {
+        "precision": 0.6623012160898035,
+        "recall": 0.39055204614117,
+        "f1": 0.4913564014752756
+      },
+      "released-decoded": {
+        "precision": 0.6227396021699819,
+        "recall": 0.6555891238670695,
+        "f1": 0.6387422919761762
+      }
+    },
+    {
+      "photo": 813,
+      "observed_skeleton_pixels": 6474,
+      "before": {
+        "precision": 0.8079287031346035,
+        "recall": 0.43466172381835033,
+        "f1": 0.5652315923404535
+      },
+      "candidate": {
+        "precision": 0.6389205625237552,
+        "recall": 0.3092369477911647,
+        "f1": 0.41676165085743355
+      },
+      "released-decoded": {
+        "precision": 0.6953161592505854,
+        "recall": 0.4782205746061168,
+        "f1": 0.566687831094916
+      }
+    }
+  ],
+  "gallery_checks": {
+    "heldout_photo": 28423190,
+    "pose_from_four_draft_marks_and_outline": [
+      35.94092749839069,
+      -0.015023705426244822,
+      3.851234938533915,
+      3.1720568034457197,
+      0.21856200995833056,
+      0.015135707104140788,
+      5.696152802343616
+    ],
+    "unseen_draft_controls": 7,
+    "unseen_draft_error_px": [
+      1.24480196800381,
+      5.852782674738212,
+      2.541830632413697,
+      0.8897470495209263,
+      0.874920077398952,
+      3.1763467260295064,
+      0.636311593600595
+    ],
+    "median_unseen_error_px": 1.24480196800381,
+    "under_pavilion_observed_test_pixels": 26852,
+    "rgb_mae": 62.35843388450271,
+    "transverse_cross_check": [
+      {
+        "level_ft": 2.5,
+        "body_half_width_m": 1.840683495821727,
+        "waterline_half_width_m": 1.818146610952294,
+        "absolute_error_m": 0.02253688486943317
+      },
+      {
+        "level_ft": 5,
+        "body_half_width_m": 3.774566155988858,
+        "waterline_half_width_m": 3.880751097684014,
+        "absolute_error_m": 0.10618494169515591
+      },
+      {
+        "level_ft": 10,
+        "body_half_width_m": 5.157020427112349,
+        "waterline_half_width_m": 4.980807799442897,
+        "absolute_error_m": 0.176212627669452
+      },
+      {
+        "level_ft": 15,
+        "body_half_width_m": 5.281285979572887,
+        "waterline_half_width_m": 5.393327057160816,
+        "absolute_error_m": 0.11204107758792858
+      },
+      {
+        "level_ft": 20,
+        "body_half_width_m": 5.281285979572887,
+        "waterline_half_width_m": 5.484996845592149,
+        "absolute_error_m": 0.2037108660192617
+      }
+    ]
+  },
+  "upper_surface_checks": {
+    "111": {
+      "visible": 22467,
+      "before_mae": 0.06757952023530092,
+      "after_mae": 0.1055707415057719,
+      "before_centered_mae": 0.06478288220773674,
+      "after_centered_mae": 0.10159367330354052,
+      "before_red_channel_pearson_on_common_stations": 0.04850915727542922,
+      "after_red_channel_pearson_on_common_stations": 0.35112470216787395
+    },
+    "813": {
+      "visible": 22396,
+      "before_mae": 0.12977705302437223,
+      "after_mae": 0.1397827127517888,
+      "before_centered_mae": 0.1181437554096279,
+      "after_centered_mae": 0.13087936814880344,
+      "before_red_channel_pearson_on_common_stations": -0.056275125222890875,
+      "after_red_channel_pearson_on_common_stations": 0.3846636746030795
+    }
+  },
+  "limitations": [
+    "The lower-hull body and the sheer follow the 1922 surveyed sections. Most amidships plate appearances use measured broad material color.",
+    "The museum deck diagram constrains approximate deckhouse placement. Areas of the weather deck without registered photographic texture use a measured wood color.",
+    "Mast-to-hull alignment and densely crossing fine ropes remain approximate. The rigging subregion metric measures proximity to dark photo ridges within a three-pixel tolerance, not full-ship photorealism.",
+    "Original panorama thumbnails and camera transforms remain project-authorized Google inputs. The 731 unique eligible external photographs are an audited working pool. 74 contributed to the delivered reconstruction.",
+    "Upper-side photo detail improved held-out correlation but increased absolute RGB error under different illumination."
+  ],
+  "zip_timestamp": [
+    2026,
+    11,
+    29,
+    19,
+    15,
+    0
+  ],
+  "ply_sha256": "d1c30cb155beddd3db945621b574919da61592d4bb34e5dff8dc712da9f3f2aa"
+}

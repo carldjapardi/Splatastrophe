@@ -1,0 +1,120 @@
+{
+  "before": 742670,
+  "after": 690980,
+  "removed": 51690,
+  "narrowed": 15718,
+  "preserved_modeled_samples": 357203,
+  "protected_tower_samples": 108835,
+  "removed_maximum_distance_m": 14.8827664265115,
+  "sha256": "963a4f0b21b92f7f48fc45df14462a7a63e3af17569561b2d104613972097e33",
+  "source_asset": "golden-gate-bridge-surface-26b1a3dd010e.sog",
+  "source_sha256": "26b1a3dd010eb98058ae18ebbd39b0ff1cca5ac34c68305501212833f0cc3af1",
+  "working_survey": "USGS CA_SanFrancisco_1_B23, local north/west/up frame, 2,000 m per asset unit; paired south tower includes mirrored north samples.",
+  "protected_google_colors": 1863,
+  "survey_validation": {
+    "before": {
+      "north_footing": {
+        "probes": 4668,
+        "within_radius": 4665,
+        "radius_m": 0.8,
+        "p95_m": 0.33301196003358896,
+        "max_m": 1.6890235011033683
+      },
+      "north_steel_below_deck": {
+        "probes": 1057,
+        "within_radius": 1057,
+        "radius_m": 0.8,
+        "p95_m": 0.3667072068821142,
+        "max_m": 0.5012085836023465
+      },
+      "north_steel_deck_band": {
+        "probes": 1967,
+        "within_radius": 1967,
+        "radius_m": 0.8,
+        "p95_m": 0.3524161626626681,
+        "max_m": 0.6092406678439614
+      },
+      "north_steel_above_deck": {
+        "probes": 9755,
+        "within_radius": 9754,
+        "radius_m": 0.8,
+        "p95_m": 0.3771924321785639,
+        "max_m": 0.9594841587876523
+      }
+    },
+    "after": {
+      "north_footing": {
+        "probes": 4668,
+        "within_radius": 4665,
+        "radius_m": 0.8,
+        "p95_m": 0.33301196003358896,
+        "max_m": 1.6890235011033683
+      },
+      "north_steel_below_deck": {
+        "probes": 1057,
+        "within_radius": 1057,
+        "radius_m": 0.8,
+        "p95_m": 0.3667072068821142,
+        "max_m": 0.5012085836023465
+      },
+      "north_steel_deck_band": {
+        "probes": 1967,
+        "within_radius": 1967,
+        "radius_m": 0.8,
+        "p95_m": 0.3524161626626681,
+        "max_m": 0.6092406678439614
+      },
+      "north_steel_above_deck": {
+        "probes": 9755,
+        "within_radius": 9754,
+        "radius_m": 0.8,
+        "p95_m": 0.3771924321785639,
+        "max_m": 0.9594841587876523
+      }
+    }
+  },
+  "open_bay_orange_pixels": [
+    {
+      "view": 0,
+      "bay_pixels": 41662,
+      "before": 8482,
+      "repaired": 0
+    },
+    {
+      "view": 1,
+      "bay_pixels": 42496,
+      "before": 10818,
+      "repaired": 7
+    },
+    {
+      "view": 2,
+      "bay_pixels": 43591,
+      "before": 14264,
+      "repaired": 16
+    },
+    {
+      "view": 3,
+      "bay_pixels": 101698,
+      "before": 30535,
+      "repaired": 5673
+    }
+  ],
+  "metric": "Fixed geometric masks on four zero-training Spirula renders with 5-pixel structural-center exclusion, road and main cable clearance of 4 m. Nearer and farther steel overlap in steep oblique projections.",
+  "limits": "Within side spans and tower approaches, unmodeled narrow services, roadside furniture and construction attachments above 0.62 m may be suppressed. Protected tower envelope retains survey appearance, including its roughness. No structural or animation parameters were changed.",
+  "research": [
+    {
+      "source": "https://www.goldengate.org/exhibits/hanging-the-roadway-deck/",
+      "application": "Distinct suspension ropes, main cables and longitudinal trusses justify protecting the full modeled framing."
+    },
+    {
+      "source": "https://arxiv.org/abs/2503.08093",
+      "application": "Multi-view evaluation of floater removal; this filter instead uses surveyed structural support and verifies independent fixed render angles."
+    }
+  ],
+  "replay": [
+    "python3 clean.py <production-source.sog> repaired.sog",
+    "Decode each SOG using splat-transform to before.ply and repaired.ply.",
+    "Use cameras.json for an OpenCV transforms.json dataset; blank 720\u00d7480 frame placeholders suffice. Render both decoded files in Spirula 3dgs with num-iterations 0, scene-center none, eval-mode filename, eval-align 0, save-eval-images 1.",
+    "python3 measure.py <comparison-directory>"
+  ]
+}
