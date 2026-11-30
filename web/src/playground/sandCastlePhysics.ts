@@ -47,6 +47,8 @@ export interface SandCastleClump {
   id: number;
   position: [number, number, number];
   halfExtents: [number, number, number];
+  /** False for buried clumps, which start kinematic until a neighbor is released. */
+  surface?: boolean;
 }
 
 export interface SandCastleJoint {
@@ -62,6 +64,7 @@ export interface SandCastleLayout {
   count: number;
   jointCount: number;
   halfExtents: [number, number, number];
+  surfaceCount?: number;
   aabb: { min: [number, number, number]; max: [number, number, number] };
   material: SandCastleMaterial;
   clumps: SandCastleClump[];
@@ -79,7 +82,10 @@ export const sandCastleMaterial = sandCastleLayout.material;
  */
 function jointSlack(layout: SandCastleLayout): number {
   const strain = Math.min(layout.material.strainLimit, layout.material.shearStrainLimit);
-  return Math.max(0.022, layout.spacing * strain * 12);
+  // A hollow surface crust (buried clumps have no collider until they
+  // are exposed) sags more than a fully jointed volume, so keep a few
+  // centimeters of slack. Still weak enough to crumble in a shake.
+  return Math.max(0.05, layout.spacing * strain * 24);
 }
 
 function clumpId(id: number): string {
@@ -101,6 +107,7 @@ export function sandCastleAssemblySpec(layout: SandCastleLayout = sandCastleLayo
     id: clumpId(clump.id),
     halfExtents: clampHalfExtents(clump),
     position: clump.position,
+    kinematic: clump.surface === false,
   }));
   const byId = new Map(layout.clumps.map((clump) => [clump.id, clump]));
   const joints: AssemblySpec['joints'] = layout.joints.map((joint) => {
@@ -150,10 +157,41 @@ export function sandCastleAssemblySpec(layout: SandCastleLayout = sandCastleLayo
     fixedTimestep: material.fixedTimestep,
     canSleep: true,
     ccd: false,
+    solverIterations: 4,
+    movingSolverIterations: 2,
     groundHalfExtents: [24, 24, 8],
     bodies,
     joints,
   };
+}
+
+function neighborMap(layout: SandCastleLayout): Map<number, number[]> {
+  const inv = 1 / layout.spacing;
+  const at = new Map<string, number>();
+  const key = (x: number, y: number, z: number) => `${x},${y},${z}`;
+  for (const clump of layout.clumps) {
+    at.set(key(
+      Math.round(clump.position[0] * inv),
+      Math.round(clump.position[1] * inv),
+      Math.round(clump.position[2] * inv),
+    ), clump.id);
+  }
+  const neighbors = new Map<number, number[]>();
+  const offsets: Array<[number, number, number]> = [
+    [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
+  ];
+  for (const clump of layout.clumps) {
+    const ix = Math.round(clump.position[0] * inv);
+    const iy = Math.round(clump.position[1] * inv);
+    const iz = Math.round(clump.position[2] * inv);
+    const ids: number[] = [];
+    for (const [dx, dy, dz] of offsets) {
+      const other = at.get(key(ix + dx, iy + dy, iz + dz));
+      if (other !== undefined) ids.push(other);
+    }
+    neighbors.set(clump.id, ids);
+  }
+  return neighbors;
 }
 
 export interface SandCastleAssembly {
@@ -162,7 +200,9 @@ export interface SandCastleAssembly {
   assembly: BreakableAssembly;
   clumpCount: number;
   jointCount: number;
+  released: Float32Array;
   step(dt: number): string[];
+  reset(): void;
   dispose(): void;
 }
 
@@ -170,14 +210,77 @@ export async function createSandCastleAssembly(
   layout: SandCastleLayout = sandCastleLayout,
 ): Promise<SandCastleAssembly> {
   const assembly = await createBreakableAssembly(sandCastleAssemblySpec(layout));
+  const neighbors = neighborMap(layout);
+  const released = new Float32Array(layout.clumps.length);
+  const jointBodies = new Map<string, [number, number]>();
+  for (const joint of layout.joints) jointBodies.set(joint.id, [joint.bodyA, joint.bodyB]);
+  // Ground joints are added in the spec with id `ground:${id}`.
+  for (const clump of layout.clumps) {
+    if (clump.position[2] - clampHalfExtents(clump)[2] <= 0.03) {
+      jointBodies.set(`ground:${clump.id}`, [clump.id, clump.id]);
+    }
+  }
+  let clock = 0;
+  let brokenTotal = 0;
+  const pending = new Set<number>();
+  const markReleased = (ids: Iterable<number>, at: number) => {
+    for (const id of ids) {
+      if (id >= 0 && id < released.length && released[id] === 0) released[id] = at;
+    }
+  };
+  const activateFrom = (ids: Iterable<number>) => {
+    for (const id of ids) {
+      for (const neighbor of neighbors.get(id) ?? []) {
+        if (assembly.activateBody(clumpId(neighbor))) pending.add(neighbor);
+      }
+    }
+  };
+  const releaseMoved = (at: number) => {
+    const threshold = 0.2 * layout.spacing;
+    for (const id of [...pending]) {
+      const pose = assembly.getBody(clumpId(id));
+      const rest = layout.clumps[id]?.position;
+      if (!rest) continue;
+      const dx = pose.position[0] - rest[0];
+      const dy = pose.position[1] - rest[1];
+      const dz = pose.position[2] - rest[2];
+      if (Math.hypot(dx, dy, dz) > threshold) {
+        if (released[id] === 0) released[id] = at;
+        pending.delete(id);
+      }
+    }
+  };
   return {
     layout,
     material: layout.material,
     assembly,
     clumpCount: layout.clumps.length,
     jointCount: assembly.jointCount,
+    released,
     step(dt: number) {
-      return assembly.step(dt);
+      const broken = assembly.step(dt);
+      clock += Number.isFinite(dt) ? Math.max(0, dt) : 0;
+      if (broken.length) {
+        brokenTotal += broken.length;
+        if (brokenTotal >= 40) assembly.setSolverIterations(2);
+        const ids: number[] = [];
+        for (const id of broken) {
+          const pair = jointBodies.get(id);
+          if (pair) ids.push(pair[0], pair[1]);
+        }
+        markReleased(ids, clock);
+        activateFrom(ids);
+      }
+      releaseMoved(clock);
+      return broken;
+    },
+    reset() {
+      clock = 0;
+      brokenTotal = 0;
+      released.fill(0);
+      pending.clear();
+      assembly.setSolverIterations(4);
+      assembly.reset();
     },
     dispose() {
       assembly.dispose();

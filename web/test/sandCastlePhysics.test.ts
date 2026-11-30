@@ -41,11 +41,17 @@ describe('sand castle catalog physics', () => {
 
 describe('sand castle clump assembly', () => {
   it('packs many small clumps instead of coarse 2×2×2 chunks', () => {
-    expect(sandCastleLayout.count).toBe(1013);
-    expect(sandCastleLayout.spacing).toBe(0.75);
-    expect(sim.clumpCount).toBe(1013);
+    expect(sandCastleLayout.spacing).toBeGreaterThanOrEqual(0.35);
+    expect(sandCastleLayout.spacing).toBeLessThanOrEqual(0.5);
+    expect(sandCastleLayout.count).toBeGreaterThan(2000);
+    expect(sandCastleLayout.count).toBeLessThan(12000);
+    expect(sim.clumpCount).toBe(sandCastleLayout.count);
     expect(sim.jointCount).toBeGreaterThanOrEqual(sandCastleLayout.jointCount);
-    expect(sandCastleLayout.halfExtents[0]).toBeLessThan(0.4);
+    expect(sandCastleLayout.halfExtents[0]).toBeCloseTo(0.5 * sandCastleLayout.spacing * 0.98, 5);
+    expect(sandCastleLayout.halfExtents[0] * 2).toBeLessThan(1.05);
+    const castleHeight = sandCastleLayout.aabb.max[2] - sandCastleLayout.aabb.min[2];
+    expect(2 * sandCastleLayout.halfExtents[2] / castleHeight).toBeLessThan(0.08);
+    expect((sandCastleLayout.surfaceCount ?? sandCastleLayout.count)).toBeLessThan(sandCastleLayout.count);
     expect(sandCastleMaterial.strainLimit).toBeLessThan(0.012);
     expect(sandCastleMaterial.shearStrainLimit).toBeLessThan(sandCastleMaterial.strainLimit);
     expect(sandCastleMaterial.cohesion).toBeLessThan(1);
@@ -53,7 +59,7 @@ describe('sand castle clump assembly', () => {
   });
 
   it('stands under gravity, then crumbles under a ground shake', () => {
-    sim.assembly.reset();
+    sim.reset();
     sim.assembly.wakeAll();
     const restBroken: string[] = [];
     for (let i = 0; i < 60; i++) restBroken.push(...sim.step(sim.material.fixedTimestep));
@@ -75,7 +81,7 @@ describe('sand castle clump assembly', () => {
 
   it('steps a couple thousand clumps in real-time range and records the timing', () => {
     const dt = sim.material.fixedTimestep;
-    sim.assembly.reset();
+    sim.reset();
     sim.assembly.wakeAll();
     for (let i = 0; i < 45; i++) sim.step(dt);
     sim.assembly.sleepIdle();

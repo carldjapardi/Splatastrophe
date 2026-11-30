@@ -7,7 +7,8 @@ import { quakeFrameLimits, scenarioStrength, type QuakeStepLimits } from './land
 import { createSandCastleAssembly, sandCastleLayout, type SandCastleAssembly } from './sandCastlePhysics';
 import type { BodyState } from '../physics';
 
-export const sandCastlePoseWidth = 1024;
+/** Pose texture must be at least as wide as the clump count (one texel column each). */
+export const sandCastlePoseWidth = Math.max(1024, sandCastleLayout.count);
 
 export interface SandCastleChunk {
   id: string;
@@ -94,9 +95,10 @@ export async function createSandCastleQuakeSim() {
     get lastSubsteps() { return lastSubsteps; },
     get stress() { return stress; },
     get chunkCount() { return layout.chunks.length; },
+    get releaseTime() { return castle.released; },
     start(nextStrength?: number) {
       if (nextStrength !== undefined) strength = nextStrength;
-      castle.assembly.reset();
+      castle.reset();
       time = 0;
       firstBreak = Infinity;
       lastStepMs = 0;

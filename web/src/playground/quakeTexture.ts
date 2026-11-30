@@ -5,8 +5,10 @@ import type { LandmarkQuakeSim } from './landmarkQuakeSim';
 import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
 import type { StructuralQuakeSim } from './structuralQuakeSim';
 
-export type ChunkPoseSim = Pick<LandmarkQuakeSim, 'layout' | 'poses' | 'stress'> | Pick<SandCastleQuakeSim, 'layout' | 'poses' | 'stress'>
-  | Pick<StructuralQuakeSim, 'layout' | 'poses' | 'stress'>;
+export type ChunkPoseSim = (Pick<LandmarkQuakeSim, 'layout' | 'poses' | 'stress'> | Pick<SandCastleQuakeSim, 'layout' | 'poses' | 'stress'>
+  | Pick<StructuralQuakeSim, 'layout' | 'poses' | 'stress'>) & {
+  releaseTime?: Float32Array;
+};
 
 export function createQuakeTexture(device: GraphicsDevice) {
   const texture = new Texture(device, {
@@ -94,11 +96,14 @@ export function writeChunkPoses(texture: Texture, sim: ChunkPoseSim) {
   for (const chunk of sim.layout.chunks) {
     const pose = poses.get(chunk.id);
     fill(0, chunk.index, chunk.pivot[0], chunk.pivot[1], chunk.pivot[2], sim.stress[chunk.index] ?? 0);
+    const released = 'releaseTime' in sim && sim.releaseTime
+      ? sim.releaseTime[chunk.index] ?? 0
+      : 1;
     if (pose) {
-      fill(1, chunk.index, pose.position[0], pose.position[1], pose.position[2], 1);
+      fill(1, chunk.index, pose.position[0], pose.position[1], pose.position[2], released);
       fill(2, chunk.index, pose.rotation[0], pose.rotation[1], pose.rotation[2], pose.rotation[3]);
     } else {
-      fill(1, chunk.index, chunk.pivot[0], chunk.pivot[1], chunk.pivot[2], 1);
+      fill(1, chunk.index, chunk.pivot[0], chunk.pivot[1], chunk.pivot[2], released);
       fill(2, chunk.index, 0, 0, 0, 1);
     }
   }
