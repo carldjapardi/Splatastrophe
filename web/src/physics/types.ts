@@ -10,6 +10,8 @@ export interface AssemblyBodySpec {
   id: string;
   halfExtents: Vec3;
   position: Vec3;
+  /** Start as a kinematic body (e.g. a buried sand clump) until activated. */
+  kinematic?: boolean;
 }
 
 export interface AssemblyJointSpec {
@@ -39,6 +41,10 @@ export interface AssemblySpec {
   canSleep?: boolean;
   /** Continuous collision detection. Default true. Disable for large clump counts. */
   ccd?: boolean;
+  /** Rapier constraint solver iterations. Default 4. Lower is cheaper. */
+  solverIterations?: number;
+  /** Used while the ground is being driven, e.g. a quake. */
+  movingSolverIterations?: number;
   /** Half-extents of the ground box. Its top face sits at z = 0. */
   groundHalfExtents: Vec3;
   bodies: AssemblyBodySpec[];

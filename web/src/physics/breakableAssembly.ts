@@ -6,7 +6,9 @@ interface BodyRecord {
   id: string;
   halfExtents: readonly [number, number, number];
   rest: { x: number; y: number; z: number };
+  kinematic: boolean;
   body: RAPIER.RigidBody;
+  collider: RAPIER.Collider;
 }
 
 interface JointRecord {
@@ -26,6 +28,9 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
   await ensureRapier();
   if (spec.bodies.length === 0) throw new Error('assembly needs at least one body');
   const world = new RAPIER.World({ x: spec.gravity[0], y: spec.gravity[1], z: spec.gravity[2] });
+  if (spec.solverIterations && spec.solverIterations > 0) {
+    world.numSolverIterations = spec.solverIterations;
+  }
   world.timestep = spec.fixedTimestep;
 
   const [ghx, ghy, ghz] = spec.groundHalfExtents;
@@ -46,27 +51,31 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     if (bodies.has(bodySpec.id)) throw new Error(`duplicate body id ${bodySpec.id}`);
     const [hx, hy, hz] = bodySpec.halfExtents;
     if (hx <= 0 || hy <= 0 || hz <= 0) throw new Error(`body ${bodySpec.id} has a non-positive extent`);
-    const body = world.createRigidBody(
-      RAPIER.RigidBodyDesc.dynamic()
-        .setTranslation(bodySpec.position[0], bodySpec.position[1], bodySpec.position[2])
-        .setLinearDamping(spec.linearDamping)
-        .setAngularDamping(spec.angularDamping)
-        .setCcdEnabled(ccd)
-        .setCanSleep(canSleep)
-        .setSleeping(canSleep),
-    );
-    world.createCollider(
+    const desc = (bodySpec.kinematic
+      ? RAPIER.RigidBodyDesc.kinematicPositionBased()
+      : RAPIER.RigidBodyDesc.dynamic())
+      .setTranslation(bodySpec.position[0], bodySpec.position[1], bodySpec.position[2])
+      .setLinearDamping(spec.linearDamping)
+      .setAngularDamping(spec.angularDamping)
+      .setCcdEnabled(ccd)
+      .setCanSleep(canSleep && !bodySpec.kinematic)
+      .setSleeping(canSleep && !bodySpec.kinematic);
+    const body = world.createRigidBody(desc);
+    const collider = world.createCollider(
       RAPIER.ColliderDesc.cuboid(hx, hy, hz)
         .setFriction(spec.friction)
         .setRestitution(spec.restitution)
-        .setDensity(spec.density),
+        .setDensity(spec.density)
+        .setEnabled(!bodySpec.kinematic),
       body,
     );
     bodies.set(bodySpec.id, {
       id: bodySpec.id,
       halfExtents: [hx, hy, hz],
       rest: { x: bodySpec.position[0], y: bodySpec.position[1], z: bodySpec.position[2] },
+      kinematic: !!bodySpec.kinematic,
       body,
+      collider,
     });
   }
 
@@ -115,17 +124,24 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
   let groundMoved = false;
   let lastStepProfile = { worldMs: 0, breakMs: 0, steps: 0 };
 
+  function isDynamic(record: { body: RAPIER.RigidBody; kinematic: boolean }): boolean {
+    return record.body.bodyType() === RAPIER.RigidBodyType.Dynamic;
+  }
+
   function wakeAll() {
-    for (const record of bodies.values()) record.body.wakeUp();
+    for (const record of bodies.values()) if (isDynamic(record)) record.body.wakeUp();
   }
 
   function sleepingAll(): boolean {
-    for (const record of bodies.values()) if (!record.body.isSleeping()) return false;
-    return bodies.size > 0;
+    for (const record of bodies.values()) {
+      if (isDynamic(record) && !record.body.isSleeping()) return false;
+    }
+    return true;
   }
 
   function sleepIdle(linearThreshold = 0.04, angularThreshold = 0.08) {
     for (const record of bodies.values()) {
+      if (!isDynamic(record)) continue;
       const v = record.body.linvel();
       const w = record.body.angvel();
       if (hypot3(v.x, v.y, v.z) <= linearThreshold && hypot3(w.x, w.y, w.z) <= angularThreshold) {
@@ -135,7 +151,16 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
   }
 
   function sleepAll() {
-    for (const record of bodies.values()) record.body.sleep();
+    for (const record of bodies.values()) if (isDynamic(record)) record.body.sleep();
+  }
+
+  function activateBody(id: string): boolean {
+    const record = bodies.get(id);
+    if (!record || isDynamic(record)) return false;
+    record.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
+    record.collider.setEnabled(true);
+    record.body.wakeUp();
+    return true;
   }
 
   function jointBodiesSleeping(record: JointRecord): boolean {
@@ -238,11 +263,16 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       ground = { x, y, z };
       groundBody.setNextKinematicTranslation({ x, y, z });
       groundMoved = true;
+      if (spec.movingSolverIterations) world.numSolverIterations = spec.movingSolverIterations;
       if (canSleep) wakeAll();
     },
     wakeAll,
     sleepIdle,
     sleepAll,
+    activateBody,
+    setSolverIterations(niter: number) {
+      if (niter > 0) world.numSolverIterations = niter;
+    },
     step(dt: number): string[] {
       if (disposed) return [];
       const step = spec.fixedTimestep;
@@ -333,6 +363,9 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     },
     reset() {
       if (disposed) throw new Error('assembly is disposed');
+      if (spec.solverIterations && spec.solverIterations > 0) {
+        world.numSolverIterations = spec.solverIterations;
+      }
       accumulator = 0;
       maxSeparation = 0;
       maxAngle = 0;
@@ -341,11 +374,20 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       groundBody.setNextKinematicTranslation(ground);
       for (const record of bodies.values()) {
         record.body.setEnabled(true);
+        if (record.kinematic) {
+          record.body.setBodyType(RAPIER.RigidBodyType.KinematicPositionBased, true);
+          record.collider.setEnabled(false);
+        } else {
+          record.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
+          record.collider.setEnabled(true);
+        }
         record.body.setTranslation(record.rest, true);
         record.body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
-        record.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
-        record.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
-        if (canSleep) record.body.sleep();
+        if (!record.kinematic) {
+          record.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+          record.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+          if (canSleep) record.body.sleep();
+        }
       }
       groundMoved = false;
       for (const record of joints) {

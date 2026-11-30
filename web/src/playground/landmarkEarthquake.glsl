@@ -32,6 +32,7 @@ vec4 rubbleShape(int id, int field) {
 vec4 quakeRotation;
 float quakeDust;
 float quakeTension;
+float quakeGrain;
 
 float quakeHash(vec3 cell, vec3 seed) {
     return fract(sin(dot(cell, seed)) * 43758.5453);
@@ -86,6 +87,7 @@ void modifySplatCenter(inout vec3 center) {
     quakeRotation = vec4(0.0, 0.0, 0.0, 1.0);
     quakeDust = 0.0;
     quakeTension = 0.0;
+    quakeGrain = 0.0;
     vec3 local = center - uQuakeBaseHeight.xyz;
     float height = uQuakeBaseHeight.w;
 #ifdef SAND_CASTLE_CLUMPS
@@ -101,6 +103,44 @@ void modifySplatCenter(inout vec3 center) {
     quakeTension = rest.w;
     vec3 offset = quakeTurn(quakeRotation, local - rest.xyz);
     center = uQuakeBaseHeight.xyz + pose.xyz + offset;
+#ifdef SAND_CASTLE_CLUMPS
+    // pose.w is the time this clump broke free (0 = still bonded). Each splat
+    // then follows a short ballistic grain path so the clump reads as sand
+    // around 0.075 m rather than a solid 0.5 m block.
+    float releasedAt = pose.w;
+    if (releasedAt > 0.001 && uQuakeTime > releasedAt) {
+        float t = uQuakeTime - releasedAt;
+        float h1 = quakeHash(local + rest.xyz, vec3(12.9898, 78.233, 45.164));
+        float h2 = quakeHash(local + rest.xyz, vec3(39.346, 11.135, 93.247));
+        float h3 = quakeHash(local + rest.xyz, vec3(67.521, 23.891, 8.314));
+        vec3 kick = vec3(h1, h2, h3) * 2.0 - 1.0;
+        vec3 outward = local - rest.xyz;
+        float ol = max(length(outward), 1e-4);
+        vec3 v0 = 0.65 * kick + 0.25 * (outward / ol) + vec3(0.0, 0.0, 0.2 + 0.45 * h3);
+        float groundZ = uQuakeBaseHeight.z + 0.02 + 0.07 * h2;
+        vec3 proposed = center + v0 * t + vec3(0.0, 0.0, -4.9 * t * t);
+        if (proposed.z <= groundZ) {
+            float tLand = t;
+            float A = 4.9;
+            float B = -v0.z;
+            float C = groundZ - center.z;
+            float disc = B * B - 4.0 * A * C;
+            if (disc >= 0.0 && abs(A) > 1e-6) {
+                float root = sqrt(disc);
+                float r1 = (-B - root) / (2.0 * A);
+                float r2 = (-B + root) / (2.0 * A);
+                float hit = r1 > 0.0 ? r1 : r2;
+                if (hit > 0.0) tLand = hit;
+            }
+            float tSlide = max(0.0, t - tLand);
+            float damp = exp(-3.2 * tSlide);
+            proposed.xy = center.xy + v0.xy * (tLand + (1.0 - damp) / 3.2);
+            proposed.z = groundZ;
+        }
+        center = proposed;
+        quakeGrain = 1.0;
+    }
+#endif
     float dropped = max(0.0, rest.z - pose.z);
     quakeDust = 0.13 * smoothstep(0.02 * height, 0.12 * height, dropped)
         * (1.0 - smoothstep(0.35 * height, 0.85 * height, pose.z));
@@ -108,6 +148,12 @@ void modifySplatCenter(inout vec3 center) {
 
 void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout vec4 rotation, inout vec3 scale) {
     rotation = quatMul(quakeRotation, rotation);
+#ifdef SAND_CASTLE_CLUMPS
+    if (quakeGrain > 0.5) {
+        // Shrink released splats so they read as sand grains, not a rigid block.
+        scale *= 0.55;
+    }
+#endif
 }
 
 void modifySplatColor(vec3 center, inout vec4 color) {

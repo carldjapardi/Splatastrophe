@@ -14,6 +14,7 @@ it('exposes one pose slot per clump and stays put until the ground moves', () =>
   expect(rest).toHaveLength(sandCastleLayout.count);
   expect(rest[0]?.id).toBe('c0');
   expect(sim.firstBreak).toBe(Infinity);
+  expect(sim.releaseTime.every((time) => time === 0)).toBe(true);
 }, 120_000);
 
 it('moves clump poses and can break joints during a shake', () => {
@@ -28,6 +29,7 @@ it('moves clump poses and can break joints during a shake', () => {
     return dx * dx + dy * dy + dz * dz > 0.0025;
   });
   expect(moved || sim.firstBreak < Infinity).toBe(true);
+  expect(sim.releaseTime.some((time) => time > 0) || sim.firstBreak < Infinity).toBe(true);
 }, 120_000);
 
 it('keeps a leftover frame and a 1 s tab stall within the frame budget', () => {
