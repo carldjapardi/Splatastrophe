@@ -76,8 +76,9 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     }
     const fractureTimes = createQuakeTexture(app.graphicsDevice);
     landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
+    // Keep small projected splats visible at distant orbit views.
+    app.scene.gsplat.minPixelSize = .7;
     const bridge = entry.id === 'golden-gate-bridge';
-    if (bridge) app.scene.gsplat.minPixelSize = .7; // Hangers remain visible in the full-span view.
     const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, !!fragments, bridge);
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
