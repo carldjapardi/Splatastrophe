@@ -11,6 +11,8 @@ import { quakeFrameLimits, type LandmarkQuakeSim } from './landmarkQuakeSim';
 import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
 import type { StructuralQuakeSim } from './structuralQuakeSim';
 import { writeChunkPoses } from './quakeTexture';
+import { chunksFromCells, chunksFromIds, createQuakeSortUpdater, nextSortInterval, sortFillBudgetMs, type QuakeSortUpdater } from './quakeSortCenters';
+import type { QuakeSortRequest, QuakeSortResult } from './quakeSortWorker';
 /** Live binding: lengthens above Mw 8 (see quakeProxy.quakeDurationFor). */
 export { quakeDuration as earthquakeDuration };
 
@@ -39,6 +41,27 @@ export interface LandmarkEarthquakeOptions {
    * Structural parts must leave this off so broken members fall as rigid blocks.
    */
   grainScatter?: boolean;
+  /**
+   * Keep the CPU depth sort in step with the quake (WebGL / CPU-sort renderer). The quake moves
+   * splats in the work-buffer shader only, so the sorter would otherwise keep ordering them by
+   * their rest positions. Omit on WebGPU, where the GPU sort reads the moved work buffer.
+   */
+  sortCenters?: {
+    resource: { centers: Float32Array | null; centersVersion: number };
+    node: { getWorldTransform(): { data: ArrayLike<number> } };
+    /** Per-splat body ids (SOG order) when `clumpIds` is used. */
+    ids?: Uint16Array | null;
+    /** Off-main-thread transform (see quakeSortWorker.ts); falls back to a time-sliced main-thread fill. */
+    createWorker?: (() => Worker) | null;
+  } | null;
+}
+
+export interface QuakeSortStats {
+  updates: number;
+  /** Main-thread milliseconds spent on the last re-sort (excludes worker time). */
+  lastCostMs: number;
+  totalCostMs: number;
+  worker: boolean;
 }
 
 export function createLandmarkEarthquake(
@@ -113,6 +136,132 @@ export function createLandmarkEarthquake(
   const collapseBounds = assetBounds.clone();
   collapseBounds.halfExtents.addScalar(.65 * height);
 
+  // Depth-sort centers that follow the bodies (see quakeSortCenters.ts).
+  const sortSource = physics && poseTexture ? options.sortCenters ?? null : null;
+  const restCenters = sortSource?.resource.centers ?? null;
+  let sortUpdater: QuakeSortUpdater | null = null;
+  let movedCenters: Float32Array | null = null;
+  let nextSortAt = 0;
+  let sortForce = true;
+  const sortStats: QuakeSortStats = { updates: 0, lastCostMs: 0, totalCostMs: 0, worker: false };
+  function ensureSortUpdater() {
+    if (sortUpdater || !sortSource || !restCenters || !physics || !poseTexture) return sortUpdater;
+    const model = sortSource.node.getWorldTransform().data;
+    const count = restCenters.length / 3;
+    const geometry = clumpIds && sortSource.ids
+      ? chunksFromIds(sortSource.ids, count, poseTexture.width)
+      : !clumpIds && masonry
+        ? chunksFromCells(restCenters, model, motion.base, height, [halfWidth, halfDepth], cells, masonry.cellToChunk, poseTexture.width)
+        : null;
+    if (!geometry) return null;
+    sortUpdater = createQuakeSortUpdater(restCenters, geometry, model, motion.base, 1e-4 * height);
+    try {
+      sortWorker = sortSource.createWorker?.() ?? null;
+    } catch {
+      sortWorker = null;
+    }
+    if (sortWorker) {
+      sortStats.worker = true;
+      sortWorker.onmessage = (event: MessageEvent<QuakeSortResult>) => onWorkerResult(event.data);
+      const rest = restCenters.slice(), chunkOf = geometry.chunkOf.slice();
+      sortWorker.postMessage({ kind: 'init', rest, chunkOf } satisfies QuakeSortRequest, [rest.buffer, chunkOf.buffer]);
+    } else {
+      movedCenters = new Float32Array(restCenters.length);
+    }
+    return sortUpdater;
+  }
+  let sortWorker: Worker | null = null;
+  let jobId = 0, jobInFlight = 0;
+  function onWorkerResult(result: QuakeSortResult) {
+    if (result.id !== jobInFlight) { // stale (quake restarted): recycle and drop
+      sortWorker?.postMessage({ kind: 'recycle', buffer: result.centers.buffer as ArrayBuffer } satisfies QuakeSortRequest, [result.centers.buffer]);
+      return;
+    }
+    jobInFlight = 0;
+    const started = performance.now();
+    const previous = sortSource!.resource.centers;
+    publishMoved(result.centers, result.minMax);
+    // The engine copies centers when it sees the new version (next render), so the array it
+    // held before this one is free to reuse.
+    if (previous && previous !== restCenters && previous !== result.centers) {
+      sortWorker?.postMessage({ kind: 'recycle', buffer: previous.buffer as ArrayBuffer } satisfies QuakeSortRequest, [previous.buffer]);
+    }
+    const cost = performance.now() - started + jobCost;
+    sortStats.lastCostMs = cost;
+    sortStats.totalCostMs += cost;
+  }
+  function publishMoved(centers: Float32Array, minMax: ArrayLike<number>) {
+    sortSource!.resource.centers = centers;
+    sortSource!.resource.centersVersion += 1; // the engine re-feeds its sort worker and re-sorts
+    // Keep the sorter's depth range (placement AABB) around the debris.
+    const lo = collapseBounds.getMin().clone(), hi = collapseBounds.getMax().clone();
+    if (minMax[0] < lo.x || minMax[1] < lo.y || minMax[2] < lo.z || minMax[3] > hi.x || minMax[4] > hi.y || minMax[5] > hi.z) {
+      const pad = .05 * height;
+      collapseBounds.setMinMax(
+        new Vec3(Math.min(lo.x, minMax[0] - pad), Math.min(lo.y, minMax[1] - pad), Math.min(lo.z, minMax[2] - pad)),
+        new Vec3(Math.max(hi.x, minMax[3] + pad), Math.max(hi.y, minMax[4] + pad), Math.max(hi.z, minMax[5] + pad)));
+      splats.customAabb = collapseBounds;
+    }
+    sortStats.updates += 1;
+  }
+  function publishCenters(centers: Float32Array | null) {
+    if (!sortSource || !centers || sortSource.resource.centers === centers) return;
+    sortSource.resource.centers = centers;
+    sortSource.resource.centersVersion += 1; // the engine re-feeds its sort worker and re-sorts
+  }
+  // A re-sort is time-sliced: snapshot the body poses, transform a few hundred thousand splats
+  // per frame (<= sortFillBudgetMs), then hand the finished array to the engine.
+  let fillAt = -1, jobCost = 0;
+  function updateSortCenters() {
+    const now = performance.now();
+    const updater = ensureSortUpdater();
+    if (!updater || !physics) return;
+    if (sortWorker) {
+      if (jobInFlight || now < nextSortAt) return;
+      const started = performance.now();
+      const moved = updater.begin(physics, sortForce);
+      jobCost = performance.now() - started;
+      nextSortAt = now + nextSortInterval(jobCost, updater.count);
+      if (!moved) return;
+      sortForce = false;
+      jobInFlight = ++jobId;
+      sortWorker.postMessage({ kind: 'job', id: jobInFlight, affine: updater.snapshot.slice() } satisfies QuakeSortRequest);
+      return;
+    }
+    if (!movedCenters) return;
+    if (fillAt < 0) {
+      if (now < nextSortAt) return;
+      const started = performance.now();
+      const moved = updater.begin(physics, sortForce);
+      jobCost = performance.now() - started;
+      if (!moved) { nextSortAt = now + nextSortInterval(jobCost, updater.count); return; }
+      sortForce = false;
+      fillAt = 0;
+    }
+    const started = performance.now();
+    const step = 16_384;
+    while (fillAt < updater.count) {
+      const end = Math.min(updater.count, fillAt + step);
+      updater.fill(movedCenters, fillAt, end);
+      fillAt = end;
+      if (performance.now() - started > sortFillBudgetMs) break;
+    }
+    jobCost += performance.now() - started;
+    if (fillAt < updater.count) return;
+    fillAt = -1;
+    publishMoved(movedCenters, [...updater.min, ...updater.max]);
+    sortStats.lastCostMs = jobCost;
+    sortStats.totalCostMs += jobCost;
+    nextSortAt = now + nextSortInterval(jobCost, updater.count);
+  }
+  function restoreSortCenters() {
+    publishCenters(restCenters);
+    sortForce = true;
+    nextSortAt = 0;
+    fillAt = -1;
+    jobInFlight = 0; // a late worker result is recycled, not shown
+  }
+
   let applied = false;
   const panelRotation = new Quat();
   const panelPivot = new Vec3(motion.base[0] + bridgePanel.station * motion.halfWidth,
@@ -149,8 +298,16 @@ export function createLandmarkEarthquake(
       return physics ? physics.firstBreak : proxyScenario().firstBreak;
     },
     physics,
+    sortStats,
+    /** Stops the sort worker and puts the rest centers back. */
+    dispose() {
+      restoreSortCenters();
+      sortWorker?.terminate();
+      sortWorker = null;
+    },
     start() {
       physics?.start();
+      restoreSortCenters();
       if (physics && poseTexture) writeChunkPoses(poseTexture, physics);
       sampleFrame(0);
       splats.customAabb = collapseBounds;
@@ -162,6 +319,7 @@ export function createLandmarkEarthquake(
       if (physics) {
         physics.advanceTo(Math.max(0, elapsed), quakeFrameLimits);
         if (poseTexture) writeChunkPoses(poseTexture, physics);
+        if (applied) updateSortCenters();
       }
       sampleFrame(elapsed);
       splats.setParameter('uQuakeTime', physics ? elapsed : Math.min(elapsed, quakeDuration));
@@ -169,6 +327,7 @@ export function createLandmarkEarthquake(
     reset() {
       physics?.start();
       if (physics && poseTexture) writeChunkPoses(poseTexture, physics);
+      restoreSortCenters();
       if (!applied) return;
       splats.setWorkBufferModifier(null);
       splats.customAabb = null;

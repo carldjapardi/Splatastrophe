@@ -81,7 +81,7 @@ export async function loadClumpIdTexture(device: GraphicsDevice, path: string, s
   const response = await fetch(`${import.meta.env.BASE_URL}${path}`, { signal });
   if (!response.ok) throw new Error(`Clump id map could not be loaded (HTTP ${response.status})`);
   const ids = new Uint16Array(await response.arrayBuffer());
-  return { texture: createClumpIdTexture(device, ids), count: ids.length };
+  return { texture: createClumpIdTexture(device, ids), count: ids.length, ids };
 }
 
 /** Row 0: rest pivot + stress; row 1: world position; row 2: quaternion. */

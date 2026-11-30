@@ -107,6 +107,14 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, {
       rubble: false, bridge: false, physics, poseTexture, clumpIds: clumpIds?.texture ?? null,
       grainScatter: sandCastle,
+      // WebGL sorts on the CPU from resource.centers, so feed it the moved centers.
+      // WebGPU's GPU sort already reads the moved work buffer.
+      sortCenters: !app.graphicsDevice.isWebGPU && 'centers' in resource && resource.centers
+        ? {
+          resource: resource as { centers: Float32Array | null; centersVersion: number }, node: landmark, ids: clumpIds?.ids ?? null,
+          createWorker: () => new Worker(new URL('./quakeSortWorker.ts', import.meta.url), { type: 'module' }),
+        }
+        : null,
     });
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
@@ -116,7 +124,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
     hazards.bind(controller.reset);
     disposeMotion = () => {
-      hazards.dispose(); controller.dispose(); fractureTimes?.destroy(); poseTexture.destroy();
+      hazards.dispose(); controller.dispose(); earthquake.dispose(); fractureTimes?.destroy(); poseTexture.destroy();
       clumpIds?.texture.destroy(); physics.dispose();
     };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
