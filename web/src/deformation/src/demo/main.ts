@@ -19,6 +19,26 @@ const description = required<HTMLElement>('building-description');
 const attribution = required<HTMLElement>('attribution');
 const events = new AbortController();
 const options = { signal: events.signal };
+const sidebarTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.sidebar-tabs [role="tab"]'));
+function showSidebar(index: number) {
+  sidebarTabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    required<HTMLElement>(tab.getAttribute('aria-controls')!).hidden = !selected;
+  });
+}
+sidebarTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => showSidebar(index), options);
+  tab.addEventListener('keydown', event => {
+    const destinations: Record<string, number | undefined> = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 };
+    const next = destinations[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showSidebar(next);
+    sidebarTabs[next].focus();
+  }, options);
+});
 const loader = createSceneLoader<{ landmark: boolean; dispose(): void }>();
 let selectedId = new URLSearchParams(location.search).get('building');
 let sequence = 0;
