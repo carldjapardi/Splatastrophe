@@ -2,6 +2,9 @@ import { ADDRESS_CLAMP_TO_EDGE, FILTER_NEAREST, PIXELFORMAT_RGBA8, PIXELFORMAT_R
 import type { GraphicsDevice } from 'playcanvas';
 import { grid, proxyScenario } from './quakeProxy';
 import type { LandmarkQuakeSim } from './landmarkQuakeSim';
+import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
+
+export type ChunkPoseSim = Pick<LandmarkQuakeSim, 'layout' | 'poses' | 'stress'> | Pick<SandCastleQuakeSim, 'layout' | 'poses' | 'stress'>;
 
 export function createQuakeTexture(device: GraphicsDevice) {
   const texture = new Texture(device, {
@@ -37,16 +40,41 @@ export function createCellChunkTexture(device: GraphicsDevice, cellToChunk: Uint
   return texture;
 }
 
-export function createChunkPoseTexture(device: GraphicsDevice) {
+export function createChunkPoseTexture(device: GraphicsDevice, width = chunkPoseWidth) {
   return new Texture(device, {
-    name: 'Earthquake chunk poses', width: chunkPoseWidth, height: 3,
+    name: 'Earthquake chunk poses', width, height: 3,
     format: PIXELFORMAT_RGBA32F, mipmaps: false, minFilter: FILTER_NEAREST, magFilter: FILTER_NEAREST,
     addressU: ADDRESS_CLAMP_TO_EDGE, addressV: ADDRESS_CLAMP_TO_EDGE,
   });
 }
 
+/** 16-bit clump id per splat, packed RG, 1024-wide, matching the Westmount membership layout. */
+export function createClumpIdTexture(device: GraphicsDevice, ids: Uint16Array, width = 1024) {
+  const height = Math.max(1, Math.ceil(ids.length / width));
+  const texture = new Texture(device, {
+    name: 'Sand castle clump ids', width, height,
+    format: PIXELFORMAT_RGBA8, mipmaps: false, minFilter: FILTER_NEAREST, magFilter: FILTER_NEAREST,
+    addressU: ADDRESS_CLAMP_TO_EDGE, addressV: ADDRESS_CLAMP_TO_EDGE,
+  });
+  const pixels = texture.lock() as Uint8Array;
+  for (let i = 0; i < ids.length; i++) {
+    pixels[4 * i] = ids[i] & 255;
+    pixels[4 * i + 1] = ids[i] >> 8;
+    pixels[4 * i + 3] = 255;
+  }
+  texture.unlock();
+  return texture;
+}
+
+export async function loadClumpIdTexture(device: GraphicsDevice, path: string, signal: AbortSignal) {
+  const response = await fetch(`${import.meta.env.BASE_URL}${path}`, { signal });
+  if (!response.ok) throw new Error(`Clump id map could not be loaded (HTTP ${response.status})`);
+  const ids = new Uint16Array(await response.arrayBuffer());
+  return { texture: createClumpIdTexture(device, ids), count: ids.length };
+}
+
 /** Row 0: rest pivot + stress; row 1: world position; row 2: quaternion. */
-export function writeChunkPoses(texture: Texture, sim: LandmarkQuakeSim) {
+export function writeChunkPoses(texture: Texture, sim: ChunkPoseSim) {
   const pixels = texture.lock() as Float32Array;
   const width = texture.width;
   const fill = (row: number, col: number, x: number, y: number, z: number, w: number) => {

@@ -3,8 +3,9 @@ import type { LandmarkEntry } from './catalog';
 import { inferLandmarkMotion, mountLandmarkMotion } from './landmarkMotion';
 import { createLandmarkEarthquake } from './landmarkEarthquake';
 import { loadWestmountFragments } from './westmountFragments';
-import { createCellChunkTexture, createChunkPoseTexture, createQuakeTexture } from './quakeTexture';
+import { createCellChunkTexture, createChunkPoseTexture, createQuakeTexture, loadClumpIdTexture } from './quakeTexture';
 import { createLandmarkQuakeSim } from './landmarkQuakeSim';
+import { createSandCastleQuakeSim, sandCastlePoseWidth } from './sandCastleQuakeSim';
 import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
@@ -83,16 +84,26 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const worldBounds = new BoundingBox();
     worldBounds.setFromTransformedAabb(resource.aabb, new Mat4().setFromEulerAngles(preset.rotationX, 0, 0));
     const height = Math.max(.001, worldBounds.getMax().z - motion.base[2]);
-    const physics = !bridge && !fragments
-      ? await createLandmarkQuakeSim({ halfWidth: motion.halfWidth, halfDepth: motion.halfDepth, height })
+    const sandCastle = entry.fixture === 'static-sog' && entry.physics?.kind === 'sand-clumps';
+    const physics = sandCastle
+      ? await createSandCastleQuakeSim()
+      : !bridge && !fragments
+        ? await createLandmarkQuakeSim({ halfWidth: motion.halfWidth, halfDepth: motion.halfDepth, height })
+        : null;
+    const poseTexture = physics
+      ? createChunkPoseTexture(app.graphicsDevice, sandCastle ? sandCastlePoseWidth : undefined)
       : null;
-    const poseTexture = physics ? createChunkPoseTexture(app.graphicsDevice) : null;
-    const fractureTimes = physics
-      ? createCellChunkTexture(app.graphicsDevice, physics.layout.cellToChunk)
-      : createQuakeTexture(app.graphicsDevice);
-    landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
+    const clumpIds = sandCastle && entry.physics?.splatIds
+      ? await loadClumpIdTexture(app.graphicsDevice, entry.physics.splatIds, signal)
+      : null;
+    const fractureTimes = sandCastle
+      ? null
+      : physics && 'cellToChunk' in physics.layout
+        ? createCellChunkTexture(app.graphicsDevice, physics.layout.cellToChunk)
+        : createQuakeTexture(app.graphicsDevice);
+    if (fractureTimes) landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
     const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, {
-      rubble: !!fragments, bridge, physics, poseTexture,
+      rubble: !!fragments, bridge, physics, poseTexture, clumpIds: clumpIds?.texture ?? null,
     });
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
@@ -101,8 +112,8 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
     hazards.bind(controller.reset);
     disposeMotion = () => {
-      hazards.dispose(); controller.dispose(); fractureTimes.destroy(); poseTexture?.destroy();
-      physics?.dispose(); fragments?.dispose();
+      hazards.dispose(); controller.dispose(); fractureTimes?.destroy(); poseTexture?.destroy();
+      clumpIds?.texture.destroy(); physics?.dispose(); fragments?.dispose();
     };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
     const cameraFollow = app.on('update', navigation.update);
@@ -114,7 +125,9 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     legend.querySelector('p')!.textContent = bridge ? 'Blue to red shows relative bending in this illustrative span model.' : 'Blue to red shows joint stress up to the assumed break threshold.';
     document.querySelector('#landmark-earthquake-hint')!.textContent = bridge
       ? 'The span sways under milder shaking. The strongest demo settings can drop a section of roadway.'
-      : 'Earthquake shakes the ground under a rigid-body model. Gravity always acts. Joints break from strain, moment, or loss of support. Material strength is assumed.';
+      : sandCastle
+        ? 'Earthquake shakes the beach under thousands of weak sand clumps. They crumble under shear and tension instead of breaking into large masonry blocks.'
+        : 'Earthquake shakes the ground under a rigid-body model. Gravity always acts. Joints break from strain, moment, or loss of support. Material strength is assumed.';
     const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
     function setTension(enabled: boolean) {
       tension.setAttribute('aria-pressed', String(enabled));

@@ -8,7 +8,8 @@ import earthquakeShader from './landmarkEarthquake.glsl?raw';
 import type { Texture } from 'playcanvas';
 import { grid, proxyScenario, quakeDuration } from './quakeProxy';
 import type { LandmarkQuakeSim } from './landmarkQuakeSim';
-import { chunkPoseWidth, writeChunkPoses } from './quakeTexture';
+import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
+import { writeChunkPoses } from './quakeTexture';
 export const earthquakeDuration = quakeDuration;
 
 export function earthquakeStatus(elapsed: number, firstBreak = proxyScenario().firstBreak) {
@@ -21,8 +22,9 @@ export function earthquakeStatus(elapsed: number, firstBreak = proxyScenario().f
 export interface LandmarkEarthquakeOptions {
   rubble?: boolean;
   bridge?: boolean;
-  physics?: LandmarkQuakeSim | null;
+  physics?: LandmarkQuakeSim | SandCastleQuakeSim | null;
   poseTexture?: Texture | null;
+  clumpIds?: Texture | null;
 }
 
 export function createLandmarkEarthquake(
@@ -40,7 +42,9 @@ export function createLandmarkEarthquake(
   bridge = options.bridge ?? bridge;
   const physics = options.physics ?? null;
   const poseTexture = options.poseTexture ?? null;
+  const clumpIds = options.clumpIds ?? null;
   const shader = bridge ? bridgeShader
+    : clumpIds ? '#define RAPIER_CHUNKS\n#define SAND_CASTLE_CLUMPS\n' + earthquakeShader
     : physics ? '#define RAPIER_CHUNKS\n' + earthquakeShader
     : rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader
     : earthquakeShader;
@@ -83,8 +87,9 @@ export function createLandmarkEarthquake(
   if (physics && poseTexture) {
     writeChunkPoses(poseTexture, physics);
     splats.setParameter('uChunkPose', poseTexture);
-    splats.setParameter('uChunkPoseSize', new Float32Array([chunkPoseWidth, 3]));
+    splats.setParameter('uChunkPoseSize', new Float32Array([poseTexture.width, 3]));
   }
+  if (clumpIds) splats.setParameter('uClumpIds', clumpIds);
 
   // Room for fragments if the camera moves away from the intact building's bounds.
   const collapseBounds = assetBounds.clone();

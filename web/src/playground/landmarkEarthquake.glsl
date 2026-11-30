@@ -10,6 +10,9 @@ uniform sampler2D uQuakeBreaks;
 #ifdef RAPIER_CHUNKS
 uniform highp sampler2D uChunkPose;
 uniform vec2 uChunkPoseSize;
+#ifdef SAND_CASTLE_CLUMPS
+uniform highp sampler2D uClumpIds;
+#endif
 #endif
 
 #ifdef WESTMOUNT_RUBBLE
@@ -71,14 +74,26 @@ vec4 quakePoseTexel(int chunk, int row) {
     return textureLod(uChunkPose, uv, 0.0);
 }
 
+#ifdef SAND_CASTLE_CLUMPS
+int quakeClumpIdFromSplat() {
+    uint index = splat.index;
+    vec4 bytes = round(texelFetch(uClumpIds, ivec2(int(index % 1024u), int(index / 1024u)), 0) * 255.0);
+    return int(bytes.x + 256.0 * bytes.y);
+}
+#endif
+
 void modifySplatCenter(inout vec3 center) {
     quakeRotation = vec4(0.0, 0.0, 0.0, 1.0);
     quakeDust = 0.0;
     quakeTension = 0.0;
     vec3 local = center - uQuakeBaseHeight.xyz;
     float height = uQuakeBaseHeight.w;
+#ifdef SAND_CASTLE_CLUMPS
+    int chunk = quakeClumpIdFromSplat();
+#else
     int chunk = 0;
     if (local.z > 0.0) chunk = quakeChunkId(quakeCell(local, height));
+#endif
     vec4 rest = quakePoseTexel(chunk, 0);
     vec4 pose = quakePoseTexel(chunk, 1);
     quakeRotation = quakePoseTexel(chunk, 2);
@@ -104,10 +119,14 @@ void modifySplatColor(vec3 center, inout vec4 color) {
     quakeTension = 0.0;
     vec3 local = (matrix_model * vec4(getCenter(), 1.0)).xyz - uQuakeBaseHeight.xyz;
     float height = uQuakeBaseHeight.w;
+#ifdef SAND_CASTLE_CLUMPS
+    quakeTension = clamp(quakePoseTexel(quakeClumpIdFromSplat(), 0).w, 0.0, 1.0);
+#else
     if (local.z > 0.0) {
         int chunk = quakeChunkId(quakeCell(local, height));
         quakeTension = clamp(quakePoseTexel(chunk, 0).w, 0.0, 1.0);
     }
+#endif
 #endif
     const vec3 blue = vec3(0.18, 0.39, 0.91);
     const vec3 cyan = vec3(0.21, 0.79, 0.91);

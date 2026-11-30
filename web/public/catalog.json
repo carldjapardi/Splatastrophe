@@ -477,7 +477,7 @@
       "fixture": "static-sog",
       "description": "An original house-sized sand castle, about 10 meters tall with a 12-meter footprint, a central keep, drip-sand spires, merlon railings and a front gateway. The Gaussian-splat model fills the solid volume so broken pieces are sand, not a hollow shell. Color comes from known-pose orbit views, detailed with an image model and projected onto the mesh. Crumbly damp-sand physics uses many small rigid clumps with weak tensile and shear joints.",
       "attribution": "Original imaginary design for Splatastrophe. Multi-view images generated for this project. Not a depiction of a real place or a real sculpture.",
-      "asset": "models/sand-castle-surface-c7faaeb748fe.sog",
+      "asset": "models/sand-castle-surface-cbff564f170a.sog",
       "camera": {
         "target": [
           0,
@@ -491,7 +491,8 @@
       },
       "physics": {
         "kind": "sand-clumps",
-        "layout": "models/sand-castle-clumps.json"
+        "layout": "models/sand-castle-clumps.json",
+        "splatIds": "models/sand-castle-clump-ids.bin"
       }
     },
     {

@@ -17,8 +17,8 @@ describe('sand castle catalog physics', () => {
     const castle = entries.find((entry) => entry.id === 'sand-castle');
     expect(castle?.fixture).toBe('static-sog');
     if (castle?.fixture !== 'static-sog') throw new Error('expected a landmark');
-    expect(castle.asset).toBe('models/sand-castle-surface-c7faaeb748fe.sog');
-    expect(castle.physics).toEqual({ kind: 'sand-clumps', layout: SAND_CASTLE_LAYOUT_PATH });
+    expect(castle.asset).toBe('models/sand-castle-surface-cbff564f170a.sog');
+    expect(castle.physics).toEqual({ kind: 'sand-clumps', layout: SAND_CASTLE_LAYOUT_PATH, splatIds: 'models/sand-castle-clump-ids.bin' });
     expect(entries.filter((entry) => entry.fixture === 'static-sog' && entry.physics).map((entry) => entry.id)).toEqual(['sand-castle']);
   });
 
@@ -32,6 +32,10 @@ describe('sand castle catalog physics', () => {
       schemaVersion: 1,
       buildings: [{ ...landmark, physics: { kind: 'sand-clumps', layout: 'models/../secret.json' } }],
     })).toThrow(/layout path/);
+    expect(() => parseCatalog({
+      schemaVersion: 1,
+      buildings: [{ ...landmark, physics: { kind: 'sand-clumps', layout: SAND_CASTLE_LAYOUT_PATH, splatIds: 'models/../ids.bin' } }],
+    })).toThrow(/splat id path/);
   });
 });
 

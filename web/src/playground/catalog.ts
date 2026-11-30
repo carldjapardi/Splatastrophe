@@ -36,6 +36,7 @@ export interface BuildingEntry extends BuildingIdentity {
 export interface LandmarkPhysicsSpec {
   kind: 'sand-clumps';
   layout: string;
+  splatIds?: string;
 }
 
 export interface LandmarkEntry extends BuildingIdentity {
@@ -147,7 +148,11 @@ function parseLandmarkPhysics(value: unknown, id: string): LandmarkPhysicsSpec {
   if (!/^models\/[a-z\d]+(?:-[a-z\d]+)*\.json$/.test(layout)) {
     throw new Error(`Invalid physics layout path for ${id}`);
   }
-  return { kind: 'sand-clumps', layout };
+  const splatIds = physics.splatIds === undefined ? undefined : label(physics.splatIds, 'physics.splatIds');
+  if (splatIds && !/^models\/[a-z\d]+(?:-[a-z\d]+)*\.bin$/.test(splatIds)) {
+    throw new Error(`Invalid physics splat id path for ${id}`);
+  }
+  return { kind: 'sand-clumps', layout, splatIds };
 }
 
 function parseCamera(camera: Record<string, unknown>, pitch: [number, number], distance: [number, number], targetLimit = 30): OrbitCamera {
