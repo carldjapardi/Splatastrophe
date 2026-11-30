@@ -33,12 +33,18 @@ export interface BuildingEntry extends BuildingIdentity {
   light: SpotlightSpec;
 }
 
+export interface LandmarkPhysicsSpec {
+  kind: 'sand-clumps';
+  layout: string;
+}
+
 export interface LandmarkEntry extends BuildingIdentity {
   fixture: 'static-sog';
   asset: string;
   structuralReplay?: string;
   camera: OrbitCamera & { rotationX: number; eyeHeight?: number };
   motion?: LandmarkMotionSpec;
+  physics?: LandmarkPhysicsSpec;
 }
 
 export interface LandmarkMotionSpec {
@@ -76,6 +82,7 @@ export function parseCatalog(value: unknown): CatalogEntry[] {
       }
       const camera = record(entry.camera, 'camera');
       const motion = entry.motion === undefined ? undefined : record(entry.motion, 'motion');
+      const physics = entry.physics === undefined ? undefined : parseLandmarkPhysics(entry.physics, id);
       return {
         ...identity, fixture: entry.fixture, asset, structuralReplay,
         camera: {
@@ -89,6 +96,7 @@ export function parseCatalog(value: unknown): CatalogEntry[] {
           halfDepth: bounded(motion.halfDepth, 'motion.halfDepth', .001, 30),
           bounceHeight: bounded(motion.bounceHeight, 'motion.bounceHeight', .001, 30),
         },
+        physics,
       };
     }
     if (entry.fixture !== 'synthetic-tower') throw new Error(`Unsupported fixture for ${id}`);
@@ -130,6 +138,17 @@ export async function loadFixture(entry: BuildingEntry, signal: AbortSignal) {
   return { bend: parseBendFixture(data.default), impact: parseImpactFixture(data.default) };
 }
 export type LoadedFixture = Awaited<ReturnType<typeof loadFixture>>;
+
+function parseLandmarkPhysics(value: unknown, id: string): LandmarkPhysicsSpec {
+  const physics = record(value, 'physics');
+  const kind = label(physics.kind, 'physics.kind');
+  if (kind !== 'sand-clumps') throw new Error(`Unsupported physics kind for ${id}`);
+  const layout = label(physics.layout, 'physics.layout');
+  if (!/^models\/[a-z\d]+(?:-[a-z\d]+)*\.json$/.test(layout)) {
+    throw new Error(`Invalid physics layout path for ${id}`);
+  }
+  return { kind: 'sand-clumps', layout };
+}
 
 function parseCamera(camera: Record<string, unknown>, pitch: [number, number], distance: [number, number], targetLimit = 30): OrbitCamera {
   return {

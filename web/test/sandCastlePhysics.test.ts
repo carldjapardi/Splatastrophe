@@ -1,0 +1,125 @@
+import catalog from '../public/catalog.json';
+import { parseCatalog } from '../src/playground/catalog';
+import {
+  SAND_CASTLE_LAYOUT_PATH,
+  createSandCastleAssembly,
+  sandCastleLayout,
+  sandCastleMaterial,
+} from '../src/playground/sandCastlePhysics';
+import { afterAll, describe, expect, it } from 'vitest';
+
+const sim = await createSandCastleAssembly();
+afterAll(() => sim.dispose());
+
+describe('sand castle catalog physics', () => {
+  it('registers the volume-filled asset and clump layout', () => {
+    const entries = parseCatalog(catalog);
+    const castle = entries.find((entry) => entry.id === 'sand-castle');
+    expect(castle?.fixture).toBe('static-sog');
+    if (castle?.fixture !== 'static-sog') throw new Error('expected a landmark');
+    expect(castle.asset).toBe('models/sand-castle-surface-c7faaeb748fe.sog');
+    expect(castle.physics).toEqual({ kind: 'sand-clumps', layout: SAND_CASTLE_LAYOUT_PATH });
+    expect(entries.filter((entry) => entry.fixture === 'static-sog' && entry.physics).map((entry) => entry.id)).toEqual(['sand-castle']);
+  });
+
+  it('rejects an unknown physics kind or layout path', () => {
+    const landmark = catalog.buildings.find((entry) => entry.id === 'sand-castle')!;
+    expect(() => parseCatalog({
+      schemaVersion: 1,
+      buildings: [{ ...landmark, physics: { kind: 'masonry-chunks', layout: SAND_CASTLE_LAYOUT_PATH } }],
+    })).toThrow(/physics kind/);
+    expect(() => parseCatalog({
+      schemaVersion: 1,
+      buildings: [{ ...landmark, physics: { kind: 'sand-clumps', layout: 'models/../secret.json' } }],
+    })).toThrow(/layout path/);
+  });
+});
+
+describe('sand castle clump assembly', () => {
+  it('packs many small clumps instead of coarse 2×2×2 chunks', () => {
+    expect(sandCastleLayout.count).toBe(1013);
+    expect(sandCastleLayout.spacing).toBe(0.75);
+    expect(sim.clumpCount).toBe(1013);
+    expect(sim.jointCount).toBeGreaterThanOrEqual(sandCastleLayout.jointCount);
+    expect(sandCastleLayout.halfExtents[0]).toBeLessThan(0.4);
+    expect(sandCastleMaterial.strainLimit).toBeLessThan(0.012);
+    expect(sandCastleMaterial.shearStrainLimit).toBeLessThan(sandCastleMaterial.strainLimit);
+    expect(sandCastleMaterial.cohesion).toBeLessThan(1);
+    expect(sandCastleMaterial.chunkGroup).toMatch(/clumps/);
+  });
+
+  it('stands under gravity, then crumbles under a ground shake', () => {
+    sim.assembly.reset();
+    sim.assembly.wakeAll();
+    const restBroken: string[] = [];
+    for (let i = 0; i < 60; i++) restBroken.push(...sim.step(sim.material.fixedTimestep));
+    const intactAtRest = sim.assembly.getJoints().filter((joint) => joint.intact).length;
+    expect(restBroken.length).toBeLessThan(80);
+    expect(intactAtRest).toBeGreaterThan(sim.jointCount * 0.9);
+    sim.assembly.sleepIdle();
+    expect(sim.assembly.sleepingCount()).toBeGreaterThan(sim.clumpCount * 0.6);
+
+    const shakeBroken: string[] = [];
+    const dt = sim.material.fixedTimestep;
+    for (let i = 0; i < 90; i++) {
+      const t = i * dt;
+      sim.assembly.setGroundTranslation(0.11 * Math.sin(2 * Math.PI * 2.4 * t), 0, -8);
+      shakeBroken.push(...sim.step(dt));
+    }
+    expect(new Set(shakeBroken).size).toBeGreaterThan(200);
+  }, 120_000);
+
+  it('steps a couple thousand clumps in real-time range and records the timing', () => {
+    const dt = sim.material.fixedTimestep;
+    sim.assembly.reset();
+    sim.assembly.wakeAll();
+    for (let i = 0; i < 45; i++) sim.step(dt);
+    sim.assembly.sleepIdle();
+    sim.assembly.sleepAll();
+    const settleSleeping = sim.assembly.sleepingCount();
+
+    const quiet: number[] = [];
+    for (let i = 0; i < 60; i++) {
+      const start = performance.now();
+      sim.step(dt);
+      quiet.push(performance.now() - start);
+    }
+    const sleepingAfterQuiet = sim.assembly.sleepingCount();
+
+    const active: number[] = [];
+    const worldMs: number[] = [];
+    const breakMs: number[] = [];
+    for (let i = 0; i < 60; i++) {
+      const t = i * dt;
+      sim.assembly.setGroundTranslation(0.09 * Math.sin(2 * Math.PI * 2.4 * t), 0, -8);
+      const start = performance.now();
+      sim.step(dt);
+      active.push(performance.now() - start);
+      worldMs.push(sim.assembly.lastStepProfile.worldMs);
+      breakMs.push(sim.assembly.lastStepProfile.breakMs);
+    }
+
+    const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+    const max = (values: number[]) => Math.max(...values);
+    const report = {
+      clumpCount: sim.clumpCount,
+      jointCount: sim.jointCount,
+      spacing_m: sandCastleLayout.spacing,
+      timestep_s: dt,
+      frequency_hz: 1 / dt,
+      settleSleeping,
+      quietMeanMs: mean(quiet),
+      quietMaxMs: max(quiet),
+      activeMeanMs: mean(active),
+      activeMaxMs: max(active),
+      worldMeanMs: mean(worldMs),
+      breakMeanMs: mean(breakMs),
+      sleepingAfterQuiet,
+    };
+    console.log('sand-castle physics step', report);
+    // A sleeping, standing castle should be well under a 60 Hz frame.
+    expect(report.quietMeanMs).toBeLessThan(8);
+    // Crumbling is heavier; stay inside a 30–60 fps budget on this box.
+    expect(report.activeMeanMs).toBeLessThan(28);
+  }, 120_000);
+});
