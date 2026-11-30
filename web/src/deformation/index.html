@@ -33,19 +33,21 @@
           <label><input type="radio" name="simulation" value="tsunami"><span>Tsunami</span></label>
           <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
         </div>
-        <div class="simulation-options" id="earthquake-simulation">
-          <label for="quake-magnitude">Earthquake magnitude (Mw)</label>
-          <div class="magnitude-control"><input id="quake-magnitude" type="range" min="4" max="8" step="0.1" value="6.5"><input id="quake-number" aria-label="Type earthquake magnitude" type="number" min="4" max="8" step="0.1" value="6.5"></div>
-          <p class="hint" id="quake-site"></p>
-          <button class="primary-action" id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Play earthquake</button>
-          <button id="landmark-tension" type="button" aria-pressed="false" aria-controls="landmark-tension-legend">Tension heat map</button>
-          <div id="landmark-tension-legend" hidden>
-            <div class="tension-ramp" aria-hidden="true"></div>
-            <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
-            <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
+        <div id="earthquake-simulation">
+          <div class="simulation-options" id="earthquake-baseline">
+            <label for="quake-magnitude">Earthquake magnitude (Mw)</label>
+            <div class="magnitude-control"><input id="quake-magnitude" type="range" min="4" max="8" step="0.1" value="6.5"><input id="quake-number" aria-label="Type earthquake magnitude" type="number" min="4" max="8" step="0.1" value="6.5"></div>
+            <p class="hint" id="quake-site"></p>
+            <button class="primary-action" id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Play earthquake</button>
+            <button id="landmark-tension" type="button" aria-pressed="false" aria-controls="landmark-tension-legend">Tension heat map</button>
+            <div id="landmark-tension-legend" hidden>
+              <div class="tension-ramp" aria-hidden="true"></div>
+              <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
+              <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
+            </div>
+            <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
+            <button type="button" id="landmark-recording" class="quiet-action">Play shake-table recording</button>
           </div>
-          <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
-          <button type="button" id="landmark-recording" class="quiet-action">Play shake-table recording</button>
         </div>
         <div class="simulation-options" id="tsunami-simulation" hidden>
           <label for="wave-size">Offshore wave height</label>

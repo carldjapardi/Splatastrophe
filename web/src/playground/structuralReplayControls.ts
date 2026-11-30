@@ -5,24 +5,25 @@ type Replay = Awaited<ReturnType<typeof loadStructuralReplay>>;
 type Viewer = { enter: () => void; leave: () => void };
 
 export function mountStructuralReplayControls(app: Application, host: HTMLElement, source: URL, viewer: Viewer) {
-  const controls = document.createElement('section');
-  controls.setAttribute('aria-label', 'Clock Tower structural replay');
+  const controls = document.createElement('div');
+  controls.className = 'simulation-options';
   controls.innerHTML = `
     <button type="button" data-replay-open aria-controls="structural-replay-panel">Structural replay</button>
-    <p data-replay-status role="status" hidden></p>
-    <fieldset id="structural-replay-panel" data-replay-panel hidden>
-      <legend>Clock Tower structural replay</legend>
-      <label>Scenario <select data-replay-case>
+    <p class="hint" data-replay-status role="status" hidden></p>
+    <fieldset id="structural-replay-panel" class="simulation-options" data-replay-panel hidden>
+      <legend class="sr-only">Clock Tower structural replay</legend>
+      <label for="structural-replay-case">Scenario</label>
+      <select id="structural-replay-case" data-replay-case>
         <option value="mw8">Mw 8 · fixed epicenter</option>
         <option value="overload">3.2 g · illustrative overload</option>
-      </select></label>
-      <p data-replay-description></p>
-      <label><input type="checkbox" data-replay-cutaway> Interior cutaway</label>
-      <button type="button" data-replay-play>Play</button>
-      <label>Time <input type="range" data-replay-time min="0" max="0" step="0.0625" value="0"></label>
-      <output data-replay-readout></output>
-      <p data-replay-event></p>
-      <a data-replay-credits>Sources and credits</a>
+      </select>
+      <p class="hint" data-replay-description></p>
+      <label class="check"><input type="checkbox" data-replay-cutaway> Interior cutaway</label>
+      <button class="primary-action" type="button" data-replay-play>Play</button>
+      <label for="structural-replay-time">Time <output for="structural-replay-time" aria-live="off" data-replay-readout></output></label>
+      <input id="structural-replay-time" type="range" data-replay-time min="0" max="0" step="0.0625" value="0">
+      <p class="hint" data-replay-event></p>
+      <a class="header-link" data-replay-credits>Sources and credits</a>
     </fieldset>`;
   host.append(controls);
 
@@ -42,6 +43,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
   const options = { signal: lifetime.signal };
 
   let replay: Replay | undefined;
+  let loadingReplay: Replay | undefined;
   let request: AbortController | undefined;
   let active = false;
   let playing = false;
@@ -62,7 +64,9 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
     slider.value = String(seconds);
     const displayed = `${seconds.toFixed(1)} s · Roof ${roof?.toFixed(1) ?? '–'} m`;
     if (displayed !== readout.value) readout.value = displayed;
-    const message = marker ? `${marker.kind} at ${marker.time.toFixed(1)} s.` : 'The tower is supported.';
+    const eventLabel = marker ? `${marker.kind} at ${marker.time.toFixed(1)} s.` : 'The tower is supported.';
+    const message = currentCase === 'overload' && roof !== undefined && roof < 22
+      ? `${eventLabel} Zoom out to see the debris field.` : eventLabel;
     if (message !== event.textContent) event.textContent = message;
   }
 
@@ -84,6 +88,8 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
   function exit() {
     request?.abort();
     request = undefined;
+    loadingReplay?.dispose();
+    loadingReplay = undefined;
     panel.disabled = false;
     panel.hidden = true;
     toggle.textContent = 'Structural replay';
@@ -125,7 +131,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
     slider.max = String(duration);
     description.textContent = id === 'mw8'
       ? 'Tabas record scaled for a fixed epicenter 15 km east. Peak ground acceleration 0.266 g.'
-      : 'The same record amplified to 3.2 g. This illustrative overload uses assumed structural capacities.';
+      : 'The same record amplified to 3.2 g. The collapse sequence depends on the assumed structure and material capacities.';
   }
 
   toggle.addEventListener('click', () => {
@@ -137,13 +143,17 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
     void load('Loading structural replay…', async signal => {
       if (!replay) {
         const player = await loadStructuralReplay(app, source, signal);
+        loadingReplay = player;
         try {
+          signal.throwIfAborted();
           await Promise.all([player.setView('exterior', signal), chooseCase(player, 'mw8', signal)]);
           signal.throwIfAborted();
           replay = player;
         } catch (error) {
           player.dispose();
           throw error;
+        } finally {
+          if (loadingReplay === player) loadingReplay = undefined;
         }
       }
       signal.throwIfAborted();

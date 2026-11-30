@@ -36,6 +36,7 @@ export interface BuildingEntry extends BuildingIdentity {
 export interface LandmarkEntry extends BuildingIdentity {
   fixture: 'static-sog';
   asset: string;
+  structuralReplay?: string;
   camera: OrbitCamera & { rotationX: number; eyeHeight?: number };
   motion?: LandmarkMotionSpec;
 }
@@ -69,10 +70,14 @@ export function parseCatalog(value: unknown): CatalogEntry[] {
       if (!/^models\/[a-z\d]+(?:-[a-z\d]+)*\.sog$/.test(asset)) {
         throw new Error(`Invalid local SOG path for ${id}`);
       }
+      const structuralReplay = entry.structuralReplay === undefined ? undefined : label(entry.structuralReplay, 'structuralReplay');
+      if (structuralReplay && !/^models\/replays\/[a-z\d]+(?:-[a-z\d]+)*\/v\d+\/manifest\.json$/.test(structuralReplay)) {
+        throw new Error(`Invalid local structural replay path for ${id}`);
+      }
       const camera = record(entry.camera, 'camera');
       const motion = entry.motion === undefined ? undefined : record(entry.motion, 'motion');
       return {
-        ...identity, fixture: entry.fixture, asset,
+        ...identity, fixture: entry.fixture, asset, structuralReplay,
         camera: {
           ...parseCamera(camera, [-1.4, 1.4], [.05, 5000], 2500),
           rotationX: bounded(camera.rotationX, 'camera.rotationX', -360, 360),

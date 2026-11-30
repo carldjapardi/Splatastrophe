@@ -7,6 +7,7 @@ import { createQuakeTexture } from './quakeTexture';
 import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
+import { mountStructuralReplayControls } from './structuralReplayControls';
 
 export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -18,9 +19,11 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   let disposeMotion: (() => void) | undefined;
   let disposeAppearance: (() => void) | undefined;
   let disposeCamera: (() => void) | undefined;
+  let disposeReplay: (() => void) | undefined;
   const dispose = () => {
     controls.abort();
     observer?.disconnect();
+    disposeReplay?.();
     disposeMotion?.();
     disposeAppearance?.();
     disposeCamera?.();
@@ -116,6 +119,42 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     setGapFill(entry.id === 'westmount-city-hall');
     tension.addEventListener('click', () => setTension(tension.getAttribute('aria-pressed') !== 'true'), options);
     gapToggle.addEventListener('click', () => setGapFill(gapToggle.getAttribute('aria-pressed') !== 'true'), options);
+
+    if (entry.structuralReplay) {
+      const host = document.querySelector<HTMLElement>('#earthquake-simulation')!;
+      const baseline = document.querySelector<HTMLElement>('#earthquake-baseline')!;
+      const motionStatus = document.querySelector<HTMLElement>('#landmark-motion-status')!;
+      const loadStatus = document.querySelector<HTMLElement>('#load-status')!;
+      let landmarkStatus: string | null = null;
+      const source = new URL(`${import.meta.env.BASE_URL}${entry.structuralReplay}`, document.baseURI);
+      const replay = mountStructuralReplayControls(app, host, source, {
+        enter() {
+          controller.reset();
+          landmark.enabled = false;
+          gapFill.setEnabled(false);
+          gapToggle.disabled = true;
+          baseline.hidden = true;
+          motionStatus.hidden = true;
+          landmarkStatus = loadStatus.textContent;
+          loadStatus.textContent = 'Ready · Blender structural replay';
+        },
+        leave() {
+          landmark.enabled = true;
+          gapFill.setEnabled(gapToggle.getAttribute('aria-pressed') === 'true');
+          gapToggle.disabled = false;
+          baseline.hidden = false;
+          motionStatus.hidden = false;
+          if (loadStatus.dataset.state === 'ready') loadStatus.textContent = landmarkStatus;
+        },
+      });
+      disposeReplay = replay.dispose;
+      document.querySelector('#landmark-motion-reset')!.addEventListener('click', () => {
+        if (replay.isActive()) replay.reset();
+      }, options);
+      document.querySelectorAll<HTMLInputElement>('input[name="simulation"]:not([value="earthquake"])').forEach(tab => {
+        tab.addEventListener('change', () => { if (tab.checked) replay.exit(); }, options);
+      });
+    }
 
     const resize = () => {
       app.resizeCanvas(stage.clientWidth, stage.clientHeight);
