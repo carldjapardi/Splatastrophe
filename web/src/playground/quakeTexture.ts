@@ -48,7 +48,10 @@ export function createChunkPoseTexture(device: GraphicsDevice, width = chunkPose
   });
 }
 
-/** 16-bit clump id per splat, packed RG, 1024-wide, matching the Westmount membership layout. */
+/** 16-bit clump id per splat, packed RG, 1024-wide, matching the Westmount membership layout.
+ *  `ids[i]` must be the nearest clump to splat i in the packed SOG / PlayCanvas
+ *  `splat.index` order, not the source PLY order. splat-transform reorders
+ *  Gaussians when it writes the .sog. Remap with scripts/remap_sand_castle_clump_ids.py. */
 export function createClumpIdTexture(device: GraphicsDevice, ids: Uint16Array, width = 1024) {
   const height = Math.max(1, Math.ceil(ids.length / width));
   const texture = new Texture(device, {
