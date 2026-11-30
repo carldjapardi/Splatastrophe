@@ -173,6 +173,45 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     }
   }
 
+  /**
+   * Safety net for extreme shaking: caps linear/angular speed (scaled down, direction kept)
+   * and parks any body that leaves the ground slab or falls below `minZ`, so nothing can
+   * tunnel away or integrate to infinity. Returns the number of bodies touched.
+   */
+  function clampMotion(maxLinear: number, maxAngular: number, minZ = -Infinity): number {
+    let touched = 0;
+    for (const record of bodies.values()) {
+      const body = record.body;
+      const t = body.translation();
+      const v = body.linvel();
+      const w = body.angvel();
+      const finite = Number.isFinite(t.x + t.y + t.z + v.x + v.y + v.z + w.x + w.y + w.z);
+      if (!finite || Math.abs(t.x) > ghx || Math.abs(t.y) > ghy || t.z < minZ) {
+        if (body.gravityScale() !== 0 || hypot3(v.x, v.y, v.z) > 0) {
+          if (!finite) body.setTranslation({ x: 0, y: 0, z: minZ }, true);
+          body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+          body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+          body.setGravityScale(0, true);
+          touched += 1;
+        }
+        continue;
+      }
+      const sv = hypot3(v.x, v.y, v.z);
+      if (sv > maxLinear) {
+        const k = maxLinear / sv;
+        body.setLinvel({ x: v.x * k, y: v.y * k, z: v.z * k }, true);
+        touched += 1;
+      }
+      const sw = hypot3(w.x, w.y, w.z);
+      if (sw > maxAngular) {
+        const k = maxAngular / sw;
+        body.setAngvel({ x: w.x * k, y: w.y * k, z: w.z * k }, true);
+        touched += 1;
+      }
+    }
+    return touched;
+  }
+
   function sleepAll() {
     for (const record of bodies.values()) record.body.sleep();
   }
@@ -283,6 +322,7 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     wakeAll,
     sleepIdle,
     sleepAll,
+    clampMotion,
     step(dt: number): string[] {
       if (disposed) return [];
       const step = spec.fixedTimestep;
@@ -387,6 +427,7 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
         record.body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
         record.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
         record.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+        record.body.setGravityScale(1, true);
         if (canSleep) record.body.sleep();
       }
       groundMoved = false;

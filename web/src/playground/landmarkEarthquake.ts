@@ -11,10 +11,11 @@ import { quakeFrameLimits, type LandmarkQuakeSim } from './landmarkQuakeSim';
 import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
 import type { StructuralQuakeSim } from './structuralQuakeSim';
 import { writeChunkPoses } from './quakeTexture';
-export const earthquakeDuration = quakeDuration;
+/** Live binding: lengthens above Mw 8 (see quakeProxy.quakeDurationFor). */
+export { quakeDuration as earthquakeDuration };
 
 export function earthquakeStatus(elapsed: number, firstBreak = proxyScenario().firstBreak) {
-  if (elapsed >= earthquakeDuration) return 'Shaking complete. Replay or reset motion.';
+  if (elapsed >= quakeDuration) return 'Shaking complete. Replay or reset motion.';
   if (elapsed < firstBreak) return 'Ground shaking…';
   if (elapsed < Math.max(3.65, firstBreak + 1.2)) return 'Building breaking apart…';
   return 'Debris settling…';
@@ -151,7 +152,7 @@ export function createLandmarkEarthquake(
         if (poseTexture) writeChunkPoses(poseTexture, physics);
       }
       sampleFrame(elapsed);
-      splats.setParameter('uQuakeTime', physics ? elapsed : Math.min(elapsed, earthquakeDuration));
+      splats.setParameter('uQuakeTime', physics ? elapsed : Math.min(elapsed, quakeDuration));
     },
     reset() {
       physics?.start();

@@ -113,7 +113,10 @@ for (const tab of simulations) {
   }, options);
 }
 function describeSite() {
-  required<HTMLElement>('quake-site').textContent = '15 km from rupture · reference rock · median peak acceleration '+scenarioPga().toFixed(3)+' g';
+  const m = Number(magnitude.value);
+  const note = m > 9.5 ? ' · hypothetical: no known fault can produce Mw 10; extrapolated stress test'
+    : m > 8 ? ' · extrapolated above Mw 8, longer shaking with long-period sway' : '';
+  required<HTMLElement>('quake-site').textContent = '15 km from rupture · reference rock · median peak acceleration '+scenarioPga().toFixed(3)+' g'+note;
 }
 describeSite();
 magnitude.addEventListener('input', () => { typedMagnitude.value = magnitude.value; },options);

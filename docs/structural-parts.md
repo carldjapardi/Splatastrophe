@@ -40,3 +40,20 @@ Calibration (assumed, not measured): strength 0.7 is about M5.5, 1.0 is M6.5, an
 | Gate | beds crack (rocking) | one guardhouse portico collapses, portal rocks but stands | both porticos and some upper drums/walls fall |
 
 The results are chaotic: small parameter changes move which portico falls first.
+
+## Mw 9 and 10 (stress test)
+The slider goes up to Mw 10. Above Mw 8 the motion is extrapolated, not taken from a ground-motion model.
+**Mw 10 is hypothetical: no fault on Earth is long enough to produce one.**
+- **Amplitude:** PGA continues the Mw 7.75 to 8 log slope of the BSSA14 curve (x1.44 per magnitude unit).
+  Strength is 2.47 at M9 and 3.54 at M10.
+- **Duration:** the strong-shaking window grows by 60% per unit (3.4 s at M8, 5.4 s at M9, 7.5 s at M10),
+  plus the 1.4 s tail.
+- **Low-frequency content:** a long-period (0.7 to 1.1 Hz) ground sway is added. Long-period spectral demand
+  rises an extra 25% per unit for flexible structures (T > 0.3 s), i.e. the Campanile but not the Gate.
+- **Safety net:** each substep caps body speed at 4 x free-fall speed from the top and spin at 25 rad/s. Any body
+  that leaves the ground slab is parked. The 8-substep / 10 ms frame cap is unchanged.
+
+| | M9 | M10 |
+|---|---|---|
+| Sather | top story (belfry piers, arcades, crown, spire) and level-6/2 cladding fall onto the plaza; bells stay on the core | shaft breaks at the 4th course; upper half, bells and belfry fall; bottom 3 courses stand |
+| Gate | entablature, attic and Quadriga drop; most upper drums and both porticos fall (about 60/72) | about 62/72 down, lower drums of groups 1/3/5 stand |

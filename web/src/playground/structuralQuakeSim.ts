@@ -18,7 +18,7 @@
  *    with a stiff motor) that bend before they fracture.
  */
 import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
-import { ground as groundMotion, scenarioPga } from './quakeProxy';
+import { ground as groundMotion, magnitudeExcess, scenarioPga } from './quakeProxy';
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
 
 export interface StructuralMaterial {
@@ -272,7 +272,7 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
     const peak = oscillatorPeak();
     const r = drift / peak; // ELF timing signal, scales with strength
     const dir: [number, number] = drift > 1e-12 ? [ux / drift, uy / drift] : [1, 0];
-    const cs = json.seismic.spectral_g * r;
+    const cs = json.seismic.spectral_g * r * longPeriodBoost();
     stress.fill(0);
     const toBreak = new Map<string, string>();
     const toYield = new Map<string, { axis: [number, number]; mp: number }>();
@@ -465,11 +465,25 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
    * (spectral - ground) acceleration from the ELF distribution, so hinges and
    * drifts in the animation match the load-path check.
    */
+  /**
+   * Above Mw 8 long-period spectral ordinates grow faster than PGA (the source corner
+   * frequency drops), so flexible structures (T > 0.3 s) get up to +25% per magnitude unit.
+   * 1 at or below Mw 8; the stiff Gate (T = 0.2 s) is unaffected.
+   */
+  function longPeriodBoost() {
+    const e = magnitudeExcess(strength);
+    return 1 + 0.25 * e * Math.min(1, Math.max(0, json.seismic.period_s - 0.3));
+  }
+
+  // Safety net for Mw 9 to 10: no body may exceed a few times free-fall speed from the
+  // top, spin faster than 25 rad/s, or leave the ground slab.
+  const maxLinear = 4 * Math.sqrt(2 * gravity * height), maxAngular = 25;
+
   function applyAmplification(dt: number) {
     const drift = Math.hypot(ux, uy);
     if (drift < 1e-12) return;
     const dir = [ux / drift, uy / drift];
-    const cs = json.seismic.spectral_g * drift / oscillatorPeak();
+    const cs = json.seismic.spectral_g * drift / oscillatorPeak() * longPeriodBoost();
     const groundG = Math.hypot(gax, gay) * height / gravity;
     for (const [i, part] of parts.entries()) {
       if (!grounded.has(part.id)) continue;
@@ -494,6 +508,7 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
       assembly.setGroundTranslation(g[0] * height, g[1] * height, -ghz);
       applyAmplification(sub);
       assembly.step(sub);
+      assembly.clampMotion(maxLinear, maxAngular, -height);
       advanceOscillator(sub);
       guard += 1; since += 1;
       if (since === 4) { evaluate(); since = 0; }

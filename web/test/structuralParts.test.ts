@@ -7,6 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import catalog from '../public/catalog.json';
 import { parseCatalog } from '../src/playground/catalog';
+import { earthquakeDuration } from '../src/playground/landmarkEarthquake';
+import { currentMagnitude, ground, magnitudeExcess, maxMagnitude, scenarioPga, setMagnitude } from '../src/playground/quakeProxy';
 import { quakeFrameLimits } from '../src/playground/landmarkQuakeSim';
 import { createStructuralQuakeSim, leverShares, STATIC_CHUNK_ID, type StructuralLayoutJson } from '../src/playground/structuralQuakeSim';
 
@@ -152,4 +154,77 @@ it('shares a load between supports by the lever rule, including collinear suppor
   expect(g.every((v) => v >= 0)).toBe(true);
   expect(g.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
   expect(leverShares([[0, 0], [10, 0]], [1, 1], 12, 0)).toEqual([0, 1]);
+});
+
+describe('Mw 9 and 10 stress tests', () => {
+  it('extrapolates the magnitude scale above Mw 8 without changing the calibrated range', () => {
+    try {
+      setMagnitude(8);
+      const m8 = scenarioPga();
+      expect(m8).toBeCloseTo(0.266498, 6);
+      expect(earthquakeDuration).toBeCloseTo(4.8, 9);
+      setMagnitude(9);
+      expect(scenarioPga() / m8).toBeCloseTo(1.435, 2);
+      expect(earthquakeDuration).toBeCloseTo(3.4 * 1.6 + 1.4, 6);
+      setMagnitude(12);
+      expect(currentMagnitude()).toBe(maxMagnitude);
+      expect(earthquakeDuration).toBeCloseTo(3.4 * 2.2 + 1.4, 6);
+      expect(magnitudeExcess(1)).toBe(0);
+      expect(ground(1.1, 1)).toEqual(ground(1.1, 1));
+      // No long-period term at or below Mw 8.
+      expect(ground(1.3, 1)[0]).toBeCloseTo(Math.sin(Math.PI * 1.3 / 3.4) ** 2 * (.005 * Math.sin(14 * 1.3) + .0015 * Math.sin(23 * 1.3)), 12);
+    } finally { setMagnitude(6.5); }
+  });
+
+  // Step like the app (one call per 60 Hz frame): break checks run at every frame end, so
+  // single-shot advanceTo(12) takes a slightly different (chaotic) path.
+  const play = (sim: { advanceTo(t: number): void }, until: number) => { for (let f = 1; f <= until * 60; f++) sim.advanceTo(f / 60); };
+  const strengthAt = (m: number) => { setMagnitude(m); const s = scenarioPga() / 0.155023; setMagnitude(6.5); return s; };
+
+  it.each(landmarks)('%s stays finite, on the slab, and inside the frame budget at Mw 10', async (name) => {
+    const json = load(name);
+    const sim = await createStructuralQuakeSim(json, { base: baseOf(json), strength: strengthAt(10) });
+    const times: number[] = [];
+    for (let t = 1 / 60; t <= 12; t += 1 / 60) {
+      const start = performance.now();
+      sim.advanceTo(t, quakeFrameLimits);
+      times.push(performance.now() - start);
+    }
+    times.sort((a, b) => a - b);
+    expect(times[Math.floor(0.95 * times.length)]).toBeLessThan(10);
+    const H = sim.layout.height;
+    for (const pose of sim.poses()) {
+      expect(pose.position.every(Number.isFinite)).toBe(true);
+      expect(Math.hypot(pose.position[0], pose.position[1])).toBeLessThan(6 * H);
+      expect(pose.position[2]).toBeGreaterThan(-1.01 * H);
+    }
+    sim.dispose();
+  }, 60_000);
+
+  it('Sather Tower: Mw 9 drops the belfry, crown and spire; Mw 10 brings down the upper shaft', async () => {
+    const json = load('sather-tower');
+    const m9 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: strengthAt(9) });
+    play(m9, 12);
+    for (const id of ['crown', 'spire-upper', 'belfry-pier-ne']) expect(dropOf(m9, id)).toBeGreaterThan(0.05);
+    expect(dropOf(m9, 'core-3')).toBeLessThan(0.05);
+    m9.dispose();
+    const m10 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: strengthAt(10) });
+    play(m10, 12);
+    expect(dropOf(m10, 'core-5')).toBeGreaterThan(0.05);
+    expect(json.parts.filter((part) => dropOf(m10, part.id) > 0.05).length).toBeGreaterThanOrEqual(20);
+    m10.dispose();
+  }, 60_000);
+
+  it('Brandenburg Gate: Mw 9 and 10 drop the entablature and Quadriga and level most of it', async () => {
+    const json = load('brandenburg-gate');
+    const m9 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: strengthAt(9) });
+    play(m9, 12);
+    for (const id of ['lintel-3', 'attic-center', 'quadriga']) expect(dropOf(m9, id)).toBeGreaterThan(0.05);
+    expect(json.parts.filter((part) => dropOf(m9, part.id) > 0.05).length).toBeGreaterThanOrEqual(45);
+    m9.dispose();
+    const m10 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: strengthAt(10) });
+    play(m10, 12);
+    expect(json.parts.filter((part) => dropOf(m10, part.id) > 0.05).length).toBeGreaterThanOrEqual(50);
+    m10.dispose();
+  }, 60_000);
 });
