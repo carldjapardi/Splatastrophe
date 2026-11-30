@@ -1,9 +1,10 @@
-import { Application, Asset, Color, Entity, FILLMODE_NONE, RESOLUTION_AUTO } from 'playcanvas';
+import { Application, Asset, BoundingBox, Color, Entity, FILLMODE_NONE, Mat4, RESOLUTION_AUTO } from 'playcanvas';
 import type { LandmarkEntry } from './catalog';
 import { inferLandmarkMotion, mountLandmarkMotion } from './landmarkMotion';
 import { createLandmarkEarthquake } from './landmarkEarthquake';
 import { loadWestmountFragments } from './westmountFragments';
-import { createQuakeTexture } from './quakeTexture';
+import { createCellChunkTexture, createChunkPoseTexture, createQuakeTexture } from './quakeTexture';
+import { createLandmarkQuakeSim } from './landmarkQuakeSim';
 import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
@@ -74,17 +75,32 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
         console.warn('Using the standard earthquake groups for this asset.', error);
       }
     }
-    const fractureTimes = createQuakeTexture(app.graphicsDevice);
-    landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
     const bridge = entry.id === 'golden-gate-bridge';
     if (bridge) app.scene.gsplat.minPixelSize = .7; // Hangers remain visible in the full-span view.
-    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, !!fragments, bridge);
+    const worldBounds = new BoundingBox();
+    worldBounds.setFromTransformedAabb(resource.aabb, new Mat4().setFromEulerAngles(preset.rotationX, 0, 0));
+    const height = Math.max(.001, worldBounds.getMax().z - motion.base[2]);
+    const physics = !bridge && !fragments
+      ? await createLandmarkQuakeSim({ halfWidth: motion.halfWidth, halfDepth: motion.halfDepth, height })
+      : null;
+    const poseTexture = physics ? createChunkPoseTexture(app.graphicsDevice) : null;
+    const fractureTimes = physics
+      ? createCellChunkTexture(app.graphicsDevice, physics.layout.cellToChunk)
+      : createQuakeTexture(app.graphicsDevice);
+    landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
+    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, {
+      rubble: !!fragments, bridge, physics, poseTexture,
+    });
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
-      preset.rotationX, motion, earthquake, options, bridge, fragments?.releaseForSplat);
+      preset.rotationX, motion, earthquake, options, bridge, fragments?.releaseForSplat,
+      physics ? (cell) => physics.releaseForCell(cell) : undefined);
     const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
     hazards.bind(controller.reset);
-    disposeMotion = () => { hazards.dispose(); controller.dispose(); fractureTimes.destroy(); fragments?.dispose(); };
+    disposeMotion = () => {
+      hazards.dispose(); controller.dispose(); fractureTimes.destroy(); poseTexture?.destroy();
+      physics?.dispose(); fragments?.dispose();
+    };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
     const cameraFollow = app.on('update', navigation.update);
     disposeCamera = () => { cameraFollow.off(); navigation.dispose(); };
@@ -92,10 +108,10 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
     const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
-    legend.querySelector('p')!.textContent = bridge ? 'Blue to red shows relative bending in this illustrative span model.' : 'Blue to red shows tensile strain up to the model’s assumed fracture threshold.';
+    legend.querySelector('p')!.textContent = bridge ? 'Blue to red shows relative bending in this illustrative span model.' : 'Blue to red shows joint stress up to the assumed break threshold.';
     document.querySelector('#landmark-earthquake-hint')!.textContent = bridge
       ? 'The span sways under milder shaking. The strongest demo settings can drop a section of roadway.'
-      : 'Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.';
+      : 'Earthquake shakes the ground under a rigid-body model. Gravity always acts. Joints break from strain, moment, or loss of support. Material strength is assumed.';
     const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
     function setTension(enabled: boolean) {
       tension.setAttribute('aria-pressed', String(enabled));

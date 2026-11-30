@@ -7,6 +7,10 @@ uniform vec4 uQuakeFrame; // base displacement xy and roof drift xy in proxy hei
 uniform vec3 uQuakeGrid;
 uniform float uQuakeStrainLimit;
 uniform sampler2D uQuakeBreaks;
+#ifdef RAPIER_CHUNKS
+uniform highp sampler2D uChunkPose;
+uniform vec2 uChunkPoseSize;
+#endif
 
 #ifdef WESTMOUNT_RUBBLE
 uniform highp sampler2D uRubbleIds;
@@ -54,6 +58,68 @@ float quakeRelativeTension(vec3 local, float release, float height) {
     return uQuakeTime <= release ? clamp(tensileStrain/uQuakeStrainLimit, 0.0, 1.0) : 0.0;
 }
 
+#ifdef RAPIER_CHUNKS
+int quakeChunkId(vec3 cell) {
+    vec2 sampleUV = (vec2(cell.x + cell.y*uQuakeGrid.x, cell.z) + 0.5) /
+        vec2(uQuakeGrid.x*uQuakeGrid.y, uQuakeGrid.z);
+    vec2 bytes = floor(textureLod(uQuakeBreaks, sampleUV, 0.0).rg * 255.0 + 0.5);
+    return int(bytes.x);
+}
+
+vec4 quakePoseTexel(int chunk, int row) {
+    vec2 uv = (vec2(float(chunk), float(row)) + 0.5) / uChunkPoseSize;
+    return textureLod(uChunkPose, uv, 0.0);
+}
+
+void modifySplatCenter(inout vec3 center) {
+    quakeRotation = vec4(0.0, 0.0, 0.0, 1.0);
+    quakeDust = 0.0;
+    quakeTension = 0.0;
+    vec3 local = center - uQuakeBaseHeight.xyz;
+    float height = uQuakeBaseHeight.w;
+    int chunk = 0;
+    if (local.z > 0.0) chunk = quakeChunkId(quakeCell(local, height));
+    vec4 rest = quakePoseTexel(chunk, 0);
+    vec4 pose = quakePoseTexel(chunk, 1);
+    quakeRotation = quakePoseTexel(chunk, 2);
+    if (dot(quakeRotation, quakeRotation) < 0.5) quakeRotation = vec4(0.0, 0.0, 0.0, 1.0);
+    quakeTension = rest.w;
+    vec3 offset = quakeTurn(quakeRotation, local - rest.xyz);
+    center = uQuakeBaseHeight.xyz + pose.xyz + offset;
+    float dropped = max(0.0, rest.z - pose.z);
+    quakeDust = 0.13 * smoothstep(0.02 * height, 0.12 * height, dropped)
+        * (1.0 - smoothstep(0.35 * height, 0.85 * height, pose.z));
+}
+
+void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout vec4 rotation, inout vec3 scale) {
+    rotation = quatMul(quakeRotation, rotation);
+}
+
+void modifySplatColor(vec3 center, inout vec4 color) {
+    if (uQuakeShowTension < 0.5) {
+        color.rgb = mix(color.rgb, vec3(0.50, 0.46, 0.40), quakeDust);
+        return;
+    }
+#ifdef GSPLAT_WORKBUFFER_GEOMETRY
+    quakeTension = 0.0;
+    vec3 local = (matrix_model * vec4(getCenter(), 1.0)).xyz - uQuakeBaseHeight.xyz;
+    float height = uQuakeBaseHeight.w;
+    if (local.z > 0.0) {
+        int chunk = quakeChunkId(quakeCell(local, height));
+        quakeTension = clamp(quakePoseTexel(chunk, 0).w, 0.0, 1.0);
+    }
+#endif
+    const vec3 blue = vec3(0.18, 0.39, 0.91);
+    const vec3 cyan = vec3(0.21, 0.79, 0.91);
+    const vec3 gold = vec3(1.00, 0.81, 0.22);
+    const vec3 red = vec3(0.95, 0.18, 0.20);
+    vec3 heat = mix(blue, cyan, clamp(3.0 * quakeTension, 0.0, 1.0));
+    heat = mix(heat, gold, clamp(3.0 * quakeTension - 1.0, 0.0, 1.0));
+    heat = mix(heat, red, clamp(3.0 * quakeTension - 2.0, 0.0, 1.0));
+    float luminance = dot(clamp(color.rgb, 0.0, 1.0), vec3(0.2126, 0.7152, 0.0722));
+    color.rgb = heat * mix(0.52, 1.0, luminance);
+}
+#else
 void modifySplatCenter(inout vec3 center) {
     quakeRotation = vec4(0.0, 0.0, 0.0, 1.0);
     quakeDust = 0.0;
@@ -190,3 +256,4 @@ void modifySplatColor(vec3 center, inout vec4 color) {
     float luminance = dot(clamp(color.rgb, 0.0, 1.0), vec3(0.2126, 0.7152, 0.0722));
     color.rgb = heat * mix(0.52, 1.0, luminance);
 }
+#endif

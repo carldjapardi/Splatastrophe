@@ -23,9 +23,10 @@ void modifySplatColor(vec3 center, inout vec4 color) {}
 
 export function createLandmarkHazards(app: Application, camera: CameraComponent, splats: GSplatComponent,
   centers: Float32Array | null, rotation: number, spec: LandmarkMotionSpec,
-  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, bridge = false, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
+  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, bridge = false, releaseForSplat?: (id: number) => {time: number; supportLost: boolean},
+  releaseForCell?: (cell: number) => {time: number; supportLost: boolean}) {
   const { height } = quake;
-  const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat);
+  const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat,releaseForCell);
   const roof = guide.sample(.8,0);
   const base = guide.sample(.04,0);
   const span = bridge ? guide.sample(bridgePanel.elevation, bridgePanel.station) : roof;
@@ -60,8 +61,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     anchor = event?.point ?? (time < 1 ? roof : base);
     if (time >= earthquakeDuration) {
       title='Shaking complete';
-      body=!Number.isFinite(proxyScenario().firstBreak) ? 'The sway subsided and all fragments remained attached at this magnitude.' : releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
-        : 'The remaining cells stayed attached in this model. The falling and settling paths use approximate ground contact.';
+      body=!Number.isFinite(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'The sway subsided and all fragments remained attached at this magnitude.' : releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
+        : 'Detached pieces fall under gravity and settle on the ground. Joints that remain standing still carry their own weight.';
     } else if (event?.phase === 'support') {
       title='A fragment loses support';
       body='The model released the support below this fragment. The marker shows where the fragment started before it fell.';
@@ -76,7 +77,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       body='A horizontal pulse drives a damped bending model. The assumed stiffness and mass determine how the upper structure follows the base.';
     } else {
       title='The response decays';
-      body=time<proxyScenario().firstBreak ? 'Damping reduces the sway. The model has kept its connections intact so far.' : 'Damping reduces the sway. Detached fragments fall and settle onto an approximate ground plane.';
+      body=time<(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'Damping reduces the sway. The model has kept its connections intact so far.' : 'Detached fragments fall under gravity and collide with the ground and with each other.';
     }
     guide.show({title,body,source:'NIST · how collapse is assessed',url:nist},'Illustrative structural model');
   }

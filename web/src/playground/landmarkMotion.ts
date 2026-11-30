@@ -128,11 +128,13 @@ export function bindBuildingMotion(
   const status = document.querySelector('#landmark-motion-status')!;
   let action: LandmarkAction | undefined;
   let elapsed = 0;
+  let settling = false;
   function finish() {
     action = undefined;
     for (const button of Object.values(buttons)) button.removeAttribute('aria-disabled');
   }
   function reset() {
+    settling = false;
     finish();
     earthquake.reset();
     place(0, 0);
@@ -154,15 +156,19 @@ export function bindBuildingMotion(
   }
   document.querySelector('#landmark-motion-reset')!.addEventListener('click', reset, options);
   const update = app.on('update', (delta: number) => {
-    if (!action) return;
+    if (!action && !settling) return;
     elapsed += delta;
-    if (action === 'earthquake') {
+    if (action === 'earthquake' || settling) {
       earthquake.update(elapsed);
       const phase = (earthquake.status ?? earthquakeStatus)(elapsed);
       if (status.textContent !== phase) status.textContent = phase;
-      if (elapsed >= earthquakeDuration) finish();
+      if (action === 'earthquake' && elapsed >= earthquakeDuration) {
+        finish();
+        settling = true;
+      }
       return;
     }
+    if (action !== 'bounce' && action !== 'sway') return;
     const pose = sampleLandmarkMotion(action, elapsed, spec);
     if (pose) place(pose.lift, pose.angle);
     else reset();

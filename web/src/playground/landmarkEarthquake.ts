@@ -5,14 +5,24 @@ import bridgeShader from './bridgeEarthquake.glsl?raw';
 import { bridgeDamageAt, bridgeDamageStart, bridgePanel } from './bridgeDamage';
 import earthquakeShader from './landmarkEarthquake.glsl?raw';
 
+import type { Texture } from 'playcanvas';
 import { grid, proxyScenario, quakeDuration } from './quakeProxy';
+import type { LandmarkQuakeSim } from './landmarkQuakeSim';
+import { chunkPoseWidth, writeChunkPoses } from './quakeTexture';
 export const earthquakeDuration = quakeDuration;
 
-export function earthquakeStatus(elapsed: number) {
+export function earthquakeStatus(elapsed: number, firstBreak = proxyScenario().firstBreak) {
   if (elapsed >= earthquakeDuration) return 'Shaking complete. Replay or reset motion.';
-  if (elapsed < proxyScenario().firstBreak) return 'Ground shaking…';
-  if (elapsed < 3.65) return 'Building breaking apart…';
+  if (elapsed < firstBreak) return 'Ground shaking…';
+  if (elapsed < Math.max(3.65, firstBreak + 1.2)) return 'Building breaking apart…';
   return 'Debris settling…';
+}
+
+export interface LandmarkEarthquakeOptions {
+  rubble?: boolean;
+  bridge?: boolean;
+  physics?: LandmarkQuakeSim | null;
+  poseTexture?: Texture | null;
 }
 
 export function createLandmarkEarthquake(
@@ -20,10 +30,20 @@ export function createLandmarkEarthquake(
   assetBounds: BoundingBox,
   rotationX: number,
   motion: LandmarkMotionSpec,
-  rubble = false,
+  rubbleOrOptions: boolean | LandmarkEarthquakeOptions = false,
   bridge = false,
 ) {
-  const shader = bridge ? bridgeShader : rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader : earthquakeShader;
+  const options: LandmarkEarthquakeOptions = typeof rubbleOrOptions === 'object'
+    ? rubbleOrOptions
+    : { rubble: rubbleOrOptions, bridge };
+  const rubble = !!options.rubble;
+  bridge = options.bridge ?? bridge;
+  const physics = options.physics ?? null;
+  const poseTexture = options.poseTexture ?? null;
+  const shader = bridge ? bridgeShader
+    : physics ? '#define RAPIER_CHUNKS\n' + earthquakeShader
+    : rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader
+    : earthquakeShader;
   const scenario = proxyScenario();
   const damageStart = bridge ? bridgeDamageStart(scenario.frames, scenario.hz) : Infinity;
   const frame = new Float32Array(4);
@@ -60,6 +80,11 @@ export function createLandmarkEarthquake(
   ]));
   splats.setParameter('uQuakeHalfSpan', new Float32Array([motion.halfWidth, motion.halfDepth]));
   splats.setParameter('uQuakeShowTension', 0);
+  if (physics && poseTexture) {
+    writeChunkPoses(poseTexture, physics);
+    splats.setParameter('uChunkPose', poseTexture);
+    splats.setParameter('uChunkPoseSize', new Float32Array([chunkPoseWidth, 3]));
+  }
 
   // Room for fragments if the camera moves away from the intact building's bounds.
   const collapseBounds = assetBounds.clone();
@@ -94,7 +119,16 @@ export function createLandmarkEarthquake(
     setTensionView(enabled: boolean) {
       splats.setParameter('uQuakeShowTension', Number(enabled));
     },
+    status(elapsed: number) {
+      return earthquakeStatus(elapsed, physics ? physics.firstBreak : proxyScenario().firstBreak);
+    },
+    firstBreak() {
+      return physics ? physics.firstBreak : proxyScenario().firstBreak;
+    },
+    physics,
     start() {
+      physics?.start();
+      if (physics && poseTexture) writeChunkPoses(poseTexture, physics);
       sampleFrame(0);
       splats.customAabb = collapseBounds;
       splats.setParameter('uQuakeTime', 0);
@@ -102,10 +136,16 @@ export function createLandmarkEarthquake(
       applied = true;
     },
     update(elapsed: number) {
+      if (physics) {
+        physics.advanceTo(Math.max(0, elapsed));
+        if (poseTexture) writeChunkPoses(poseTexture, physics);
+      }
       sampleFrame(elapsed);
-      splats.setParameter('uQuakeTime', Math.min(elapsed, earthquakeDuration));
+      splats.setParameter('uQuakeTime', physics ? elapsed : Math.min(elapsed, earthquakeDuration));
     },
     reset() {
+      physics?.start();
+      if (physics && poseTexture) writeChunkPoses(poseTexture, physics);
       if (!applied) return;
       splats.setWorkBufferModifier(null);
       splats.customAabb = null;

@@ -1,4 +1,4 @@
-import RAPIER from '@dimforge/rapier3d-compat';
+import { RAPIER, ensureRapier } from '../../physics';
 import type {
   BodyState,
   ConnectionState,
@@ -9,13 +9,6 @@ import type {
   ImpactSpec,
   Vec3,
 } from './types';
-
-let rapierReady: Promise<void> | null = null;
-
-function ensureRapier(): Promise<void> {
-  if (!rapierReady) rapierReady = RAPIER.init();
-  return rapierReady;
-}
 
 interface BodyRecord {
   spec: ImpactBodySpec;
