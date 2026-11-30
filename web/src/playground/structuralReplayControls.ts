@@ -5,19 +5,17 @@ type Replay = Awaited<ReturnType<typeof loadStructuralReplay>>;
 type Viewer = { enter: () => void; leave: () => void };
 
 export function mountStructuralReplayControls(app: Application, host: HTMLElement, source: URL, viewer: Viewer) {
+  const openLabel = 'Compare with Blender 3D model';
   const controls = document.createElement('div');
+  controls.dataset.replayControls = '';
   controls.className = 'simulation-options';
   controls.innerHTML = `
-    <button type="button" data-replay-open aria-controls="structural-replay-panel">Structural replay</button>
+    <button type="button" data-replay-open aria-controls="structural-replay-panel">${openLabel}</button>
     <p class="hint" data-replay-status role="status" hidden></p>
     <fieldset id="structural-replay-panel" class="simulation-options" data-replay-panel hidden>
-      <legend class="sr-only">Clock Tower structural replay</legend>
-      <label for="structural-replay-case">Scenario</label>
-      <select id="structural-replay-case" data-replay-case>
-        <option value="mw8">Mw 8 · fixed epicenter</option>
-        <option value="overload">3.2 g · illustrative overload</option>
-      </select>
-      <p class="hint" data-replay-description></p>
+      <legend class="sr-only">Blender collapse replay</legend>
+      <p><strong data-replay-scenario></strong></p>
+      <p class="hint">Watch a 3D model built in Blender collapse under an amplified earthquake recording. The structure and material strengths are modeled with assumptions.</p>
       <label class="check"><input type="checkbox" data-replay-cutaway> Interior cutaway</label>
       <button class="primary-action" type="button" data-replay-play>Play</button>
       <label for="structural-replay-time">Time <output for="structural-replay-time" aria-live="off" data-replay-readout></output></label>
@@ -31,8 +29,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
   toggle.setAttribute('aria-expanded', 'false');
   const panel = controls.querySelector<HTMLFieldSetElement>('[data-replay-panel]')!;
   const status = controls.querySelector<HTMLElement>('[data-replay-status]')!;
-  const selection = controls.querySelector<HTMLSelectElement>('[data-replay-case]')!;
-  const description = controls.querySelector<HTMLElement>('[data-replay-description]')!;
+  const scenarioTitle = controls.querySelector<HTMLElement>('[data-replay-scenario]')!;
   const cutaway = controls.querySelector<HTMLInputElement>('[data-replay-cutaway]')!;
   const play = controls.querySelector<HTMLButtonElement>('[data-replay-play]')!;
   const slider = controls.querySelector<HTMLInputElement>('[data-replay-time]')!;
@@ -49,14 +46,13 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
   let playing = false;
   let elapsed = 0;
   let duration = 0;
-  let currentCase: 'mw8' | 'overload' = 'mw8';
   let currentCutaway = false;
 
   function seek(seconds: number) {
     elapsed = seconds;
     const roof = replay?.sample(seconds);
-    const scenario = replay?.cases.find(item => item.id === currentCase);
-    let marker: Replay["cases"][number]["markers"][number] | undefined;
+    const scenario = replay?.scenario;
+    let marker: Replay['scenario']['markers'][number] | undefined;
     for (const item of scenario?.markers ?? []) {
       if (item.time > seconds) break;
       marker = item;
@@ -65,7 +61,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
     const displayed = `${seconds.toFixed(1)} s · Roof ${roof?.toFixed(1) ?? '–'} m`;
     if (displayed !== readout.value) readout.value = displayed;
     const eventLabel = marker ? `${marker.kind} at ${marker.time.toFixed(1)} s.` : 'The tower is supported.';
-    const message = currentCase === 'overload' && roof !== undefined && roof < 22
+    const message = roof !== undefined && roof < 22
       ? `${eventLabel} Zoom out to see the debris field.` : eventLabel;
     if (message !== event.textContent) event.textContent = message;
   }
@@ -92,7 +88,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
     loadingReplay = undefined;
     panel.disabled = false;
     panel.hidden = true;
-    toggle.textContent = 'Structural replay';
+    toggle.textContent = openLabel;
     toggle.setAttribute('aria-expanded', 'false');
     report();
     setPlaying(false);
@@ -117,21 +113,9 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
       if (request === pending) {
         request = undefined;
         panel.disabled = false;
-        if (!active) toggle.textContent = 'Structural replay';
+        if (!active) toggle.textContent = openLabel;
       }
     }
-  }
-
-  async function chooseCase(player: Replay, id: typeof currentCase, signal: AbortSignal) {
-    const result = await player.setCase(id, signal);
-    if (result === undefined || signal.aborted) return;
-    currentCase = id;
-    selection.value = id;
-    duration = result;
-    slider.max = String(duration);
-    description.textContent = id === 'mw8'
-      ? 'Tabas record scaled for a fixed epicenter 15 km east. Peak ground acceleration 0.266 g.'
-      : 'The same record amplified to 3.2 g. The collapse sequence depends on the assumed structure and material capacities.';
   }
 
   toggle.addEventListener('click', () => {
@@ -140,15 +124,18 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
       return;
     }
     toggle.textContent = 'Cancel loading';
-    void load('Loading structural replay…', async signal => {
+    void load('Loading Blender model…', async signal => {
       if (!replay) {
         const player = await loadStructuralReplay(app, source, signal);
         loadingReplay = player;
         try {
           signal.throwIfAborted();
-          await Promise.all([player.setView('exterior', signal), chooseCase(player, 'mw8', signal)]);
+          await Promise.all([player.setView('exterior', signal), player.loadMotion(signal)]);
           signal.throwIfAborted();
           replay = player;
+          scenarioTitle.textContent = player.scenario.title;
+          duration = player.duration;
+          slider.max = String(duration);
         } catch (error) {
           player.dispose();
           throw error;
@@ -164,18 +151,6 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
       toggle.textContent = 'Back to earthquake';
       toggle.setAttribute('aria-expanded', 'true');
       reset();
-    });
-  }, options);
-  selection.addEventListener('change', () => {
-    const selected = selection.value === 'overload' ? 'overload' : 'mw8';
-    setPlaying(false);
-    void load('Loading scenario…', async signal => {
-      try {
-        await chooseCase(replay!, selected, signal);
-        if (!signal.aborted) reset();
-      } finally {
-        if (!signal.aborted) selection.value = currentCase;
-      }
     });
   }, options);
   cutaway.addEventListener('change', () => {

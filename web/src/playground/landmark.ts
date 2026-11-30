@@ -122,7 +122,6 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
 
     if (entry.structuralReplay) {
       const host = document.querySelector<HTMLElement>('#earthquake-simulation')!;
-      const baseline = document.querySelector<HTMLElement>('#earthquake-baseline')!;
       const motionStatus = document.querySelector<HTMLElement>('#landmark-motion-status')!;
       const loadStatus = document.querySelector<HTMLElement>('#load-status')!;
       let landmarkStatus: string | null = null;
@@ -133,7 +132,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
           landmark.enabled = false;
           gapFill.setEnabled(false);
           gapToggle.disabled = true;
-          baseline.hidden = true;
+          host.dataset.replayActive = 'true';
           motionStatus.hidden = true;
           landmarkStatus = loadStatus.textContent;
           loadStatus.textContent = 'Ready · Blender structural replay';
@@ -142,12 +141,13 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
           landmark.enabled = true;
           gapFill.setEnabled(gapToggle.getAttribute('aria-pressed') === 'true');
           gapToggle.disabled = false;
-          baseline.hidden = false;
+          delete host.dataset.replayActive;
           motionStatus.hidden = false;
           if (loadStatus.dataset.state === 'ready') loadStatus.textContent = landmarkStatus;
         },
       });
       disposeReplay = replay.dispose;
+      document.querySelector('#landmark-recording')!.addEventListener('click', replay.exit, { ...options, capture: true });
       document.querySelector('#landmark-motion-reset')!.addEventListener('click', () => {
         if (replay.isActive()) replay.reset();
       }, options);

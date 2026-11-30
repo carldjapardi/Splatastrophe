@@ -14,6 +14,11 @@ def package(source: Path, alignment: Path, output: Path) -> None:
     manifest = json.loads((source / "manifest.json").read_text())
     if manifest["version"] != 1:
         raise ValueError("Unsupported replay format")
+    scenario = next((case for case in manifest["cases"] if case["id"] == "overload"), None)
+    if scenario is None:
+        raise ValueError("Verified export has no overload case")
+    scenario["title"] = "3.2 g (magnitude unassigned)"
+    manifest["cases"] = [scenario]
     with np.load(alignment) as mesh:
         manifest["alignment"] = {
             "originInMeters": mesh["center_m"].tolist(),

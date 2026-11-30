@@ -9,7 +9,7 @@ type Geometry = {
   offsets: Record<'triangles' | 'weights' | 'rgba' | 'base', number>;
 };
 export type ReplayCase = {
-  id: 'mw8' | 'overload';
+  id: 'overload';
   title: string;
   file: string;
   fps: number;
@@ -55,13 +55,14 @@ export function alignReplay(entity: Entity, { originInMeters: [x, y], yawRadians
 
 function validate(manifest: Manifest) {
   const alignment = manifest.alignment;
+  const scenario = manifest.cases?.[0];
   if (manifest.version !== 1 || !Number.isSafeInteger(manifest.nodes) || manifest.nodes < 8
     || !manifest.roofNodes?.length || manifest.roofNodes.some(i => !Number.isInteger(i) || i < 0 || i >= manifest.nodes)
     || !alignment || alignment.originInMeters?.length !== 2 || alignment.heightMeters <= 0
     || ![...alignment.originInMeters, alignment.yawRadians, alignment.heightMeters].every(Number.isFinite)
-    || manifest.cases?.length !== 2 || !(['mw8', 'overload'] as const).every(id => manifest.cases.some(item => item.id === id))
-    || manifest.cases.some(item => !(item.fps > 0) || !Number.isFinite(item.fps) || !(item.stepMeters > 0)
-      || !Number.isFinite(item.stepMeters) || !Number.isSafeInteger(item.frames) || item.frames < 2)
+    || manifest.cases?.length !== 1 || scenario?.id !== 'overload'
+    || !(scenario.fps > 0) || !Number.isFinite(scenario.fps) || !(scenario.stepMeters > 0)
+    || !Number.isFinite(scenario.stepMeters) || !Number.isSafeInteger(scenario.frames) || scenario.frames < 2
     || !manifest.assets?.exterior || !manifest.assets?.cutaway) {
     throw new Error('Invalid structural replay manifest.');
   }
@@ -153,7 +154,7 @@ export async function loadStructuralReplay(app: Application, url: URL, signal: A
   material.gloss = .14;
   material.update();
 
-  const tracks = new Map<ReplayCase['id'], Track>();
+  const [scenario] = manifest.cases;
   const surfaces = new Map<View, { entity: Entity; surface: Awaited<ReturnType<typeof loadSurface>> }>();
   const positions = new Float32Array(manifest.nodes * 3);
   let activeTrack: Track | undefined;
@@ -166,7 +167,6 @@ export async function loadStructuralReplay(app: Application, url: URL, signal: A
     time = seconds;
     const visual = surfaces.get(activeView);
     if (!visual || !activeTrack) return;
-    const { scenario } = activeTrack;
     const frame = Math.max(0, Math.min(scenario.frames - 1, Math.round(seconds * scenario.fps)));
     if (currentFrame !== frame || force) {
       applyMotion(activeTrack, frame, positions);
@@ -187,25 +187,16 @@ export async function loadStructuralReplay(app: Application, url: URL, signal: A
   }
 
   return {
-    cases: manifest.cases,
+    scenario,
+    duration: (scenario.frames - 1) / scenario.fps,
     sample,
     show,
-    async setCase(id: ReplayCase['id'], request: AbortSignal) {
-      let track = tracks.get(id);
-      if (!track) {
-        const scenario = manifest.cases.find(item => item.id === id);
-        if (!scenario) throw new Error('Unknown structural replay scenario.');
-        const bytes = await fetchBinary(scenario.file, url, request);
-        request.throwIfAborted();
-        if (disposed) return;
-        track = decodeMotion(bytes, manifest.nodes, scenario);
-        tracks.set(id, track);
-      }
+    async loadMotion(request: AbortSignal) {
+      const bytes = await fetchBinary(scenario.file, url, request);
       request.throwIfAborted();
       if (disposed) return;
-      activeTrack = track;
+      activeTrack = decodeMotion(bytes, manifest.nodes, scenario);
       sample(0, true);
-      return (track.scenario.frames - 1) / track.scenario.fps;
     },
     async setView(view: View, request: AbortSignal) {
       if (!surfaces.has(view)) {
@@ -236,7 +227,6 @@ export async function loadStructuralReplay(app: Application, url: URL, signal: A
       root.destroy();
       material.destroy();
       surfaces.clear();
-      tracks.clear();
     },
   };
 }

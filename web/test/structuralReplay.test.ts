@@ -6,7 +6,7 @@ import { alignReplay, applyMotion, decodeMotion } from '../src/playground/struct
 import type { ReplayCase } from '../src/playground/structuralReplay';
 
 const scenario: ReplayCase = {
-  id: 'mw8', title: 'Mw 8', file: 'mw8.bin', fps: 16, frames: 2, stepMeters: .0025, pgaG: .266, markers: [],
+  id: 'overload', title: '3.2 g', file: 'overload.bin', fps: 16, frames: 2, stepMeters: .0025, pgaG: 3.2, markers: [],
 };
 
 describe('Clock Tower structural replay', () => {

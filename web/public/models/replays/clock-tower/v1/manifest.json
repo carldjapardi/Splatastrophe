@@ -95,7 +95,7 @@
   "cases": [
     {
       "id": "overload",
-      "title": "Structural collapse",
+      "title": "3.2 g (magnitude unassigned)",
       "file": "overload-698f66355840.bin.gz",
       "fps": 16,
       "frames": 353,
@@ -122,19 +122,6 @@
       ],
       "recordSHA256": "fc08494741d19180b1f1c00a5f4d04efb5af07f82a1b089b055c5d307144cc97",
       "motionSHA256": "9938f74e4785b7d45c89cb6a4aa8292ca842710deec1cf46ff93bf556e3ee510"
-    },
-    {
-      "id": "mw8",
-      "title": "Mw 8 fixed epicenter",
-      "file": "mw8-a5fc92533f6d.bin.gz",
-      "fps": 16,
-      "frames": 417,
-      "pgaG": 0.266498,
-      "stepMeters": 0.0025,
-      "roofEndM": 44.48193359375,
-      "markers": [],
-      "recordSHA256": "fc08494741d19180b1f1c00a5f4d04efb5af07f82a1b089b055c5d307144cc97",
-      "motionSHA256": "ea20cb606489406da976c6ecb37605b92e782fe84cef20386b2881593d767006"
     }
   ],
   "alignment": {
