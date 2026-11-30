@@ -1,0 +1,27 @@
+{
+  "origin_lonlat": [
+    -72.54524,
+    -13.16343
+  ],
+  "meters_per_degree": [
+    108350,
+    110650
+  ],
+  "source_center": [
+    179.4174471730448,
+    267.0798400913759
+  ],
+  "rotation_degrees": 23.761794056087254,
+  "scale": 1.0250102492893431,
+  "sign": 1,
+  "translation": [
+    48.968183738692545,
+    -18.649847325903117
+  ],
+  "osm_ruins_edge_median_m": 1.8992522516275707,
+  "fraction_within_3m": 0.6293546544831525,
+  "heldout_buildings": 19,
+  "heldout_boundary_samples": 374,
+  "heldout_boundary_to_mesh_median_m": 1.6952551825919702,
+  "heldout_boundary_to_mesh_p90_m": 16.080687377470223
+}

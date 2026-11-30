@@ -415,20 +415,20 @@
     },
     {
       "id": "machu-picchu",
-      "name": "Machu Picchu · Temple of the Sun",
+      "name": "Machu Picchu · Citadel and terraces",
       "fixture": "static-sog",
-      "description": "A 2009 laser survey records the Torreón’s curved masonry, windows and rock foundation. The surface uses the survey’s grayscale values. A separate Street View photograph confirms visible features from a distance.",
-      "attribution": "Instituto Nacional de Cultura, Center for Advanced Spatial Technologies (University of Arkansas), and Cotsen Institute for Archaeology (UCLA). Snow Winters, CAST Technical Publications no. 7349. CC BY-NC 3.0. Comparison imagery from Google Street View.",
-      "asset": "models/machu-picchu-surface-1ace6fc20196.sog",
+      "description": "Look across the terraces, residential blocks and central plaza toward Huayna Picchu. The southern overlook has the most photographic detail. Far slopes use satellite color, and some walls have only an approximate stone finish.",
+      "attribution": "Citadel adapted from Ministerio de Cultura Perú (CC BY 4.0), site registration © OpenStreetMap contributors (ODbL). Photographs by Martin St-Amant (S23678, southern overlook CC BY-SA 3.0 and two eastern storehouse façades CC BY 2.5) and Google Street View. Copernicus DEM GLO-30 and EOxCloudless 2016 by EOX IT Services GmbH using modified Copernicus Sentinel data (CC BY 4.0). Full sources and modifications at /results/assets/machu-citadel-sources.json.",
+      "asset": "models/machu-picchu-surface-e6c2d849543e.sog",
       "camera": {
         "target": [
-          0,
-          0,
-          0
+          -14,
+          95,
+          85
         ],
-        "distance": 20,
-        "yaw": 0.35,
-        "pitch": 0.385,
+        "distance": 342.498175,
+        "yaw": -1.7827173,
+        "pitch": 0.170164,
         "rotationX": 0
       }
     },
