@@ -38,6 +38,9 @@ input[type=color] { padding: 0; border: 1px solid #ccd3c8; height: 24px; width: 
 .gold { background: #e5ad35; }.teal { background: #18a78c; margin-left: 8px; }
 details { padding: 16px 0; } summary { cursor: pointer; color: #65715f; font-size: 11px; }
 #readout { font: 10px/1.6 ui-monospace, monospace; } #readout div { display: grid; grid-template-columns: 100px 1fr; } #readout dd { margin: 0; overflow-wrap: anywhere; }
+.sidebar-tabs { display: flex; gap: 16px; border-bottom: 1px solid #e0e3dc; }
+.sidebar-tabs button { padding: 8px 0; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
+.sidebar-tabs button[aria-selected="true"] { border-bottom-color: #4a6551; font-weight: 650; }
 footer { padding-top: 6px; }
 #stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #a0b1bc; }
 #view { display: block; width: 100%; height: 100%; touch-action: none; }
@@ -105,7 +108,6 @@ body[data-building="landmark"] :is(#tower-details, #tower-note) { display: none;
 .playback-footer .hint { margin: 0; flex: 1; }
 .playback-footer button { flex-shrink: 0; }
 #landmark-tension-legend { margin-top: 10px; }
-.scene-about summary { font-size: 12px; font-weight: 650; }
 .scene-about p { overflow-wrap: anywhere; }
 
 .viewport-controls { position: absolute; left: 14px; top: 14px; right: 14px; z-index: 3; pointer-events: none; }
