@@ -6,6 +6,10 @@ import { ground, quakeDuration } from './quakeProxy';
 import { quakeFrameLimits, scenarioStrength, type QuakeStepLimits } from './landmarkQuakeSim';
 import { createSandCastleAssembly, sandCastleLayout, type SandCastleAssembly } from './sandCastlePhysics';
 import type { BodyState } from '../physics';
+import {
+  applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
+  planMeteorStrike, type PhysicsDrive,
+} from './meteorStrike';
 
 /** Pose texture must be at least as wide as the clump count (one texel column each). */
 export const sandCastlePoseWidth = Math.max(1024, sandCastleLayout.count);
@@ -33,6 +37,7 @@ export async function createSandCastleQuakeSim() {
   let lastStepMs = 0;
   let lastSubsteps = 0;
   let leftover = 0;
+  let drive: PhysicsDrive = 'quake';
   let strength = scenarioStrength();
   const MAX_CATCH_UP_SUBSTEPS = 120 * 60;
 
@@ -75,9 +80,15 @@ export async function createSandCastleQuakeSim() {
       if (performance.now() - started > budget) break;
       leftover -= sub;
       time += sub;
-      applyGround(time);
+      if (drive === 'quake') applyGround(time);
+      else castle.assembly.setGroundTranslation(0, 0, -8);
       const broken = castle.step(sub);
       if (broken.length && firstBreak === Infinity) firstBreak = time;
+      if (drive === 'still') {
+        const maxLinear = 4 * Math.sqrt(2 * 9.81 * height);
+        castle.assembly.clampMotion(maxLinear, 25, -height);
+        castle.assembly.dampenGroundBounce(0, meteorGroundRestitution, 0.05 * height);
+      }
       guard += 1;
     }
     if (guard) updateStress();
@@ -98,6 +109,7 @@ export async function createSandCastleQuakeSim() {
     get releaseTime() { return castle.released; },
     start(nextStrength?: number) {
       if (nextStrength !== undefined) strength = nextStrength;
+      drive = 'quake';
       castle.reset();
       time = 0;
       firstBreak = Infinity;
@@ -122,7 +134,11 @@ export async function createSandCastleQuakeSim() {
     advanceTo(elapsed: number, limits?: QuakeStepLimits) {
       if (!Number.isFinite(elapsed)) return;
       const target = Math.max(0, elapsed);
-      if (target + 1e-4 < time) sim.start(strength);
+      if (target + 1e-4 < time) {
+        const was = drive;
+        sim.start(strength);
+        if (was === 'still') sim.setDrive('still');
+      }
       if (target <= time + 1e-12) return;
       const sub = castle.material.fixedTimestep;
       leftover = target - time;
@@ -143,6 +159,27 @@ export async function createSandCastleQuakeSim() {
     },
     duration() {
       return quakeDuration;
+    },
+    setDrive(next: PhysicsDrive) {
+      drive = next;
+      if (drive === 'still') castle.assembly.setGroundTranslation(0, 0, -8);
+    },
+    centerOfMass() {
+      return assemblyCenterOfMass(castle.assembly);
+    },
+    applyMeteorStrike() {
+      const aabb = sandCastleLayout.aabb;
+      const plan = planMeteorStrike(castle.assembly, {
+        height,
+        halfWidth: Math.max(0.05, 0.5 * (aabb.max[0] - aabb.min[0])),
+        halfDepth: Math.max(0.05, 0.5 * (aabb.max[1] - aabb.min[1])),
+        gravity: 9.81,
+      });
+      const result = applyMeteorImpact(castle.assembly, plan, {
+        breakJoints: (ids) => castle.breakJoints(ids),
+      });
+      if (result.broken.length && firstBreak === Infinity) firstBreak = time;
+      return result;
     },
     dispose() {
       castle.dispose();

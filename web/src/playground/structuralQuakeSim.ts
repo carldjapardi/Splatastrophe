@@ -20,6 +20,10 @@
 import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
 import { ground as groundMotion, magnitudeExcess, scenarioPga } from './quakeProxy';
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
+import {
+  applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
+  planMeteorStrike, type PhysicsDrive,
+} from './meteorStrike';
 
 export interface StructuralMaterial {
   density: number;
@@ -239,6 +243,7 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
   const breakLog: string[] = [];
   const events: { time: number; joint: string; mode: string }[] = [];
   let time = 0, firstBreak = Infinity, lastStepMs = 0, lastSubsteps = 0, leftover = 0;
+  let drive: PhysicsDrive = 'quake';
   let ux = 0, uy = 0, vx = 0, vy = 0, gax = 0, gay = 0;
   const grounded = new Set(parts.map((part) => part.id));
   let prevGround = groundMotion(-material.fixedTimestep, 1), hereGround = groundMotion(0, 1);
@@ -504,12 +509,19 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
       if (performance.now() - started > budget) break;
       leftover -= sub;
       time += sub;
-      const g = groundMotion(time, strength);
-      assembly.setGroundTranslation(g[0] * height, g[1] * height, -ghz);
-      applyAmplification(sub);
-      assembly.step(sub);
-      assembly.clampMotion(maxLinear, maxAngular, -height);
-      advanceOscillator(sub);
+      if (drive === 'quake') {
+        const g = groundMotion(time, strength);
+        assembly.setGroundTranslation(g[0] * height, g[1] * height, -ghz);
+        applyAmplification(sub);
+        assembly.step(sub);
+        assembly.clampMotion(maxLinear, maxAngular, -height);
+        advanceOscillator(sub);
+      } else {
+        assembly.setGroundTranslation(0, 0, -ghz);
+        assembly.step(sub);
+        assembly.clampMotion(maxLinear, maxAngular, -height);
+        assembly.dampenGroundBounce(0, meteorGroundRestitution, 0.06 * height);
+      }
       guard += 1; since += 1;
       if (since === 4) { evaluate(); since = 0; }
     }
@@ -539,6 +551,7 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
     setStrength(value: number) { strength = Number.isFinite(value) ? Math.max(0, value) : structuralStrength(); },
     start(nextStrength?: number) {
       assembly.reset();
+      drive = 'quake';
       time = 0; firstBreak = Infinity; lastStepMs = 0; lastSubsteps = 0; leftover = 0;
       ux = uy = vx = vy = 0;
       stress.fill(0); release.fill(Infinity); lostSupport.fill(0);
@@ -559,7 +572,11 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
     advanceTo(elapsed: number, limits?: QuakeStepLimits) {
       if (!Number.isFinite(elapsed)) return;
       const target = Math.max(0, elapsed);
-      if (target + 1e-4 < time) sim.start(strength);
+      if (target + 1e-4 < time) {
+        const was = drive;
+        sim.start(strength);
+        if (was === 'still') sim.setDrive('still');
+      }
       if (target <= time + 1e-12) return;
       leftover = target - time;
       const defaultCap = Math.min(Math.ceil(leftover / material.fixedTimestep) + 2, 120 * 60);
@@ -583,6 +600,31 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
     hingedCount(): number { return assembly.getJoints().filter((joint) => joint.intact && joint.hinged).length; },
     releaseForCell(_cell: number): { time: number; supportLost: boolean } {
       return { time: Number.isFinite(firstBreak) ? firstBreak : Infinity, supportLost: false };
+    },
+    setDrive(next: PhysicsDrive) {
+      drive = next;
+      if (drive === 'still') {
+        hereGround = [0, 0];
+        prevGround = [0, 0];
+        assembly.setGroundTranslation(0, 0, -ghz);
+      }
+    },
+    centerOfMass() {
+      const [x, y, z] = assemblyCenterOfMass(assembly);
+      return [x, y, z + groundTop] as [number, number, number];
+    },
+    applyMeteorStrike() {
+      const xs = parts.map((part) => Math.abs(0.5 * (part.min[0] + part.max[0])));
+      const ys = parts.map((part) => Math.abs(0.5 * (part.min[1] + part.max[1])));
+      const plan = planMeteorStrike(assembly, {
+        height,
+        halfWidth: Math.max(0.05, ...xs),
+        halfDepth: Math.max(0.05, ...ys),
+        gravity,
+      });
+      const result = applyMeteorImpact(assembly, plan);
+      if (result.broken.length && firstBreak === Infinity) firstBreak = time;
+      return result;
     },
     dispose() { assembly.dispose(); },
   };

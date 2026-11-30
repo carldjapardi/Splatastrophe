@@ -36,6 +36,7 @@
           <div class="hazard-switch" role="group" aria-label="Simulation type">
             <label><input type="radio" name="simulation" value="earthquake" checked><span>Earthquake</span></label>
             <label><input type="radio" name="simulation" value="tsunami"><span>Tsunami</span></label>
+            <label><input type="radio" name="simulation" value="meteor"><span>Meteor</span></label>
             <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
           </div>
           <div class="simulation-options" id="earthquake-simulation">
@@ -55,6 +56,10 @@
             <label for="wave-size">Offshore wave height</label>
             <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select>
             <button class="primary-action" type="button" id="landmark-tsunami">Play tsunami</button>
+          </div>
+          <div class="simulation-options" id="meteor-simulation" hidden>
+            <button class="primary-action" type="button" id="landmark-meteor" aria-describedby="landmark-meteor-hint">Play meteor strike</button>
+            <p id="landmark-meteor-hint" class="hint">A bright, light-emitting meteor hits the landmark at its center of mass. Nearby joints break and pieces fly, then fall under gravity. The impact is illustrative.</p>
           </div>
           <div class="simulation-options" id="motion-simulation" hidden>
             <div class="row">

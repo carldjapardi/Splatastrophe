@@ -6,6 +6,8 @@ uniform float uQuakeTime;
 uniform vec4 uQuakeFrame; // base displacement xy and roof drift xy in proxy heights
 uniform vec3 uQuakeGrid;
 uniform float uQuakeStrainLimit;
+uniform vec4 uMeteorLight; // world-space position.xyz, intensity.w
+uniform float uMeteorFlash;
 uniform sampler2D uQuakeBreaks;
 #ifdef RAPIER_CHUNKS
 uniform highp sampler2D uChunkPose;
@@ -41,6 +43,15 @@ float quakeHash(vec3 cell, vec3 seed) {
 vec3 quakeTurn(vec4 rotation, vec3 offset) {
     vec3 t = 2.0 * cross(rotation.xyz, offset);
     return offset + rotation.w * t + cross(rotation.xyz, t);
+}
+
+void applyMeteorLight(vec3 worldCenter, inout vec3 rgb) {
+    float intensity = uMeteorLight.w + uMeteorFlash;
+    if (intensity < 0.001) return;
+    vec3 delta = worldCenter - uMeteorLight.xyz;
+    float height = max(uQuakeBaseHeight.w, 0.05);
+    float atten = intensity / (1.0 + dot(delta, delta) * 5.5 / (height * height));
+    rgb += vec3(atten, atten, atten * 0.94);
 }
 
 vec3 quakeCell(vec3 local, float height) {
@@ -160,6 +171,7 @@ void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout ve
 void modifySplatColor(vec3 center, inout vec4 color) {
     if (uQuakeShowTension < 0.5) {
         color.rgb = mix(color.rgb, vec3(0.50, 0.46, 0.40), quakeDust);
+        applyMeteorLight(center, color.rgb);
         return;
     }
 #ifdef GSPLAT_WORKBUFFER_GEOMETRY
@@ -184,6 +196,7 @@ void modifySplatColor(vec3 center, inout vec4 color) {
     heat = mix(heat, red, clamp(3.0 * quakeTension - 2.0, 0.0, 1.0));
     float luminance = dot(clamp(color.rgb, 0.0, 1.0), vec3(0.2126, 0.7152, 0.0722));
     color.rgb = heat * mix(0.52, 1.0, luminance);
+    applyMeteorLight(center, color.rgb);
 }
 #else
 void modifySplatCenter(inout vec3 center) {
@@ -293,6 +306,7 @@ void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout ve
 void modifySplatColor(vec3 center, inout vec4 color) {
     if (uQuakeShowTension < 0.5) {
         color.rgb = mix(color.rgb, vec3(0.50, 0.46, 0.40), quakeDust);
+        applyMeteorLight(center, color.rgb);
         return;
     }
 
@@ -321,5 +335,6 @@ void modifySplatColor(vec3 center, inout vec4 color) {
     heat = mix(heat, red, clamp(3.0 * quakeTension - 2.0, 0.0, 1.0));
     float luminance = dot(clamp(color.rgb, 0.0, 1.0), vec3(0.2126, 0.7152, 0.0722));
     color.rgb = heat * mix(0.52, 1.0, luminance);
+    applyMeteorLight(center, color.rgb);
 }
 #endif

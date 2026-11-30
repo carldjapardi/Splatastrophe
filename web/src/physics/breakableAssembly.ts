@@ -228,6 +228,28 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     return touched;
   }
 
+  /**
+   * Energy loss at ground contact: if a body is at or below the ground top
+   * (plus a little slack) and is moving upward, scale that upward speed by
+   * `restitution` and kill tiny hops so debris does not bounce away.
+   */
+  function dampenGroundBounce(groundTop: number, restitution: number, contactSlack: number): number {
+    let touched = 0;
+    const rest = Math.min(Math.max(0, restitution), 1);
+    for (const record of bodies.values()) {
+      if (!isDynamic(record) || !record.body.isEnabled()) continue;
+      const t = record.body.translation();
+      const v = record.body.linvel();
+      const bottom = t.z - record.halfExtents[2];
+      if (bottom > groundTop + contactSlack) continue;
+      if (v.z <= 0) continue;
+      const damped = v.z * rest < 0.4 ? 0 : v.z * rest;
+      record.body.setLinvel({ x: v.x * 0.85, y: v.y * 0.85, z: damped }, true);
+      touched += 1;
+    }
+    return touched;
+  }
+
   function sleepAll() {
     for (const record of bodies.values()) if (isDynamic(record)) record.body.sleep();
   }
@@ -349,6 +371,7 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     sleepIdle,
     sleepAll,
     clampMotion,
+    dampenGroundBounce,
     activateBody,
     setSolverIterations(niter: number) {
       if (niter > 0) world.numSolverIterations = niter;
@@ -415,6 +438,18 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       let count = 0;
       for (const record of bodies.values()) if (record.body.isSleeping()) count += 1;
       return count;
+    },
+    /** Linear velocity of a body (zero for unknown ids). */
+    bodyVelocity(id: string): [number, number, number] {
+      const record = bodies.get(id);
+      if (!record) throw new Error(`unknown body ${id}`);
+      const v = record.body.linvel();
+      return [v.x, v.y, v.z];
+    },
+    /** True while the body is simulated (not kinematic, parked, or disabled). */
+    isBodyDynamic(id: string): boolean {
+      const record = bodies.get(id);
+      return !!record && record.body.isEnabled() && isDynamic(record);
     },
     bodyMass(id: string): number {
       const record = bodies.get(id);

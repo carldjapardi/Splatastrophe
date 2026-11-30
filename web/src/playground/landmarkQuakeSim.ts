@@ -1,6 +1,10 @@
 import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
 import { fiberStrain, grid as defaultGrid, ground as groundMotion, scenarioPga } from './quakeProxy';
 import type { LandmarkMotionSpec } from './catalog';
+import {
+  applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
+  planMeteorStrike, type PhysicsDrive,
+} from './meteorStrike';
 
 export const quakeGrid = defaultGrid;
 /** Merge 2×2×2 cells so a 12×6×7 grid becomes 72 chunks, in the 30–80 range. */
@@ -284,6 +288,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   let lastStepMs = 0;
   let lastSubsteps = 0;
   let leftover = 0;
+  let drive: PhysicsDrive = 'quake';
   let ux = 0, uy = 0, vx = 0, vy = 0;
   let prevGround = groundMotion(-material.fixedTimestep, 1);
   let hereGround = groundMotion(0, 1);
@@ -291,7 +296,6 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   let strength = options.strength ?? scenarioStrength();
   const breakLog: string[] = [];
   const nudged = new Set<string>();
-
   function setStrength(value: number) {
     strength = Number.isFinite(value) ? Math.max(0, value) : scenarioStrength();
   }
@@ -492,8 +496,11 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     for (const id of toBreak) {
       if (assembly.breakJoint(id)) broken.push(id);
     }
-    if (!broken.length) return;
+    afterBreaks(broken);
+  }
 
+  function afterBreaks(broken: string[]) {
+    if (!broken.length) return;
     const after = new Map(assembly.getJoints().map((joint) => [joint.id, joint.intact]));
     const later = components(after);
     for (const chunk of layout.chunks) {
@@ -530,10 +537,18 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       if (performance.now() - started > budget) break;
       leftover -= sub;
       time += sub;
-      const sample = groundMotion(time, strength);
-      assembly.setGroundTranslation(sample[0] * height, sample[1] * height, -groundHz);
-      assembly.step(sub);
-      advanceOscillator(sub);
+      if (drive === 'quake') {
+        const sample = groundMotion(time, strength);
+        assembly.setGroundTranslation(sample[0] * height, sample[1] * height, -groundHz);
+        assembly.step(sub);
+        advanceOscillator(sub);
+      } else {
+        assembly.setGroundTranslation(0, 0, -groundHz);
+        assembly.step(sub);
+        const maxLinear = 4 * Math.sqrt(2 * gravity * height);
+        assembly.clampMotion(maxLinear, 25, -height);
+        assembly.dampenGroundBounce(0, meteorGroundRestitution, 0.06 * height);
+      }
       guard += 1;
       sinceBreak += 1;
       if (sinceBreak === 4) {
@@ -546,7 +561,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       }
     }
     if (sinceBreak) evaluateBreaks(sub * sinceBreak);
-    hereGround = groundMotion(time, strength);
+    hereGround = drive === 'quake' ? groundMotion(time, strength) : [0, 0];
     lastSubsteps = guard;
     lastStepMs = performance.now() - started;
     return guard;
@@ -555,6 +570,13 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   const sim = {
     layout,
     gravity,
+    assembly,
+    /** Break bonds from outside (e.g. a meteor blast) and release whatever loses its support. */
+    breakJoints(ids: string[]): number {
+      const broken = ids.filter((id) => assembly.breakJoint(id));
+      afterBreaks(broken);
+      return broken.length;
+    },
     get time() { return time; },
     get firstBreak() { return firstBreak; },
     get lastStepMs() { return lastStepMs; },
@@ -573,6 +595,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     setStrength,
     start(nextStrength?: number) {
       assembly.reset();
+      drive = 'quake';
       time = 0;
       firstBreak = Infinity;
       lastStepMs = 0;
@@ -613,7 +636,11 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       if (!Number.isFinite(elapsed)) return;
       const target = Math.max(0, elapsed);
       // Ignore tiny rewinds from frame jitter; only restart on a real seek-back.
-      if (target + 1e-4 < time) sim.start(strength);
+      if (target + 1e-4 < time) {
+        const was = drive;
+        sim.start(strength);
+        if (was === 'still') sim.setDrive('still');
+      }
       if (target <= time + 1e-12) return;
       const sub = material.fixedTimestep;
       leftover = target - time;
@@ -656,6 +683,25 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     },
     releaseForCell(cell: number): { time: number; supportLost: boolean } {
       return { time: release[cell] ?? Infinity, supportLost: !!supportLost[cell] };
+    },
+    setDrive(next: PhysicsDrive) {
+      drive = next;
+      if (drive === 'still') {
+        hereGround = [0, 0];
+        prevGround = [0, 0];
+        assembly.setGroundTranslation(0, 0, -groundHz);
+      }
+    },
+    centerOfMass() {
+      return assemblyCenterOfMass(assembly);
+    },
+    applyMeteorStrike() {
+      const plan = planMeteorStrike(assembly, { height, halfWidth, halfDepth, gravity });
+      const result = applyMeteorImpact(assembly, plan, {
+        breakJoints: (ids) => { sim.breakJoints(ids); return ids.filter((id) => !assembly.getJoints().find((joint) => joint.id === id)?.intact); },
+      });
+      if (result.broken.length && firstBreak === Infinity) firstBreak = time;
+      return result;
     },
     dispose() {
       assembly.dispose();

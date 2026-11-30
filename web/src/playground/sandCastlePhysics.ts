@@ -202,6 +202,8 @@ export interface SandCastleAssembly {
   jointCount: number;
   released: Float32Array;
   step(dt: number): string[];
+  /** Break bonds from outside (e.g. a meteor blast) with the same release bookkeeping. */
+  breakJoints(ids: string[]): string[];
   reset(): void;
   dispose(): void;
 }
@@ -250,6 +252,18 @@ export async function createSandCastleAssembly(
       }
     }
   };
+  const onBroken = (broken: string[]) => {
+    if (!broken.length) return;
+    brokenTotal += broken.length;
+    if (brokenTotal >= 40) assembly.setSolverIterations(2);
+    const ids: number[] = [];
+    for (const id of broken) {
+      const pair = jointBodies.get(id);
+      if (pair) ids.push(pair[0], pair[1]);
+    }
+    markReleased(ids, clock);
+    activateFrom(ids);
+  };
   return {
     layout,
     material: layout.material,
@@ -257,20 +271,15 @@ export async function createSandCastleAssembly(
     clumpCount: layout.clumps.length,
     jointCount: assembly.jointCount,
     released,
+    breakJoints(ids: string[]) {
+      const broken = ids.filter((id) => assembly.breakJoint(id));
+      onBroken(broken);
+      return broken;
+    },
     step(dt: number) {
       const broken = assembly.step(dt);
       clock += Number.isFinite(dt) ? Math.max(0, dt) : 0;
-      if (broken.length) {
-        brokenTotal += broken.length;
-        if (brokenTotal >= 40) assembly.setSolverIterations(2);
-        const ids: number[] = [];
-        for (const id of broken) {
-          const pair = jointBodies.get(id);
-          if (pair) ids.push(pair[0], pair[1]);
-        }
-        markReleased(ids, clock);
-        activateFrom(ids);
-      }
+      onBroken(broken);
       releaseMoved(clock);
       return broken;
     },

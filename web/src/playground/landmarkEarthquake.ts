@@ -88,7 +88,15 @@ export function createLandmarkEarthquake(
   const scenario = proxyScenario();
   const damageStart = bridge ? bridgeDamageStart(scenario.frames, scenario.hz) : Infinity;
   const frame = new Float32Array(4);
+  // Meteor (and other still events) run the same assembly with no ground motion.
+  let still = false;
+  const meteorLight = new Float32Array(4);
   const deckPose = new Float32Array(3);
+  function clearMeteorLight() {
+    meteorLight[0] = meteorLight[1] = meteorLight[2] = meteorLight[3] = 0;
+    splats.setParameter('uMeteorLight', meteorLight);
+    splats.setParameter('uMeteorFlash', 0);
+  }
   if (bridge) {
     splats.setParameter('uBridgePanel', new Float32Array([
       bridgePanel.station, bridgePanel.halfLength, bridgePanel.elevation, bridgePanel.top,
@@ -104,7 +112,7 @@ export function createLandmarkEarthquake(
     const sample = Math.min(time*scenario.hz, scenario.frames.length-1);
     const lo = Math.floor(sample);
     const a = scenario.frames[lo], b = scenario.frames[Math.min(lo+1,scenario.frames.length-1)];
-    for (let i=0; i<4; i++) frame[i]=a[i]+(b[i]-a[i])*(sample-lo);
+    for (let i=0; i<4; i++) frame[i]=still ? 0 : a[i]+(b[i]-a[i])*(sample-lo);
     splats.setParameter('uQuakeFrame', frame);
     if (bridge) {
       const damage = bridgeDamageAt(time, damageStart);
@@ -305,11 +313,30 @@ export function createLandmarkEarthquake(
       sortWorker?.terminate();
       sortWorker = null;
     },
+    /**
+     * Same pose-texture path, no ground motion: gravity and impulses
+     * (a meteor strike, later external loads) move the bodies. Advance with update().
+     */
+    startStill() {
+      still = true;
+      physics?.start(0);
+      if (physics && 'setDrive' in physics) (physics as { setDrive(drive: 'quake' | 'still'): void }).setDrive('still');
+      restoreSortCenters();
+      if (physics && poseTexture) writeChunkPoses(poseTexture, physics);
+      sampleFrame(0);
+      clearMeteorLight();
+      splats.customAabb = collapseBounds;
+      splats.setParameter('uQuakeTime', 0);
+      splats.setWorkBufferModifier({ glsl: shader });
+      applied = true;
+    },
     start() {
+      still = false;
       physics?.start();
       restoreSortCenters();
       if (physics && poseTexture) writeChunkPoses(poseTexture, physics);
       sampleFrame(0);
+      clearMeteorLight();
       splats.customAabb = collapseBounds;
       splats.setParameter('uQuakeTime', 0);
       splats.setWorkBufferModifier({ glsl: shader });
@@ -325,9 +352,11 @@ export function createLandmarkEarthquake(
       splats.setParameter('uQuakeTime', physics ? elapsed : Math.min(elapsed, quakeDuration));
     },
     reset() {
+      still = false;
       physics?.start();
       if (physics && poseTexture) writeChunkPoses(poseTexture, physics);
       restoreSortCenters();
+      clearMeteorLight();
       if (!applied) return;
       splats.setWorkBufferModifier(null);
       splats.customAabb = null;

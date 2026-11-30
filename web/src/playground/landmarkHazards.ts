@@ -5,6 +5,11 @@ import { earthquakeDuration, earthquakeStatus } from './landmarkEarthquake';
 import type { createLandmarkEarthquake } from './landmarkEarthquake';
 import { createGuide } from './hazardGuide';
 import { createLandmarkWater } from './landmarkWater';
+import { createMeteorVisual } from './meteorVisual';
+import {
+  hasMeteorPhysics, meteorDuration, meteorImpactTime, meteorStatus,
+  planMeteorFlight,
+} from './meteorStrike';
 import { proxyScenario } from './quakeProxy';
 import table from './tableRecording.json';
 
@@ -33,9 +38,12 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
   const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
   const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
-  let mode: 'quake' | 'water' | 'record' | null = null;
+  let mode: 'quake' | 'water' | 'record' | 'meteor' | null = null;
   let anchor: Vec3 = roof;
   let water: ReturnType<typeof createLandmarkWater> | undefined;
+  let meteor = hasMeteorPhysics(quake.physics) ? quake.physics : null;
+  let meteorVisual: ReturnType<typeof createMeteorVisual> | undefined;
+  let meteorStruck = false;
   let elapsed = 0;
   let running = false;
   const shift = new Float32Array([spec.base[2],height,0,0]);
@@ -83,6 +91,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   }
   function reset() {
     if (mode === 'record') splats.setWorkBufferModifier(null);
+    meteorVisual?.reset(); meteorStruck=false;
     water?.dispose(); water=undefined;
     mode=null; running=false; elapsed=0;
     tension.disabled=false;
@@ -132,10 +141,40 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     running=sample.time < 150;
     setStatus(running ? 'Tsunami moving across an idealized coast.' : 'Tsunami playback complete.');
   }
+  function stepMeteor(delta: number) {
+    elapsed+=Math.max(0,delta);
+    if (meteor && !meteorStruck && elapsed>=meteorImpactTime) {
+      meteor.applyMeteorStrike();
+      meteorStruck=true;
+    }
+    quake.update(elapsed);
+    const sample=meteorVisual?.update(elapsed);
+    if (sample) {
+      splats.setParameter('uMeteorLight', sample.light);
+      splats.setParameter('uMeteorFlash', sample.flash);
+    }
+    const phase=meteorStatus(elapsed, meteorImpactTime, meteorDuration, quake.firstBreak?.() ?? Infinity);
+    setStatus(phase);
+    const incoming=elapsed<meteorImpactTime;
+    const flash=elapsed>=meteorImpactTime && elapsed<meteorImpactTime+0.45;
+    guide.show({
+      title: incoming ? 'A meteor is incoming' : flash ? 'The meteor hits the landmark' : elapsed<meteorDuration ? 'Debris falls under gravity' : 'The impact is over',
+      body: incoming ? 'A bright, heavy projectile is aimed at the building’s center of mass. Joints have not yet been released.'
+        : flash ? 'The impact delivers a concentrated impulse and a radial blast. Nearby joints break; farther pieces are shoved and then fall.'
+        : 'Broken pieces fly, lose energy when they hit the ground, and settle under gravity. Velocities are clamped so debris cannot fly off to infinity. The strike is illustrative, not a cratering model.',
+      source:'Illustrative impact model', url:shakingSource,
+    }, incoming ? 'Approaching the mass center' : flash ? 'Impulse and blast at the mass center' : 'Gravity and contact');
+    anchor=roof;
+    running=elapsed<meteorDuration;
+  }
   const playback=app.on('update',(dt: number) => {
     if (!mode) return;
     if (running && mode==='record') { elapsed+=dt; stepRecord(elapsed); }
     if (running && mode==='water') stepWater(dt);
+    if (mode==='meteor') {
+      // Keep stepping after the official duration so leftover debris can settle.
+      if (running || elapsed<meteorDuration+6) stepMeteor(dt);
+    }
     guide.aim(anchor);
   });
   function bind(resetMotion: () => void) {
@@ -147,6 +186,21 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       resetMotion(); mode='water'; running=true; tension.disabled=true; legend.hidden=true;
       water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation); stepWater(0);
     },options);
+    document.querySelector('#landmark-meteor')!.addEventListener('click',() => {
+      resetMotion();
+      if (!meteor) {
+        setStatus('This landmark has no rigid-body assembly to strike.');
+        return;
+      }
+      mode='meteor'; running=true; meteorStruck=false; elapsed=0;
+      tension.disabled=false;
+      legend.hidden=tension.getAttribute('aria-pressed') !== 'true';
+      quake.startStill();
+      const flight=planMeteorFlight(meteor.centerOfMass(), height);
+      meteorVisual ??= createMeteorVisual(app, { base: spec.base });
+      meteorVisual.start(flight);
+      stepMeteor(0);
+    },options);
   }
-  return { motion,bind,dispose() { reset(); playback.off(); } };
+  return { motion,bind,dispose() { meteorVisual?.dispose(); meteorVisual=undefined; reset(); playback.off(); } };
 }
