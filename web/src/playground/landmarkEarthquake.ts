@@ -9,6 +9,7 @@ import type { Texture } from 'playcanvas';
 import { grid, proxyScenario, quakeDuration } from './quakeProxy';
 import { quakeFrameLimits, type LandmarkQuakeSim } from './landmarkQuakeSim';
 import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
+import type { StructuralQuakeSim } from './structuralQuakeSim';
 import { writeChunkPoses } from './quakeTexture';
 export const earthquakeDuration = quakeDuration;
 
@@ -22,7 +23,7 @@ export function earthquakeStatus(elapsed: number, firstBreak = proxyScenario().f
 export interface LandmarkEarthquakeOptions {
   rubble?: boolean;
   bridge?: boolean;
-  physics?: LandmarkQuakeSim | SandCastleQuakeSim | null;
+  physics?: LandmarkQuakeSim | SandCastleQuakeSim | StructuralQuakeSim | null;
   poseTexture?: Texture | null;
   clumpIds?: Texture | null;
 }

@@ -34,7 +34,8 @@ export interface BuildingEntry extends BuildingIdentity {
 }
 
 export interface LandmarkPhysicsSpec {
-  kind: 'sand-clumps';
+  /** `structural-parts`: AI-proposed structural members (see structuralQuakeSim.ts). */
+  kind: 'sand-clumps' | 'structural-parts';
   layout: string;
   splatIds?: string;
 }
@@ -143,7 +144,7 @@ export type LoadedFixture = Awaited<ReturnType<typeof loadFixture>>;
 function parseLandmarkPhysics(value: unknown, id: string): LandmarkPhysicsSpec {
   const physics = record(value, 'physics');
   const kind = label(physics.kind, 'physics.kind');
-  if (kind !== 'sand-clumps') throw new Error(`Unsupported physics kind for ${id}`);
+  if (kind !== 'sand-clumps' && kind !== 'structural-parts') throw new Error(`Unsupported physics kind for ${id}`);
   const layout = label(physics.layout, 'physics.layout');
   if (!/^models\/[a-z\d]+(?:-[a-z\d]+)*\.json$/.test(layout)) {
     throw new Error(`Invalid physics layout path for ${id}`);
@@ -152,7 +153,8 @@ function parseLandmarkPhysics(value: unknown, id: string): LandmarkPhysicsSpec {
   if (splatIds && !/^models\/[a-z\d]+(?:-[a-z\d]+)*\.bin$/.test(splatIds)) {
     throw new Error(`Invalid physics splat id path for ${id}`);
   }
-  return { kind: 'sand-clumps', layout, splatIds };
+  if (kind === 'structural-parts' && !splatIds) throw new Error(`Structural parts for ${id} need a splat id map`);
+  return { kind, layout, splatIds };
 }
 
 function parseCamera(camera: Record<string, unknown>, pitch: [number, number], distance: [number, number], targetLimit = 30): OrbitCamera {

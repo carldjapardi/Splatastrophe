@@ -3,8 +3,10 @@ import type { GraphicsDevice } from 'playcanvas';
 import { grid, proxyScenario } from './quakeProxy';
 import type { LandmarkQuakeSim } from './landmarkQuakeSim';
 import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
+import type { StructuralQuakeSim } from './structuralQuakeSim';
 
-export type ChunkPoseSim = Pick<LandmarkQuakeSim, 'layout' | 'poses' | 'stress'> | Pick<SandCastleQuakeSim, 'layout' | 'poses' | 'stress'>;
+export type ChunkPoseSim = Pick<LandmarkQuakeSim, 'layout' | 'poses' | 'stress'> | Pick<SandCastleQuakeSim, 'layout' | 'poses' | 'stress'>
+  | Pick<StructuralQuakeSim, 'layout' | 'poses' | 'stress'>;
 
 export function createQuakeTexture(device: GraphicsDevice) {
   const texture = new Texture(device, {
@@ -52,7 +54,7 @@ export function createChunkPoseTexture(device: GraphicsDevice, width = chunkPose
   });
 }
 
-/** 16-bit clump id per splat, packed RG, 1024-wide, matching the Westmount membership layout.
+/** 16-bit clump / structural-part id per splat, packed RG, 1024-wide, matching the Westmount membership layout.
  *  `ids[i]` must be the nearest clump to splat i in the packed SOG / PlayCanvas
  *  `splat.index` order, not the source PLY order. splat-transform reorders
  *  Gaussians when it writes the .sog. Remap with scripts/remap_sand_castle_clump_ids.py. */

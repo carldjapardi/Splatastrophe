@@ -12,6 +12,7 @@ interface BodyRecord {
 interface JointRecord {
   spec: AssemblySpec['joints'][number];
   joint: RAPIER.ImpulseJoint | null;
+  hinged?: boolean;
 }
 
 /**
@@ -59,7 +60,7 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       RAPIER.ColliderDesc.cuboid(hx, hy, hz)
         .setFriction(spec.friction)
         .setRestitution(spec.restitution)
-        .setDensity(spec.density),
+        .setDensity(bodySpec.density ?? spec.density),
       body,
     );
     bodies.set(bodySpec.id, {
@@ -93,6 +94,44 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     );
     joint.setContactsEnabled(false);
     record.joint = joint;
+    record.hinged = false;
+  }
+
+  /**
+   * Replace an intact fixed joint by a revolute plastic hinge about `axis`
+   * (world frame ~ body A frame at yield). A zero-velocity motor capped at
+   * `maxTorque` resists rotation up to the plastic moment and then lets the
+   * member bend with a permanent set, so ductile steel bends progressively
+   * instead of snapping. The hinge fractures at `hingeBreakAngle`.
+   */
+  function yieldJoint(id: string, axis: { x: number; y: number; z: number }, maxTorque: number, factor = 1e3): boolean {
+    const record = joints.find((entry) => entry.spec.id === id);
+    if (!record?.joint || record.hinged) return false;
+    world.removeImpulseJoint(record.joint, true);
+    const a = bodyOf(record.spec.bodyA);
+    const r = a.rotation();
+    // Express the world axis in body A's frame (inverse rotation).
+    const q = [-r.x, -r.y, -r.z, r.w] as const;
+    const v = [axis.x, axis.y, axis.z] as const;
+    const t = [2 * (q[1] * v[2] - q[2] * v[1]), 2 * (q[2] * v[0] - q[0] * v[2]), 2 * (q[0] * v[1] - q[1] * v[0])];
+    const local = {
+      x: v[0] + q[3] * t[0] + (q[1] * t[2] - q[2] * t[1]),
+      y: v[1] + q[3] * t[1] + (q[2] * t[0] - q[0] * t[2]),
+      z: v[2] + q[3] * t[2] + (q[0] * t[1] - q[1] * t[0]),
+    };
+    const joint = world.createImpulseJoint(
+      RAPIER.JointData.revolute(vec(record.spec.anchorA), vec(record.spec.anchorB), local),
+      a,
+      bodyOf(record.spec.bodyB),
+      true,
+    ) as RAPIER.RevoluteImpulseJoint;
+    joint.setContactsEnabled(false);
+    // Rigid-plastic hinge: a zero-velocity motor capped at the plastic moment.
+    joint.configureMotorVelocity(0, factor);
+    joint.setMotorMaxForce(maxTorque);
+    record.joint = joint;
+    record.hinged = true;
+    return true;
   }
 
   for (const record of joints) {
@@ -207,7 +246,8 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       const error = jointErrorWith(record, poses);
       maxSeparation = Math.max(maxSeparation, error.separation);
       maxAngle = Math.max(maxAngle, error.angle);
-      if (error.separation < record.spec.breakSeparation && error.angle < record.spec.breakAngle) continue;
+      const angleLimit = record.hinged ? (record.spec.hingeBreakAngle ?? record.spec.breakAngle) : record.spec.breakAngle;
+      if (error.separation < record.spec.breakSeparation && error.angle < angleLimit) continue;
       breakJoint(record.spec.id);
       broken.push(record.spec.id);
     }
@@ -274,6 +314,7 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       return broken;
     },
     breakJoint,
+    yieldJoint,
     disableBody(id: string) {
       const record = bodies.get(id);
       if (!record) throw new Error(`unknown body ${id}`);
@@ -328,6 +369,7 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
           angle: error.angle,
           breakSeparation: record.spec.breakSeparation,
           breakAngle: record.spec.breakAngle,
+          hinged: !!record.hinged,
         };
       });
     },

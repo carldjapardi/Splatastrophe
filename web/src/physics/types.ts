@@ -10,6 +10,8 @@ export interface AssemblyBodySpec {
   id: string;
   halfExtents: Vec3;
   position: Vec3;
+  /** Overrides `AssemblySpec.density` (e.g. a hollow tower course vs. heavy bells). */
+  density?: number;
 }
 
 export interface AssemblyJointSpec {
@@ -25,6 +27,8 @@ export interface AssemblyJointSpec {
   breakSeparation: number;
   /** Break when the relative rotation exceeds this many radians. */
   breakAngle: number;
+  /** Used once the joint yields into a plastic hinge (ductile steel). Defaults to `breakAngle`. */
+  hingeBreakAngle?: number;
 }
 
 export interface AssemblySpec {
@@ -60,4 +64,6 @@ export interface JointState {
   angle: number;
   breakSeparation: number;
   breakAngle: number;
+  /** True once a ductile joint has yielded into a plastic hinge. */
+  hinged?: boolean;
 }

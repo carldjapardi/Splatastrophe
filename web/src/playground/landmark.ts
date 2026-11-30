@@ -6,6 +6,7 @@ import { createCellChunkTexture, createChunkPoseTexture, loadClumpIdTexture } fr
 import { createLandmarkQuakeSim } from './landmarkQuakeSim';
 import { profileForLandmark } from './landmarkQuakeProfile';
 import { createSandCastleQuakeSim, sandCastlePoseWidth } from './sandCastleQuakeSim';
+import { createStructuralQuakeSim, loadStructuralLayout } from './structuralQuakeSim';
 import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
@@ -74,6 +75,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     worldBounds.setFromTransformedAabb(resource.aabb, new Mat4().setFromEulerAngles(preset.rotationX, 0, 0));
     const height = Math.max(.001, worldBounds.getMax().z - motion.base[2]);
     const sandCastle = entry.fixture === 'static-sog' && entry.physics?.kind === 'sand-clumps';
+    const structural = entry.physics?.kind === 'structural-parts' ? entry.physics : null;
     // Use the visual AABB, not a padded catalog motion box (Westmount).
     const extents = {
       halfWidth: Math.max(worldBounds.halfExtents.x, .001),
@@ -83,6 +85,8 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const profile = profileForLandmark(entry.id, entry.name, extents);
     const physics = sandCastle
       ? await createSandCastleQuakeSim()
+      : structural
+        ? await createStructuralQuakeSim(await loadStructuralLayout(structural.layout, signal), { base: motion.base })
       : await createLandmarkQuakeSim({
           halfWidth: profile.halfWidth,
           halfDepth: profile.halfDepth,
@@ -91,11 +95,12 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
           group: profile.group,
           material: profile.material,
         });
-    const poseTexture = createChunkPoseTexture(app.graphicsDevice, sandCastle ? sandCastlePoseWidth : undefined);
-    const clumpIds = sandCastle && entry.physics?.splatIds
+    const poseTexture = createChunkPoseTexture(app.graphicsDevice,
+      sandCastle ? sandCastlePoseWidth : structural ? Math.max(physics.layout.chunks.length, 1) : undefined);
+    const clumpIds = (sandCastle || structural) && entry.physics?.splatIds
       ? await loadClumpIdTexture(app.graphicsDevice, entry.physics.splatIds, signal)
       : null;
-    const fractureTimes = !sandCastle && 'cellToChunk' in physics.layout
+    const fractureTimes = !sandCastle && !structural && 'cellToChunk' in physics.layout
       ? createCellChunkTexture(app.graphicsDevice, physics.layout.cellToChunk, physics.layout.cells)
       : null;
     if (fractureTimes) landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
@@ -123,6 +128,8 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     legend.querySelector('p')!.textContent = 'Blue to red shows joint stress up to the assumed break threshold.';
     document.querySelector('#landmark-earthquake-hint')!.textContent = sandCastle
       ? 'Earthquake shakes the beach under thousands of weak sand clumps. They crumble under shear and tension instead of breaking into large masonry blocks.'
+      : structural
+        ? 'Earthquake shakes a model built from real structural members. Mortar beds are weak in tension and slide on friction; steel bends into plastic hinges before it breaks. Broken pieces are solid inside. Strengths are assumed.'
       : 'Earthquake shakes the ground under a rigid-body model. Gravity always acts. Joints break from strain, moment, or loss of support. Material strength is assumed.';
     const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
     function setTension(enabled: boolean) {

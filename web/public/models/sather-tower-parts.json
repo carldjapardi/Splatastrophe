@@ -1,0 +1,2748 @@
+{
+ "schemaVersion": 1,
+ "id": "sather-tower",
+ "asset": "models/sather-tower-parts-surface-8c77fba66a9d.sog",
+ "metersPerUnit": 92.4,
+ "frame": "SOG model frame (rotationX 0, z up). The runtime subtracts the motion base.",
+ "method": "Grok Bot structural proposal from SOG renders + cited sources, refit to splat percentiles; see scripts/structural_parts.py.",
+ "summary": "Steel-frame tower (16 columns, braced on alternate levels) encased in concrete and faced with granite. Hollow square shaft with 10 floors, stair and elevator; belfry carried by only the 4 corner columns; heavy bells at ~200 ft; a hollow marble-faced pyramid on trusses. Load path: spire -> crown truss -> 4 corner piers -> top core -> core courses -> grillage foundation. Cladding carries only its own weight down its beds and is tied back to the core.",
+ "sources": [
+  "UC Berkeley Visitor Services, About the Campanile: 307 ft, steel frame encased in concrete and faced with granite, 500 tons of steel, ~12 million lb, braced on alternate levels for flexibility. https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/about",
+  "PCAD / Engineering News 1914-12-24 (Derleth): 303 ft above ground, base 33 ft square tapering to 30.5 ft at 189.5 ft, shaft to 224 ft then the crowning pyramid; 10 floors, stairs throughout, elevator to 7th floor; 16 columns on a grillage foundation; only the 4 corner columns continue above the 8th floor to the 10th, where trusses carry the pyramid; bracing in alternate bents only. https://pcad.lib.washington.edu/building/1687/",
+  "UC Berkeley timeline / 2004 press release: 61-bell carillon above the 200-ft observation platform, bells 19 lb to 10,500 lb. https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/history-timeline"
+ ],
+ "seismic": {
+  "period_s": 1.3,
+  "elf_k": 1.4,
+  "spectral_g": 0.55,
+  "note": "Equivalent-lateral-force demand: base shear coefficient spectral_g at the M6.5 reference, distributed by m*z^k, timed by the proxy oscillator."
+ },
+ "materials": {
+  "granite-cladding": {
+   "density": 2700,
+   "ductile": false,
+   "tensile": 100000.0,
+   "cohesion": 200000.0,
+   "friction": 0.7,
+   "compressive": 100000000.0,
+   "note": "Sierra granite ashlar facing set in lime-cement mortar with metal cramps. Mortar beds are weak in tension; stone carries compression and friction."
+  },
+  "cladding-tie": {
+   "density": 2700,
+   "ductile": false,
+   "tensile": 8000.0,
+   "cohesion": 10000.0,
+   "friction": 0.0,
+   "compressive": 100000000.0,
+   "note": "Cramps/anchors tying the facing back to the concrete-encased frame, smeared over the panel area. Fails first under out-of-plane inertia (spalling)."
+  },
+  "steel-frame": {
+   "density": 7850,
+   "ductile": true,
+   "yield_": 230000000.0,
+   "hinge_rotation": 0.12,
+   "note": "1914 riveted structural steel (~33 ksi yield) encased in concrete. Ductile: forms plastic hinges and bends before fracture."
+  },
+  "sandstone-masonry": {
+   "density": 2150,
+   "ductile": false,
+   "tensile": 150000.0,
+   "cohesion": 200000.0,
+   "friction": 0.65,
+   "compressive": 35000000.0,
+   "note": "Elbe sandstone blocks and column drums in lime mortar with iron dowels. Brittle: beds open in tension, then blocks rock and slide on friction."
+  },
+  "sandstone-lintel": {
+   "density": 2150,
+   "ductile": false,
+   "tensile": 100000.0,
+   "cohesion": 150000.0,
+   "friction": 0.6,
+   "compressive": 35000000.0,
+   "note": "Butt joints between architrave/frieze blocks over the columns, with iron cramps. Lintel joints open when a supporting column is lost."
+  },
+  "copper-sculpture": {
+   "density": 8900,
+   "ductile": true,
+   "yield_": 70000000.0,
+   "hinge_rotation": 0.25,
+   "note": "Hammered copper sheet on an iron armature, bolted to the attic. Ductile and light for its size."
+  }
+ },
+ "parts": [
+  {
+   "id": "core-1",
+   "role": "core",
+   "material": "steel-frame",
+   "min": [
+    -0.04691805608280293,
+    -0.04691805608280293,
+    0.0
+   ],
+   "max": [
+    0.04691805608280293,
+    0.04691805608280293,
+    0.11
+   ],
+   "rationale": "Concrete-encased steel frame course 1 (floor diaphragms at the splice line). Hollow: walls, 2 floor(s), stair and elevator shaft. Carries all gravity load above and the overturning moment; ductile, so it hinges rather than snapping.",
+   "hollow": {
+    "wall_m": 0.9,
+    "floors": 2,
+    "stair": true
+   },
+   "mass_kg": 349168.9209492741
+  },
+  {
+   "id": "clad-1-e",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    0.04691805608280293,
+    -0.06538833677768707,
+    0.0
+   ],
+   "max": [
+    0.06538833677768707,
+    0.06538833677768707,
+    0.11
+   ],
+   "rationale": "East granite facing (incl. corners). Self-weight goes down its own mortar beds; tied back to the core by cramps. Spalls when out-of-plane inertia beats the ties.",
+   "mass_kg": 217472.2785093366
+  },
+  {
+   "id": "clad-1-w",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.06538833677768707,
+    -0.06538833677768707,
+    0.0
+   ],
+   "max": [
+    -0.04691805608280293,
+    0.06538833677768707,
+    0.11
+   ],
+   "rationale": "West granite facing (incl. corners).",
+   "mass_kg": 217472.2785093366
+  },
+  {
+   "id": "clad-1-n",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04691805608280293,
+    0.04691805608280293,
+    0.0
+   ],
+   "max": [
+    0.04691805608280293,
+    0.06538833677768707,
+    0.11
+   ],
+   "rationale": "North granite facing between the corner stones.",
+   "mass_kg": 156042.76025931528
+  },
+  {
+   "id": "clad-1-s",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04691805608280293,
+    -0.06538833677768707,
+    0.0
+   ],
+   "max": [
+    0.04691805608280293,
+    -0.04691805608280293,
+    0.11
+   ],
+   "rationale": "South granite facing between the corner stones.",
+   "mass_kg": 156042.76025931528
+  },
+  {
+   "id": "core-2",
+   "role": "core",
+   "material": "steel-frame",
+   "min": [
+    -0.04644095070369832,
+    -0.04644095070369832,
+    0.11
+   ],
+   "max": [
+    0.04644095070369832,
+    0.04644095070369832,
+    0.22
+   ],
+   "rationale": "Concrete-encased steel frame course 2 (floor diaphragms at the splice line). Hollow: walls, 2 floor(s), stair and elevator shaft. Carries all gravity load above and the overturning moment; ductile, so it hinges rather than snapping.",
+   "hollow": {
+    "wall_m": 0.9,
+    "floors": 2,
+    "stair": true
+   },
+   "mass_kg": 345313.83185839455
+  },
+  {
+   "id": "clad-2-e",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    0.04644095070369832,
+    -0.054557833820581436,
+    0.11
+   ],
+   "max": [
+    0.054557833820581436,
+    0.054557833820581436,
+    0.22
+   ],
+   "rationale": "East granite facing (incl. corners). Self-weight goes down its own mortar beds; tied back to the core by cramps. Spalls when out-of-plane inertia beats the ties.",
+   "mass_kg": 79740.05470067372
+  },
+  {
+   "id": "clad-2-w",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.054557833820581436,
+    -0.054557833820581436,
+    0.11
+   ],
+   "max": [
+    -0.04644095070369832,
+    0.054557833820581436,
+    0.22
+   ],
+   "rationale": "West granite facing (incl. corners).",
+   "mass_kg": 79740.05470067372
+  },
+  {
+   "id": "clad-2-n",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04644095070369832,
+    0.04644095070369832,
+    0.11
+   ],
+   "max": [
+    0.04644095070369832,
+    0.054557833820581436,
+    0.22
+   ],
+   "rationale": "North granite facing between the corner stones.",
+   "mass_kg": 67876.66756789738
+  },
+  {
+   "id": "clad-2-s",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04644095070369832,
+    -0.054557833820581436,
+    0.11
+   ],
+   "max": [
+    0.04644095070369832,
+    -0.04644095070369832,
+    0.22
+   ],
+   "rationale": "South granite facing between the corner stones.",
+   "mass_kg": 67876.66756789738
+  },
+  {
+   "id": "core-3",
+   "role": "core",
+   "material": "steel-frame",
+   "min": [
+    -0.04544461808808438,
+    -0.04544461808808438,
+    0.22
+   ],
+   "max": [
+    0.04544461808808438,
+    0.04544461808808438,
+    0.33
+   ],
+   "rationale": "Concrete-encased steel frame course 3 (floor diaphragms at the splice line). Hollow: walls, 2 floor(s), stair and elevator shaft. Carries all gravity load above and the overturning moment; ductile, so it hinges rather than snapping.",
+   "hollow": {
+    "wall_m": 0.9,
+    "floors": 2,
+    "stair": true
+   },
+   "mass_kg": 337284.15369156975
+  },
+  {
+   "id": "clad-3-e",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    0.04544461808808438,
+    -0.0535615012049675,
+    0.22
+   ],
+   "max": [
+    0.0535615012049675,
+    0.0535615012049675,
+    0.33
+   ],
+   "rationale": "East granite facing (incl. corners). Self-weight goes down its own mortar beds; tied back to the core by cramps. Spalls when out-of-plane inertia beats the ties.",
+   "mass_kg": 78283.84554232632
+  },
+  {
+   "id": "clad-3-w",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.0535615012049675,
+    -0.0535615012049675,
+    0.22
+   ],
+   "max": [
+    -0.04544461808808438,
+    0.0535615012049675,
+    0.33
+   ],
+   "rationale": "West granite facing (incl. corners).",
+   "mass_kg": 78283.84554232632
+  },
+  {
+   "id": "clad-3-n",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04544461808808438,
+    0.04544461808808438,
+    0.22
+   ],
+   "max": [
+    0.04544461808808438,
+    0.0535615012049675,
+    0.33
+   ],
+   "rationale": "North granite facing between the corner stones.",
+   "mass_kg": 66420.45840955
+  },
+  {
+   "id": "clad-3-s",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04544461808808438,
+    -0.0535615012049675,
+    0.22
+   ],
+   "max": [
+    0.04544461808808438,
+    -0.04544461808808438,
+    0.33
+   ],
+   "rationale": "South granite facing between the corner stones.",
+   "mass_kg": 66420.45840955
+  },
+  {
+   "id": "core-4",
+   "role": "core",
+   "material": "steel-frame",
+   "min": [
+    -0.044420740676003614,
+    -0.044420740676003614,
+    0.33
+   ],
+   "max": [
+    0.044420740676003614,
+    0.044420740676003614,
+    0.44
+   ],
+   "rationale": "Concrete-encased steel frame course 4 (floor diaphragms at the splice line). Hollow: walls, 2 floor(s), stair and elevator shaft. Carries all gravity load above and the overturning moment; ductile, so it hinges rather than snapping.",
+   "hollow": {
+    "wall_m": 0.9,
+    "floors": 2,
+    "stair": true
+   },
+   "mass_kg": 329061.8650973396
+  },
+  {
+   "id": "clad-4-e",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    0.044420740676003614,
+    -0.052537623792886734,
+    0.33
+   ],
+   "max": [
+    0.052537623792886734,
+    0.052537623792886734,
+    0.44
+   ],
+   "rationale": "East granite facing (incl. corners). Self-weight goes down its own mortar beds; tied back to the core by cramps. Spalls when out-of-plane inertia beats the ties.",
+   "mass_kg": 76787.37775523275
+  },
+  {
+   "id": "clad-4-w",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.052537623792886734,
+    -0.052537623792886734,
+    0.33
+   ],
+   "max": [
+    -0.044420740676003614,
+    0.052537623792886734,
+    0.44
+   ],
+   "rationale": "West granite facing (incl. corners).",
+   "mass_kg": 76787.37775523275
+  },
+  {
+   "id": "clad-4-n",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.044420740676003614,
+    0.044420740676003614,
+    0.33
+   ],
+   "max": [
+    0.044420740676003614,
+    0.052537623792886734,
+    0.44
+   ],
+   "rationale": "North granite facing between the corner stones.",
+   "mass_kg": 64923.99062245644
+  },
+  {
+   "id": "clad-4-s",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.044420740676003614,
+    -0.052537623792886734,
+    0.33
+   ],
+   "max": [
+    0.044420740676003614,
+    -0.044420740676003614,
+    0.44
+   ],
+   "rationale": "South granite facing between the corner stones.",
+   "mass_kg": 64923.99062245644
+  },
+  {
+   "id": "core-5",
+   "role": "core",
+   "material": "steel-frame",
+   "min": [
+    -0.04343241743453137,
+    -0.04343241743453137,
+    0.44
+   ],
+   "max": [
+    0.04343241743453137,
+    0.04343241743453137,
+    0.545
+   ],
+   "rationale": "Concrete-encased steel frame course 5 (floor diaphragms at the splice line). Hollow: walls, 1 floor(s), stair and elevator shaft. Carries all gravity load above and the overturning moment; ductile, so it hinges rather than snapping.",
+   "hollow": {
+    "wall_m": 0.9,
+    "floors": 1,
+    "stair": true
+   },
+   "mass_kg": 300767.77682902885
+  },
+  {
+   "id": "clad-5-e",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    0.04343241743453137,
+    -0.05154930055141449,
+    0.44
+   ],
+   "max": [
+    0.05154930055141449,
+    0.05154930055141449,
+    0.545
+   ],
+   "rationale": "East granite facing (incl. corners). Self-weight goes down its own mortar beds; tied back to the core by cramps. Spalls when out-of-plane inertia beats the ties.",
+   "mass_kg": 71918.19872255565
+  },
+  {
+   "id": "clad-5-w",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.05154930055141449,
+    -0.05154930055141449,
+    0.44
+   ],
+   "max": [
+    -0.04343241743453137,
+    0.05154930055141449,
+    0.545
+   ],
+   "rationale": "West granite facing (incl. corners).",
+   "mass_kg": 71918.19872255565
+  },
+  {
+   "id": "clad-5-n",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04343241743453137,
+    0.04343241743453137,
+    0.44
+   ],
+   "max": [
+    0.04343241743453137,
+    0.05154930055141449,
+    0.545
+   ],
+   "rationale": "North granite facing between the corner stones.",
+   "mass_kg": 60594.05645945098
+  },
+  {
+   "id": "clad-5-s",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04343241743453137,
+    -0.05154930055141449,
+    0.44
+   ],
+   "max": [
+    0.04343241743453137,
+    -0.04343241743453137,
+    0.545
+   ],
+   "rationale": "South granite facing between the corner stones.",
+   "mass_kg": 60594.05645945098
+  },
+  {
+   "id": "core-6",
+   "role": "core",
+   "material": "steel-frame",
+   "min": [
+    -0.04497631929524533,
+    -0.04497631929524533,
+    0.545
+   ],
+   "max": [
+    0.04497631929524533,
+    0.04497631929524533,
+    0.645
+   ],
+   "rationale": "Concrete-encased steel frame course 6 (floor diaphragms at the splice line). Hollow: walls, 1 floor(s), stair and elevator shaft. Carries all gravity load above and the overturning moment; ductile, so it hinges rather than snapping.",
+   "hollow": {
+    "wall_m": 0.9,
+    "floors": 1,
+    "stair": true
+   },
+   "mass_kg": 299067.79016878095
+  },
+  {
+   "id": "clad-6-e",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    0.04497631929524533,
+    -0.05309320241212845,
+    0.545
+   ],
+   "max": [
+    0.05309320241212845,
+    0.05309320241212845,
+    0.645
+   ],
+   "rationale": "East granite facing (incl. corners). Self-weight goes down its own mortar beds; tied back to the core by cramps. Spalls when out-of-plane inertia beats the ties.",
+   "mass_kg": 70544.90400540046
+  },
+  {
+   "id": "clad-6-w",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.05309320241212845,
+    -0.05309320241212845,
+    0.545
+   ],
+   "max": [
+    -0.04497631929524533,
+    0.05309320241212845,
+    0.645
+   ],
+   "rationale": "West granite facing (incl. corners).",
+   "mass_kg": 70544.90400540046
+  },
+  {
+   "id": "clad-6-n",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04497631929524533,
+    0.04497631929524533,
+    0.545
+   ],
+   "max": [
+    0.04497631929524533,
+    0.05309320241212845,
+    0.645
+   ],
+   "rationale": "North granite facing between the corner stones.",
+   "mass_kg": 59760.00661196746
+  },
+  {
+   "id": "clad-6-s",
+   "role": "cladding",
+   "material": "granite-cladding",
+   "min": [
+    -0.04497631929524533,
+    -0.05309320241212845,
+    0.545
+   ],
+   "max": [
+    0.04497631929524533,
+    -0.04497631929524533,
+    0.645
+   ],
+   "rationale": "South granite facing between the corner stones.",
+   "mass_kg": 59760.00661196746
+  },
+  {
+   "id": "belfry-pier-ne",
+   "role": "pier",
+   "material": "steel-frame",
+   "min": [
+    0.02805690860851503,
+    0.02805690860851503,
+    0.645
+   ],
+   "max": [
+    0.05294868350028992,
+    0.05294868350028992,
+    0.725
+   ],
+   "rationale": "Belfry corner pier: one of the only 4 columns continuing above the 8th floor, granite-faced. The arched openings between piers make this a soft story; the piers carry the crown and spire and are the most likely plastic-hinge location.",
+   "fill_solid": true,
+   "mass_kg": 78207.36000000006
+  },
+  {
+   "id": "belfry-pier-nw",
+   "role": "pier",
+   "material": "steel-frame",
+   "min": [
+    -0.05294868350028992,
+    0.02805690860851503,
+    0.645
+   ],
+   "max": [
+    -0.02805690860851503,
+    0.05294868350028992,
+    0.725
+   ],
+   "rationale": "Belfry corner pier: one of the only 4 columns continuing above the 8th floor, granite-faced. The arched openings between piers make this a soft story; the piers carry the crown and spire and are the most likely plastic-hinge location.",
+   "fill_solid": true,
+   "mass_kg": 78207.36000000006
+  },
+  {
+   "id": "belfry-pier-se",
+   "role": "pier",
+   "material": "steel-frame",
+   "min": [
+    0.02805690860851503,
+    -0.05294868350028992,
+    0.645
+   ],
+   "max": [
+    0.05294868350028992,
+    -0.02805690860851503,
+    0.725
+   ],
+   "rationale": "Belfry corner pier: one of the only 4 columns continuing above the 8th floor, granite-faced. The arched openings between piers make this a soft story; the piers carry the crown and spire and are the most likely plastic-hinge location.",
+   "fill_solid": true,
+   "mass_kg": 78207.36000000006
+  },
+  {
+   "id": "belfry-pier-sw",
+   "role": "pier",
+   "material": "steel-frame",
+   "min": [
+    -0.05294868350028992,
+    -0.05294868350028992,
+    0.645
+   ],
+   "max": [
+    -0.02805690860851503,
+    -0.02805690860851503,
+    0.725
+   ],
+   "rationale": "Belfry corner pier: one of the only 4 columns continuing above the 8th floor, granite-faced. The arched openings between piers make this a soft story; the piers carry the crown and spire and are the most likely plastic-hinge location.",
+   "fill_solid": true,
+   "mass_kg": 78207.36000000006
+  },
+  {
+   "id": "belfry-arcade-e",
+   "role": "arcade",
+   "material": "granite-cladding",
+   "min": [
+    0.0448318003834068,
+    -0.02805690860851503,
+    0.645
+   ],
+   "max": [
+    0.05294868350028992,
+    0.02805690860851503,
+    0.725
+   ],
+   "rationale": "Arched screen between two belfry piers (three tall arches with balustrade). Mostly void, so it adds little stiffness: a light, brittle infill that sheds first when the piers rack.",
+   "fill_solid": true,
+   "mass_kg": 23283.594378427548
+  },
+  {
+   "id": "belfry-arcade-w",
+   "role": "arcade",
+   "material": "granite-cladding",
+   "min": [
+    -0.05294868350028992,
+    -0.02805690860851503,
+    0.645
+   ],
+   "max": [
+    -0.0448318003834068,
+    0.02805690860851503,
+    0.725
+   ],
+   "rationale": "Arched screen between two belfry piers (three tall arches with balustrade). Mostly void, so it adds little stiffness: a light, brittle infill that sheds first when the piers rack.",
+   "fill_solid": true,
+   "mass_kg": 23283.594378427548
+  },
+  {
+   "id": "belfry-arcade-n",
+   "role": "arcade",
+   "material": "granite-cladding",
+   "min": [
+    -0.02805690860851503,
+    0.0448318003834068,
+    0.645
+   ],
+   "max": [
+    0.02805690860851503,
+    0.05294868350028992,
+    0.725
+   ],
+   "rationale": "Arched screen between two belfry piers (three tall arches with balustrade). Mostly void, so it adds little stiffness: a light, brittle infill that sheds first when the piers rack.",
+   "fill_solid": true,
+   "mass_kg": 23283.594378427548
+  },
+  {
+   "id": "belfry-arcade-s",
+   "role": "arcade",
+   "material": "granite-cladding",
+   "min": [
+    -0.02805690860851503,
+    -0.05294868350028992,
+    0.645
+   ],
+   "max": [
+    0.02805690860851503,
+    -0.0448318003834068,
+    0.725
+   ],
+   "rationale": "Arched screen between two belfry piers (three tall arches with balustrade). Mostly void, so it adds little stiffness: a light, brittle infill that sheds first when the piers rack.",
+   "fill_solid": true,
+   "mass_kg": 23283.594378427548
+  },
+  {
+   "id": "bells",
+   "role": "mass",
+   "material": "steel-frame",
+   "min": [
+    -0.02481015536176178,
+    -0.02481015536176178,
+    0.645
+   ],
+   "max": [
+    0.02481015536176178,
+    0.02481015536176178,
+    0.6900000000000001
+   ],
+   "rationale": "61-bell carillon (19 lb to 10,500 lb bronze) in its steel frame, sitting on the belfry floor. Concentrated mass high on the tower: it drives the overturning moment and the belfry shear.",
+   "mass_kg": 60000.0,
+   "bells": true
+  },
+  {
+   "id": "crown",
+   "role": "ring",
+   "material": "steel-frame",
+   "min": [
+    -0.058966003358364105,
+    -0.058966003358364105,
+    0.725
+   ],
+   "max": [
+    0.058966003358364105,
+    0.058966003358364105,
+    0.78
+   ],
+   "rationale": "Cornice and 10th-floor truss level that picks up the pyramid and spreads it to the 4 corner piers. Heavy stone ring.",
+   "hollow": {
+    "wall_m": 1.6,
+    "floors": 1,
+    "stair": false
+   },
+   "mass_kg": 542961.3433161968
+  },
+  {
+   "id": "spire-lower",
+   "role": "spire",
+   "material": "steel-frame",
+   "min": [
+    -0.04782601445913315,
+    -0.04782601445913315,
+    0.78
+   ],
+   "max": [
+    0.04782601445913315,
+    0.04782601445913315,
+    0.885
+   ],
+   "rationale": "Hollow pyramid: marble facing on a light steel truss. Slender, top of the load path, high ELF acceleration; topples once the crown or piers hinge.",
+   "hollow": {
+    "wall_m": 0.6,
+    "floors": 0,
+    "stair": false
+   },
+   "pyramid": true,
+   "mass_kg": 235485.98318547627
+  },
+  {
+   "id": "spire-upper",
+   "role": "spire",
+   "material": "steel-frame",
+   "min": [
+    -0.01704869419336319,
+    -0.01704869419336319,
+    0.885
+   ],
+   "max": [
+    0.01704869419336319,
+    0.01704869419336319,
+    1.0
+   ],
+   "rationale": "Hollow pyramid: marble facing on a light steel truss. Slender, top of the load path, high ELF acceleration; topples once the crown or piers hinge.",
+   "hollow": {
+    "wall_m": 0.6,
+    "floors": 0,
+    "stair": false
+   },
+   "pyramid": true,
+   "mass_kg": 94195.31905791044
+  }
+ ],
+ "joints": [
+  {
+   "id": "core-1|clad-1-e",
+   "bodyA": "clad-1-e",
+   "bodyB": "core-1",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    0.04691805608280293,
+    0.0,
+    0.055
+   ],
+   "area": 88.12652255033255,
+   "b": 8.670456764101981,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-1-w|core-1",
+   "bodyA": "core-1",
+   "bodyB": "clad-1-w",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    -0.04691805608280293,
+    0.0,
+    0.055
+   ],
+   "area": 88.12652255033255,
+   "b": 8.670456764101981,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "core-1|clad-1-n",
+   "bodyA": "clad-1-n",
+   "bodyB": "core-1",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    0.04691805608280293,
+    0.055
+   ],
+   "area": 88.12652255033255,
+   "b": 8.670456764101981,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-1-s|core-1",
+   "bodyA": "core-1",
+   "bodyB": "clad-1-s",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    -0.04691805608280293,
+    0.055
+   ],
+   "area": 88.12652255033255,
+   "b": 8.670456764101981,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "core-1|core-2",
+   "bodyA": "core-2",
+   "bodyB": "core-1",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.11
+   ],
+   "area": 73.65566199467132,
+   "b": 8.582287690043449,
+   "d": 8.582287690043449,
+   "steel_area": 1.4465116279069767,
+   "steel_depth": 7.582287690043449
+  },
+  {
+   "id": "clad-1-n|clad-1-e",
+   "bodyA": "clad-1-e",
+   "bodyB": "clad-1-n",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04691805608280293,
+    0.056153196430245,
+    0.055
+   ],
+   "area": 17.346430607610948,
+   "b": 1.7066539362072948,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-1-s|clad-1-e",
+   "bodyA": "clad-1-e",
+   "bodyB": "clad-1-s",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04691805608280293,
+    -0.056153196430245,
+    0.055
+   ],
+   "area": 17.346430607610948,
+   "b": 1.7066539362072948,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-1-e|clad-2-e",
+   "bodyA": "clad-2-e",
+   "bodyB": "clad-1-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.050737944951692183,
+    0.0,
+    0.11
+   ],
+   "area": 7.117242782521154,
+   "b": 0.7059154629707339,
+   "d": 10.08228769004345
+  },
+  {
+   "id": "clad-1-w|clad-1-n",
+   "bodyA": "clad-1-n",
+   "bodyB": "clad-1-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04691805608280293,
+    0.056153196430245,
+    0.055
+   ],
+   "area": 17.346430607610948,
+   "b": 1.7066539362072948,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-1-w|clad-1-s",
+   "bodyA": "clad-1-s",
+   "bodyB": "clad-1-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04691805608280293,
+    -0.056153196430245,
+    0.055
+   ],
+   "area": 17.346430607610948,
+   "b": 1.7066539362072948,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-1-w|clad-2-w",
+   "bodyA": "clad-2-w",
+   "bodyB": "clad-1-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.050737944951692183,
+    0.0,
+    0.11
+   ],
+   "area": 7.117242782521154,
+   "b": 0.7059154629707339,
+   "d": 10.08228769004345
+  },
+  {
+   "id": "clad-1-n|clad-2-n",
+   "bodyA": "clad-2-n",
+   "bodyB": "clad-1-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.050737944951692183,
+    0.11
+   ],
+   "area": 6.058369588065052,
+   "b": 8.582287690043449,
+   "d": 0.7059154629707339
+  },
+  {
+   "id": "clad-1-s|clad-2-s",
+   "bodyA": "clad-2-s",
+   "bodyB": "clad-1-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.050737944951692183,
+    0.11
+   ],
+   "area": 6.058369588065052,
+   "b": 8.582287690043449,
+   "d": 0.7059154629707339
+  },
+  {
+   "id": "core-2|clad-2-e",
+   "bodyA": "clad-2-e",
+   "bodyB": "core-2",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    0.04644095070369832,
+    0.0,
+    0.165
+   ],
+   "area": 87.23037208160163,
+   "b": 8.582287690043449,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-2-w|core-2",
+   "bodyA": "core-2",
+   "bodyB": "clad-2-w",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    -0.04644095070369832,
+    0.0,
+    0.165
+   ],
+   "area": 87.23037208160163,
+   "b": 8.582287690043449,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "core-2|clad-2-n",
+   "bodyA": "clad-2-n",
+   "bodyB": "core-2",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    0.04644095070369832,
+    0.165
+   ],
+   "area": 87.23037208160163,
+   "b": 8.582287690043449,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-2-s|core-2",
+   "bodyA": "core-2",
+   "bodyB": "clad-2-s",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    -0.04644095070369832,
+    0.165
+   ],
+   "area": 87.23037208160163,
+   "b": 8.582287690043449,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "core-2|core-3",
+   "bodyA": "core-3",
+   "bodyB": "core-2",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.22
+   ],
+   "area": 70.52918246666425,
+   "b": 8.398165422677994,
+   "d": 8.398165422677994,
+   "steel_area": 1.2930232558139536,
+   "steel_depth": 7.3981654226779945
+  },
+  {
+   "id": "clad-2-n|clad-2-e",
+   "bodyA": "clad-2-e",
+   "bodyB": "clad-2-n",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04644095070369832,
+    0.050499392262139876,
+    0.165
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-2-s|clad-2-e",
+   "bodyA": "clad-2-e",
+   "bodyB": "clad-2-s",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04644095070369832,
+    -0.050499392262139876,
+    0.165
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-2-e|clad-3-e",
+   "bodyA": "clad-3-e",
+   "bodyB": "clad-2-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.05000122595433291,
+    0.0,
+    0.22
+   ],
+   "area": 6.512387736817586,
+   "b": 0.6579388663172725,
+   "d": 9.898165422677994
+  },
+  {
+   "id": "clad-2-w|clad-2-n",
+   "bodyA": "clad-2-n",
+   "bodyB": "clad-2-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04644095070369832,
+    0.050499392262139876,
+    0.165
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-2-w|clad-2-s",
+   "bodyA": "clad-2-s",
+   "bodyB": "clad-2-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04644095070369832,
+    -0.050499392262139876,
+    0.165
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-2-w|clad-3-w",
+   "bodyA": "clad-3-w",
+   "bodyB": "clad-2-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.05000122595433291,
+    0.0,
+    0.22
+   ],
+   "area": 6.512387736817586,
+   "b": 0.6579388663172725,
+   "d": 9.898165422677994
+  },
+  {
+   "id": "clad-2-n|clad-3-n",
+   "bodyA": "clad-3-n",
+   "bodyB": "clad-2-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.05000122595433291,
+    0.22
+   ],
+   "area": 5.525479437341677,
+   "b": 8.398165422677994,
+   "d": 0.6579388663172725
+  },
+  {
+   "id": "clad-2-s|clad-3-s",
+   "bodyA": "clad-3-s",
+   "bodyB": "clad-2-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.05000122595433291,
+    0.22
+   ],
+   "area": 5.525479437341677,
+   "b": 8.398165422677994,
+   "d": 0.6579388663172725
+  },
+  {
+   "id": "core-3|clad-3-e",
+   "bodyA": "clad-3-e",
+   "bodyB": "core-3",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    0.04544461808808438,
+    0.0,
+    0.275
+   ],
+   "area": 85.35895335609915,
+   "b": 8.398165422677994,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-3-w|core-3",
+   "bodyA": "core-3",
+   "bodyB": "clad-3-w",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    -0.04544461808808438,
+    0.0,
+    0.275
+   ],
+   "area": 85.35895335609915,
+   "b": 8.398165422677994,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "core-3|clad-3-n",
+   "bodyA": "clad-3-n",
+   "bodyB": "core-3",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    0.04544461808808438,
+    0.275
+   ],
+   "area": 85.35895335609915,
+   "b": 8.398165422677994,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-3-s|core-3",
+   "bodyA": "core-3",
+   "bodyB": "clad-3-s",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    -0.04544461808808438,
+    0.275
+   ],
+   "area": 85.35895335609915,
+   "b": 8.398165422677994,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "core-3|core-4",
+   "bodyA": "core-4",
+   "bodyB": "core-3",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.33
+   ],
+   "area": 67.38690733558293,
+   "b": 8.20895287692547,
+   "d": 8.20895287692547,
+   "steel_area": 1.1395348837209303,
+   "steel_depth": 7.208952876925469
+  },
+  {
+   "id": "clad-3-n|clad-3-e",
+   "bodyA": "clad-3-e",
+   "bodyB": "clad-3-n",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04544461808808438,
+    0.04950305964652594,
+    0.275
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-3-s|clad-3-e",
+   "bodyA": "clad-3-e",
+   "bodyB": "clad-3-s",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04544461808808438,
+    -0.04950305964652594,
+    0.275
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-3-e|clad-4-e",
+   "bodyA": "clad-4-e",
+   "bodyB": "clad-3-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.04899112094048556,
+    0.0,
+    0.33
+   ],
+   "area": 6.363186812476918,
+   "b": 0.6553937271237377,
+   "d": 9.70895287692547
+  },
+  {
+   "id": "clad-3-w|clad-3-n",
+   "bodyA": "clad-3-n",
+   "bodyB": "clad-3-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04544461808808438,
+    0.04950305964652594,
+    0.275
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-3-w|clad-3-s",
+   "bodyA": "clad-3-s",
+   "bodyB": "clad-3-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04544461808808438,
+    -0.04950305964652594,
+    0.275
+   ],
+   "area": 7.623000000000005,
+   "b": 0.7500000000000003,
+   "d": 10.164000000000001
+  },
+  {
+   "id": "clad-3-w|clad-4-w",
+   "bodyA": "clad-4-w",
+   "bodyB": "clad-3-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.04899112094048556,
+    0.0,
+    0.33
+   ],
+   "area": 6.363186812476918,
+   "b": 0.6553937271237377,
+   "d": 9.70895287692547
+  },
+  {
+   "id": "clad-3-n|clad-4-n",
+   "bodyA": "clad-4-n",
+   "bodyB": "clad-3-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.04899112094048556,
+    0.33
+   ],
+   "area": 5.380096221791312,
+   "b": 8.20895287692547,
+   "d": 0.6553937271237377
+  },
+  {
+   "id": "clad-3-s|clad-4-s",
+   "bodyA": "clad-4-s",
+   "bodyB": "clad-3-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.04899112094048556,
+    0.33
+   ],
+   "area": 5.380096221791312,
+   "b": 8.20895287692547,
+   "d": 0.6553937271237377
+  },
+  {
+   "id": "core-4|clad-4-e",
+   "bodyA": "clad-4-e",
+   "bodyB": "core-4",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    0.044420740676003614,
+    0.0,
+    0.385
+   ],
+   "area": 83.43579704107047,
+   "b": 8.20895287692547,
+   "d": 10.164
+  },
+  {
+   "id": "clad-4-w|core-4",
+   "bodyA": "core-4",
+   "bodyB": "clad-4-w",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    -0.044420740676003614,
+    0.0,
+    0.385
+   ],
+   "area": 83.43579704107047,
+   "b": 8.20895287692547,
+   "d": 10.164
+  },
+  {
+   "id": "core-4|clad-4-n",
+   "bodyA": "clad-4-n",
+   "bodyB": "core-4",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    0.044420740676003614,
+    0.385
+   ],
+   "area": 83.43579704107047,
+   "b": 8.20895287692547,
+   "d": 10.164
+  },
+  {
+   "id": "clad-4-s|core-4",
+   "bodyA": "core-4",
+   "bodyB": "clad-4-s",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    -0.044420740676003614,
+    0.385
+   ],
+   "area": 83.43579704107047,
+   "b": 8.20895287692547,
+   "d": 10.164
+  },
+  {
+   "id": "core-4|core-5",
+   "bodyA": "core-5",
+   "bodyB": "core-4",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.44
+   ],
+   "area": 64.42166412556176,
+   "b": 8.026310741901398,
+   "d": 8.026310741901398,
+   "steel_area": 0.986046511627907,
+   "steel_depth": 7.026310741901398
+  },
+  {
+   "id": "clad-4-n|clad-4-e",
+   "bodyA": "clad-4-e",
+   "bodyB": "clad-4-n",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.044420740676003614,
+    0.048479182234445174,
+    0.385
+   ],
+   "area": 7.623000000000003,
+   "b": 0.7500000000000003,
+   "d": 10.164
+  },
+  {
+   "id": "clad-4-s|clad-4-e",
+   "bodyA": "clad-4-e",
+   "bodyB": "clad-4-s",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.044420740676003614,
+    -0.048479182234445174,
+    0.385
+   ],
+   "area": 7.623000000000003,
+   "b": 0.7500000000000003,
+   "d": 10.164
+  },
+  {
+   "id": "clad-4-e|clad-5-e",
+   "bodyA": "clad-5-e",
+   "bodyB": "clad-4-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.04798502061370905,
+    0.0,
+    0.44
+   ],
+   "area": 6.274780190024246,
+   "b": 0.6586789324879649,
+   "d": 9.526310741901398
+  },
+  {
+   "id": "clad-4-w|clad-4-n",
+   "bodyA": "clad-4-n",
+   "bodyB": "clad-4-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.044420740676003614,
+    0.048479182234445174,
+    0.385
+   ],
+   "area": 7.623000000000003,
+   "b": 0.7500000000000003,
+   "d": 10.164
+  },
+  {
+   "id": "clad-4-w|clad-4-s",
+   "bodyA": "clad-4-s",
+   "bodyB": "clad-4-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.044420740676003614,
+    -0.048479182234445174,
+    0.385
+   ],
+   "area": 7.623000000000003,
+   "b": 0.7500000000000003,
+   "d": 10.164
+  },
+  {
+   "id": "clad-4-w|clad-5-w",
+   "bodyA": "clad-5-w",
+   "bodyB": "clad-4-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.04798502061370905,
+    0.0,
+    0.44
+   ],
+   "area": 6.274780190024246,
+   "b": 0.6586789324879649,
+   "d": 9.526310741901398
+  },
+  {
+   "id": "clad-4-n|clad-5-n",
+   "bodyA": "clad-5-n",
+   "bodyB": "clad-4-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.04798502061370905,
+    0.44
+   ],
+   "area": 5.286761791292299,
+   "b": 8.026310741901398,
+   "d": 0.6586789324879649
+  },
+  {
+   "id": "clad-4-s|clad-5-s",
+   "bodyA": "clad-5-s",
+   "bodyB": "clad-4-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.04798502061370905,
+    0.44
+   ],
+   "area": 5.286761791292299,
+   "b": 8.026310741901398,
+   "d": 0.6586789324879649
+  },
+  {
+   "id": "core-5|clad-5-e",
+   "bodyA": "clad-5-e",
+   "bodyB": "core-5",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    0.04343241743453137,
+    0.0,
+    0.49250000000000005
+   ],
+   "area": 77.87126681792739,
+   "b": 8.026310741901398,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "clad-5-w|core-5",
+   "bodyA": "core-5",
+   "bodyB": "clad-5-w",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    -0.04343241743453137,
+    0.0,
+    0.49250000000000005
+   ],
+   "area": 77.87126681792739,
+   "b": 8.026310741901398,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "core-5|clad-5-n",
+   "bodyA": "clad-5-n",
+   "bodyB": "core-5",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    0.04343241743453137,
+    0.49250000000000005
+   ],
+   "area": 77.87126681792739,
+   "b": 8.026310741901398,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "clad-5-s|core-5",
+   "bodyA": "core-5",
+   "bodyB": "clad-5-s",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    -0.04343241743453137,
+    0.49250000000000005
+   ],
+   "area": 77.87126681792739,
+   "b": 8.026310741901398,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "core-5|core-6",
+   "bodyA": "core-6",
+   "bodyB": "core-5",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.545
+   ],
+   "area": 64.42166412556176,
+   "b": 8.026310741901398,
+   "d": 8.026310741901398,
+   "steel_area": 0.8395348837209302,
+   "steel_depth": 7.026310741901398
+  },
+  {
+   "id": "clad-5-n|clad-5-e",
+   "bodyA": "clad-5-e",
+   "bodyB": "clad-5-n",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04343241743453137,
+    0.04749085899297293,
+    0.49250000000000005
+   ],
+   "area": 7.276500000000006,
+   "b": 0.7500000000000003,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "clad-5-s|clad-5-e",
+   "bodyA": "clad-5-e",
+   "bodyB": "clad-5-s",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04343241743453137,
+    -0.04749085899297293,
+    0.49250000000000005
+   ],
+   "area": 7.276500000000006,
+   "b": 0.7500000000000003,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "clad-5-e|clad-6-e",
+   "bodyA": "clad-6-e",
+   "bodyB": "clad-5-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.04826280992332991,
+    0.0,
+    0.545
+   ],
+   "area": 5.7857426038991795,
+   "b": 0.6073434680700305,
+   "d": 9.526310741901398
+  },
+  {
+   "id": "clad-5-w|clad-5-n",
+   "bodyA": "clad-5-n",
+   "bodyB": "clad-5-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04343241743453137,
+    0.04749085899297293,
+    0.49250000000000005
+   ],
+   "area": 7.276500000000006,
+   "b": 0.7500000000000003,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "clad-5-w|clad-5-s",
+   "bodyA": "clad-5-s",
+   "bodyB": "clad-5-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04343241743453137,
+    -0.04749085899297293,
+    0.49250000000000005
+   ],
+   "area": 7.276500000000006,
+   "b": 0.7500000000000003,
+   "d": 9.702000000000004
+  },
+  {
+   "id": "clad-5-w|clad-6-w",
+   "bodyA": "clad-6-w",
+   "bodyB": "clad-5-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.04826280992332991,
+    0.0,
+    0.545
+   ],
+   "area": 5.7857426038991795,
+   "b": 0.6073434680700305,
+   "d": 9.526310741901398
+  },
+  {
+   "id": "clad-5-n|clad-6-n",
+   "bodyA": "clad-6-n",
+   "bodyB": "clad-5-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.04826280992332991,
+    0.545
+   ],
+   "area": 4.874727401794134,
+   "b": 8.026310741901398,
+   "d": 0.6073434680700305
+  },
+  {
+   "id": "clad-5-s|clad-6-s",
+   "bodyA": "clad-6-s",
+   "bodyB": "clad-5-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.04826280992332991,
+    0.545
+   ],
+   "area": 4.874727401794134,
+   "b": 8.026310741901398,
+   "d": 0.6073434680700305
+  },
+  {
+   "id": "core-6|clad-6-e",
+   "bodyA": "clad-6-e",
+   "bodyB": "core-6",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    0.04497631929524533,
+    0.0,
+    0.595
+   ],
+   "area": 76.79940396523475,
+   "b": 8.311623805761338,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "clad-6-w|core-6",
+   "bodyA": "core-6",
+   "bodyB": "clad-6-w",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 0,
+   "center": [
+    -0.04497631929524533,
+    0.0,
+    0.595
+   ],
+   "area": 76.79940396523475,
+   "b": 8.311623805761338,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "core-6|clad-6-n",
+   "bodyA": "clad-6-n",
+   "bodyB": "core-6",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    0.04497631929524533,
+    0.595
+   ],
+   "area": 76.79940396523475,
+   "b": 8.311623805761338,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "clad-6-s|core-6",
+   "bodyA": "core-6",
+   "bodyB": "clad-6-s",
+   "kind": "tie",
+   "material": "cladding-tie",
+   "axis": 1,
+   "center": [
+    0.0,
+    -0.04497631929524533,
+    0.595
+   ],
+   "area": 76.79940396523475,
+   "b": 8.311623805761338,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "core-6|belfry-pier-ne",
+   "bodyA": "belfry-pier-ne",
+   "bodyB": "core-6",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.036516613951880175,
+    0.036516613951880175,
+    0.645
+   ],
+   "area": 2.44407431433663,
+   "b": 1.5633535474538798,
+   "d": 1.5633535474538798,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "core-6|belfry-pier-nw",
+   "bodyA": "belfry-pier-nw",
+   "bodyB": "core-6",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    -0.036516613951880175,
+    0.036516613951880175,
+    0.645
+   ],
+   "area": 2.44407431433663,
+   "b": 1.5633535474538798,
+   "d": 1.5633535474538798,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "core-6|belfry-pier-se",
+   "bodyA": "belfry-pier-se",
+   "bodyB": "core-6",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.036516613951880175,
+    -0.036516613951880175,
+    0.645
+   ],
+   "area": 2.44407431433663,
+   "b": 1.5633535474538798,
+   "d": 1.5633535474538798,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "core-6|belfry-pier-sw",
+   "bodyA": "belfry-pier-sw",
+   "bodyB": "core-6",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    -0.036516613951880175,
+    -0.036516613951880175,
+    0.645
+   ],
+   "area": 2.44407431433663,
+   "b": 1.5633535474538798,
+   "d": 1.5633535474538798,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "core-6|bells",
+   "bodyA": "bells",
+   "bodyB": "core-6",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.645
+   ],
+   "area": 21.021461245464387,
+   "b": 4.5849167108535775,
+   "d": 4.5849167108535775,
+   "steel_area": 0.06,
+   "steel_depth": 2.7509500265121463
+  },
+  {
+   "id": "clad-6-n|clad-6-e",
+   "bodyA": "clad-6-e",
+   "bodyB": "clad-6-n",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04497631929524533,
+    0.04903476085368689,
+    0.595
+   ],
+   "area": 6.9300000000000015,
+   "b": 0.7500000000000003,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "clad-6-s|clad-6-e",
+   "bodyA": "clad-6-e",
+   "bodyB": "clad-6-s",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.04497631929524533,
+    -0.04903476085368689,
+    0.595
+   ],
+   "area": 6.9300000000000015,
+   "b": 0.7500000000000003,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "clad-6-e|belfry-pier-ne",
+   "bodyA": "belfry-pier-ne",
+   "bodyB": "clad-6-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.04896250139776762,
+    0.040502796054402476,
+    0.645
+   ],
+   "area": 1.6942868408560756,
+   "b": 0.7366464525461199,
+   "d": 2.3
+  },
+  {
+   "id": "clad-6-e|belfry-pier-se",
+   "bodyA": "belfry-pier-se",
+   "bodyB": "clad-6-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.04896250139776762,
+    -0.040502796054402476,
+    0.645
+   ],
+   "area": 1.6942868408560756,
+   "b": 0.7366464525461199,
+   "d": 2.3
+  },
+  {
+   "id": "clad-6-e|belfry-arcade-e",
+   "bodyA": "belfry-arcade-e",
+   "bodyB": "clad-6-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.04896250139776762,
+    0.0,
+    0.645
+   ],
+   "area": 3.819450501797384,
+   "b": 0.7366464525461199,
+   "d": 5.184916710853577
+  },
+  {
+   "id": "clad-6-w|clad-6-n",
+   "bodyA": "clad-6-n",
+   "bodyB": "clad-6-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04497631929524533,
+    0.04903476085368689,
+    0.595
+   ],
+   "area": 6.9300000000000015,
+   "b": 0.7500000000000003,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "clad-6-w|clad-6-s",
+   "bodyA": "clad-6-s",
+   "bodyB": "clad-6-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.04497631929524533,
+    -0.04903476085368689,
+    0.595
+   ],
+   "area": 6.9300000000000015,
+   "b": 0.7500000000000003,
+   "d": 9.239999999999998
+  },
+  {
+   "id": "clad-6-w|belfry-pier-nw",
+   "bodyA": "belfry-pier-nw",
+   "bodyB": "clad-6-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.04896250139776762,
+    0.040502796054402476,
+    0.645
+   ],
+   "area": 1.6942868408560756,
+   "b": 0.7366464525461199,
+   "d": 2.3
+  },
+  {
+   "id": "clad-6-w|belfry-pier-sw",
+   "bodyA": "belfry-pier-sw",
+   "bodyB": "clad-6-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.04896250139776762,
+    -0.040502796054402476,
+    0.645
+   ],
+   "area": 1.6942868408560756,
+   "b": 0.7366464525461199,
+   "d": 2.3
+  },
+  {
+   "id": "clad-6-w|belfry-arcade-w",
+   "bodyA": "belfry-arcade-w",
+   "bodyB": "clad-6-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.04896250139776762,
+    0.0,
+    0.645
+   ],
+   "area": 3.819450501797384,
+   "b": 0.7366464525461199,
+   "d": 5.184916710853577
+  },
+  {
+   "id": "clad-6-n|belfry-pier-ne",
+   "bodyA": "belfry-pier-ne",
+   "bodyB": "clad-6-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.036516613951880175,
+    0.04896250139776762,
+    0.645
+   ],
+   "area": 1.1516388448072927,
+   "b": 1.5633535474538798,
+   "d": 0.7366464525461199
+  },
+  {
+   "id": "clad-6-n|belfry-pier-nw",
+   "bodyA": "belfry-pier-nw",
+   "bodyB": "clad-6-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.036516613951880175,
+    0.04896250139776762,
+    0.645
+   ],
+   "area": 1.1516388448072927,
+   "b": 1.5633535474538798,
+   "d": 0.7366464525461199
+  },
+  {
+   "id": "clad-6-n|belfry-arcade-n",
+   "bodyA": "belfry-arcade-n",
+   "bodyB": "clad-6-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.04896250139776762,
+    0.645
+   ],
+   "area": 3.819450501797384,
+   "b": 5.184916710853577,
+   "d": 0.7366464525461199
+  },
+  {
+   "id": "clad-6-s|belfry-pier-se",
+   "bodyA": "belfry-pier-se",
+   "bodyB": "clad-6-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.036516613951880175,
+    -0.04896250139776762,
+    0.645
+   ],
+   "area": 1.1516388448072927,
+   "b": 1.5633535474538798,
+   "d": 0.7366464525461199
+  },
+  {
+   "id": "clad-6-s|belfry-pier-sw",
+   "bodyA": "belfry-pier-sw",
+   "bodyB": "clad-6-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.036516613951880175,
+    -0.04896250139776762,
+    0.645
+   ],
+   "area": 1.1516388448072927,
+   "b": 1.5633535474538798,
+   "d": 0.7366464525461199
+  },
+  {
+   "id": "clad-6-s|belfry-arcade-s",
+   "bodyA": "belfry-arcade-s",
+   "bodyB": "clad-6-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.04896250139776762,
+    0.645
+   ],
+   "area": 3.819450501797384,
+   "b": 5.184916710853577,
+   "d": 0.7366464525461199
+  },
+  {
+   "id": "belfry-arcade-e|belfry-pier-ne",
+   "bodyA": "belfry-pier-ne",
+   "bodyB": "belfry-arcade-e",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 1,
+   "center": [
+    0.04889024194184836,
+    0.02805690860851503,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-arcade-n|belfry-pier-ne",
+   "bodyA": "belfry-pier-ne",
+   "bodyB": "belfry-arcade-n",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.02805690860851503,
+    0.04889024194184836,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-pier-ne|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-pier-ne",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.040502796054402476,
+    0.040502796054402476,
+    0.725
+   ],
+   "area": 5.289999999999999,
+   "b": 2.3,
+   "d": 2.3,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "belfry-arcade-w|belfry-pier-nw",
+   "bodyA": "belfry-pier-nw",
+   "bodyB": "belfry-arcade-w",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 1,
+   "center": [
+    -0.04889024194184836,
+    0.02805690860851503,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-pier-nw|belfry-arcade-n",
+   "bodyA": "belfry-arcade-n",
+   "bodyB": "belfry-pier-nw",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.02805690860851503,
+    0.04889024194184836,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-pier-nw|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-pier-nw",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    -0.040502796054402476,
+    0.040502796054402476,
+    0.725
+   ],
+   "area": 5.289999999999999,
+   "b": 2.3,
+   "d": 2.3,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "belfry-pier-se|belfry-arcade-e",
+   "bodyA": "belfry-arcade-e",
+   "bodyB": "belfry-pier-se",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 1,
+   "center": [
+    0.04889024194184836,
+    -0.02805690860851503,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-arcade-s|belfry-pier-se",
+   "bodyA": "belfry-pier-se",
+   "bodyB": "belfry-arcade-s",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    0.02805690860851503,
+    -0.04889024194184836,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-pier-se|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-pier-se",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.040502796054402476,
+    -0.040502796054402476,
+    0.725
+   ],
+   "area": 5.289999999999999,
+   "b": 2.3,
+   "d": 2.3,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "belfry-pier-sw|belfry-arcade-w",
+   "bodyA": "belfry-arcade-w",
+   "bodyB": "belfry-pier-sw",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 1,
+   "center": [
+    -0.04889024194184836,
+    -0.02805690860851503,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-pier-sw|belfry-arcade-s",
+   "bodyA": "belfry-arcade-s",
+   "bodyB": "belfry-pier-sw",
+   "kind": "head",
+   "material": "granite-cladding",
+   "axis": 0,
+   "center": [
+    -0.02805690860851503,
+    -0.04889024194184836,
+    0.685
+   ],
+   "area": 5.5440000000000005,
+   "b": 0.7500000000000003,
+   "d": 7.391999999999997
+  },
+  {
+   "id": "belfry-pier-sw|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-pier-sw",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    -0.040502796054402476,
+    -0.040502796054402476,
+    0.725
+   ],
+   "area": 5.289999999999999,
+   "b": 2.3,
+   "d": 2.3,
+   "steel_area": 0.12,
+   "steel_depth": 1.6
+  },
+  {
+   "id": "belfry-arcade-e|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-arcade-e",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.04889024194184836,
+    0.0,
+    0.725
+   ],
+   "area": 3.8886875331401844,
+   "b": 0.7500000000000003,
+   "d": 5.184916710853577
+  },
+  {
+   "id": "belfry-arcade-w|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-arcade-w",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.04889024194184836,
+    0.0,
+    0.725
+   ],
+   "area": 3.8886875331401844,
+   "b": 0.7500000000000003,
+   "d": 5.184916710853577
+  },
+  {
+   "id": "belfry-arcade-n|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-arcade-n",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.04889024194184836,
+    0.725
+   ],
+   "area": 3.8886875331401844,
+   "b": 5.184916710853577,
+   "d": 0.7500000000000003
+  },
+  {
+   "id": "belfry-arcade-s|crown",
+   "bodyA": "crown",
+   "bodyB": "belfry-arcade-s",
+   "kind": "bed",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.04889024194184836,
+    0.725
+   ],
+   "area": 3.8886875331401844,
+   "b": 5.184916710853577,
+   "d": 0.7500000000000003
+  },
+  {
+   "id": "crown|spire-lower",
+   "bodyA": "spire-lower",
+   "bodyB": "crown",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.78
+   ],
+   "area": 78.11461837715943,
+   "b": 8.838247472047806,
+   "d": 8.838247472047806,
+   "steel_area": 0.07,
+   "steel_depth": 6.186773230433464
+  },
+  {
+   "id": "spire-lower|spire-upper",
+   "bodyA": "spire-upper",
+   "bodyB": "spire-lower",
+   "kind": "bed",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.885
+   ],
+   "area": 9.926272086107206,
+   "b": 3.1505986869335176,
+   "d": 3.1505986869335176,
+   "steel_area": 0.07,
+   "steel_depth": 2.205419080853462
+  },
+  {
+   "id": "__ground__|core-1",
+   "bodyA": "core-1",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "steel-frame",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "area": 75.1768204981618,
+   "b": 8.670456764101981,
+   "d": 8.670456764101981,
+   "steel_area": 1.6,
+   "steel_depth": 7.670456764101981
+  },
+  {
+   "id": "__ground__|clad-1-e",
+   "bodyA": "clad-1-e",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.056153196430245,
+    0.0,
+    0.0
+   ],
+   "area": 20.622804481113516,
+   "b": 1.7066539362072948,
+   "d": 12.083764636516571
+  },
+  {
+   "id": "__ground__|clad-1-w",
+   "bodyA": "clad-1-w",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    -0.056153196430245,
+    0.0,
+    0.0
+   ],
+   "area": 20.622804481113516,
+   "b": 1.7066539362072948,
+   "d": 12.083764636516571
+  },
+  {
+   "id": "__ground__|clad-1-n",
+   "bodyA": "clad-1-n",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    0.056153196430245,
+    0.0
+   ],
+   "area": 14.79746916516981,
+   "b": 8.670456764101981,
+   "d": 1.7066539362072948
+  },
+  {
+   "id": "__ground__|clad-1-s",
+   "bodyA": "clad-1-s",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "granite-cladding",
+   "axis": 2,
+   "center": [
+    0.0,
+    -0.056153196430245,
+    0.0
+   ],
+   "area": 14.79746916516981,
+   "b": 8.670456764101981,
+   "d": 1.7066539362072948
+  }
+ ],
+ "interior": {
+  "count": 123323,
+  "spacing_m": 0.35,
+  "perPart": {
+   "core-1": 7002,
+   "clad-1-e": 4972,
+   "clad-1-w": 5572,
+   "clad-1-n": 4130,
+   "clad-1-s": 4655,
+   "core-2": 6684,
+   "clad-2-e": 3170,
+   "clad-2-w": 3170,
+   "clad-2-n": 2788,
+   "clad-2-s": 2788,
+   "core-3": 6662,
+   "clad-3-e": 3116,
+   "clad-3-w": 3116,
+   "clad-3-n": 2788,
+   "clad-3-s": 2788,
+   "core-4": 6825,
+   "clad-4-e": 3034,
+   "clad-4-w": 3034,
+   "clad-4-n": 2706,
+   "clad-4-s": 2706,
+   "core-5": 5961,
+   "clad-5-e": 2810,
+   "clad-5-w": 2810,
+   "clad-5-n": 2496,
+   "clad-5-s": 2496,
+   "core-6": 6261,
+   "clad-6-e": 1984,
+   "clad-6-w": 1984,
+   "clad-6-n": 1782,
+   "clad-6-s": 1782,
+   "belfry-pier-ne": 326,
+   "belfry-pier-nw": 281,
+   "belfry-pier-se": 341,
+   "belfry-pier-sw": 289,
+   "belfry-arcade-e": 294,
+   "belfry-arcade-w": 294,
+   "belfry-arcade-n": 294,
+   "belfry-arcade-s": 294,
+   "bells": 1487,
+   "crown": 4707,
+   "spire-lower": 2488,
+   "spire-upper": 156
+  }
+ },
+ "meansAabb": [
+  [
+   -0.065388,
+   -0.065388,
+   0.0
+  ],
+  [
+   0.065388,
+   0.065388,
+   0.999459
+  ]
+ ]
+}
