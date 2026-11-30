@@ -100,9 +100,13 @@ body[data-building="landmark"] :is(#tower-details, #tower-note) { display: none;
 .simulation-options > .primary-action:hover { background: #273c2d; }
 .simulation-options > select { margin-bottom: 10px; }
 .simulation-options > .hint { margin: 8px 0; }
-#earthquake-simulation[data-replay-active] > :not([data-replay-controls]) { display: none; }
+#landmark-motion[data-replay-active] > :is(legend, .panel-heading, .hazard-switch, .playback-footer),
+#landmark-motion[data-replay-active] #earthquake-simulation > :not([data-replay-controls]) { display: none; }
+#landmark-motion[data-replay-active] :is(#earthquake-simulation, [data-replay-controls]) { margin-top: 0; }
 #structural-replay-panel { border: 0; padding: 0; min-width: 0; margin-inline: 0; }
+#structural-replay-panel legend { padding: 0; }
 #structural-replay-panel input[type=range] { margin-bottom: 3px; }
+.replay-links { display: flex; align-items: baseline; gap: 14px; }
 .quiet-action { padding: 4px 0; border: 0; background: transparent; color: #42604b; text-decoration: underline; text-underline-offset: 3px; font-size: 11px; }
 .playback-footer { display: flex; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #e0e3dc; }
 .playback-footer .hint { margin: 0; flex: 1; }

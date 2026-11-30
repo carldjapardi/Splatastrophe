@@ -5,7 +5,6 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
-import shutil
 
 import numpy as np
 
@@ -17,7 +16,7 @@ def package(source: Path, alignment: Path, output: Path) -> None:
     scenario = next((case for case in manifest["cases"] if case["id"] == "overload"), None)
     if scenario is None:
         raise ValueError("Verified export has no overload case")
-    scenario["title"] = "3.2 g (magnitude unassigned)"
+    scenario["title"] = "3.2 g test · Magnitude 7.4 Tabas recording"
     manifest["cases"] = [scenario]
     with np.load(alignment) as mesh:
         manifest["alignment"] = {
@@ -33,7 +32,9 @@ def package(source: Path, alignment: Path, output: Path) -> None:
         packed = gzip.compress(raw, compresslevel=9, mtime=0)
         asset["file"] = f"{Path(asset['file']).stem}-{hashlib.sha256(packed).hexdigest()[:12]}.bin.gz"
         (output / asset["file"]).write_bytes(packed)
-    shutil.copyfile(source / "ATTRIBUTION.txt", output / "ATTRIBUTION.txt")
+    credits = (source / "ATTRIBUTION.txt").read_text().rstrip()
+    (output / "ATTRIBUTION.txt").write_text(credits + "\n\n1978 Tabas earthquake (M 7.4), USGS catalog.\n"
+                                           "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem676813/shakemap\n")
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 

@@ -122,7 +122,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
 
     if (entry.structuralReplay) {
       const host = document.querySelector<HTMLElement>('#earthquake-simulation')!;
-      const motionStatus = document.querySelector<HTMLElement>('#landmark-motion-status')!;
+      const simulation = document.querySelector<HTMLElement>('#landmark-motion')!;
       const loadStatus = document.querySelector<HTMLElement>('#load-status')!;
       let landmarkStatus: string | null = null;
       const source = new URL(`${import.meta.env.BASE_URL}${entry.structuralReplay}`, document.baseURI);
@@ -132,8 +132,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
           landmark.enabled = false;
           gapFill.setEnabled(false);
           gapToggle.disabled = true;
-          host.dataset.replayActive = 'true';
-          motionStatus.hidden = true;
+          simulation.dataset.replayActive = 'true';
           landmarkStatus = loadStatus.textContent;
           loadStatus.textContent = 'Ready · Blender structural replay';
         },
@@ -141,16 +140,12 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
           landmark.enabled = true;
           gapFill.setEnabled(gapToggle.getAttribute('aria-pressed') === 'true');
           gapToggle.disabled = false;
-          delete host.dataset.replayActive;
-          motionStatus.hidden = false;
+          delete simulation.dataset.replayActive;
           if (loadStatus.dataset.state === 'ready') loadStatus.textContent = landmarkStatus;
         },
       });
       disposeReplay = replay.dispose;
       document.querySelector('#landmark-recording')!.addEventListener('click', replay.exit, { ...options, capture: true });
-      document.querySelector('#landmark-motion-reset')!.addEventListener('click', () => {
-        if (replay.isActive()) replay.reset();
-      }, options);
       document.querySelectorAll<HTMLInputElement>('input[name="simulation"]:not([value="earthquake"])').forEach(tab => {
         tab.addEventListener('change', () => { if (tab.checked) replay.exit(); }, options);
       });

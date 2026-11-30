@@ -11,3 +11,6 @@ and structural assumptions were made for this Splatastrophe experiment.
 Ground motion: 1978 Tabas fault-normal record from OpenSees Example 5.
 https://github.com/OpenSees/OpenSees/blob/master/EXAMPLES/ExampleScripts/tabasFN.txt
 The collapse case is an illustrative amplified record.
+
+1978 Tabas earthquake (M 7.4), USGS catalog.
+https://earthquake.usgs.gov/earthquakes/eventpage/iscgem676813/shakemap

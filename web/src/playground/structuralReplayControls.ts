@@ -13,15 +13,18 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
     <button type="button" data-replay-open aria-controls="structural-replay-panel">${openLabel}</button>
     <p class="hint" data-replay-status role="status" hidden></p>
     <fieldset id="structural-replay-panel" class="simulation-options" data-replay-panel hidden>
-      <legend class="sr-only">Blender collapse replay</legend>
+      <legend class="panel-heading">Blender collapse replay</legend>
       <p><strong data-replay-scenario></strong></p>
-      <p class="hint">Watch a 3D model built in Blender collapse under an amplified earthquake recording. The structure and material strengths are modeled with assumptions.</p>
+      <p class="hint">The 1978 earthquake recording is amplified to 3.2 g peak acceleration at the base of the model. The tower’s interior and material strengths are estimated.</p>
       <label class="check"><input type="checkbox" data-replay-cutaway> Interior cutaway</label>
       <button class="primary-action" type="button" data-replay-play>Play</button>
       <label for="structural-replay-time">Time <output for="structural-replay-time" aria-live="off" data-replay-readout></output></label>
       <input id="structural-replay-time" type="range" data-replay-time min="0" max="0" step="0.0625" value="0">
       <p class="hint" data-replay-event></p>
-      <a class="header-link" data-replay-credits>Sources and credits</a>
+      <div class="replay-links">
+        <button class="quiet-action" type="button" data-replay-reset>Reset replay</button>
+        <a class="header-link" data-replay-credits>Sources and credits</a>
+      </div>
     </fieldset>`;
   host.append(controls);
 
@@ -148,7 +151,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
       active = true;
       replay.show(true);
       panel.hidden = false;
-      toggle.textContent = 'Back to earthquake';
+      toggle.textContent = 'Back to simulation';
       toggle.setAttribute('aria-expanded', 'true');
       reset();
     });
@@ -169,6 +172,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
     if (!playing && elapsed >= duration) seek(0);
     setPlaying(!playing);
   }, options);
+  controls.querySelector('[data-replay-reset]')!.addEventListener('click', reset, options);
   slider.addEventListener('input', () => {
     seek(slider.valueAsNumber);
     setPlaying(false);
@@ -180,9 +184,7 @@ export function mountStructuralReplayControls(app: Application, host: HTMLElemen
   });
 
   return {
-    reset,
     exit,
-    isActive: () => active,
     dispose() {
       exit();
       lifetime.abort();
