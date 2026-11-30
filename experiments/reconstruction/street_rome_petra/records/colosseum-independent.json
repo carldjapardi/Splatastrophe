@@ -1,0 +1,77 @@
+{
+  "gains": [
+    1.2999999523162842,
+    1.2594033479690552,
+    0.8700000047683716
+  ],
+  "measurements": [
+    {
+      "station": 0,
+      "source": 0,
+      "pnp_inliers": 14,
+      "heldout_candidates": 8,
+      "heldout_median_px": 41.05969658484954,
+      "seen_splat_observations": 12003,
+      "base_mae": 61.12463524681827,
+      "strong_transfer_mae": 63.87798427891401,
+      "final_mae": 56.985319939552134
+    },
+    {
+      "station": 1,
+      "source": 0,
+      "pnp_inliers": 945,
+      "heldout_candidates": 559,
+      "heldout_median_px": 9.431085771494947,
+      "seen_splat_observations": 12244,
+      "base_mae": 42.70701308589687,
+      "strong_transfer_mae": 30.721900969983356,
+      "final_mae": 31.517579692997927
+    },
+    {
+      "station": 2,
+      "source": 1,
+      "pnp_inliers": 273,
+      "heldout_candidates": 292,
+      "heldout_median_px": 12.872645033722586,
+      "seen_splat_observations": 10596,
+      "base_mae": 41.465207251384854,
+      "strong_transfer_mae": 40.51906595335841,
+      "final_mae": 35.46375264008781
+    },
+    {
+      "station": 3,
+      "source": 1,
+      "pnp_inliers": 40,
+      "heldout_candidates": 62,
+      "heldout_median_px": 28.30465120929326,
+      "seen_splat_observations": 9846,
+      "base_mae": 32.05633495682323,
+      "strong_transfer_mae": 50.735317910118276,
+      "final_mae": 38.75306188675524
+    },
+    {
+      "station": 4,
+      "source": 2,
+      "pnp_inliers": 47,
+      "heldout_candidates": 26,
+      "heldout_median_px": 7.595694186865965,
+      "seen_splat_observations": 9817,
+      "base_mae": 66.69607051400638,
+      "strong_transfer_mae": 53.6492396884802,
+      "final_mae": 52.00988058003408
+    },
+    {
+      "station": 5,
+      "source": 2,
+      "pnp_inliers": 169,
+      "heldout_candidates": 137,
+      "heldout_median_px": 18.64387538132583,
+      "seen_splat_observations": 8241,
+      "base_mae": 48.67054954393918,
+      "strong_transfer_mae": 55.126280768422056,
+      "final_mae": 43.417202270282786
+    }
+  ],
+  "Google_appearance_samples": 151808,
+  "output": 1597188
+}

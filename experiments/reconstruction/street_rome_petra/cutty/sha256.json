@@ -1,0 +1,42 @@
+{
+  "cutty/p00.jpg": {
+    "bytes": 1616988,
+    "sha256": "079e0cb3e9d2d93f956189df75090e8efeea07a8dac1c9af6613720f2480ea93"
+  },
+  "cutty/p01.jpg": {
+    "bytes": 1457686,
+    "sha256": "2bcc89e96ec7d3ad14840269109ca51634d3724d077933b0f2f1e5bbf3b0ea1f"
+  },
+  "cutty/p02.jpg": {
+    "bytes": 1481809,
+    "sha256": "a64d5ad5e168d6413afc9bddbd6e13d9515956da57d81234686a89c8dde1e9ef"
+  },
+  "cutty/p03.jpg": {
+    "bytes": 1275951,
+    "sha256": "40797ebd408ce3523606293edf396b70967bc594495384227f7c7841124576d4"
+  },
+  "cutty/p04.jpg": {
+    "bytes": 1403930,
+    "sha256": "4654aadc94c62417e749782ed5cf471260cb5221c8aa06d8cf0e9afbd818268a"
+  },
+  "cutty/p05.jpg": {
+    "bytes": 1540040,
+    "sha256": "08008adc14beab446f67ed64b60eaef4a2b78948a8864775d9446a2f5ccfe7cc"
+  },
+  "cutty/high0.jpg": {
+    "bytes": 6228801,
+    "sha256": "442f093fbff466c21bfc0eef85eedc9b3858ad21730f4984afa808f002e077f7"
+  },
+  "cutty/high2.jpg": {
+    "bytes": 5661936,
+    "sha256": "51b7c78b5dc2ba4256c8f8c8eb9fb2e7ceaa968d3bbb33f8866770998a337ca8"
+  },
+  "cutty/surface.ply": {
+    "bytes": 9410994,
+    "sha256": "36d24643f29c7541dcc402ac12332c5175fa2e6ac8d75969f1ac72e38d1f77f8"
+  },
+  "cutty-surface.sog": {
+    "bytes": 1231669,
+    "sha256": "164276218ab9266d75d782be4d490ff4aaee85d49cf6f605bcc04553e0cfa603"
+  }
+}

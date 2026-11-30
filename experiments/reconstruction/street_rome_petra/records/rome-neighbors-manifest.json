@@ -1,0 +1,816 @@
+{
+  "source": "Google Map Tiles API / Street View",
+  "radius_m": 2,
+  "requested_stations": [
+    {
+      "name": "outer_0_0",
+      "lat": 41.890680948702936,
+      "lng": 12.493784000530463
+    },
+    {
+      "name": "outer_0_1",
+      "lat": 41.89081339326699,
+      "lng": 12.493366528320875
+    },
+    {
+      "name": "outer_1_2",
+      "lat": 41.89110474975103,
+      "lng": 12.492398236680229
+    },
+    {
+      "name": "outer_1_3",
+      "lat": 41.89115971821425,
+      "lng": 12.492029157500507
+    },
+    {
+      "name": "outer_2_4",
+      "lat": 41.88926809441563,
+      "lng": 12.491675042112629
+    },
+    {
+      "name": "outer_2_5",
+      "lat": 41.88927964909319,
+      "lng": 12.491859405978989
+    },
+    {
+      "name": "outer_3_6",
+      "lat": 41.88927517329725,
+      "lng": 12.491969831940045
+    },
+    {
+      "name": "outer_3_7",
+      "lat": 41.88926501875565,
+      "lng": 12.492340485947421
+    }
+  ],
+  "panoramas": [
+    {
+      "name": "pano_000",
+      "stations": [
+        "outer_0_0"
+      ],
+      "camera": {
+        "lat": 41.890680948702936,
+        "lng": 12.493784000530463,
+        "date": "2014-10",
+        "heading": 294.36893,
+        "tilt": 87.615,
+        "roll": 0.44263643,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        3328,
+        1664
+      ],
+      "images": [
+        {
+          "file": "pano_000_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_000_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pano_001",
+      "stations": [
+        "outer_0_1"
+      ],
+      "camera": {
+        "lat": 41.89081339326699,
+        "lng": 12.493366528320875,
+        "date": "2015-10",
+        "heading": 297.14844,
+        "tilt": 88.13876,
+        "roll": 0.068631455,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        3328,
+        1664
+      ],
+      "images": [
+        {
+          "file": "pano_001_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_001_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pano_002",
+      "stations": [
+        "outer_1_2"
+      ],
+      "camera": {
+        "lat": 41.89110474975103,
+        "lng": 12.492398236680229,
+        "date": "2015-10",
+        "heading": 279.14725,
+        "tilt": 90.23769,
+        "roll": 3.7226267,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        3328,
+        1664
+      ],
+      "images": [
+        {
+          "file": "pano_002_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_002_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pano_003",
+      "stations": [
+        "outer_1_3"
+      ],
+      "camera": {
+        "lat": 41.89115971821425,
+        "lng": 12.492029157500507,
+        "date": "2014-10",
+        "heading": 98.20846,
+        "tilt": 90.28251,
+        "roll": 357.9672,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        3328,
+        1664
+      ],
+      "images": [
+        {
+          "file": "pano_003_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_003_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pano_004",
+      "stations": [
+        "outer_2_4"
+      ],
+      "camera": {
+        "lat": 41.88926809441563,
+        "lng": 12.491675042112629,
+        "date": "2026-09",
+        "heading": 263.4718,
+        "tilt": 86.522934,
+        "roll": 1.5723603,
+        "imageHeight": 8192,
+        "imageWidth": 16384,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        4096,
+        2048
+      ],
+      "images": [
+        {
+          "file": "pano_004_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_004_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pano_005",
+      "stations": [
+        "outer_2_5"
+      ],
+      "camera": {
+        "lat": 41.88927964909319,
+        "lng": 12.491859405978989,
+        "date": "2024-05",
+        "heading": 272.42245,
+        "tilt": 87.85383,
+        "roll": 0.49984398,
+        "imageHeight": 8192,
+        "imageWidth": 16384,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        4096,
+        2048
+      ],
+      "images": [
+        {
+          "file": "pano_005_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_005_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pano_006",
+      "stations": [
+        "outer_3_6"
+      ],
+      "camera": {
+        "lat": 41.88927517329725,
+        "lng": 12.491969831940045,
+        "date": "2026-09",
+        "heading": 270.55975,
+        "tilt": 87.56702,
+        "roll": 0.7295153,
+        "imageHeight": 8192,
+        "imageWidth": 16384,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        4096,
+        2048
+      ],
+      "images": [
+        {
+          "file": "pano_006_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_006_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    },
+    {
+      "name": "pano_007",
+      "stations": [
+        "outer_3_7"
+      ],
+      "camera": {
+        "lat": 41.88926501875565,
+        "lng": 12.492340485947421,
+        "date": "2026-09",
+        "heading": 270.64923,
+        "tilt": 87.56733,
+        "roll": 0.5476036,
+        "imageHeight": 8192,
+        "imageWidth": 16384,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "tile_zoom": 3,
+      "panorama_size": [
+        4096,
+        2048
+      ],
+      "images": [
+        {
+          "file": "pano_007_000_00.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_000_40.jpg",
+          "panorama_yaw": 0,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_060_00.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_060_40.jpg",
+          "panorama_yaw": 60,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_120_00.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_120_40.jpg",
+          "panorama_yaw": 120,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_180_00.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_180_40.jpg",
+          "panorama_yaw": 180,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_240_00.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_240_40.jpg",
+          "panorama_yaw": 240,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_300_00.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 0,
+          "horizontal_fov": 86
+        },
+        {
+          "file": "pano_007_300_40.jpg",
+          "panorama_yaw": 300,
+          "panorama_pitch": 40,
+          "horizontal_fov": 86
+        }
+      ]
+    }
+  ]
+}

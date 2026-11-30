@@ -1,0 +1,170 @@
+[
+  {
+    "landmark": "westmount-city-hall",
+    "stations": 25,
+    "distinct_panoramas": 18,
+    "google_attributed": 16,
+    "targeted_views": 8
+  },
+  {
+    "landmark": "montreal-clock-tower",
+    "stations": 25,
+    "distinct_panoramas": 17,
+    "google_attributed": 11,
+    "targeted_views": 5
+  },
+  {
+    "landmark": "brandenburg-gate",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 8,
+    "targeted_views": 6
+  },
+  {
+    "landmark": "trevi-fountain",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 5,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "westminster",
+    "stations": 25,
+    "distinct_panoramas": 22,
+    "google_attributed": 6,
+    "targeted_views": 4
+  },
+  {
+    "landmark": "taj-mahal",
+    "stations": 25,
+    "distinct_panoramas": 23,
+    "google_attributed": 13,
+    "targeted_views": 8
+  },
+  {
+    "landmark": "reichstag",
+    "stations": 25,
+    "distinct_panoramas": 24,
+    "google_attributed": 7,
+    "targeted_views": 4
+  },
+  {
+    "landmark": "nara-temple",
+    "stations": 25,
+    "distinct_panoramas": 14,
+    "google_attributed": 0,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "sather-tower",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 17,
+    "targeted_views": 7
+  },
+  {
+    "landmark": "golden-gate-bridge",
+    "stations": 25,
+    "distinct_panoramas": 6,
+    "google_attributed": 1,
+    "targeted_views": 1
+  },
+  {
+    "landmark": "eiffel-tower",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 12,
+    "targeted_views": 6
+  },
+  {
+    "landmark": "statue-of-liberty",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 13,
+    "targeted_views": 8
+  },
+  {
+    "landmark": "brooklyn-bridge",
+    "stations": 25,
+    "distinct_panoramas": 11,
+    "google_attributed": 3,
+    "targeted_views": 3
+  },
+  {
+    "landmark": "great-pyramid",
+    "stations": 25,
+    "distinct_panoramas": 21,
+    "google_attributed": 10,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "chichen-itza",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 12,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "colosseum",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 10,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "badaling-great-wall",
+    "stations": 25,
+    "distinct_panoramas": 12,
+    "google_attributed": 0,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "machu-picchu",
+    "stations": 25,
+    "distinct_panoramas": 15,
+    "google_attributed": 10,
+    "targeted_views": 6
+  },
+  {
+    "landmark": "petra",
+    "stations": 25,
+    "distinct_panoramas": 20,
+    "google_attributed": 5,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "parthenon",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 0,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "ahu-tongariki",
+    "stations": 25,
+    "distinct_panoramas": 18,
+    "google_attributed": 0,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "david",
+    "stations": 25,
+    "distinct_panoramas": 12,
+    "google_attributed": 3,
+    "targeted_views": 3
+  },
+  {
+    "landmark": "venus-de-milo",
+    "stations": 25,
+    "distinct_panoramas": 15,
+    "google_attributed": 0,
+    "targeted_views": 0
+  },
+  {
+    "landmark": "cutty-sark",
+    "stations": 25,
+    "distinct_panoramas": 25,
+    "google_attributed": 15,
+    "targeted_views": 7
+  }
+]

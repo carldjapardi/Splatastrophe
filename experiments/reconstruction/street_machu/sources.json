@@ -1,0 +1,36 @@
+{
+  "name": "Machu Picchu \u2013 Temple of the Sun (Torre\u00f3n)",
+  "scope": "Bounded curved masonry, windows, rock foundation, adjoining wall fragments present in laser scan. No full citadel.",
+  "source_url": "https://gmv.cast.uark.edu/region-data/region/peru/machu-picchu-peru-temple-of-the-sun-2/",
+  "archive_url": "https://cast.uark.edu/assets/images/Education/Geomatics_Archaeology/Temple_Sun_50.zip",
+  "archive_sha256": "30fb12d43fbb98e613783db1632c2646363f3208985c021003a59622d7763abf",
+  "obj_sha256": "b30c7f06c8e9f256c4a266df19112486312e85434ecb65cf858e79444fc272b3",
+  "credit": "Instituto Nacional de Cultura, Center for Advanced Spatial Technologies (University of Arkansas) and Cotsen Institute for Archaeology (UCLA).",
+  "citation": "Winters, Snow. 2011. Machu Picchu, Peru \u2013 Temple of the Sun. CAST Technical Publications Series, no. 7349.",
+  "license": "CC BY-NC 3.0",
+  "source_year": 2009,
+  "vertices": 277344,
+  "triangles": 546137,
+  "method": "Area-weighted surface sampling, seeded 732, interpolated original grayscale vertex values, tangent splats; no photographic color or invented backs. Source coordinates centered and scaled by .001, assuming millimeters.",
+  "splats": 850000,
+  "model_sha256": "1ace6fc20196b4aa839c9507e1f0dd2e8c3ce87b915ea0c36f24dc05fbfc3dda",
+  "check": "Eight decoded Spirula orbit renders. A separate Google Street View frame shows the curved termination and high rectangular aperture at a distance; no pixel registration or photometric transfer.",
+  "photo_camera": {
+    "camera": {
+      "lat": -13.164178347429983,
+      "lng": -72.5446895669306,
+      "date": "2015-08",
+      "heading": 344.89734,
+      "tilt": 83.58271,
+      "roll": 357.41486,
+      "imageHeight": 6656,
+      "imageWidth": 13312,
+      "copyright": "From the Owner, Photo by: Google"
+    },
+    "pitch": 0.0,
+    "heading": -30.873193661950666,
+    "focal": 315,
+    "dist": 12.74166320566683
+  },
+  "limitations": "Grayscale; partial scan, prominent dark unobserved wall backs and irregular cut edges. No reconstruction of adjacent site or surrounding terrain. No GPU training."
+}

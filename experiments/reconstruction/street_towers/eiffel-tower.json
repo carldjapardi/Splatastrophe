@@ -1,0 +1,28 @@
+{
+  "scene": "eiffel-tower",
+  "source_asset": "eiffel-tower-surface-c2d9944903b1.sog",
+  "sha256": "4381c5325fd8dfe1b8557df1244e0a332aae523d75fd30f843c333870edf38fc",
+  "selected": 10135,
+  "changed": 9876,
+  "total": 1572417,
+  "region": "northwest first observation deck, rectangular lower frieze",
+  "photograph": {
+    "camera": {
+      "lat": 48.85918352376128,
+      "lng": 2.293697355662446,
+      "heading": 41.80456,
+      "tilt": 88.6012,
+      "roll": 1.3683001,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2025-06",
+      "imageWidth": 16384,
+      "imageHeight": 8192
+    },
+    "pitch": 51.079092184474305,
+    "heading": 150.23915430782057,
+    "focal": 278.9923307540587,
+    "dist": 118.2988898786957
+  },
+  "calibration_photo_luminance_mae_before": 16.61222967179797,
+  "calibration_photo_luminance_mae_after": 7.34501873858928
+}

@@ -1,0 +1,47 @@
+{
+  "nara-temple": {
+    "method": "Checked 12 positions within the hall footprint, 14 along both side paths, 25 on the northern and southern approaches, and 16 outer side paths. Radius 16 m. Traced the closest official panorama along its metadata links; a 36-camera cap bounded the follow-up. Inspected the full panorama and a crop facing the hall.",
+    "target_lat_lng": [
+      34.68902,
+      135.83982
+    ],
+    "new_station_count": 67,
+    "unique_panoramas": 28,
+    "google_attributed_count": 1,
+    "official_capture": {
+      "lat": 34.68664371339064,
+      "lng": 135.84080596909575,
+      "heading": 274.94208,
+      "tilt": 91.36494,
+      "roll": 359.99893,
+      "date": "2016-11",
+      "copyright": "From the Owner, Photo by: Google"
+    },
+    "official_distance_m": 279.198,
+    "linked_cameras": 36,
+    "linked_distance_range_m": [
+      276.8198817654758,
+      339.52842526444334
+    ],
+    "result": "The southern approach produced no usable hall surface. A separate February 2025 route at Daibutsu-ike pond subsequently provided two usable western upper roof views, tested in nara-temple.json."
+  },
+  "david-florence": {
+    "requested_object": "Michelangelo’s original marble David in the Galleria dell’Accademia, Florence",
+    "sources": [
+      {
+        "url": "https://www.graphics.stanford.edu/data/mich/",
+        "finding": "The Digital Michelangelo Project scanned the original in Florence. Its archive requires an application and specifies controlled academic access. No project license permitting public distribution was available."
+      },
+      {
+        "url": "https://artsandculture.google.com/asset/david-michelangelo-scan-the-world/OQFTUx79zTp0sw?hl=en",
+        "finding": "Scan the World identifies its downloadable model as a plaster cast held and scanned at Statens Museum for Kunst."
+      },
+      {
+        "url": "https://www.turbosquid.com/FullPreview/1888777",
+        "finding": "K3Da describes a separate 2016 capture of the original using 360 ground photos, offered under an editorial-use listing. No license for a downloadable public splat was verified."
+      }
+    ],
+    "street_view": "Three locally acquired Florence Street View cameras show streets outside the museum. The statue is absent.",
+    "result": "No verified original scan with public redistribution permission was found among the checked sources. No substitute cast was exported."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "petra.glb": {
+    "sha256": "a527603b86511be431fd506b732929ee134a2b4b625f04f3e2dca4eae7b4824c",
+    "bytes": 8062408
+  },
+  "rome-hf.glb": {
+    "sha256": "cd06e03bcb6b122b1bea982dc406ff4aa7fa6300814fe24089d84fc9b3636422",
+    "bytes": 164582720
+  },
+  "colosseum.osm": {
+    "sha256": "46459f9ad5c5fe5a7d600fef5f773a7f11d0d5a780f6807e46de91a802053dd0",
+    "bytes": 1864796
+  },
+  "petra-photographic.ply": {
+    "sha256": "da9dfc76b62b5a16b115cda6e6b9a00c4096f05698732995e3c07fa5b08211ee",
+    "bytes": 13984514
+  },
+  "colosseum-final.ply": {
+    "sha256": "3bf208fc6fd309d9f2ece3ca0f4440c89e95a79bd39148ff22c78b5a79927bcb",
+    "bytes": 89442891
+  },
+  "petra-final.sog": {
+    "sha256": "4170c3d423e517909bfdd8ab01c63365ad340fb4b7aae52f8f4e95c5fa1759c1",
+    "bytes": 1989492
+  },
+  "colosseum-final.sog": {
+    "sha256": "98a2de0658d09e86a856aa25368f68d189e02ae9f764eb7bd5a626af93095281",
+    "bytes": 10665807
+  },
+  "petra-high/pano_000.jpg": {
+    "sha256": "1d66bec979a6695c03bb6e77025c7961e37cdc01734366cd001be441a80d3e4d",
+    "bytes": 4263350
+  },
+  "petra-high/pano_001.jpg": {
+    "sha256": "a4fa0c163ba7e33906d934b7c47039a61e74c2c1b38e99ba8ab21bd886fec337",
+    "bytes": 4176446
+  },
+  "petra-high/pano_002.jpg": {
+    "sha256": "de9d49ef85641c13555073c243399af35e9d2348e86121a749163584122d959c",
+    "bytes": 4439357
+  },
+  "petra-high/pano_003.jpg": {
+    "sha256": "b98cff5564b9396b15826c649220d18f69833b73c145d54475725bda469f976c",
+    "bytes": 4542797
+  },
+  "petra-high/pano_004.jpg": {
+    "sha256": "cd073e3a54b678021bc598eed99b635c8b6c1372da5e97f3134da8b1f4c13d8f",
+    "bytes": 3857360
+  },
+  "rome-high/pano_000.jpg": {
+    "sha256": "a68a6b7c43041b37d98d859f8fa369dc0e040c8942de98daa52e171187241a2e",
+    "bytes": 3560478
+  },
+  "rome-high/pano_001.jpg": {
+    "sha256": "15554d258cdca438c4716a4e5815e865c525499e90ef63b98a6e70fd8331979f",
+    "bytes": 3429833
+  },
+  "rome-high/pano_002.jpg": {
+    "sha256": "c26a6a9c788b34d59472bfef9082b45e3b57fa99e6a8d051a1b86ba93593437c",
+    "bytes": 7678835
+  },
+  "rome-high/pano_003.jpg": {
+    "sha256": "5f8303436e0d58b963e14ddb7bf1a35261021a18259db092ade5db82618f81ed",
+    "bytes": 7244942
+  },
+  "rome-neighbors/pano_000.jpg": {
+    "sha256": "256d8aefd05041201d77a1686cc6ef3c1462685a713fa8ea4c509a48182fa85d",
+    "bytes": 1331442
+  },
+  "rome-neighbors/pano_001.jpg": {
+    "sha256": "99b8aee22437461fc200f3edb5f67de08b66fbdabc56268b6c70a4216d22821d",
+    "bytes": 1176948
+  },
+  "rome-neighbors/pano_002.jpg": {
+    "sha256": "f9846c6cc9f501417ae7aff46220d7866916955d491d75d8d834f173bd9d3443",
+    "bytes": 1110824
+  },
+  "rome-neighbors/pano_003.jpg": {
+    "sha256": "56b1c9ecaec933661c1893aba509940772a9c0b7532fdd0411ec395aa91c0318",
+    "bytes": 1437617
+  },
+  "rome-neighbors/pano_004.jpg": {
+    "sha256": "7b82f8dd3f5debea789f30357101746e2971d38a673b72d75039f10def4ec0c6",
+    "bytes": 1402906
+  },
+  "rome-neighbors/pano_005.jpg": {
+    "sha256": "f889bb816e808569f1188c94d4e192226a5bca294f05574c47baaa31c374af6d",
+    "bytes": 2231183
+  },
+  "rome-neighbors/pano_006.jpg": {
+    "sha256": "fd794d3b437018d71929a928caf2a8191fc9dbf27d11b2c91e69f0c24bdca1c8",
+    "bytes": 1393837
+  },
+  "rome-neighbors/pano_007.jpg": {
+    "sha256": "41a65facc75d0b31cba715dada9e90f749cfe3b374d5fc50d0bfe7cc3097e58e",
+    "bytes": 1659442
+  }
+}

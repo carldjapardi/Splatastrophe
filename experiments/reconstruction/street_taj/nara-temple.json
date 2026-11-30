@@ -1,0 +1,368 @@
+{
+  "asset": "nara-temple-surface-6ce0b3109516.sog",
+  "baseline_sha256": "6ce0b310951695ec4f25e30696bfa1a0cb7e588c33fb7d0dc5b1101009b49d03",
+  "candidate_sha256": "78dccb78a679a7642059882dd2620c47711f02d0fbc77e09331ae387fb18c84a",
+  "patches": [
+    {
+      "polygon": [
+        [
+          0.39166666666666666,
+          0.48125
+        ],
+        [
+          0.43333333333333335,
+          0.44375
+        ],
+        [
+          0.4861111111111111,
+          0.3958333333333333
+        ],
+        [
+          0.5347222222222222,
+          0.43333333333333335
+        ],
+        [
+          0.5833333333333334,
+          0.46458333333333335
+        ],
+        [
+          0.6347222222222222,
+          0.49583333333333335
+        ],
+        [
+          0.6763888888888889,
+          0.5145833333333333
+        ],
+        [
+          0.7041666666666667,
+          0.5333333333333333
+        ],
+        [
+          0.7208333333333333,
+          0.5354166666666667
+        ],
+        [
+          0.7166666666666667,
+          0.54375
+        ],
+        [
+          0.6847222222222222,
+          0.55
+        ],
+        [
+          0.6458333333333334,
+          0.5520833333333334
+        ],
+        [
+          0.5916666666666667,
+          0.55
+        ],
+        [
+          0.55,
+          0.55
+        ],
+        [
+          0.49722222222222223,
+          0.5479166666666667
+        ],
+        [
+          0.4527777777777778,
+          0.54375
+        ],
+        [
+          0.41944444444444445,
+          0.5375
+        ],
+        [
+          0.39166666666666666,
+          0.53125
+        ]
+      ],
+      "strength": 1.0,
+      "color_strength": 0.75,
+      "bounds": [
+        [
+          -0.3,
+          -0.245,
+          0.317
+        ],
+        [
+          -0.067,
+          0.25,
+          0.481
+        ]
+      ],
+      "depth_tolerance": 0.012,
+      "source": "photo-catalog/nara-temple-second/roof06.png",
+      "source_sha256": "ab7d1d874d92d4215a690bad0581701b3f7c8705531b65d560ca59d694c242f9",
+      "pose": {
+        "source": "roof06.png",
+        "K": [
+          [
+            3149.266700665799,
+            0.0,
+            654.0
+          ],
+          [
+            0.0,
+            3149.266700665799,
+            674.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "image_size": [
+          1440,
+          960
+        ],
+        "rvec": [
+          0.9414586438680558,
+          -1.4527694422909052,
+          1.5260777378962334
+        ],
+        "tvec": [
+          0.023042959074502906,
+          0.20376589205744444,
+          3.070230993167078
+        ],
+        "camera_center": [
+          -2.819306724046993,
+          1.232633618199458,
+          0.022222222222222223
+        ],
+        "control_pairs_half_resolution": [
+          [
+            309,
+            219,
+            314,
+            185
+          ],
+          [
+            339,
+            207,
+            349,
+            172
+          ],
+          [
+            342,
+            217,
+            352,
+            185
+          ],
+          [
+            467,
+            273,
+            494,
+            243
+          ],
+          [
+            500,
+            284,
+            528,
+            255
+          ],
+          [
+            496,
+            294,
+            523,
+            264
+          ]
+        ],
+        "errors": [
+          3.0753604008184867,
+          0.7890255071870259,
+          5.677364165596901,
+          2.227676755756189,
+          0.9540511824361158,
+          2.686376978925794
+        ],
+        "median_px": 2.4570268673409914,
+        "radial_scale": 0.9007906997678393
+      },
+      "baseline_render": "eval-render-00001.png",
+      "baseline_sha256": "75eac1a87defc55b399ed0aeb8fdf94905b1d3905b9fd6e00a9b9f29e70198c9"
+    }
+  ],
+  "capture": "February 2025 Google Street View. The primary and withheld photographers are the same provider. The two captures have separate optical centers slightly over 32 m apart. Focal length and principal point come from the actual 4x cropped 1440-by-960 pinhole view. Six silhouette correspondences correct the initial geographic pose.",
+  "reserved_camera": {
+    "source": "roof03.png",
+    "K": [
+      [
+        3149.266700665799,
+        0.0,
+        654.0
+      ],
+      [
+        0.0,
+        3149.266700665799,
+        674.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "image_size": [
+      1440,
+      960
+    ],
+    "rvec": [
+      0.9038695656725069,
+      -1.5298584477737582,
+      1.5870608077346668
+    ],
+    "tvec": [
+      0.021103149084535956,
+      0.15217415033628093,
+      3.2323452741848193
+    ],
+    "camera_center": [
+      -2.8337989824339185,
+      1.5622892774620136,
+      0.022222222222222223
+    ],
+    "control_pairs_half_resolution": [
+      [
+        308,
+        222,
+        314,
+        166
+      ],
+      [
+        341,
+        214,
+        353,
+        155
+      ],
+      [
+        344,
+        221,
+        355,
+        166
+      ],
+      [
+        466,
+        276,
+        490,
+        225
+      ],
+      [
+        494,
+        287,
+        521,
+        237
+      ],
+      [
+        493,
+        295,
+        520,
+        244
+      ]
+    ],
+    "errors": [
+      3.2483390456619334,
+      3.343859481180481,
+      5.95967256264257,
+      1.7273812412770193,
+      2.204894588776494,
+      0.8185793780426284
+    ],
+    "median_px": 2.726616817219214,
+    "radial_scale": 0.9059749015790272
+  },
+  "sources": {
+    "02": {
+      "camera": {
+        "lat": 34.69066514841077,
+        "lng": 135.83673885678647,
+        "heading": 0.28751576,
+        "tilt": 88.25085,
+        "roll": 0.013197463,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2025-02",
+        "imageWidth": 16384,
+        "imageHeight": 8192
+      },
+      "pitch": 3.415907549878127,
+      "heading": 122.99873064702054,
+      "focal": 787.3166751664497,
+      "dist": 335.90457669535914
+    },
+    "03": {
+      "camera": {
+        "lat": 34.690415670849525,
+        "lng": 135.83674117456943,
+        "heading": 1.4382763,
+        "tilt": 89.33171,
+        "roll": 0.13513166,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2025-02",
+        "imageWidth": 16384,
+        "imageHeight": 8192
+      },
+      "pitch": 3.569082183229801,
+      "heading": 118.86860311948408,
+      "focal": 787.3166751664497,
+      "dist": 321.4535436090567
+    },
+    "06": {
+      "camera": {
+        "lat": 34.69012751046042,
+        "lng": 135.83673929137075,
+        "heading": 359.00027,
+        "tilt": 89.42642,
+        "roll": 358.9911,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2025-02",
+        "imageWidth": 16384,
+        "imageHeight": 8192
+      },
+      "pitch": 3.7314906833339583,
+      "heading": 113.61578847120722,
+      "focal": 787.3166751664497,
+      "dist": 307.4255929314312
+    }
+  },
+  "changes": [
+    {
+      "photo": "roof06.png",
+      "covered": 48628,
+      "changed": 48576
+    }
+  ],
+  "evaluation": {
+    "reserved-pond03": {
+      "before": {
+        "visible_roof_px": 4646,
+        "psnr": 12.240071296691895,
+        "detail_correlation": -0.0882572590878477,
+        "detail_rmse": 0.1493648737668991
+      },
+      "after": {
+        "visible_roof_px": 4646,
+        "psnr": 14.350823402404785,
+        "detail_correlation": -0.07757796912824694,
+        "detail_rmse": 0.1251191645860672
+      }
+    },
+    "source-pond06": {
+      "before": {
+        "visible_roof_px": 37151,
+        "psnr": 14.928995132446289,
+        "detail_correlation": -0.0487871623221035,
+        "detail_rmse": 0.10087554901838303
+      },
+      "after": {
+        "visible_roof_px": 37151,
+        "psnr": 17.524721145629883,
+        "detail_correlation": 0.10528740758938898,
+        "detail_rmse": 0.0805959403514862
+      }
+    }
+  },
+  "limitations": "The retained source area is the unoccluded west-facing upper roof. Source and evaluation from the same season and street. The bracket band, thin crest ornaments, walls, lower roof, trees and distant hills were excluded from transfer. Dark edge seams and approximate west-end geometry remain. The held-out fine-frequency correlation stays below zero."
+}

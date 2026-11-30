@@ -1,0 +1,45 @@
+{
+  "region": "west main-span stiffening truss, deck-station range -116 to +116 m, between outer chords; roadway excluded",
+  "source": {
+    "camera": {
+      "lat": 37.82003557862821,
+      "lng": -122.47972341410528,
+      "heading": 157.35419,
+      "tilt": 98.321396,
+      "roll": 2.3280926,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2014-11",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 38.07146700122058,
+    "heading": 95.44014550889507,
+    "focal": 278.9923307540587,
+    "dist": 123.83564121381744
+  },
+  "check": {
+    "camera": {
+      "lat": 37.82056484275133,
+      "lng": -122.47990317450903,
+      "heading": 190.45425,
+      "tilt": 97.862656,
+      "roll": 358.8529,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2014-11",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 31.87984838635515,
+    "heading": 116.91364981165252,
+    "focal": 298.5287838826302,
+    "dist": 155.95925759009174
+  },
+  "independent_mae_before": 40.882396393429154,
+  "independent_mae_after": 27.850762732171606,
+  "check_samples": 1858,
+  "source_asset": "golden-gate-bridge-surface-bfa401e5f0b7.sog",
+  "selected": 1863,
+  "changed": 1863,
+  "total": 742670,
+  "sha256": "26b1a3dd010eb98058ae18ebbd39b0ff1cca5ac34c68305501212833f0cc3af1"
+}

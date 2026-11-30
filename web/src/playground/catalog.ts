@@ -74,7 +74,7 @@ export function parseCatalog(value: unknown): CatalogEntry[] {
       return {
         ...identity, fixture: entry.fixture, asset,
         camera: {
-          ...parseCamera(camera, [-1.4, 1.4], [.05, 100]),
+          ...parseCamera(camera, [-1.4, 1.4], [.05, 5000], 2500),
           rotationX: bounded(camera.rotationX, 'camera.rotationX', -360, 360),
           eyeHeight: camera.eyeHeight === undefined ? undefined : bounded(camera.eyeHeight, 'camera.eyeHeight', .0001, 1),
         },
@@ -126,12 +126,12 @@ export async function loadFixture(entry: BuildingEntry, signal: AbortSignal) {
 }
 export type LoadedFixture = Awaited<ReturnType<typeof loadFixture>>;
 
-function parseCamera(camera: Record<string, unknown>, pitch: [number, number], distance: [number, number]): OrbitCamera {
+function parseCamera(camera: Record<string, unknown>, pitch: [number, number], distance: [number, number], targetLimit = 30): OrbitCamera {
   return {
     yaw: bounded(camera.yaw, 'camera.yaw', -Math.PI * 2, Math.PI * 2),
     pitch: bounded(camera.pitch, 'camera.pitch', ...pitch),
     distance: bounded(camera.distance, 'camera.distance', ...distance),
-    target: point(camera.target, 'camera.target'),
+    target: point(camera.target, 'camera.target', targetLimit),
   };
 }
 
@@ -149,7 +149,7 @@ function bounded(value: unknown, name: string, min: number, max: number): number
   }
   return value;
 }
-function point(value: unknown, name: string): Point {
+function point(value: unknown, name: string, limit = 30): Point {
   if (!Array.isArray(value) || value.length !== 3) throw new Error(`${name} must be [x, y, z]`);
-  return value.map((value) => bounded(value, name, -30, 30)) as Point;
+  return value.map((value) => bounded(value, name, -limit, limit)) as Point;
 }

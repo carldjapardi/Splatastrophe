@@ -1,0 +1,138 @@
+{
+  "scene": "giza",
+  "splats": 2321789,
+  "faces": [
+    {
+      "face": "north",
+      "primary_camera": 0,
+      "primary_source": {
+        "lat": 29.980636910030025,
+        "lng": 31.134222086372432,
+        "date": "2013-06",
+        "heading": 261.20428,
+        "tilt": 85.73277,
+        "roll": 0.47196683,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 517262,
+      "fallback_samples": 64572
+    },
+    {
+      "face": "east",
+      "primary_camera": 2,
+      "primary_source": {
+        "lat": 29.97842595207169,
+        "lng": 31.135833585418197,
+        "date": "2013-06",
+        "heading": 350.34775,
+        "tilt": 85.113625,
+        "roll": 358.77902,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 517670,
+      "fallback_samples": 62315
+    },
+    {
+      "face": "south",
+      "primary_camera": 8,
+      "primary_source": {
+        "lat": 29.977223541958526,
+        "lng": 31.134275130145596,
+        "date": "2013-06",
+        "heading": 108.23101,
+        "tilt": 87.28195,
+        "roll": 0.96690035,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 528242,
+      "fallback_samples": 51743
+    },
+    {
+      "face": "west",
+      "primary_camera": 4,
+      "primary_source": {
+        "lat": 29.97917885443817,
+        "lng": 31.132788402660708,
+        "date": "2013-06",
+        "heading": 181.15486,
+        "tilt": 87.907104,
+        "roll": 357.06567,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 481538,
+      "fallback_samples": 98447
+    }
+  ],
+  "heldout": {
+    "camera_id": 11,
+    "source": {
+      "lat": 29.97731940469072,
+      "lng": 31.13216323983258,
+      "date": "2013-06",
+      "heading": 225.02078,
+      "tilt": 83.574234,
+      "roll": 358.95078,
+      "imageHeight": 6656,
+      "imageWidth": 13312,
+      "copyright": "From the Owner, Photo by: Google"
+    },
+    "registration_controls": {
+      "b0": [
+        313,
+        335
+      ],
+      "b3": [
+        398,
+        341
+      ],
+      "b2": [
+        495,
+        329
+      ],
+      "t": [
+        402,
+        258
+      ]
+    },
+    "alignment_median_px": 0.6623012728160234,
+    "alignment_max_px": 1.5317659127256213,
+    "reference_frame": [
+      800,
+      600
+    ],
+    "heldout_crop_zoom": 2.65
+  },
+  "check": {
+    "valid_pixels": 47327,
+    "silhouette_iou": 0.9224917130074085,
+    "rgb_mae": 18.332706488896402,
+    "best_constant_rgb_mae": 11.565378466132792,
+    "sog_sha256": "f2a7e8d64e19af3772a2b0daa574bcd0a6638a2792f297e1cddca76507373a0c"
+  },
+  "source_policy": "Project owner confirmed separate permission for Google imagery used in local reconstruction. Raw photographs remain external.",
+  "method": "Approximate current measured envelope with manually registered photographic surface controls and masked-pixel fallback.",
+  "measurements": [
+    "https://egymonuments.gov.eg/monuments/the-great-pyramid/",
+    "https://aeraweb.org/wp-content/uploads/2022/08/aeragram16_2.pdf",
+    "https://doi.org/10.1038/s41467-023-36351-0"
+  ],
+  "secondary_camera": {
+    "lat": 29.977635490647522,
+    "lng": 31.13252287831517,
+    "date": "2013-06",
+    "heading": 100.94971,
+    "tilt": 86.135605,
+    "roll": 1.508179,
+    "imageHeight": 6656,
+    "imageWidth": 13312,
+    "copyright": "From the Owner, Photo by: Google"
+  }
+}

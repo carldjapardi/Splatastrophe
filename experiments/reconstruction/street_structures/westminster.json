@@ -1,0 +1,49 @@
+{
+  "check": {
+    "camera": {
+      "lat": 51.501172570465066,
+      "lng": -0.12231170159677163,
+      "date": "2013-08",
+      "heading": 164.97588,
+      "tilt": 90.00687,
+      "roll": 0.711151,
+      "imageHeight": 6656,
+      "imageWidth": 13312,
+      "copyright": "From the Owner, Photo by: Google"
+    },
+    "pitch": 9.716834324960018,
+    "heading": -119.2371895062982,
+    "focal": 680,
+    "dist": 157.67754326453945
+  },
+  "check_samples": 4758,
+  "independent_clock_mae_before": 93.24806701639567,
+  "independent_clock_mae_after": 84.46450440410402,
+  "independent_centered_mae_before": 38.456064545182365,
+  "independent_centered_mae_after": 27.236601506511516,
+  "region": "east elevation of northern river pavilion and the Elizabeth Tower upper shaft and clock slab",
+  "source": {
+    "camera": {
+      "lat": 51.500420863141315,
+      "lng": -0.12235571535143208,
+      "heading": 164.77187,
+      "tilt": 90.22553,
+      "roll": 1.2908009,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2013-08",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 10.983693255629706,
+    "heading": 238.9212644678122,
+    "focal": 787.3166751664497,
+    "dist": 198.3667301577469
+  },
+  "pavilion_samples": 12952,
+  "clock_slab_samples": 4758,
+  "source_asset": "westminster-surface-5317de1f319d.sog",
+  "selected": 17710,
+  "changed": 17196,
+  "total": 1648211,
+  "sha256": "6c4eeeb77cf8c5663ba201551cd22c3d4daba28d98ed3e4aca3021b67d954a40"
+}
