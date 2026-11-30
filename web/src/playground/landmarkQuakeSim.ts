@@ -59,6 +59,7 @@ export interface LandmarkQuakeLayout {
   height: number;
   halfWidth: number;
   halfDepth: number;
+  cells: { x: number; y: number; z: number };
   cell: [number, number, number];
   chunks: ChunkSpec[];
   cellToChunk: Uint16Array;
@@ -192,7 +193,7 @@ export function planLandmarkChunks(
     });
   }
 
-  return { height, halfWidth, halfDepth, cell, chunks, cellToChunk, joints };
+  return { height, halfWidth, halfDepth, cells, cell, chunks, cellToChunk, joints };
 }
 
 function ghzOf(height: number, halfWidth: number, halfDepth: number) {
@@ -223,14 +224,18 @@ export interface LandmarkQuakeSimOptions {
   height: number;
   /** Ground-motion scale; defaults to the current playground magnitude. */
   strength?: number;
+  cells?: { x: number; y: number; z: number };
+  group?: { x: number; y: number; z: number };
+  material?: Partial<typeof quakeMaterial>;
 }
 
 export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   const height = Math.max(options.height, 0.001);
   const halfWidth = Math.max(options.halfWidth, 0.001);
   const halfDepth = Math.max(options.halfDepth, 0.001);
-  const layout = planLandmarkChunks(halfWidth, halfDepth, height);
-  const gravity = quakeMaterial.gravityFromHeight(height);
+  const material = { ...quakeMaterial, ...options.material };
+  const layout = planLandmarkChunks(halfWidth, halfDepth, height, options.cells, options.group);
+  const gravity = material.gravityFromHeight(height);
   const groundHz = ghzOf(height, halfWidth, halfDepth);
   // Fix ground-joint anchors now that half-extents are known.
   for (const joint of layout.joints) {
@@ -238,15 +243,18 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     joint.anchorB = [joint.anchorB[0], joint.anchorB[1], groundHz];
   }
 
-  const characteristic = Math.min(...layout.chunks.map((chunk) => Math.min(...chunk.halfExtents)));
+  const characteristic = Math.max(
+    Math.min(...layout.chunks.map((chunk) => Math.min(...chunk.halfExtents))),
+    0.03 * Math.max(height, halfWidth, halfDepth),
+  );
   const assembly = await createBreakableAssembly({
     gravity: [0, 0, -gravity],
-    density: quakeMaterial.density,
-    friction: quakeMaterial.friction,
-    restitution: quakeMaterial.restitution,
-    linearDamping: quakeMaterial.linearDamping,
-    angularDamping: quakeMaterial.angularDamping,
-    fixedTimestep: quakeMaterial.fixedTimestep,
+    density: material.density,
+    friction: material.friction,
+    restitution: material.restitution,
+    linearDamping: material.linearDamping,
+    angularDamping: material.angularDamping,
+    fixedTimestep: material.fixedTimestep,
     groundHalfExtents: groundHalfExtents(height, halfWidth, halfDepth),
     bodies: layout.chunks.map((chunk) => ({
       id: chunk.id,
@@ -262,7 +270,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       // Pose-error limits are generous; strain, moment, and stability
       // checks decide earthquake and gravity failures.
       breakSeparation: Math.max(0.35 * characteristic, 0.05 * height),
-      breakAngle: quakeMaterial.breakAngle,
+      breakAngle: material.breakAngle,
     })),
   });
 
@@ -277,7 +285,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   let lastSubsteps = 0;
   let leftover = 0;
   let ux = 0, uy = 0, vx = 0, vy = 0;
-  let prevGround = groundMotion(-quakeMaterial.fixedTimestep, 1);
+  let prevGround = groundMotion(-material.fixedTimestep, 1);
   let hereGround = groundMotion(0, 1);
   let agx = 0, agy = 0;
   let strength = options.strength ?? scenarioStrength();
@@ -305,7 +313,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     for (let z = chunk.z0; z <= chunk.z1; z++) {
       for (let y = chunk.y0; y <= chunk.y1; y++) {
         for (let x = chunk.x0; x <= chunk.x1; x++) {
-          const id = (z * quakeGrid.y + y) * quakeGrid.x + x;
+          const id = (z * layout.cells.y + y) * layout.cells.x + x;
           if (Number.isFinite(release[id])) continue;
           release[id] = at;
           if (lostSupport) supportLost[id] = 1;
@@ -402,7 +410,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
 
     for (const joint of layout.joints) {
       if (!intact.get(joint.id)) continue;
-      const strain = fiberStrain(joint.fiber[0], joint.fiber[1], joint.fiber[2], ux, uy) / strainLimit;
+      const strain = fiberStrain(joint.fiber[0], joint.fiber[1], joint.fiber[2], ux, uy) / material.strainLimit;
       let demand = strain;
       const poseError = poseErrors.get(joint.id)!;
       demand = Math.max(demand, poseError.separation / poseError.breakSeparation, poseError.angle / poseError.breakAngle);
@@ -419,11 +427,11 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
           if (mass > 0) { comX /= mass; comY /= mass; comZ /= mass; }
           const radius = supportRadius(group.ids.filter((id) => grounded.has(id)), poses);
           const offset = Math.hypot(comX, comY);
-          const imperfection = quakeMaterial.slendernessImperfection * Math.max(comZ, 0.01 * height);
+          const imperfection = material.slendernessImperfection * Math.max(comZ, 0.01 * height);
           const lean = Math.max(offset, radius < imperfection ? imperfection : 0);
           const gravityMoment = mass * gravity * lean;
           const inertiaMoment = mass * inertial * Math.max(comZ, 0);
-          const capacity = 0.45 * quakeMaterial.density * gravity * joint.area * joint.lever * group.ids.length * scale;
+          const capacity = 0.45 * material.density * gravity * joint.area * joint.lever * group.ids.length * scale;
           // Share the component moment across remaining ground joints.
           const groundJoints = layout.joints.filter((entry) => entry.kind === 'ground' && intact.get(entry.id) && group.ids.includes(entry.bodyA)).length || 1;
           const momentDemand = (gravityMoment + inertiaMoment) / groundJoints;
@@ -473,7 +481,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
         continue;
       }
       hang[chunk.index] += dt;
-      if (hang[chunk.index] >= quakeMaterial.unsupportedDelay) {
+      if (hang[chunk.index] >= material.unsupportedDelay) {
         for (const joint of layout.joints) {
           if ((joint.bodyA === chunk.id || joint.bodyB === chunk.id) && intact.get(joint.id)) toBreak.add(joint.id);
         }
@@ -506,14 +514,14 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       }
       const lost = layout.joints.some((joint) =>
         broken.includes(joint.id) && joint.kind !== 'side' && (joint.bodyA === chunk.id || joint.bodyB === chunk.id));
-      markReleased(chunk, time, lost || hang[chunk.index] >= quakeMaterial.unsupportedDelay);
+      markReleased(chunk, time, lost || hang[chunk.index] >= material.unsupportedDelay);
     }
   }
 
 
   function runSubsteps(maxSubsteps: number, timeBudgetMs: number): number {
     const started = performance.now();
-    const sub = quakeMaterial.fixedTimestep;
+    const sub = material.fixedTimestep;
     const budget = Number.isFinite(timeBudgetMs) ? Math.max(0, timeBudgetMs) : Infinity;
     const cap = Math.max(0, Math.min(Math.floor(maxSubsteps), MAX_CATCH_UP_SUBSTEPS));
     let guard = 0;
@@ -551,6 +559,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     get firstBreak() { return firstBreak; },
     get lastStepMs() { return lastStepMs; },
     get lastSubsteps() { return lastSubsteps; },
+    get strainLimit() { return material.strainLimit; },
     get breakLog() { return breakLog; },
     get maxPoseError() { return assembly.maxPoseError; },
     get chunkCount() { return layout.chunks.length; },
@@ -579,7 +588,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       nudged.clear();
       if (nextStrength !== undefined) setStrength(nextStrength);
       else if (options.strength === undefined) setStrength(scenarioStrength());
-      prevGround = groundMotion(-quakeMaterial.fixedTimestep, strength);
+      prevGround = groundMotion(-material.fixedTimestep, strength);
       hereGround = groundMotion(0, strength);
       agx = agy = 0;
       const [gx, gy] = sim.groundDisplacement;
@@ -592,7 +601,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
         limits?.timeBudgetMs ?? quakeFrameLimits.timeBudgetMs,
       );
       // Drop unsimulated remainder so a stall cannot snowball across frames.
-      if (leftover > quakeMaterial.fixedTimestep) leftover = 0;
+      if (leftover > material.fixedTimestep) leftover = 0;
     },
     /**
      * Advance the simulation to an absolute playback time.
@@ -606,7 +615,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       // Ignore tiny rewinds from frame jitter; only restart on a real seek-back.
       if (target + 1e-4 < time) sim.start(strength);
       if (target <= time + 1e-12) return;
-      const sub = quakeMaterial.fixedTimestep;
+      const sub = material.fixedTimestep;
       leftover = target - time;
       const defaultCap = Math.min(Math.ceil((target - time) / sub) + 2, MAX_CATCH_UP_SUBSTEPS);
       const maxSubsteps = limits?.maxSubsteps ?? defaultCap;

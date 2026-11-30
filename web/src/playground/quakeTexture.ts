@@ -22,9 +22,13 @@ export function createQuakeTexture(device: GraphicsDevice) {
 
 export const chunkPoseWidth = 80;
 
-export function createCellChunkTexture(device: GraphicsDevice, cellToChunk: Uint16Array) {
+export function createCellChunkTexture(
+  device: GraphicsDevice,
+  cellToChunk: Uint16Array,
+  cells: { x: number; y: number; z: number } = { x: grid.x, y: grid.y, z: grid.z },
+) {
   const texture = new Texture(device, {
-    name: 'Earthquake cell chunks', width: grid.x * grid.y, height: grid.z,
+    name: 'Earthquake cell chunks', width: cells.x * cells.y, height: cells.z,
     format: PIXELFORMAT_RGBA8, mipmaps: false, minFilter: FILTER_NEAREST, magFilter: FILTER_NEAREST,
     addressU: ADDRESS_CLAMP_TO_EDGE, addressV: ADDRESS_CLAMP_TO_EDGE,
   });
