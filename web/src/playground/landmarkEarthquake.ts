@@ -43,9 +43,9 @@ export function createLandmarkEarthquake(
   const physics = options.physics ?? null;
   const poseTexture = options.poseTexture ?? null;
   const clumpIds = options.clumpIds ?? null;
-  const shader = bridge ? bridgeShader
-    : clumpIds ? '#define RAPIER_CHUNKS\n#define SAND_CASTLE_CLUMPS\n' + earthquakeShader
+  const shader = clumpIds ? '#define RAPIER_CHUNKS\n#define SAND_CASTLE_CLUMPS\n' + earthquakeShader
     : physics ? '#define RAPIER_CHUNKS\n' + earthquakeShader
+    : bridge ? bridgeShader
     : rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader
     : earthquakeShader;
   const scenario = proxyScenario();
@@ -57,8 +57,12 @@ export function createLandmarkEarthquake(
       bridgePanel.station, bridgePanel.halfLength, bridgePanel.elevation, bridgePanel.top,
     ]));
   }
-  splats.setParameter('uQuakeGrid', new Float32Array([grid.x, grid.y, grid.z]));
-  splats.setParameter('uQuakeStrainLimit', scenario.strainLimit);
+  const masonry = physics && 'cells' in physics.layout ? physics.layout : null;
+  const cells = masonry?.cells ?? { x: grid.x, y: grid.y, z: grid.z };
+  const halfWidth = masonry?.halfWidth ?? motion.halfWidth;
+  const halfDepth = masonry?.halfDepth ?? motion.halfDepth;
+  splats.setParameter('uQuakeGrid', new Float32Array([cells.x, cells.y, cells.z]));
+  splats.setParameter('uQuakeStrainLimit', physics && 'strainLimit' in physics ? physics.strainLimit : scenario.strainLimit);
   function sampleFrame(time: number) {
     const sample = Math.min(time*scenario.hz, scenario.frames.length-1);
     const lo = Math.floor(sample);
@@ -78,11 +82,11 @@ export function createLandmarkEarthquake(
   const height = Math.max(bounds.getMax().z - motion.base[2], .001);
   splats.setParameter('uQuakeBaseHeight', new Float32Array([...motion.base, height]));
   splats.setParameter('uQuakeCell', new Float32Array([
-    2 * motion.halfWidth / grid.x,
-    2 * motion.halfDepth / grid.y,
-    height / grid.z,
+    2 * halfWidth / cells.x,
+    2 * halfDepth / cells.y,
+    height / cells.z,
   ]));
-  splats.setParameter('uQuakeHalfSpan', new Float32Array([motion.halfWidth, motion.halfDepth]));
+  splats.setParameter('uQuakeHalfSpan', new Float32Array([halfWidth, halfDepth]));
   splats.setParameter('uQuakeShowTension', 0);
   if (physics && poseTexture) {
     writeChunkPoses(poseTexture, physics);
