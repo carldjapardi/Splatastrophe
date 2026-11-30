@@ -434,20 +434,20 @@
     },
     {
       "id": "cutty-sark",
-      "name": "Cutty Sark · Partial reconstruction",
+      "name": "Cutty Sark · Greenwich",
       "fixture": "static-sog",
-      "description": "Five July 2022 Street View panoramas capture the exposed upper hull, masts and yards from the western promenade at Greenwich. The glazed pavilion hides the lower hull. Rigging is approximate.",
-      "attribution": "Google Street View, Greenwich western promenade, July 2022. Splatastrophe multi-view reconstruction.",
-      "asset": "models/cutty-sark-surface-164276218ab9.sog",
+      "description": "Orbit the ship to see the copper-colored lower hull, weather deck and three masts. A drydock survey supplies the shape behind the glass pavilion. Registered exterior and onboard photos supply detail. Fine running rigging remains incomplete.",
+      "attribution": "Google Street View, Greenwich, July 2022. Union Docks measured survey of 1922, published by Basil Lubbock in 1924, via the Library of Congress. Additional ship photography from Wikimedia Commons and Flickr. Individual attributions and licenses at /results/cutty-sark-credits.html.",
+      "asset": "models/cutty-sark-surface-fd4d1633a536.sog",
       "camera": {
         "target": [
-          -0.02,
+          0.1,
           0,
-          0.3
+          0.24
         ],
-        "distance": 1.174,
-        "yaw": 2.529,
-        "pitch": -0.176,
+        "distance": 1.18,
+        "yaw": 1.87,
+        "pitch": 0.127,
         "rotationX": 0
       }
     },

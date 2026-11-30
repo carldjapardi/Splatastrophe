@@ -1,0 +1,67 @@
+{
+  "survey": {
+    "publication": "Basil Lubbock, The Log of the Cutty Sark, 1924. Union Docks measured drydock survey, January 1922.",
+    "credit": "Library of Congress",
+    "license": "Public domain; free to use and reuse",
+    "page": "https://www.loc.gov/item/24042398/",
+    "sheet": "https://www.loc.gov/resource/gdc.00271666226/?sp=62",
+    "source_sha256": "88d813ab69b9444e0e13c735ec4992088ce1cec02819fae068307eddfc63d68e"
+  },
+  "photographs": [
+    {
+      "id": 104134135,
+      "title": "File:Bottom of the Cutty Sark (8461558194).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Bottom_of_the_Cutty_Sark_(8461558194).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Bottom_of_the_Cutty_Sark_%288461558194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Weldon Kennedy from London, UK",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "role": "Muntz-metal material sample only",
+      "cached_sha256": "a24f5b34674b325822ca1b1325837493e1624b43ef943193c1ee333676fc8679"
+    },
+    {
+      "id": 27909283,
+      "title": "File:Cutty Sark 2 (8755622890).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cutty_Sark_2_(8755622890).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Cutty_Sark_2_%288755622890%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Tony Hisgett from Birmingham, UK",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "role": "draft-mark registered photography",
+      "cached_sha256": "356df09357433c8a0e761f359acb1aa9fa548bf72bfbc9d2f7aca63d146c613d"
+    },
+    {
+      "id": 28423190,
+      "title": "File:Greenwich The Cutty Sark 1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Greenwich_The_Cutty_Sark_1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Greenwich_The_Cutty_Sark_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Simon Armstrong",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "role": "validation only",
+      "cached_sha256": "9c846c7eeae92c6058154a8936f9c39718806cc5e27f9b027b9c474b2d0d9758"
+    },
+    {
+      "id": 109497889,
+      "title": "File:The hull of Cutty Sark.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:The_hull_of_Cutty_Sark.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/The_hull_of_Cutty_Sark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "LondonHistoryatHome",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "role": "draft-mark registered photography",
+      "cached_sha256": "8d2681ed22cae44dbad37f81db5c6f79da190bbfb02711a1e2a75d008420fa25"
+    },
+    {
+      "id": 113760333,
+      "title": "File:Plimsoll (29168430941).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Plimsoll_(29168430941).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Plimsoll_%2829168430941%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Alan Myers from London Town, United Kingdom",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "role": "draft-mark registered photography",
+      "cached_sha256": "60a98c47c2e18ae51c556899607d457615fcb2e3211beaa39e3eea7eda0c0e6d"
+    }
+  ]
+}
