@@ -7,7 +7,7 @@ import earthquakeShader from './landmarkEarthquake.glsl?raw';
 
 import type { Texture } from 'playcanvas';
 import { grid, proxyScenario, quakeDuration } from './quakeProxy';
-import type { LandmarkQuakeSim } from './landmarkQuakeSim';
+import { quakeFrameLimits, type LandmarkQuakeSim } from './landmarkQuakeSim';
 import type { SandCastleQuakeSim } from './sandCastleQuakeSim';
 import { writeChunkPoses } from './quakeTexture';
 export const earthquakeDuration = quakeDuration;
@@ -142,7 +142,7 @@ export function createLandmarkEarthquake(
     },
     update(elapsed: number) {
       if (physics) {
-        physics.advanceTo(Math.max(0, elapsed));
+        physics.advanceTo(Math.max(0, elapsed), quakeFrameLimits);
         if (poseTexture) writeChunkPoses(poseTexture, physics);
       }
       sampleFrame(elapsed);

@@ -1,3 +1,4 @@
+import { quakeFrameLimits } from '../src/playground/landmarkQuakeSim';
 import { createSandCastleQuakeSim } from '../src/playground/sandCastleQuakeSim';
 import { sandCastleLayout } from '../src/playground/sandCastlePhysics';
 import { afterAll, expect, it } from 'vitest';
@@ -27,4 +28,32 @@ it('moves clump poses and can break joints during a shake', () => {
     return dx * dx + dy * dy + dz * dz > 0.0025;
   });
   expect(moved || sim.firstBreak < Infinity).toBe(true);
+}, 120_000);
+
+it('keeps a leftover frame and a 1 s tab stall within the frame budget', () => {
+  sim.start(1);
+  // 16 ms is less than the 1/60 s sand tick — the leftover that hung the old loop.
+  const t0 = performance.now();
+  sim.advanceTo(0.016, quakeFrameLimits);
+  const frame16ms = performance.now() - t0;
+  expect(frame16ms).toBeLessThan(100);
+  expect(sim.lastSubsteps).toBeLessThanOrEqual(quakeFrameLimits.maxSubsteps);
+  expect(sim.time).toBeCloseTo(0.016, 6);
+
+  sim.start(1);
+  const tTick = performance.now();
+  sim.advanceTo(1 / 60, quakeFrameLimits);
+  const frameTick = performance.now() - tTick;
+  expect(frameTick).toBeLessThan(100);
+  expect(sim.lastSubsteps).toBeGreaterThan(0);
+  expect(sim.lastSubsteps).toBeLessThanOrEqual(quakeFrameLimits.maxSubsteps);
+
+  const stalledFrom = sim.time;
+  const tStall = performance.now();
+  sim.advanceTo(stalledFrom + 1, quakeFrameLimits);
+  const stallMs = performance.now() - tStall;
+  expect(stallMs).toBeLessThan(100);
+  expect(sim.lastSubsteps).toBeLessThanOrEqual(quakeFrameLimits.maxSubsteps);
+  expect(sim.lastSubsteps).toBeGreaterThan(0);
+  expect(sim.time).toBeCloseTo(stalledFrom + 1, 5);
 }, 120_000);

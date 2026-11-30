@@ -27,6 +27,20 @@ export const quakeMaterial = {
   fixedTimestep: 1 / 120,
 };
 
+/** Caps a single animation-frame catch-up so a tab stall cannot freeze the tab. */
+export const quakeFrameLimits = {
+  maxSubsteps: 8,
+  timeBudgetMs: 10,
+} as const;
+
+export interface QuakeStepLimits {
+  maxSubsteps?: number;
+  timeBudgetMs?: number;
+}
+
+/** Hard cap when catching up to a target time with no caller-supplied budget. */
+const MAX_CATCH_UP_SUBSTEPS = 120 * 60;
+
 export interface ChunkSpec {
   id: string;
   index: number;
@@ -260,6 +274,8 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   let time = 0;
   let firstBreak = Infinity;
   let lastStepMs = 0;
+  let lastSubsteps = 0;
+  let leftover = 0;
   let ux = 0, uy = 0, vx = 0, vy = 0;
   let prevGround = groundMotion(-quakeMaterial.fixedTimestep, 1);
   let hereGround = groundMotion(0, 1);
@@ -494,12 +510,47 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     }
   }
 
+
+  function runSubsteps(maxSubsteps: number, timeBudgetMs: number): number {
+    const started = performance.now();
+    const sub = quakeMaterial.fixedTimestep;
+    const budget = Number.isFinite(timeBudgetMs) ? Math.max(0, timeBudgetMs) : Infinity;
+    const cap = Math.max(0, Math.min(Math.floor(maxSubsteps), MAX_CATCH_UP_SUBSTEPS));
+    let guard = 0;
+    let sinceBreak = 0;
+    while (leftover >= sub - 1e-12 && guard < cap) {
+      if (performance.now() - started > budget) break;
+      leftover -= sub;
+      time += sub;
+      const sample = groundMotion(time, strength);
+      assembly.setGroundTranslation(sample[0] * height, sample[1] * height, -groundHz);
+      assembly.step(sub);
+      advanceOscillator(sub);
+      guard += 1;
+      sinceBreak += 1;
+      if (sinceBreak === 4) {
+        evaluateBreaks(sub * 4);
+        // Match the previous burst-of-4 step(): snap the oscillator
+        // sample back to the current time so a long catch-up does not
+        // drift from the off-by-one in advanceOscillator.
+        hereGround = groundMotion(time, strength);
+        sinceBreak = 0;
+      }
+    }
+    if (sinceBreak) evaluateBreaks(sub * sinceBreak);
+    hereGround = groundMotion(time, strength);
+    lastSubsteps = guard;
+    lastStepMs = performance.now() - started;
+    return guard;
+  }
+
   const sim = {
     layout,
     gravity,
     get time() { return time; },
     get firstBreak() { return firstBreak; },
     get lastStepMs() { return lastStepMs; },
+    get lastSubsteps() { return lastSubsteps; },
     get breakLog() { return breakLog; },
     get maxPoseError() { return assembly.maxPoseError; },
     get chunkCount() { return layout.chunks.length; },
@@ -516,6 +567,8 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       time = 0;
       firstBreak = Infinity;
       lastStepMs = 0;
+      lastSubsteps = 0;
+      leftover = 0;
       ux = uy = vx = vy = 0;
       hang.fill(0);
       kicked.fill(0);
@@ -532,28 +585,39 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       const [gx, gy] = sim.groundDisplacement;
       assembly.setGroundTranslation(gx, gy, -groundHz);
     },
-    step(dt: number) {
-      const started = performance.now();
-      const sub = quakeMaterial.fixedTimestep;
-      let left = Math.min(Number.isFinite(dt) ? Math.max(0, dt) : 0, 0.05);
-      let guard = 0;
-      while (left >= sub - 1e-12 && guard < 4) {
-        time += sub;
-        const sample = groundMotion(time, strength);
-        assembly.setGroundTranslation(sample[0] * height, sample[1] * height, -groundHz);
-        assembly.step(sub);
-        advanceOscillator(sub);
-        left -= sub;
-        guard += 1;
-      }
-      if (guard) evaluateBreaks(sub * Math.max(guard, 1));
-      hereGround = groundMotion(time, strength);
-      lastStepMs = performance.now() - started;
+    step(dt: number, limits?: QuakeStepLimits) {
+      leftover += Number.isFinite(dt) ? Math.max(0, dt) : 0;
+      runSubsteps(
+        limits?.maxSubsteps ?? quakeFrameLimits.maxSubsteps,
+        limits?.timeBudgetMs ?? quakeFrameLimits.timeBudgetMs,
+      );
+      // Drop unsimulated remainder so a stall cannot snowball across frames.
+      if (leftover > quakeMaterial.fixedTimestep) leftover = 0;
     },
-    /** Advance the simulation to an absolute playback time. */
-    advanceTo(elapsed: number) {
-      if (elapsed + 1e-9 < time) sim.start(strength);
-      while (time < elapsed - 1e-10) sim.step(Math.min(0.05, elapsed - time));
+    /**
+     * Advance the simulation to an absolute playback time.
+     * Pass `quakeFrameLimits` from the animation loop so a long frame or
+     * tab stall cannot catch-up-loop the main thread. Tests omit the
+     * limits and run until the target (still hard-capped at 60 s of sim).
+     */
+    advanceTo(elapsed: number, limits?: QuakeStepLimits) {
+      if (!Number.isFinite(elapsed)) return;
+      const target = Math.max(0, elapsed);
+      // Ignore tiny rewinds from frame jitter; only restart on a real seek-back.
+      if (target + 1e-4 < time) sim.start(strength);
+      if (target <= time + 1e-12) return;
+      const sub = quakeMaterial.fixedTimestep;
+      leftover = target - time;
+      const defaultCap = Math.min(Math.ceil((target - time) / sub) + 2, MAX_CATCH_UP_SUBSTEPS);
+      const maxSubsteps = limits?.maxSubsteps ?? defaultCap;
+      const budget = limits?.timeBudgetMs ?? Infinity;
+      runSubsteps(maxSubsteps, budget);
+      // If the frame budget or substep cap cut the catch-up short, snap the
+      // playback clock so later frames do not try to catch up again.
+      if (limits && time < target - 1e-12) {
+        time = target;
+        leftover = 0;
+      }
     },
     poses(): BodyState[] {
       return assembly.getBodies();

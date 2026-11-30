@@ -3,7 +3,7 @@
  * earthquake pose-texture path so each splat follows its clump.
  */
 import { ground, quakeDuration } from './quakeProxy';
-import { scenarioStrength } from './landmarkQuakeSim';
+import { quakeFrameLimits, scenarioStrength, type QuakeStepLimits } from './landmarkQuakeSim';
 import { createSandCastleAssembly, sandCastleLayout, type SandCastleAssembly } from './sandCastlePhysics';
 import type { BodyState } from '../physics';
 
@@ -29,7 +29,11 @@ export async function createSandCastleQuakeSim() {
   const groundHz = 8;
   let time = 0;
   let firstBreak = Infinity;
+  let lastStepMs = 0;
+  let lastSubsteps = 0;
+  let leftover = 0;
   let strength = scenarioStrength();
+  const MAX_CATCH_UP_SUBSTEPS = 120 * 60;
 
   function applyGround(at: number) {
     const [gx, gy] = ground(at, strength);
@@ -60,11 +64,34 @@ export async function createSandCastleQuakeSim() {
     }
   }
 
+  function runSubsteps(maxSubsteps: number, timeBudgetMs: number): number {
+    const started = performance.now();
+    const sub = castle.material.fixedTimestep;
+    const budget = Number.isFinite(timeBudgetMs) ? Math.max(0, timeBudgetMs) : Infinity;
+    const cap = Math.max(0, Math.min(Math.floor(maxSubsteps), MAX_CATCH_UP_SUBSTEPS));
+    let guard = 0;
+    while (leftover >= sub - 1e-12 && guard < cap) {
+      if (performance.now() - started > budget) break;
+      leftover -= sub;
+      time += sub;
+      applyGround(time);
+      const broken = castle.step(sub);
+      if (broken.length && firstBreak === Infinity) firstBreak = time;
+      guard += 1;
+    }
+    if (guard) updateStress();
+    lastSubsteps = guard;
+    lastStepMs = performance.now() - started;
+    return guard;
+  }
+
   const sim = {
     layout,
     height,
     get time() { return time; },
     get firstBreak() { return firstBreak; },
+    get lastStepMs() { return lastStepMs; },
+    get lastSubsteps() { return lastSubsteps; },
     get stress() { return stress; },
     get chunkCount() { return layout.chunks.length; },
     start(nextStrength?: number) {
@@ -72,26 +99,39 @@ export async function createSandCastleQuakeSim() {
       castle.assembly.reset();
       time = 0;
       firstBreak = Infinity;
+      lastStepMs = 0;
+      lastSubsteps = 0;
+      leftover = 0;
       stress.fill(0);
     },
-    step(dt: number) {
-      const sub = castle.material.fixedTimestep;
-      let left = Math.min(Number.isFinite(dt) ? Math.max(0, dt) : 0, 0.05);
-      let guard = 0;
-      while (left >= sub - 1e-12 && guard < 4) {
-        time += sub;
-        applyGround(time);
-        const broken = castle.step(sub);
-        if (broken.length && firstBreak === Infinity) firstBreak = time;
-        left -= sub;
-        guard += 1;
-      }
-      updateStress();
+    step(dt: number, limits?: QuakeStepLimits) {
+      leftover += Number.isFinite(dt) ? Math.max(0, dt) : 0;
+      runSubsteps(
+        limits?.maxSubsteps ?? quakeFrameLimits.maxSubsteps,
+        limits?.timeBudgetMs ?? quakeFrameLimits.timeBudgetMs,
+      );
+      // Drop unsimulated remainder so a stall cannot snowball across frames.
+      if (leftover > castle.material.fixedTimestep) leftover = 0;
     },
-    advanceTo(elapsed: number) {
-      if (elapsed + 1e-9 < time) sim.start(strength);
-      if (elapsed <= 0) return;
-      while (time < elapsed - 1e-10) sim.step(Math.min(0.05, elapsed - time));
+    /**
+     * Advance to an absolute playback time. Pass `quakeFrameLimits` from the
+     * animation loop so a long frame or tab stall cannot freeze the tab.
+     */
+    advanceTo(elapsed: number, limits?: QuakeStepLimits) {
+      if (!Number.isFinite(elapsed)) return;
+      const target = Math.max(0, elapsed);
+      if (target + 1e-4 < time) sim.start(strength);
+      if (target <= time + 1e-12) return;
+      const sub = castle.material.fixedTimestep;
+      leftover = target - time;
+      const defaultCap = Math.min(Math.ceil((target - time) / sub) + 2, MAX_CATCH_UP_SUBSTEPS);
+      const maxSubsteps = limits?.maxSubsteps ?? defaultCap;
+      const budget = limits?.timeBudgetMs ?? Infinity;
+      runSubsteps(maxSubsteps, budget);
+      if (limits && time < target - 1e-12) {
+        time = target;
+        leftover = 0;
+      }
     },
     poses(): BodyState[] {
       return castle.assembly.getBodies();
