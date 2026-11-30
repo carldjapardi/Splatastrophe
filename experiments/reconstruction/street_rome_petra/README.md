@@ -36,3 +36,5 @@ Copy scripts/*.py into the working directory. Set PYTHONPATH to the Splatastroph
     splat-transform --gpu cpu --sog-version 2 colosseum-final.ply colosseum-final.sog
 
 Source capture and reconstruction ran locally on CPU. Zero-iteration Spirula renders ran on Apple Metal. Google Maps API billing totals were unavailable. See records for exact orbit transforms and output checksums.
+
+The separate [Cutty Sark reconstruction](cutty/README.md) contains the ship cameras, source coverage, reconstruction and independent checks.

@@ -148,9 +148,9 @@
       "id": "nara-temple",
       "name": "Tōdai-ji (Nara) · Preview",
       "fixture": "static-sog",
-      "description": "Ground and aerial photographs resolve the tile courses on both roof tiers. Some side and rear geometry still follows the entrance scan and inferred dimensions.",
-      "attribution": "Great Buddha Hall scan by kazugoru, https://sketchfab.com/3d-models/78f7cfcf24264b1e8cc8c08fd080ba44 (CC BY 4.0). Tile detail from photographs by Zairon, PlusMinus and Tamachatora, and aerial imagery adapted from GSI Tiles. The rear material reference is by *_*. Splatastrophe registered the photos and projected tile detail on the existing roof geometry. Adaptation CC BY-SA 4.0. Full sources and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
-      "asset": "models/nara-temple-surface-6ce0b3109516.sog",
+      "description": "Ground and aerial photographs resolve the tile courses on both roof tiers. Some side and rear geometry still follows the entrance scan and inferred dimensions. A pond-side Street View photo supplies color on the west end of the upper roof.",
+      "attribution": "Great Buddha Hall scan by kazugoru, https://sketchfab.com/3d-models/78f7cfcf24264b1e8cc8c08fd080ba44 (CC BY 4.0). Tile detail from photographs by Zairon, PlusMinus and Tamachatora, and aerial imagery adapted from GSI Tiles. The rear material reference is by *_*. Splatastrophe registered the photos and projected tile detail on the existing roof geometry. Adaptation CC BY-SA 4.0. Full sources and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional roof color from Google Street View, February 2025.",
+      "asset": "models/nara-temple-surface-78dccb78a679.sog",
       "camera": {
         "target": [
           0,
@@ -400,16 +400,16 @@
       "fixture": "static-sog",
       "description": "A drone-video reconstruction captures the Parthenon and surrounding Acropolis terrain. The source author repaired parts of the mesh and texture.",
       "attribution": "aumakua, CC BY 4.0, https://doi.org/10.5281/zenodo.10319004. Splatastrophe resampled the photo texture and geometry.",
-      "asset": "models/parthenon-surface-e3937b64a859.sog",
+      "asset": "models/parthenon-surface-5a9695367e27.sog",
       "camera": {
         "target": [
-          0,
-          0,
-          0.3
+          -0.34,
+          -0.15,
+          0.49
         ],
-        "distance": 4.2,
-        "yaw": -1.35,
-        "pitch": 0.5,
+        "distance": 1.21,
+        "yaw": -0.63,
+        "pitch": 0.29,
         "rotationX": 0
       }
     },
@@ -429,6 +429,44 @@
         "distance": 20,
         "yaw": 0.35,
         "pitch": 0.385,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "cutty-sark",
+      "name": "Cutty Sark · Partial reconstruction",
+      "fixture": "static-sog",
+      "description": "Five July 2022 Street View panoramas capture the exposed upper hull, masts and yards from the western promenade at Greenwich. The glazed pavilion hides the lower hull. Rigging is approximate.",
+      "attribution": "Google Street View, Greenwich western promenade, July 2022. Splatastrophe multi-view reconstruction.",
+      "asset": "models/cutty-sark-surface-164276218ab9.sog",
+      "camera": {
+        "target": [
+          -0.02,
+          0,
+          0.3
+        ],
+        "distance": 1.174,
+        "yaw": 2.529,
+        "pitch": -0.176,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "michelangelo-david",
+      "name": "Michelangelo’s David · Florence",
+      "fixture": "static-sog",
+      "description": "Photographs of the original marble sculpture at the Galleria dell’Accademia supply front, back and side views. Five independent photographs check the outline. The face and fingers have limited relief.",
+      "attribution": "Wikimedia Commons photographers. Adapted by Splatastrophe under CC BY-SA 4.0. Full photo credits and licenses at /results/david-credits.html.",
+      "asset": "models/michelangelo-david-surface-0e65f2d37fe7.sog",
+      "camera": {
+        "target": [
+          -0.018,
+          0.03,
+          0.52
+        ],
+        "distance": 1.65,
+        "yaw": -0.89,
+        "pitch": 0.027,
         "rotationX": 0
       }
     },

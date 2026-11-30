@@ -1,0 +1,25 @@
+{
+  "heldout_station": 3,
+  "source_stations": [
+    0,
+    1,
+    2,
+    4,
+    5
+  ],
+  "source_landmark_observations": 28,
+  "adjusted_poses_fit_indexes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "independent_anchor_errors_px_1280": [
+    31.247557690927042,
+    74.17388554362643
+  ],
+  "covered_photo_pixels": 126920,
+  "rgb_mae_on_covered_pixels": 67.38487761319466,
+  "upper_hull_samples": 85815,
+  "rig_samples": 82232
+}

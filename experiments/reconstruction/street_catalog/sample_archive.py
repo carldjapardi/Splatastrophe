@@ -19,11 +19,16 @@ def main():
         action="store_true",
         help="Show untextured geometry under neutral lighting",
     )
+    parser.add_argument(
+        "--detail-node",
+        help="Prefix of glTF nodes to sample at eight times the terrain density",
+    )
     args = parser.parse_args()
     rng = np.random.default_rng(20261129)
     scene = trimesh.load_scene(args.scan, process=False)
     geometries = []
     areas = []
+    allocation = []
     for node in scene.graph.nodes_geometry:
         transform, name = scene.graph[node]
         mesh = scene.geometry[name]
@@ -36,13 +41,18 @@ def main():
         area = np.linalg.norm(cross, axis=1) / 2
         geometries.append((mesh, xyz, area))
         areas.append(float(area.sum()))
+        allocation.append(
+            areas[-1]
+            * (8 if args.detail_node and node.startswith(args.detail_node) else 1)
+        )
     total = sum(areas)
     if total <= 0:
         raise ValueError("The scan has no decoded surface area")
-    counts = rng.multinomial(args.count, np.array(areas) / total)
+    counts = rng.multinomial(args.count, np.array(allocation) / sum(allocation))
     positions = []
     normals = []
     colors = []
+    radii = []
     for (mesh, xyz, area), count in zip(geometries, counts):
         if not count:
             continue
@@ -81,6 +91,8 @@ def main():
         positions.append(points)
         colors.append(color)
         normals.append(n)
+        if args.detail_node:
+            radii.append(np.full(count, np.sqrt(area.sum() / count)))
     p = np.vstack(positions)
     lo = p.min(0)
     hi = p.max(0)
@@ -92,7 +104,9 @@ def main():
         (p - middle) * scale,
         np.vstack(normals),
         np.vstack(colors),
-        np.sqrt(total / args.count) * scale * 0.92,
+        (np.concatenate(radii) if radii else np.sqrt(total / args.count))
+        * scale
+        * 0.92,
     )
 
 

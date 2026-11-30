@@ -52,7 +52,7 @@ describe('building catalog', () => {
       'sather-tower', 'golden-gate-bridge', 'eiffel-tower', 'great-pyramid',
       'chichen-itza', 'brooklyn-bridge', 'petra', 'statue-of-liberty',
       'moai-tukuturi', 'colosseum', 'venus-de-milo', 'great-wall',
-      'parthenon', 'machu-picchu',
+      'parthenon', 'machu-picchu', 'cutty-sark', 'michelangelo-david',
     ]);
     const landmark = catalog.buildings[0];
     for (const asset of ['https://example.com/trevi.sog', 'models/../trevi.sog', 'models/trevi.ply']) {
