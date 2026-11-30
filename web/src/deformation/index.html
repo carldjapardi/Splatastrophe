@@ -25,74 +25,93 @@
         <p id="load-status" role="status" data-state="loading">Loading building…</p>
         <div id="load-error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">Retry loading</button></div>
       </section>
-      <fieldset id="landmark-motion" disabled hidden>
-        <legend class="sr-only">Simulation</legend>
-        <h2 class="panel-heading">Simulation</h2>
-        <div class="hazard-switch" role="group" aria-label="Simulation type">
-          <label><input type="radio" name="simulation" value="earthquake" checked><span>Earthquake</span></label>
-          <label><input type="radio" name="simulation" value="tsunami"><span>Tsunami</span></label>
-          <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
-        </div>
-        <div class="simulation-options" id="earthquake-simulation">
-          <label for="quake-magnitude">Earthquake magnitude (Mw)</label>
-          <div class="magnitude-control"><input id="quake-magnitude" type="range" min="4" max="8" step="0.1" value="6.5"><input id="quake-number" aria-label="Type earthquake magnitude" type="number" min="4" max="8" step="0.1" value="6.5"></div>
-          <p class="hint" id="quake-site"></p>
-          <button class="primary-action" id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Play earthquake</button>
-          <button id="landmark-tension" type="button" aria-pressed="false" aria-controls="landmark-tension-legend">Tension heat map</button>
-          <div id="landmark-tension-legend" hidden>
-            <div class="tension-ramp" aria-hidden="true"></div>
-            <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
-            <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
+      <div class="sidebar-tabs" role="tablist" aria-label="Playground sidebar">
+        <button id="sidebar-controls-tab" type="button" role="tab" aria-selected="true" aria-controls="sidebar-controls">Controls</button>
+        <button id="sidebar-info-tab" type="button" role="tab" aria-selected="false" aria-controls="sidebar-info" tabindex="-1">More info</button>
+      </div>
+      <div id="sidebar-controls" role="tabpanel" aria-labelledby="sidebar-controls-tab">
+        <fieldset id="landmark-motion" disabled hidden>
+          <legend class="sr-only">Simulation</legend>
+          <h2 class="panel-heading">Simulation</h2>
+          <div class="hazard-switch" role="group" aria-label="Simulation type">
+            <label><input type="radio" name="simulation" value="earthquake" checked><span>Earthquake</span></label>
+            <label><input type="radio" name="simulation" value="tsunami"><span>Tsunami</span></label>
+            <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
           </div>
-          <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
-          <button type="button" id="landmark-recording" class="quiet-action">Play shake-table recording</button>
-        </div>
-        <div class="simulation-options" id="tsunami-simulation" hidden>
-          <label for="wave-size">Offshore wave height</label>
-          <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select>
-          <button class="primary-action" type="button" id="landmark-tsunami">Play tsunami</button>
-        </div>
-        <div class="simulation-options" id="motion-simulation" hidden>
-          <div class="row">
-            <button id="landmark-bounce" type="button">Bounce</button>
-            <button id="landmark-sway" type="button">Sway</button>
+          <div class="simulation-options" id="earthquake-simulation">
+            <label for="quake-magnitude">Earthquake magnitude (Mw)</label>
+            <div class="magnitude-control"><input id="quake-magnitude" type="range" min="4" max="8" step="0.1" value="6.5"><input id="quake-number" aria-label="Type earthquake magnitude" type="number" min="4" max="8" step="0.1" value="6.5"></div>
+            <p class="hint" id="quake-site"></p>
+            <button class="primary-action" id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Play earthquake</button>
+            <button id="landmark-tension" type="button" aria-pressed="false" aria-controls="landmark-tension-legend">Tension heat map</button>
+            <div id="landmark-tension-legend" hidden>
+              <div class="tension-ramp" aria-hidden="true"></div>
+              <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
+              <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
+            </div>
+            <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
           </div>
+          <div class="simulation-options" id="tsunami-simulation" hidden>
+            <label for="wave-size">Offshore wave height</label>
+            <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select>
+            <button class="primary-action" type="button" id="landmark-tsunami">Play tsunami</button>
+          </div>
+          <div class="simulation-options" id="motion-simulation" hidden>
+            <div class="row">
+              <button id="landmark-bounce" type="button">Bounce</button>
+              <button id="landmark-sway" type="button">Sway</button>
+            </div>
+          </div>
+          <div class="playback-footer"><p id="landmark-motion-status" class="hint" role="status"></p><button id="landmark-motion-reset" type="button" class="quiet-action">Reset motion</button></div>
+        </fieldset>
+        <fieldset id="controls" disabled>
+          <legend class="sr-only">Scene controls</legend>
+          <section>
+            <p class="eyebrow">Action</p>
+            <div class="row" role="group" aria-label="Mode"><button id="mode-bend" type="button" class="active" aria-pressed="true">Bend</button><button id="mode-impact" type="button" aria-pressed="false">Impact</button></div>
+            <label for="strength">Strength <output id="strength-value" for="strength">0.00</output></label>
+            <input id="strength" type="range" min="0" max="1" step="0.01" value="0" />
+            <div id="direction-label"><label for="direction">Direction <output id="direction-value" for="direction">25°</output></label><input id="direction" type="range" min="0" max="360" step="1" value="25" /></div>
+            <div id="impact-options" hidden><button id="strike" type="button">Strike upper face</button><p class="hint">Click a block to apply an impulse there. Predefined joints may break.</p></div>
+            <button id="reset" type="button">Reset building</button>
+          </section>
+          <section>
+            <p class="eyebrow">Spotlight</p>
+            <p class="hint"><span class="dot gold"></span>Drag the light <span class="dot teal"></span>Drag its aim<br />Both move on horizontal planes. Drag elsewhere to orbit.</p>
+            <label for="light-height">Light height</label><input id="light-height" type="range" min="1" max="10" step="0.1" value="6" />
+            <label for="aim-height">Aim height</label><input id="aim-height" type="range" min="0" max="8" step="0.1" value="2.5" />
+            <label for="light-intensity">Intensity</label><input id="light-intensity" type="range" min="0" max="12" step="0.1" value="4" />
+            <label class="color-row" for="light-color">Light color <input id="light-color" type="color" value="#fff3dc" /></label>
+            <label class="check"><input id="relighting" type="checkbox" checked /> Relight splats</label>
+            <button id="reset-light" type="button">Reset light</button>
+          </section>
+          <section class="row"><button id="reset-camera" type="button">Reset view</button><button id="reset-all" type="button">Reset all</button></section>
+          <details><summary>Inspect the prototype</summary>
+            <div id="bend-options"><label class="check"><input id="show-mesh" type="checkbox" /> Visible mesh</label><label class="check"><input id="show-proxy" type="checkbox" checked /> Use lighting proxy</label><label class="check"><input id="show-splats" type="checkbox" checked /> Splats</label></div>
+            <dl id="readout"></dl><p class="hint">Camera: <span id="camera-pose"></span></p><p id="light-pose" class="hint"></p>
+            <button id="measure" type="button">Record 5s FPS sample</button><p id="measurement" class="hint" role="status"></p>
+          </details>
+        </fieldset>
+      </div>
+      <div id="sidebar-info" role="tabpanel" aria-labelledby="sidebar-info-tab" hidden>
+        <div id="landmark-controls" hidden>
+          <section aria-labelledby="display-heading">
+            <h2 class="panel-heading" id="display-heading">Display</h2>
+            <button id="landmark-gap-fill" type="button" aria-pressed="false" title="Use nearby colors to fill small gaps in the splat">Fill small gaps</button>
+          </section>
+          <section aria-labelledby="recording-heading">
+            <h2 class="panel-heading" id="recording-heading">Recorded experiment</h2>
+            <button type="button" id="landmark-recording">Play shake-table recording</button>
+          </section>
         </div>
-        <div class="playback-footer"><p id="landmark-motion-status" class="hint" role="status"></p><button id="landmark-motion-reset" type="button" class="quiet-action">Reset motion</button></div>
-      </fieldset>
-      <section id="landmark-controls" aria-label="Landmark display" hidden>
-        <h2 class="panel-heading">Display</h2>
-        <button id="landmark-gap-fill" type="button" aria-pressed="false" title="Use nearby colors to fill small gaps in the splat">Fill small gaps</button>
-      </section>
-      <fieldset id="controls" disabled>
-        <legend class="sr-only">Scene controls</legend>
-        <section>
-          <p class="eyebrow">Action</p>
-          <div class="row" role="group" aria-label="Mode"><button id="mode-bend" type="button" class="active" aria-pressed="true">Bend</button><button id="mode-impact" type="button" aria-pressed="false">Impact</button></div>
-          <label for="strength">Strength <output id="strength-value" for="strength">0.00</output></label>
-          <input id="strength" type="range" min="0" max="1" step="0.01" value="0" />
-          <div id="direction-label"><label for="direction">Direction <output id="direction-value" for="direction">25°</output></label><input id="direction" type="range" min="0" max="360" step="1" value="25" /></div>
-          <div id="impact-options" hidden><button id="strike" type="button">Strike upper face</button><p class="hint">Click a block to apply an impulse there. Predefined joints may break.</p></div>
-          <button id="reset" type="button">Reset building</button>
+        <section class="scene-about" aria-labelledby="scene-about-heading">
+          <h2 class="panel-heading" id="scene-about-heading">About this scene</h2>
+          <p id="building-description" class="hint"></p>
+          <p id="tower-details" class="hint">Scripted bending and toy rigid-body impact. Approximate proxy lighting. Final reconstruction adapters are deferred.</p>
+          <p id="attribution" class="hint"></p>
+          <button id="reload" type="button" class="quiet-action">Reload scene</button>
         </section>
-        <section>
-          <p class="eyebrow">Spotlight</p>
-          <p class="hint"><span class="dot gold"></span>Drag the light <span class="dot teal"></span>Drag its aim<br />Both move on horizontal planes. Drag elsewhere to orbit.</p>
-          <label for="light-height">Light height</label><input id="light-height" type="range" min="1" max="10" step="0.1" value="6" />
-          <label for="aim-height">Aim height</label><input id="aim-height" type="range" min="0" max="8" step="0.1" value="2.5" />
-          <label for="light-intensity">Intensity</label><input id="light-intensity" type="range" min="0" max="12" step="0.1" value="4" />
-          <label class="color-row" for="light-color">Light color <input id="light-color" type="color" value="#fff3dc" /></label>
-          <label class="check"><input id="relighting" type="checkbox" checked /> Relight splats</label>
-          <button id="reset-light" type="button">Reset light</button>
-        </section>
-        <section class="row"><button id="reset-camera" type="button">Reset view</button><button id="reset-all" type="button">Reset all</button></section>
-        <details><summary>Inspect the prototype</summary>
-          <div id="bend-options"><label class="check"><input id="show-mesh" type="checkbox" /> Visible mesh</label><label class="check"><input id="show-proxy" type="checkbox" checked /> Use lighting proxy</label><label class="check"><input id="show-splats" type="checkbox" checked /> Splats</label></div>
-          <dl id="readout"></dl><p class="hint">Camera: <span id="camera-pose"></span></p><p id="light-pose" class="hint"></p>
-          <button id="measure" type="button">Record 5s FPS sample</button><p id="measurement" class="hint" role="status"></p>
-        </details>
-      </fieldset>
-      <details class="scene-about"><summary>About this scene</summary><p id="building-description" class="hint"></p><p id="tower-details" class="hint">Scripted bending and toy rigid-body impact. Approximate proxy lighting. Final reconstruction adapters are deferred.</p><p id="attribution" class="hint"></p><button id="reload" type="button" class="quiet-action">Reload scene</button></details>
+      </div>
     </aside>
     <main id="stage" aria-label="Interactive building viewport" aria-busy="true"><canvas id="view" aria-label="Building viewer: drag to orbit, scroll to zoom"></canvas><div class="viewport-note" id="tower-note">PROCEDURAL GAUSSIANS <span>Y ↑ · meters</span></div>
       <div id="driver-frame" aria-hidden="true" hidden><div></div></div>

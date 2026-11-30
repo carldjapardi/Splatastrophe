@@ -1,0 +1,325 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.17063337",
+  "release": "Heritage3DMtl v3",
+  "archive_md5": "6518474555a4f02bd77a6845f65ba2a3",
+  "calibration_sha256": "a1d8925caa0f76450fe08f04b8209cfbfaec54537ba6465d794fc4f70c030ddf",
+  "photo_sha256": {
+    "DJI_0641.JPG": "dbd61e3e5512bd08ecb3eb58df39b0e61d6a8828d16656ce5ba7b80699d71540",
+    "DJI_0748.JPG": "da57dacb3c6989bf045fc2f7f0a6a9fa4c7ebfea1decfdebe10114b18a161d9d",
+    "DJI_0640.JPG": "59e199d47a9af882d02f8e915443abbb28f7f8d2e6d793c7046ac273ec60689a",
+    "DJI_0651.JPG": "601fe429fe1a37275041ae1c78c988c071e80adfcf7f8c79edfe7d9d85f8fe59",
+    "DJI_0751.JPG": "2d9e5aa631584a923ceebcaad26863dcfb6de5c290003cbb5c38db9118f762d0",
+    "DJI_0554.JPG": "8a1d66f30090074a43f0bac687cb12c5e85fb8820432ce87e3a7c3cfe9479d98",
+    "DJI_0652.JPG": "768b3c8e02b04ebbd621fb233144d6bbda3989fe07da1299a9f20c55297e853c",
+    "DJI_0562.JPG": "2a2bc41986af0ae98c6f2cdb10467f6071145fd60272a4a3d1ce6eb92270cb24",
+    "DJI_0563.JPG": "73ebd8fa41192adf313f9fc538fd9c16c9aadba457265faeeb07531c4e7f385f",
+    "DJI_0570.JPG": "3a9a44a294635498e4a8cca855611c91b5a8e647812d0c67c402033b6f82de5b",
+    "DJI_0757.JPG": "cd06cbf9aed5b4746887a9280f7cb8e3eef0163e9bb13d38de90349ab71aceb1",
+    "DJI_0658.JPG": "7b09c571e00336737dd73b1f3882cbaca8e727bff27b70cdad5ff5ec5d48beeb",
+    "DJI_0577.JPG": "bc3801498b657c6ee3d24791a8e26d02d2919216ad5567777808caea6e760e69",
+    "DJI_0665.JPG": "a266c8135b797d326ffabb3c5d8dcbe600d2833650e1e57e278a304087a1af4f",
+    "DJI_0578.JPG": "422097b9ca989ba725aa884a120cfdc589439e6b4b3ed0a195432f6d265e94ba",
+    "DJI_0670.JPG": "113dbecaf5a4e9643003dccca5ac19e89fc6b3fd2cea36bc2995ca1a6c8ab638",
+    "DJI_0765.JPG": "a222ce2af154d1df70ff961f02f12826768cf7efe5f2a884cd3d55b2dce435c2",
+    "DJI_0584.JPG": "ed2acebb9b13b310643db05fc66f43a6105ebda8d34a13e3a98113b87f476a9d",
+    "DJI_0592.JPG": "9cf80575fa17c70a13f7a8ac332a2df855c9ca8a55049fe04368ab83959defed",
+    "DJI_0725.JPG": "340208af06c24c79deaaf7aea6549ab9dee6e18c81af37cf53fb487f57e87ecc",
+    "DJI_0591.JPG": "b230e7dfecb1e850e2a1942b81e6782466b0bc38541b57c62d6678cdd9ca3f67",
+    "DJI_0601.JPG": "331e1b2f8aa8ef06a0bece9d2b47234140fa0497c00000bf38025c70b901c1bc",
+    "DJI_0705.JPG": "223745f265a28f154dcffe68e86deb644702d924926bc906e855b0af4613a46e",
+    "DJI_0683.JPG": "7e42bf3e58f89a576a1010199554711253726232a319089d690783050ddc3536",
+    "DJI_0702.JPG": "313d16c9167f2720e60dcf426c1df69c85d4819ae882bb9ed56b86fc8f363ec8",
+    "DJI_0735.JPG": "b57ca082f3ae5ecc3428713b9d32c3c8dfaad224eb4daa83a1b4f149091d65de",
+    "DJI_0690.JPG": "005035cc77cbafed58b925d380511a486ba3cc2ed016878d5c630f64bab28731",
+    "DJI_0618.JPG": "11a9e220e8c8a90feba5bd55e776bd97f2e7e051abbb0c1cbb3109c64fc8a092",
+    "DJI_0738.JPG": "4ae5a8c443d8589d8296bc2e571e35d83607eb9bb5e29f199db1f70094f42c54",
+    "DJI_0617.JPG": "d995026d02b22cf8e61d7937f3a7d6f561fbf741a9a13f50976c6c042e253fad",
+    "DJI_0625.JPG": "4a289e84b3576348f0ebff06044063bc9e698f86a75930934d873d082233793d",
+    "DJI_0742.JPG": "386176ddf55231657755491cc4d517a98eea5021317c25c978fa380faa1c589d",
+    "DJI_0626.JPG": "98d35df632e0a8b143222701e36fbfee74314b34f58d545fcafcfcae7fee9a5b",
+    "DJI_0633.JPG": "ec415740e7566c6bb3b0d09ebe0a15add5e4f3145896c1c196d0220cc8aa1ba8",
+    "DJI_0745.JPG": "2f10b76e4c7c8368570d38a48716ec037add0dbcec86fe50f280830690bfef5e",
+    "DJI_0634.JPG": "032e9c88fef255c12cc7fa23b18fd42d802708815dcb4746612a2c4ecac52d84"
+  },
+  "split": [
+    {
+      "name": "DJI_0641.JPG",
+      "output": "train_00_00.jpg",
+      "azimuth": 360.0,
+      "sector": 0,
+      "height": 0.2383312624480533
+    },
+    {
+      "name": "DJI_0748.JPG",
+      "output": "train_00_01.jpg",
+      "azimuth": 359.1201766757009,
+      "sector": 0,
+      "height": 0.6791767201359323
+    },
+    {
+      "name": "DJI_0640.JPG",
+      "output": "eval_00_02.jpg",
+      "azimuth": 356.64006061097945,
+      "sector": 0,
+      "height": 0.24009137444456452
+    },
+    {
+      "name": "DJI_0651.JPG",
+      "output": "train_01_00.jpg",
+      "azimuth": 30.83411068614399,
+      "sector": 1,
+      "height": 0.21151732745890717
+    },
+    {
+      "name": "DJI_0751.JPG",
+      "output": "train_01_01.jpg",
+      "azimuth": 31.981702134772394,
+      "sector": 1,
+      "height": 0.6683529182599898
+    },
+    {
+      "name": "DJI_0554.JPG",
+      "output": "eval_01_02.jpg",
+      "azimuth": 29.29099033378911,
+      "sector": 1,
+      "height": 0.08280703025164096
+    },
+    {
+      "name": "DJI_0652.JPG",
+      "output": "train_02_00.jpg",
+      "azimuth": 60.237280391994766,
+      "sector": 2,
+      "height": 0.30288262141353317
+    },
+    {
+      "name": "DJI_0562.JPG",
+      "output": "train_02_01.jpg",
+      "azimuth": 58.10421541860201,
+      "sector": 2,
+      "height": 0.11233034021708482
+    },
+    {
+      "name": "DJI_0563.JPG",
+      "output": "eval_02_02.jpg",
+      "azimuth": 62.36504848440966,
+      "sector": 2,
+      "height": 0.10669054111677687
+    },
+    {
+      "name": "DJI_0570.JPG",
+      "output": "train_03_00.jpg",
+      "azimuth": 92.3736007494668,
+      "sector": 3,
+      "height": 0.13420218511688634
+    },
+    {
+      "name": "DJI_0757.JPG",
+      "output": "train_03_01.jpg",
+      "azimuth": 87.08503414467603,
+      "sector": 3,
+      "height": 0.6340080594914252
+    },
+    {
+      "name": "DJI_0658.JPG",
+      "output": "eval_03_02.jpg",
+      "azimuth": 88.88429672449841,
+      "sector": 3,
+      "height": 0.27794637437450964
+    },
+    {
+      "name": "DJI_0577.JPG",
+      "output": "train_04_00.jpg",
+      "azimuth": 119.88761483031095,
+      "sector": 4,
+      "height": 0.10507843488906457
+    },
+    {
+      "name": "DJI_0665.JPG",
+      "output": "train_04_01.jpg",
+      "azimuth": 119.98120779145741,
+      "sector": 4,
+      "height": 0.251491259861404
+    },
+    {
+      "name": "DJI_0578.JPG",
+      "output": "eval_04_02.jpg",
+      "azimuth": 123.40170797884547,
+      "sector": 4,
+      "height": 0.10196336601543338
+    },
+    {
+      "name": "DJI_0670.JPG",
+      "output": "train_05_00.jpg",
+      "azimuth": 148.92398430057577,
+      "sector": 5,
+      "height": 0.23246071049990785
+    },
+    {
+      "name": "DJI_0765.JPG",
+      "output": "train_05_01.jpg",
+      "azimuth": 149.37889251838135,
+      "sector": 5,
+      "height": 0.5999492644843105
+    },
+    {
+      "name": "DJI_0584.JPG",
+      "output": "eval_05_02.jpg",
+      "azimuth": 151.56325433391586,
+      "sector": 5,
+      "height": 0.08647778721531685
+    },
+    {
+      "name": "DJI_0592.JPG",
+      "output": "train_06_00.jpg",
+      "azimuth": 181.12047018481366,
+      "sector": 6,
+      "height": 0.10959897050021924
+    },
+    {
+      "name": "DJI_0725.JPG",
+      "output": "train_06_01.jpg",
+      "azimuth": 178.68114966872662,
+      "sector": 6,
+      "height": 0.6015261759427151
+    },
+    {
+      "name": "DJI_0591.JPG",
+      "output": "eval_06_02.jpg",
+      "azimuth": 178.86047021393227,
+      "sector": 6,
+      "height": 0.10867657921994772
+    },
+    {
+      "name": "DJI_0601.JPG",
+      "output": "train_07_00.jpg",
+      "azimuth": 210.1298894454122,
+      "sector": 7,
+      "height": 0.12852977899331536
+    },
+    {
+      "name": "DJI_0705.JPG",
+      "output": "train_07_01.jpg",
+      "azimuth": 210.23137337986043,
+      "sector": 7,
+      "height": -0.11279224291746412
+    },
+    {
+      "name": "DJI_0683.JPG",
+      "output": "eval_07_02.jpg",
+      "azimuth": 208.6424214457236,
+      "sector": 7,
+      "height": 0.24890786161344247
+    },
+    {
+      "name": "DJI_0702.JPG",
+      "output": "train_08_00.jpg",
+      "azimuth": 240.06940813672446,
+      "sector": 8,
+      "height": -0.09065168800006718
+    },
+    {
+      "name": "DJI_0735.JPG",
+      "output": "train_08_01.jpg",
+      "azimuth": 238.6336223533272,
+      "sector": 8,
+      "height": 0.6376938207924235
+    },
+    {
+      "name": "DJI_0690.JPG",
+      "output": "eval_08_02.jpg",
+      "azimuth": 239.68009963418032,
+      "sector": 8,
+      "height": 0.2829043502007376
+    },
+    {
+      "name": "DJI_0618.JPG",
+      "output": "train_09_00.jpg",
+      "azimuth": 271.15647340719215,
+      "sector": 9,
+      "height": 0.20037273265037686
+    },
+    {
+      "name": "DJI_0738.JPG",
+      "output": "train_09_01.jpg",
+      "azimuth": 267.219870106695,
+      "sector": 9,
+      "height": 0.6587572411513193
+    },
+    {
+      "name": "DJI_0617.JPG",
+      "output": "eval_09_02.jpg",
+      "azimuth": 268.1890336499335,
+      "sector": 9,
+      "height": 0.1967166272889022
+    },
+    {
+      "name": "DJI_0625.JPG",
+      "output": "train_10_00.jpg",
+      "azimuth": 299.5189835364144,
+      "sector": 10,
+      "height": 0.2277725272867353
+    },
+    {
+      "name": "DJI_0742.JPG",
+      "output": "train_10_01.jpg",
+      "azimuth": 301.66205664345154,
+      "sector": 10,
+      "height": 0.6738656209482591
+    },
+    {
+      "name": "DJI_0626.JPG",
+      "output": "eval_10_02.jpg",
+      "azimuth": 303.5424059888202,
+      "sector": 10,
+      "height": 0.2311411008347261
+    },
+    {
+      "name": "DJI_0633.JPG",
+      "output": "train_11_00.jpg",
+      "azimuth": 329.19555077569305,
+      "sector": 11,
+      "height": 0.2443379252377638
+    },
+    {
+      "name": "DJI_0745.JPG",
+      "output": "train_11_01.jpg",
+      "azimuth": 329.53324166207886,
+      "sector": 11,
+      "height": 0.6803433594032945
+    },
+    {
+      "name": "DJI_0634.JPG",
+      "output": "eval_11_02.jpg",
+      "azimuth": 332.47889218879436,
+      "sector": 11,
+      "height": 0.24408384840666317
+    }
+  ],
+  "max_edge": 1280,
+  "seed_count": 3998,
+  "median_upstream_reprojection_px_training_observations": 0.9588014841606665,
+  "coordinate_basis_rows": [
+    [
+      0.9298120631370963,
+      -0.07392349181374666,
+      0.36053411017932757
+    ],
+    [
+      -0.36802109587370363,
+      -0.19517259489644767,
+      0.909102926622341
+    ],
+    [
+      0.0031623150783613636,
+      -0.9779790261347378,
+      -0.2086792375965925
+    ]
+  ],
+  "coordinate_origin": [
+    -0.129020930259136,
+    0.4369704629094887,
+    1.4605283023285094
+  ],
+  "source_height": 1.0188463525346028,
+  "pose_policy": "Published AliceVision all-view calibration; seed geometry and colors recomputed from training observations"
+}

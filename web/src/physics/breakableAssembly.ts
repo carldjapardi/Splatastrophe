@@ -39,6 +39,8 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
   let ground = { x: 0, y: 0, z: -ghz };
 
   const bodies = new Map<string, BodyRecord>();
+  const canSleep = spec.canSleep === true;
+  const ccd = spec.ccd !== false;
   for (const bodySpec of spec.bodies) {
     if (bodySpec.id === GROUND_ID) throw new Error(`${GROUND_ID} is reserved`);
     if (bodies.has(bodySpec.id)) throw new Error(`duplicate body id ${bodySpec.id}`);
@@ -49,8 +51,9 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
         .setTranslation(bodySpec.position[0], bodySpec.position[1], bodySpec.position[2])
         .setLinearDamping(spec.linearDamping)
         .setAngularDamping(spec.angularDamping)
-        .setCcdEnabled(true)
-        .setCanSleep(false),
+        .setCcdEnabled(ccd)
+        .setCanSleep(canSleep)
+        .setSleeping(canSleep),
     );
     world.createCollider(
       RAPIER.ColliderDesc.cuboid(hx, hy, hz)
@@ -109,6 +112,38 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
   let accumulator = 0;
   let maxSeparation = 0;
   let maxAngle = 0;
+  let groundMoved = false;
+  let lastStepProfile = { worldMs: 0, breakMs: 0, steps: 0 };
+
+  function wakeAll() {
+    for (const record of bodies.values()) record.body.wakeUp();
+  }
+
+  function sleepingAll(): boolean {
+    for (const record of bodies.values()) if (!record.body.isSleeping()) return false;
+    return bodies.size > 0;
+  }
+
+  function sleepIdle(linearThreshold = 0.04, angularThreshold = 0.08) {
+    for (const record of bodies.values()) {
+      const v = record.body.linvel();
+      const w = record.body.angvel();
+      if (hypot3(v.x, v.y, v.z) <= linearThreshold && hypot3(w.x, w.y, w.z) <= angularThreshold) {
+        record.body.sleep();
+      }
+    }
+  }
+
+  function sleepAll() {
+    for (const record of bodies.values()) record.body.sleep();
+  }
+
+  function jointBodiesSleeping(record: JointRecord): boolean {
+    if (!canSleep) return false;
+    const a = record.spec.bodyA === GROUND_ID ? true : bodies.get(record.spec.bodyA)!.body.isSleeping();
+    const b = record.spec.bodyB === GROUND_ID ? true : bodies.get(record.spec.bodyB)!.body.isSleeping();
+    return a && b;
+  }
 
   function poseOf(record: BodyRecord): BodyState {
     const t = record.body.translation();
@@ -144,11 +179,32 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     return true;
   }
 
+  function cachedPose(id: string, poses: Map<string, BodyState>): BodyState {
+    const existing = poses.get(id);
+    if (existing) return existing;
+    const pose = poseFor(id);
+    poses.set(id, pose);
+    return pose;
+  }
+
+  function jointErrorWith(record: JointRecord, poses: Map<string, BodyState>): { separation: number; angle: number } {
+    const a = cachedPose(record.spec.bodyA, poses);
+    const b = cachedPose(record.spec.bodyB, poses);
+    const pa = transformPoint(a.position, a.rotation, record.spec.anchorA);
+    const pb = transformPoint(b.position, b.rotation, record.spec.anchorB);
+    return {
+      separation: hypot3(pa[0] - pb[0], pa[1] - pb[1], pa[2] - pb[2]),
+      angle: relativeAngle(a.rotation, b.rotation),
+    };
+  }
+
   function autoBreak(): string[] {
     const broken: string[] = [];
+    const poses = new Map<string, BodyState>();
     for (const record of joints) {
       if (!record.joint) continue;
-      const error = jointError(record);
+      if (jointBodiesSleeping(record)) continue;
+      const error = jointErrorWith(record, poses);
       maxSeparation = Math.max(maxSeparation, error.separation);
       maxAngle = Math.max(maxAngle, error.angle);
       if (error.separation < record.spec.breakSeparation && error.angle < record.spec.breakAngle) continue;
@@ -174,11 +230,19 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
     get maxPoseError() {
       return { separation: maxSeparation, angle: maxAngle };
     },
+    get lastStepProfile() {
+      return lastStepProfile;
+    },
     setGroundTranslation(x: number, y: number, z = -ghz) {
       if (disposed) return;
       ground = { x, y, z };
       groundBody.setNextKinematicTranslation({ x, y, z });
+      groundMoved = true;
+      if (canSleep) wakeAll();
     },
+    wakeAll,
+    sleepIdle,
+    sleepAll,
     step(dt: number): string[] {
       if (disposed) return [];
       const step = spec.fixedTimestep;
@@ -186,10 +250,23 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       const broken: string[] = [];
       let guard = 0;
       while (accumulator >= step && guard < 4) {
-        groundBody.setNextKinematicTranslation(ground);
+        // A fully sleeping assembly should not be stepped: even a no-op
+        // kinematic write or residual joint impulse can wake every clump.
+        if (canSleep && !groundMoved && sleepingAll()) {
+          accumulator -= step;
+          guard += 1;
+          continue;
+        }
+        if (groundMoved) groundBody.setNextKinematicTranslation(ground);
         world.timestep = step;
+        const worldStart = performance.now();
         world.step();
+        const worldMs = performance.now() - worldStart;
+        const breakStart = performance.now();
         broken.push(...autoBreak());
+        const breakMs = performance.now() - breakStart;
+        lastStepProfile = { worldMs, breakMs, steps: 1 };
+        groundMoved = false;
         accumulator -= step;
         guard += 1;
       }
@@ -222,6 +299,11 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
       const record = bodies.get(id);
       if (!record) throw new Error(`unknown body ${id}`);
       return poseOf(record);
+    },
+    sleepingCount(): number {
+      let count = 0;
+      for (const record of bodies.values()) if (record.body.isSleeping()) count += 1;
+      return count;
     },
     bodyMass(id: string): number {
       const record = bodies.get(id);
@@ -263,7 +345,9 @@ export async function createBreakableAssembly(spec: AssemblySpec) {
         record.body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
         record.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
         record.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+        if (canSleep) record.body.sleep();
       }
+      groundMoved = false;
       for (const record of joints) {
         if (record.joint) {
           world.removeImpulseJoint(record.joint, true);

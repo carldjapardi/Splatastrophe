@@ -1,0 +1,20 @@
+{
+  "height_m": 45,
+  "base_top_m": 1.35,
+  "pier_width_m": 0.62,
+  "materials": {
+    "concrete": {"density": 2350, "effective_modulus_pa": 650000000, "vertical_modulus_pa": 5200000000},
+    "masonry": {"density": 1850, "effective_modulus_pa": 210000000, "vertical_modulus_pa": 2100000000},
+    "landing": {"density": 2350, "effective_modulus_pa": 520000000}
+  },
+  "joints": {
+    "pier": {"k_n_per_m": 520000000, "yield_m": 0.020, "rupture_m": 0.080},
+    "bed": {"k_n_per_m": 115000000, "yield_m": 0.009, "rupture_m": 0.027},
+    "transfer": {"k_n_per_m": 150000000, "yield_m": 0.035, "rupture_m": 0.108},
+    "tie": {"k_n_per_m": 13000000, "yield_m": 0.025, "rupture_m": 0.087},
+    "floor": {"k_n_per_m": 35000000, "yield_m": 0.030, "rupture_m": 0.110}
+  },
+  "scenario": {"epicenter_lat": 45.51505, "epicenter_lon": -73.35132, "depth_km": 10, "record": "1978 Tabas fault-normal component"},
+  "weak_pga_g": 0.185708,
+  "strong_pga_g": 0.266498
+}

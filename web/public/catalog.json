@@ -37,6 +37,7 @@
       "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry. Street View also supplies color around one clock’s numeral ring.",
       "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos. Additional surface color from Google Street View.",
       "asset": "models/montreal-clock-tower-surface-ced8342e7d97.sog",
+      "structuralReplay": "models/replays/clock-tower/v1/manifest.json",
       "camera": {
         "target": [
           0,
@@ -468,6 +469,29 @@
         "yaw": -0.89,
         "pitch": 0.027,
         "rotationX": 0
+      }
+    },
+    {
+      "id": "sand-castle",
+      "name": "Sand Castle (imaginary)",
+      "fixture": "static-sog",
+      "description": "An original house-sized sand castle, about 10 meters tall with a 12-meter footprint, a central keep, drip-sand spires, merlon railings and a front gateway. The Gaussian-splat model fills the solid volume so broken pieces are sand, not a hollow shell. Color comes from known-pose orbit views, detailed with an image model and projected onto the mesh. Crumbly damp-sand physics uses many small rigid clumps with weak tensile and shear joints.",
+      "attribution": "Original imaginary design for Splatastrophe. Multi-view images generated for this project. Not a depiction of a real place or a real sculpture.",
+      "asset": "models/sand-castle-surface-c7faaeb748fe.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          4.8
+        ],
+        "distance": 24,
+        "yaw": 0.35,
+        "pitch": 0.16,
+        "rotationX": 0
+      },
+      "physics": {
+        "kind": "sand-clumps",
+        "layout": "models/sand-castle-clumps.json"
       }
     },
     {

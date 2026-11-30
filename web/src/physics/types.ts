@@ -35,6 +35,10 @@ export interface AssemblySpec {
   linearDamping: number;
   angularDamping: number;
   fixedTimestep: number;
+  /** Idle bodies may sleep. Default false, so earthquake chunks stay awake. */
+  canSleep?: boolean;
+  /** Continuous collision detection. Default true. Disable for large clump counts. */
+  ccd?: boolean;
   /** Half-extents of the ground box. Its top face sits at z = 0. */
   groundHalfExtents: Vec3;
   bodies: AssemblyBodySpec[];
