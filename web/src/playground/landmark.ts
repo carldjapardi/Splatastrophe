@@ -106,6 +106,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     if (fractureTimes) landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
     const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, {
       rubble: false, bridge: false, physics, poseTexture, clumpIds: clumpIds?.texture ?? null,
+      grainScatter: sandCastle,
     });
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,

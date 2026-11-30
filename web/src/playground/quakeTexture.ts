@@ -95,10 +95,13 @@ export function writeChunkPoses(texture: Texture, sim: ChunkPoseSim) {
   const poses = new Map(sim.poses().map((pose) => [pose.id, pose]));
   for (const chunk of sim.layout.chunks) {
     const pose = poses.get(chunk.id);
-    fill(0, chunk.index, chunk.pivot[0], chunk.pivot[1], chunk.pivot[2], sim.stress[chunk.index] ?? 0);
-    const released = 'releaseTime' in sim && sim.releaseTime
-      ? sim.releaseTime[chunk.index] ?? 0
-      : 1;
+    const stress = sim.stress[chunk.index];
+    fill(0, chunk.index, chunk.pivot[0], chunk.pivot[1], chunk.pivot[2], Number.isFinite(stress) ? stress : 0);
+    // Row 1 w is the grain-release time read by the sand shader only: 0 = bonded.
+    // Sims without per-chunk release times (structural parts, proxy chunks) always write 0,
+    // and Infinity/NaN never reach the texture.
+    const releaseTime = 'releaseTime' in sim ? sim.releaseTime?.[chunk.index] : undefined;
+    const released = releaseTime !== undefined && Number.isFinite(releaseTime) ? releaseTime : 0;
     if (pose) {
       fill(1, chunk.index, pose.position[0], pose.position[1], pose.position[2], released);
       fill(2, chunk.index, pose.rotation[0], pose.rotation[1], pose.rotation[2], pose.rotation[3]);

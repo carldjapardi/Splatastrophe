@@ -10,7 +10,7 @@ uniform sampler2D uQuakeBreaks;
 #ifdef RAPIER_CHUNKS
 uniform highp sampler2D uChunkPose;
 uniform vec2 uChunkPoseSize;
-#ifdef SAND_CASTLE_CLUMPS
+#ifdef SPLAT_BODY_IDS
 uniform highp sampler2D uClumpIds;
 #endif
 #endif
@@ -75,7 +75,7 @@ vec4 quakePoseTexel(int chunk, int row) {
     return textureLod(uChunkPose, uv, 0.0);
 }
 
-#ifdef SAND_CASTLE_CLUMPS
+#ifdef SPLAT_BODY_IDS
 int quakeClumpIdFromSplat() {
     uint index = splat.index;
     vec4 bytes = round(texelFetch(uClumpIds, ivec2(int(index % 1024u), int(index / 1024u)), 0) * 255.0);
@@ -90,7 +90,7 @@ void modifySplatCenter(inout vec3 center) {
     quakeGrain = 0.0;
     vec3 local = center - uQuakeBaseHeight.xyz;
     float height = uQuakeBaseHeight.w;
-#ifdef SAND_CASTLE_CLUMPS
+#ifdef SPLAT_BODY_IDS
     int chunk = quakeClumpIdFromSplat();
 #else
     int chunk = 0;
@@ -103,8 +103,9 @@ void modifySplatCenter(inout vec3 center) {
     quakeTension = rest.w;
     vec3 offset = quakeTurn(quakeRotation, local - rest.xyz);
     center = uQuakeBaseHeight.xyz + pose.xyz + offset;
-#ifdef SAND_CASTLE_CLUMPS
-    // pose.w is the time this clump broke free (0 = still bonded). Each splat
+#ifdef SAND_GRAINS
+    // Sand castle only. pose.w is the time this clump broke free (0 = still
+    // bonded; writeChunkPoses never writes Infinity/NaN). Each splat
     // then follows a short ballistic grain path so the clump reads as sand
     // around 0.075 m rather than a solid 0.5 m block.
     float releasedAt = pose.w;
@@ -148,7 +149,7 @@ void modifySplatCenter(inout vec3 center) {
 
 void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout vec4 rotation, inout vec3 scale) {
     rotation = quatMul(quakeRotation, rotation);
-#ifdef SAND_CASTLE_CLUMPS
+#ifdef SAND_GRAINS
     if (quakeGrain > 0.5) {
         // Shrink released splats so they read as sand grains, not a rigid block.
         scale *= 0.55;
@@ -165,7 +166,7 @@ void modifySplatColor(vec3 center, inout vec4 color) {
     quakeTension = 0.0;
     vec3 local = (matrix_model * vec4(getCenter(), 1.0)).xyz - uQuakeBaseHeight.xyz;
     float height = uQuakeBaseHeight.w;
-#ifdef SAND_CASTLE_CLUMPS
+#ifdef SPLAT_BODY_IDS
     quakeTension = clamp(quakePoseTexel(quakeClumpIdFromSplat(), 0).w, 0.0, 1.0);
 #else
     if (local.z > 0.0) {

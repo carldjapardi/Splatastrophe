@@ -21,12 +21,24 @@ export function earthquakeStatus(elapsed: number, firstBreak = proxyScenario().f
   return 'Debris settling…';
 }
 
+/** Shader defines for per-splat body ids; the sand-grain effect is opt-in. */
+export function landmarkShaderDefines(options: { bodyIds: boolean; grainScatter?: boolean }) {
+  if (!options.bodyIds) return '#define RAPIER_CHUNKS\n';
+  return '#define RAPIER_CHUNKS\n#define SPLAT_BODY_IDS\n' + (options.grainScatter ? '#define SAND_GRAINS\n' : '');
+}
+
 export interface LandmarkEarthquakeOptions {
   rubble?: boolean;
   bridge?: boolean;
   physics?: LandmarkQuakeSim | SandCastleQuakeSim | StructuralQuakeSim | null;
   poseTexture?: Texture | null;
+  /** Per-splat body ids (uint16 in SOG order) for sand clumps or structural parts. */
   clumpIds?: Texture | null;
+  /**
+   * Sand castle only: released clumps scatter as ballistic grains and shrink.
+   * Structural parts must leave this off so broken members fall as rigid blocks.
+   */
+  grainScatter?: boolean;
 }
 
 export function createLandmarkEarthquake(
@@ -45,7 +57,7 @@ export function createLandmarkEarthquake(
   const physics = options.physics ?? null;
   const poseTexture = options.poseTexture ?? null;
   const clumpIds = options.clumpIds ?? null;
-  const shader = clumpIds ? '#define RAPIER_CHUNKS\n#define SAND_CASTLE_CLUMPS\n' + earthquakeShader
+  const shader = clumpIds ? landmarkShaderDefines({ bodyIds: true, grainScatter: !!options.grainScatter }) + earthquakeShader
     : physics ? '#define RAPIER_CHUNKS\n' + earthquakeShader
     : bridge ? bridgeShader
     : rubble ? '#define WESTMOUNT_RUBBLE\n' + earthquakeShader
