@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "nodes": 2424,
+  "roofNodes": [
+    2268,
+    2269,
+    2270,
+    2271,
+    2276,
+    2277,
+    2278,
+    2279,
+    2284,
+    2285,
+    2286,
+    2287,
+    2292,
+    2293,
+    2294,
+    2295,
+    2300,
+    2301,
+    2302,
+    2303,
+    2308,
+    2309,
+    2310,
+    2311,
+    2316,
+    2317,
+    2318,
+    2319,
+    2324,
+    2325,
+    2326,
+    2327,
+    2332,
+    2333,
+    2334,
+    2335,
+    2340,
+    2341,
+    2342,
+    2343,
+    2348,
+    2349,
+    2350,
+    2351,
+    2356,
+    2357,
+    2358,
+    2359,
+    2364,
+    2365,
+    2366,
+    2367,
+    2372,
+    2373,
+    2374,
+    2375,
+    2380,
+    2381,
+    2382,
+    2383,
+    2388,
+    2389,
+    2390,
+    2391
+  ],
+  "photoCoverage": 0.997786040223086,
+  "assets": {
+    "exterior": {
+      "file": "exterior-592893a12d13.bin.gz",
+      "vertices": 71082,
+      "indices": 377832,
+      "offsets": {
+        "triangles": 0,
+        "weights": 1511328,
+        "rgba": 3785952,
+        "base": 4070280
+      }
+    },
+    "cutaway": {
+      "file": "cutaway-bed41fec91a5.bin.gz",
+      "vertices": 39105,
+      "indices": 206007,
+      "offsets": {
+        "triangles": 0,
+        "weights": 824028,
+        "rgba": 2075388,
+        "base": 2231808
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "overload",
+      "title": "3.2 g test \u00b7 Magnitude 7.4 Tabas recording",
+      "file": "overload-698f66355840.bin.gz",
+      "fps": 16,
+      "frames": 353,
+      "pgaG": 3.2,
+      "stepMeters": 0.0025,
+      "roofEndM": 0.144741952419281,
+      "markers": [
+        {
+          "kind": "First connection ruptures",
+          "time": 5.09529
+        },
+        {
+          "kind": "Roof drops below half height",
+          "time": 14.0
+        },
+        {
+          "kind": "First floor-to-pier joint ruptures",
+          "time": 14.91457
+        },
+        {
+          "kind": "First pier joint ruptures",
+          "time": 17.19839
+        }
+      ],
+      "recordSHA256": "fc08494741d19180b1f1c00a5f4d04efb5af07f82a1b089b055c5d307144cc97",
+      "motionSHA256": "9938f74e4785b7d45c89cb6a4aa8292ca842710deec1cf46ff93bf556e3ee510"
+    }
+  ],
+  "alignment": {
+    "originInMeters": [
+      0.7408003807067871,
+      -0.07528507709503174
+    ],
+    "yawRadians": -0.4965733469249121,
+    "heightMeters": 45
+  }
+}

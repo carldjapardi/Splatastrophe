@@ -37,6 +37,7 @@
       "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry. Street View also supplies color around one clock’s numeral ring.",
       "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos. Additional surface color from Google Street View.",
       "asset": "models/montreal-clock-tower-surface-ced8342e7d97.sog",
+      "structuralReplay": "models/replays/clock-tower/v1/manifest.json",
       "camera": {
         "target": [
           0,

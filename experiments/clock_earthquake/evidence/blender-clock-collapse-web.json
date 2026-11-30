@@ -1,0 +1,138 @@
+{
+  "model": "Montr\u00e9al Clock Tower",
+  "assumptions": "Same illustrative deformable lattice and nominal capacities as prior Blender pilot. The overload scales the single horizontal accelerogram and holds the topology and material inputs fixed.",
+  "motion": "1978 Tabas fault-normal component, 0.02 s sample interval",
+  "coarse_and_refined": {
+    "overload-3p2": {
+      "pga_g": 3.2,
+      "dt_s": 0.00025614754098360657,
+      "gravity_settle_broken_links": 0,
+      "cells": 303,
+      "nodes": 2424,
+      "mass_kg": 628601.1743999999,
+      "peak_node_speed_mps_at_frame_samples": 45.52733476105369,
+      "max_horizontal_extent_m": 48.29829979079665,
+      "first_ground_contact_s": 12.100922131147541,
+      "cells_with_ground_impact": 262,
+      "ruptured_link_counts": {
+        "tie": 541,
+        "bed": 862,
+        "transfer": 12,
+        "floor": 209,
+        "pier": 21
+      },
+      "record_sha256": "fc08494741d19180b1f1c00a5f4d04efb5af07f82a1b089b055c5d307144cc97",
+      "fps": 16,
+      "seconds": 22.0,
+      "first_floor_to_pier_rupture_s": 16.77587,
+      "first_pier_rupture_s": 16.93699,
+      "roof_start_m": 44.47898864746094,
+      "roof_end_m": 0.30736827850341797,
+      "roof_below_half_s": 14.625,
+      "detached_cells": 180
+    },
+    "overload-3p2-refined": {
+      "pga_g": 3.2,
+      "dt_s": 0.00012807377049180329,
+      "gravity_settle_broken_links": 0,
+      "cells": 303,
+      "nodes": 2424,
+      "mass_kg": 628601.1743999999,
+      "peak_node_speed_mps_at_frame_samples": 38.779222830989774,
+      "max_horizontal_extent_m": 51.16717945550392,
+      "first_ground_contact_s": 11.31173155737705,
+      "cells_with_ground_impact": 272,
+      "ruptured_link_counts": {
+        "tie": 544,
+        "bed": 869,
+        "transfer": 19,
+        "floor": 232,
+        "pier": 14
+      },
+      "record_sha256": "fc08494741d19180b1f1c00a5f4d04efb5af07f82a1b089b055c5d307144cc97",
+      "fps": 16,
+      "seconds": 22.0,
+      "first_floor_to_pier_rupture_s": 14.91457,
+      "first_pier_rupture_s": 17.19839,
+      "roof_start_m": 44.47898864746094,
+      "roof_end_m": 0.144741952419281,
+      "roof_below_half_s": 14.0,
+      "detached_cells": 186
+    },
+    "overload-4p5": {
+      "pga_g": 4.5,
+      "dt_s": 0.00025614754098360657,
+      "gravity_settle_broken_links": 0,
+      "cells": 303,
+      "nodes": 2424,
+      "mass_kg": 628601.1743999999,
+      "peak_node_speed_mps_at_frame_samples": 43.676026872909574,
+      "max_horizontal_extent_m": 51.18383468304497,
+      "first_ground_contact_s": 11.39267418032787,
+      "cells_with_ground_impact": 270,
+      "ruptured_link_counts": {
+        "bed": 883,
+        "tie": 541,
+        "transfer": 12,
+        "floor": 205,
+        "pier": 20
+      },
+      "record_sha256": "fc08494741d19180b1f1c00a5f4d04efb5af07f82a1b089b055c5d307144cc97",
+      "fps": 16,
+      "seconds": 22.0,
+      "first_floor_to_pier_rupture_s": 12.44288,
+      "first_pier_rupture_s": 16.19903,
+      "roof_start_m": 44.47898864746094,
+      "roof_end_m": 0.1693287193775177,
+      "roof_below_half_s": 13.4375,
+      "detached_cells": 196
+    },
+    "mw8-final": {
+      "pga_g": 0.266498,
+      "dt_s": 0.00025614754098360657,
+      "gravity_settle_broken_links": 0,
+      "cells": 303,
+      "nodes": 2424,
+      "mass_kg": 628601.1743999999,
+      "peak_node_speed_mps_at_frame_samples": 1.8467412774995202,
+      "max_horizontal_extent_m": 4.754128414796011,
+      "first_ground_contact_s": null,
+      "cells_with_ground_impact": 0,
+      "ruptured_link_counts": {},
+      "record_sha256": "fc08494741d19180b1f1c00a5f4d04efb5af07f82a1b089b055c5d307144cc97",
+      "fps": 16,
+      "seconds": 26.0,
+      "first_floor_to_pier_rupture_s": null,
+      "first_pier_rupture_s": null,
+      "roof_start_m": 44.47898864746094,
+      "roof_end_m": 44.48193359375,
+      "roof_below_half_s": null,
+      "detached_cells": 0
+    }
+  },
+  "exterior": {
+    "vertices": 59170,
+    "triangles": 120418,
+    "photo_coverage": 0.997786040223086,
+    "yaw_deg": -28.4515569974831,
+    "shaft_center_offset_m": [
+      0.7408003807067871,
+      -0.07528507709503174
+    ],
+    "shaft_bounds_m": [
+      [
+        -3.1151996803283692,
+        -3.147624578475952,
+        6.635948038101196
+      ],
+      [
+        3.381687431335448,
+        3.000349760055542,
+        31.235334701538086
+      ]
+    ],
+    "source_sha256": "7d93e397d3d470d619c120b7f90b7c733cd24b880d9e6e274b26f6d0529255fd",
+    "source": "https://doi.org/10.5281/zenodo.17063337"
+  },
+  "export": "Same half-step node motion as native Blender, with 2.5 mm per-coordinate web quantization and 16 Hz browser samples. Blender file is baked at 8 Hz."
+}
