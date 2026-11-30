@@ -1,0 +1,16 @@
+{
+  "fountain-seam": {
+    "measured_gap_pixels_after_6_px_erosion": 118,
+    "splats_selected": 59
+  },
+  "basin-rim": {
+    "measured_gap_pixels_after_6_px_erosion": 60,
+    "splats_selected": 36
+  },
+  "total_splats": 2173359,
+  "changed_splats": 95,
+  "actual_width_ratio_range": [
+    1.1130835131720587,
+    1.1246111850966052
+  ]
+}

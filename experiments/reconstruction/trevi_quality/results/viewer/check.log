@@ -1,0 +1,28 @@
+
+ RUN  v5.1.0 /tmp/splatastrophe-trevi-quality/viewer/playground
+
+
+ Test Files  9 passed (9)
+      Tests  39 passed (39)
+   Start at  19:59:52
+   Duration  2.68s (import 80%, tests 16%, transform 3%, worker 2%)
+
+    Isolate  9 workers spawned · ~75ms startup each (spawn + environment, per file)
+             at least ~598ms faster with isolate: false — reuses workers across files instead of one per file
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 1441 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/results/compare/index.html                  2.35 kB │ gzip:     0.94 kB
+dist/index.html                                 10.10 kB │ gzip:     3.02 kB
+dist/assets/westmountFragments-Cl5P_P6W.wfr    212.04 kB
+dist/assets/index-C0qU_vcN.css                   1.38 kB │ gzip:     0.64 kB
+dist/assets/index-BCwMSjRP.css                  10.27 kB │ gzip:     3.30 kB
+dist/assets/index-BIeHZYDN.js                    6.40 kB │ gzip:     2.91 kB
+dist/assets/synthetic-tower-DQ-vTUbQ.js         11.35 kB │ gzip:     1.94 kB
+dist/assets/application-Bu-s3tt5.js          2,085.64 kB │ gzip:   533.86 kB
+dist/assets/index-Q1LAmf4Q.js                4,496.09 kB │ gzip: 1,730.92 kB
+
+✓ built in 2.04s

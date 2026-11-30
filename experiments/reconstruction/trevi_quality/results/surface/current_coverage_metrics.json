@@ -1,0 +1,478 @@
+{
+  "catalog-800": {
+    "front": {
+      "0": {
+        "mesh_interior": 128244,
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 0,
+        "largest_components": []
+      },
+      "0.7": {
+        "mesh_interior": 128244,
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 0,
+        "largest_components": []
+      },
+      "2": {
+        "mesh_interior": 128244,
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 0,
+        "largest_components": []
+      }
+    },
+    "close": {
+      "0": {
+        "mesh_interior": 256029,
+        "below_90_percent_alpha": 1,
+        "below_95_percent_alpha": 10,
+        "largest_components": [
+          {
+            "pixels": 1,
+            "xy": [
+              477.0,
+              570.0
+            ]
+          }
+        ]
+      },
+      "0.7": {
+        "mesh_interior": 256029,
+        "below_90_percent_alpha": 1,
+        "below_95_percent_alpha": 10,
+        "largest_components": [
+          {
+            "pixels": 1,
+            "xy": [
+              477.0,
+              570.0
+            ]
+          }
+        ]
+      },
+      "2": {
+        "mesh_interior": 256029,
+        "below_90_percent_alpha": 1,
+        "below_95_percent_alpha": 10,
+        "largest_components": [
+          {
+            "pixels": 1,
+            "xy": [
+              477.0,
+              570.0
+            ]
+          }
+        ]
+      }
+    },
+    "side": {
+      "0": {
+        "mesh_interior": 64812,
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 0,
+        "largest_components": []
+      },
+      "0.7": {
+        "mesh_interior": 64812,
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 0,
+        "largest_components": []
+      },
+      "2": {
+        "mesh_interior": 64812,
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 0,
+        "largest_components": []
+      }
+    }
+  },
+  "current-detail-fountain-seam": {
+    "front": {
+      "0": {
+        "mesh_interior": 453683,
+        "below_90_percent_alpha": 119,
+        "below_95_percent_alpha": 396,
+        "largest_components": [
+          {
+            "pixels": 21,
+            "xy": [
+              423.8,
+              320.1
+            ]
+          },
+          {
+            "pixels": 15,
+            "xy": [
+              562.5,
+              478.9
+            ]
+          },
+          {
+            "pixels": 13,
+            "xy": [
+              346.0,
+              347.0
+            ]
+          },
+          {
+            "pixels": 13,
+            "xy": [
+              552.6,
+              308.5
+            ]
+          },
+          {
+            "pixels": 12,
+            "xy": [
+              446.3,
+              273.5
+            ]
+          }
+        ]
+      },
+      "0.7": {
+        "mesh_interior": 453683,
+        "below_90_percent_alpha": 119,
+        "below_95_percent_alpha": 396,
+        "largest_components": [
+          {
+            "pixels": 21,
+            "xy": [
+              423.8,
+              320.1
+            ]
+          },
+          {
+            "pixels": 15,
+            "xy": [
+              562.5,
+              478.9
+            ]
+          },
+          {
+            "pixels": 13,
+            "xy": [
+              346.0,
+              347.0
+            ]
+          },
+          {
+            "pixels": 13,
+            "xy": [
+              552.6,
+              308.5
+            ]
+          },
+          {
+            "pixels": 12,
+            "xy": [
+              446.3,
+              273.5
+            ]
+          }
+        ]
+      },
+      "2": {
+        "mesh_interior": 453683,
+        "below_90_percent_alpha": 119,
+        "below_95_percent_alpha": 396,
+        "largest_components": [
+          {
+            "pixels": 21,
+            "xy": [
+              423.8,
+              320.1
+            ]
+          },
+          {
+            "pixels": 15,
+            "xy": [
+              562.5,
+              478.9
+            ]
+          },
+          {
+            "pixels": 13,
+            "xy": [
+              346.0,
+              347.0
+            ]
+          },
+          {
+            "pixels": 13,
+            "xy": [
+              552.6,
+              308.5
+            ]
+          },
+          {
+            "pixels": 12,
+            "xy": [
+              446.3,
+              273.5
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "current-detail-basin-rim": {
+    "front": {
+      "0": {
+        "mesh_interior": 240689,
+        "below_90_percent_alpha": 61,
+        "below_95_percent_alpha": 223,
+        "largest_components": [
+          {
+            "pixels": 17,
+            "xy": [
+              459.1,
+              331.4
+            ]
+          },
+          {
+            "pixels": 5,
+            "xy": [
+              322.6,
+              137.2
+            ]
+          },
+          {
+            "pixels": 4,
+            "xy": [
+              685.0,
+              347.5
+            ]
+          },
+          {
+            "pixels": 3,
+            "xy": [
+              466.3,
+              159.7
+            ]
+          },
+          {
+            "pixels": 3,
+            "xy": [
+              472.7,
+              174.3
+            ]
+          }
+        ]
+      },
+      "0.7": {
+        "mesh_interior": 240689,
+        "below_90_percent_alpha": 61,
+        "below_95_percent_alpha": 223,
+        "largest_components": [
+          {
+            "pixels": 17,
+            "xy": [
+              459.1,
+              331.4
+            ]
+          },
+          {
+            "pixels": 5,
+            "xy": [
+              322.6,
+              137.2
+            ]
+          },
+          {
+            "pixels": 4,
+            "xy": [
+              685.0,
+              347.5
+            ]
+          },
+          {
+            "pixels": 3,
+            "xy": [
+              466.3,
+              159.7
+            ]
+          },
+          {
+            "pixels": 3,
+            "xy": [
+              472.7,
+              174.3
+            ]
+          }
+        ]
+      },
+      "2": {
+        "mesh_interior": 240689,
+        "below_90_percent_alpha": 61,
+        "below_95_percent_alpha": 223,
+        "largest_components": [
+          {
+            "pixels": 17,
+            "xy": [
+              459.1,
+              331.4
+            ]
+          },
+          {
+            "pixels": 5,
+            "xy": [
+              322.6,
+              137.2
+            ]
+          },
+          {
+            "pixels": 4,
+            "xy": [
+              685.0,
+              347.5
+            ]
+          },
+          {
+            "pixels": 3,
+            "xy": [
+              466.3,
+              159.7
+            ]
+          },
+          {
+            "pixels": 3,
+            "xy": [
+              472.7,
+              174.3
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "current-detail-arch": {
+    "front": {
+      "0": {
+        "mesh_interior": 469852,
+        "below_90_percent_alpha": 305,
+        "below_95_percent_alpha": 1109,
+        "largest_components": [
+          {
+            "pixels": 21,
+            "xy": [
+              154.7,
+              589.8
+            ]
+          },
+          {
+            "pixels": 17,
+            "xy": [
+              71.1,
+              364.6
+            ]
+          },
+          {
+            "pixels": 17,
+            "xy": [
+              31.5,
+              499.4
+            ]
+          },
+          {
+            "pixels": 16,
+            "xy": [
+              569.2,
+              505.2
+            ]
+          },
+          {
+            "pixels": 15,
+            "xy": [
+              644.7,
+              538.1
+            ]
+          }
+        ]
+      },
+      "0.7": {
+        "mesh_interior": 469852,
+        "below_90_percent_alpha": 305,
+        "below_95_percent_alpha": 1109,
+        "largest_components": [
+          {
+            "pixels": 21,
+            "xy": [
+              154.7,
+              589.8
+            ]
+          },
+          {
+            "pixels": 17,
+            "xy": [
+              71.1,
+              364.6
+            ]
+          },
+          {
+            "pixels": 17,
+            "xy": [
+              31.5,
+              499.4
+            ]
+          },
+          {
+            "pixels": 16,
+            "xy": [
+              569.2,
+              505.2
+            ]
+          },
+          {
+            "pixels": 15,
+            "xy": [
+              644.7,
+              538.1
+            ]
+          }
+        ]
+      },
+      "2": {
+        "mesh_interior": 469852,
+        "below_90_percent_alpha": 305,
+        "below_95_percent_alpha": 1109,
+        "largest_components": [
+          {
+            "pixels": 21,
+            "xy": [
+              154.7,
+              589.8
+            ]
+          },
+          {
+            "pixels": 17,
+            "xy": [
+              71.1,
+              364.6
+            ]
+          },
+          {
+            "pixels": 17,
+            "xy": [
+              31.5,
+              499.4
+            ]
+          },
+          {
+            "pixels": 16,
+            "xy": [
+              569.2,
+              505.2
+            ]
+          },
+          {
+            "pixels": 15,
+            "xy": [
+              644.7,
+              538.1
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

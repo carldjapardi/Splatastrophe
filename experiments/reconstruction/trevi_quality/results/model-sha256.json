@@ -1,0 +1,9 @@
+{
+  "native-poisson-guarded.sog": "a05a3458795bd8048480c5bea8469fafe99fc5bf98bb7ea09b6aaba3bdc9cd7a",
+  "current-tangent-patch.sog": "d3b94c878dd3c7e4ec0e3b9ed2ada57cce617d01cedc2f8771537c3276349d17",
+  "trevi-thumbnail-2dgs-browser.ply": "730a439d58d7374fecde77b33fd92ac14ba6513f65d295bb2f82bf29177aae5b",
+  "trevi-depth-mesh.ply": "0bd0e305df443b1350ee6a98efe9df0a4f439644cceddb7c7078fd6468f76694",
+  "trevi-thumbnail-2dgs.npz": "352ce3899725049abf67317a0891924cf40e4def0f9ab59d545fe25430c8fe06",
+  "3dgs-checkpoint.npz": "11ee4288fcfdd76d41c79cb856edaa9b3e8a3151d1ed58897ed9050dc56a1ec2",
+  "2dgs-rgb-checkpoint.npz": "79fdcdafeb1008ba5d1317a29ae6d083aab571e8ba9d80f75369d242f68022ab"
+}

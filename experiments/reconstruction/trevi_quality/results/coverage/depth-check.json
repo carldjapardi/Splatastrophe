@@ -1,0 +1,121 @@
+{
+  "protocol": "Same positive PatchMatch depth and shared alpha>=0.60 pixels. Camera Z in original COLMAP units. No scale fit. PhotoTourism 2020 photometric stereo is a noisy geometry proxy, not laser-scan ground truth. The depth maps were not used in training.",
+  "views": [
+    {
+      "image": "69350220_5143167868.jpg",
+      "official_split": "train",
+      "used_in_rgb_training": false,
+      "source_map_sha256": "2f3b917be9ec2a3611690ae55e5eba904af891cdca87e590dd59d4b22b427cd3",
+      "patchmatch_to_sparse_median_scale": 0.9978117942810059,
+      "reference_pixels": 12707,
+      "common_scored_pixels": 12707,
+      "candidates": {
+        "trevi-thumbnail-2dgs": {
+          "relative_abs_median": 0.12058208137750626,
+          "relative_abs_mean": 0.1404477059841156,
+          "over_15pct_fraction": 0.3258046745888093,
+          "reference_pixels_alpha_ge_point6": 12707
+        },
+        "3dgs-checkpoint": {
+          "relative_abs_median": 0.15464717149734497,
+          "relative_abs_mean": 0.17286771535873413,
+          "over_15pct_fraction": 0.5291571574722593,
+          "reference_pixels_alpha_ge_point6": 12707
+        },
+        "2dgs-rgb-checkpoint": {
+          "relative_abs_median": 0.1487795114517212,
+          "relative_abs_mean": 0.16889147460460663,
+          "over_15pct_fraction": 0.49185488313527975,
+          "reference_pixels_alpha_ge_point6": 12707
+        }
+      }
+    },
+    {
+      "image": "86436065_8726655948.jpg",
+      "official_split": "train",
+      "used_in_rgb_training": false,
+      "source_map_sha256": "bda8af7b7e7e393591bc706e8b06c862af40b227043c39e2f3f95f373b633861",
+      "patchmatch_to_sparse_median_scale": 1.0000776052474976,
+      "reference_pixels": 15552,
+      "common_scored_pixels": 15552,
+      "candidates": {
+        "trevi-thumbnail-2dgs": {
+          "relative_abs_median": 0.13729773461818695,
+          "relative_abs_mean": 0.1668475866317749,
+          "over_15pct_fraction": 0.4061856995884774,
+          "reference_pixels_alpha_ge_point6": 15552
+        },
+        "3dgs-checkpoint": {
+          "relative_abs_median": 0.18968652188777924,
+          "relative_abs_mean": 0.20605842769145966,
+          "over_15pct_fraction": 0.715406378600823,
+          "reference_pixels_alpha_ge_point6": 15552
+        },
+        "2dgs-rgb-checkpoint": {
+          "relative_abs_median": 0.18762609362602234,
+          "relative_abs_mean": 0.20126844942569733,
+          "over_15pct_fraction": 0.7007458847736625,
+          "reference_pixels_alpha_ge_point6": 15552
+        }
+      }
+    },
+    {
+      "image": "87400723_2649431417.jpg",
+      "official_split": "train",
+      "used_in_rgb_training": false,
+      "source_map_sha256": "e9a059f8f3f5343e08d407a504b57fda820fe891e932900c7fd461ccc8c29a7a",
+      "patchmatch_to_sparse_median_scale": 0.9965507984161377,
+      "reference_pixels": 13034,
+      "common_scored_pixels": 13034,
+      "candidates": {
+        "trevi-thumbnail-2dgs": {
+          "relative_abs_median": 0.22191208600997925,
+          "relative_abs_mean": 0.2579856514930725,
+          "over_15pct_fraction": 0.7914684670860825,
+          "reference_pixels_alpha_ge_point6": 13034
+        },
+        "3dgs-checkpoint": {
+          "relative_abs_median": 0.35193759202957153,
+          "relative_abs_mean": 0.374675989151001,
+          "over_15pct_fraction": 0.9733773208531533,
+          "reference_pixels_alpha_ge_point6": 13034
+        },
+        "2dgs-rgb-checkpoint": {
+          "relative_abs_median": 0.27406054735183716,
+          "relative_abs_mean": 0.29502058029174805,
+          "over_15pct_fraction": 0.8767070738069664,
+          "reference_pixels_alpha_ge_point6": 13034
+        }
+      }
+    },
+    {
+      "image": "91418315_5871438581.jpg",
+      "official_split": "train",
+      "used_in_rgb_training": true,
+      "source_map_sha256": "3f15535a75f8c22a623186943297cfd2ac74a8273abcbd3b27899b3e2bbab6cb",
+      "patchmatch_to_sparse_median_scale": 0.999229907989502,
+      "reference_pixels": 14503,
+      "common_scored_pixels": 14503,
+      "candidates": {
+        "trevi-thumbnail-2dgs": {
+          "relative_abs_median": 0.15984487533569336,
+          "relative_abs_mean": 0.17736800014972687,
+          "over_15pct_fraction": 0.5714679721436944,
+          "reference_pixels_alpha_ge_point6": 14503
+        },
+        "3dgs-checkpoint": {
+          "relative_abs_median": 0.2055494636297226,
+          "relative_abs_mean": 0.21747423708438873,
+          "over_15pct_fraction": 0.8539612493966765,
+          "reference_pixels_alpha_ge_point6": 14503
+        },
+        "2dgs-rgb-checkpoint": {
+          "relative_abs_median": 0.19474269449710846,
+          "relative_abs_mean": 0.2054453045129776,
+          "over_15pct_fraction": 0.7777011652761497,
+          "reference_pixels_alpha_ge_point6": 14503
+        }
+      }
+    }
+  ]
+}

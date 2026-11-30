@@ -1,0 +1,12 @@
+--- a/web/src/playground/landmark.ts
++++ b/web/src/playground/landmark.ts
+@@ -77,7 +77,8 @@
+     const fractureTimes = createQuakeTexture(app.graphicsDevice);
+     landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
+     const bridge = entry.id === 'golden-gate-bridge';
+-    if (bridge) app.scene.gsplat.minPixelSize = .7; // Hangers remain visible in the full-span view.
++    // Preserve bridge hangers and distant fountain detail.
++    if (bridge || entry.id === 'trevi-fountain') app.scene.gsplat.minPixelSize = .7;
+     const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, !!fragments, bridge);
+     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
+       'centers' in resource ? resource.centers : null,

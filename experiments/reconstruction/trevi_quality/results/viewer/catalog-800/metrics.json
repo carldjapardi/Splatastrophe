@@ -1,0 +1,572 @@
+{
+  "front-size2-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 157381,
+    "opaque_alpha_at_least_95_percent_px": 154541,
+    "integrated_coverage_px": 156023.73,
+    "enclosed_empty_px": 39,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 0,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.4,
+      "p95_ms": 4.51
+    },
+    "gpu_timer": {}
+  },
+  "front-size2-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 157423,
+    "opaque_alpha_at_least_95_percent_px": 154585,
+    "integrated_coverage_px": 156076.55,
+    "enclosed_empty_px": 71,
+    "filled_baseline_enclosed_px": 7,
+    "foreground_added_px": 46,
+    "foreground_removed_px": 4,
+    "silhouette_iou": 0.9996824,
+    "changed_rgb_px": 35111,
+    "changed_rgb_px_by_at_least_8_levels": 187,
+    "baseline_foreground_mean_rgb_change_255": 0.1746,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.2,
+      "p95_ms": 1.72
+    },
+    "gpu_timer": {}
+  },
+  "front-size0.7-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 157398,
+    "opaque_alpha_at_least_95_percent_px": 154579,
+    "integrated_coverage_px": 156049.5,
+    "enclosed_empty_px": 39,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 17,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 0.999892,
+    "changed_rgb_px": 137,
+    "changed_rgb_px_by_at_least_8_levels": 104,
+    "baseline_foreground_mean_rgb_change_255": 0.0191,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.4,
+      "p95_ms": 1.92
+    },
+    "gpu_timer": {}
+  },
+  "front-size0.7-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 157440,
+    "opaque_alpha_at_least_95_percent_px": 154623,
+    "integrated_coverage_px": 156103.21,
+    "enclosed_empty_px": 71,
+    "filled_baseline_enclosed_px": 7,
+    "foreground_added_px": 62,
+    "foreground_removed_px": 3,
+    "silhouette_iou": 0.9995872,
+    "changed_rgb_px": 35180,
+    "changed_rgb_px_by_at_least_8_levels": 289,
+    "baseline_foreground_mean_rgb_change_255": 0.1935,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.7,
+      "p95_ms": 2.06
+    },
+    "gpu_timer": {}
+  },
+  "front-size0-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 157398,
+    "opaque_alpha_at_least_95_percent_px": 154579,
+    "integrated_coverage_px": 156049.5,
+    "enclosed_empty_px": 39,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 17,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 0.999892,
+    "changed_rgb_px": 137,
+    "changed_rgb_px_by_at_least_8_levels": 104,
+    "baseline_foreground_mean_rgb_change_255": 0.0191,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.4,
+      "p95_ms": 2.1
+    },
+    "gpu_timer": {}
+  },
+  "front-size0-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 157440,
+    "opaque_alpha_at_least_95_percent_px": 154623,
+    "integrated_coverage_px": 156103.21,
+    "enclosed_empty_px": 71,
+    "filled_baseline_enclosed_px": 7,
+    "foreground_added_px": 62,
+    "foreground_removed_px": 3,
+    "silhouette_iou": 0.9995872,
+    "changed_rgb_px": 35180,
+    "changed_rgb_px_by_at_least_8_levels": 289,
+    "baseline_foreground_mean_rgb_change_255": 0.1935,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.3,
+      "p95_ms": 1.81
+    },
+    "gpu_timer": {}
+  },
+  "side-size2-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 159333,
+    "opaque_alpha_at_least_95_percent_px": 156446,
+    "integrated_coverage_px": 157984.58,
+    "enclosed_empty_px": 0,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 0,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.3,
+      "p95_ms": 1.53
+    },
+    "gpu_timer": {}
+  },
+  "side-size2-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 159364,
+    "opaque_alpha_at_least_95_percent_px": 156445,
+    "integrated_coverage_px": 158006.86,
+    "enclosed_empty_px": 1,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 35,
+    "foreground_removed_px": 4,
+    "silhouette_iou": 0.9997553,
+    "changed_rgb_px": 20416,
+    "changed_rgb_px_by_at_least_8_levels": 81,
+    "baseline_foreground_mean_rgb_change_255": 0.0919,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.5,
+      "p95_ms": 1.8
+    },
+    "gpu_timer": {}
+  },
+  "side-size0.7-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 159333,
+    "opaque_alpha_at_least_95_percent_px": 156446,
+    "integrated_coverage_px": 157984.58,
+    "enclosed_empty_px": 0,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 1,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.3,
+      "p95_ms": 1.63
+    },
+    "gpu_timer": {}
+  },
+  "side-size0.7-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 159364,
+    "opaque_alpha_at_least_95_percent_px": 156445,
+    "integrated_coverage_px": 158006.86,
+    "enclosed_empty_px": 1,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 35,
+    "foreground_removed_px": 4,
+    "silhouette_iou": 0.9997553,
+    "changed_rgb_px": 20416,
+    "changed_rgb_px_by_at_least_8_levels": 81,
+    "baseline_foreground_mean_rgb_change_255": 0.0919,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.6,
+      "p95_ms": 1.93
+    },
+    "gpu_timer": {}
+  },
+  "side-size0-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 159333,
+    "opaque_alpha_at_least_95_percent_px": 156446,
+    "integrated_coverage_px": 157984.58,
+    "enclosed_empty_px": 0,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 1,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.3,
+      "p95_ms": 5.58
+    },
+    "gpu_timer": {}
+  },
+  "side-size0-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 159364,
+    "opaque_alpha_at_least_95_percent_px": 156445,
+    "integrated_coverage_px": 158006.86,
+    "enclosed_empty_px": 1,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 35,
+    "foreground_removed_px": 4,
+    "silhouette_iou": 0.9997553,
+    "changed_rgb_px": 20416,
+    "changed_rgb_px_by_at_least_8_levels": 81,
+    "baseline_foreground_mean_rgb_change_255": 0.0919,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.2,
+      "p95_ms": 1.53
+    },
+    "gpu_timer": {}
+  },
+  "rear-size2-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 314354,
+    "opaque_alpha_at_least_95_percent_px": 309408,
+    "integrated_coverage_px": 311977.82,
+    "enclosed_empty_px": 214,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 0,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.6,
+      "p95_ms": 2.0
+    },
+    "gpu_timer": {}
+  },
+  "rear-size2-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 314383,
+    "opaque_alpha_at_least_95_percent_px": 309424,
+    "integrated_coverage_px": 311962.5,
+    "enclosed_empty_px": 199,
+    "filled_baseline_enclosed_px": 15,
+    "foreground_added_px": 46,
+    "foreground_removed_px": 17,
+    "silhouette_iou": 0.9997996,
+    "changed_rgb_px": 21612,
+    "changed_rgb_px_by_at_least_8_levels": 87,
+    "baseline_foreground_mean_rgb_change_255": 0.0417,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.4,
+      "p95_ms": 1.94
+    },
+    "gpu_timer": {}
+  },
+  "rear-size0.7-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 314354,
+    "opaque_alpha_at_least_95_percent_px": 309408,
+    "integrated_coverage_px": 311977.82,
+    "enclosed_empty_px": 214,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 0,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.35
+    },
+    "gpu_timer": {}
+  },
+  "rear-size0.7-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 314383,
+    "opaque_alpha_at_least_95_percent_px": 309424,
+    "integrated_coverage_px": 311962.5,
+    "enclosed_empty_px": 199,
+    "filled_baseline_enclosed_px": 15,
+    "foreground_added_px": 46,
+    "foreground_removed_px": 17,
+    "silhouette_iou": 0.9997996,
+    "changed_rgb_px": 21612,
+    "changed_rgb_px_by_at_least_8_levels": 87,
+    "baseline_foreground_mean_rgb_change_255": 0.0417,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.2,
+      "p95_ms": 2.56
+    },
+    "gpu_timer": {}
+  },
+  "rear-size0-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 314354,
+    "opaque_alpha_at_least_95_percent_px": 309408,
+    "integrated_coverage_px": 311977.82,
+    "enclosed_empty_px": 214,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 0,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.1,
+      "p95_ms": 1.52
+    },
+    "gpu_timer": {}
+  },
+  "rear-size0-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 314383,
+    "opaque_alpha_at_least_95_percent_px": 309424,
+    "integrated_coverage_px": 311962.5,
+    "enclosed_empty_px": 199,
+    "filled_baseline_enclosed_px": 15,
+    "foreground_added_px": 46,
+    "foreground_removed_px": 17,
+    "silhouette_iou": 0.9997996,
+    "changed_rgb_px": 21612,
+    "changed_rgb_px_by_at_least_8_levels": 87,
+    "baseline_foreground_mean_rgb_change_255": 0.0417,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.29
+    },
+    "gpu_timer": {}
+  },
+  "close-size2-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 305150,
+    "opaque_alpha_at_least_95_percent_px": 300522,
+    "integrated_coverage_px": 302956.28,
+    "enclosed_empty_px": 309,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 0,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 0.8,
+      "p95_ms": 2.03
+    },
+    "gpu_timer": {}
+  },
+  "close-size2-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 305177,
+    "opaque_alpha_at_least_95_percent_px": 300569,
+    "integrated_coverage_px": 302999.15,
+    "enclosed_empty_px": 295,
+    "filled_baseline_enclosed_px": 15,
+    "foreground_added_px": 36,
+    "foreground_removed_px": 9,
+    "silhouette_iou": 0.9998525,
+    "changed_rgb_px": 40295,
+    "changed_rgb_px_by_at_least_8_levels": 135,
+    "baseline_foreground_mean_rgb_change_255": 0.0917,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.2
+    },
+    "gpu_timer": {}
+  },
+  "close-size0.7-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 305150,
+    "opaque_alpha_at_least_95_percent_px": 300522,
+    "integrated_coverage_px": 302956.28,
+    "enclosed_empty_px": 309,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 3,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.23
+    },
+    "gpu_timer": {}
+  },
+  "close-size0.7-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 305177,
+    "opaque_alpha_at_least_95_percent_px": 300569,
+    "integrated_coverage_px": 302999.15,
+    "enclosed_empty_px": 295,
+    "filled_baseline_enclosed_px": 15,
+    "foreground_added_px": 36,
+    "foreground_removed_px": 9,
+    "silhouette_iou": 0.9998525,
+    "changed_rgb_px": 40299,
+    "changed_rgb_px_by_at_least_8_levels": 135,
+    "baseline_foreground_mean_rgb_change_255": 0.0917,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.51
+    },
+    "gpu_timer": {}
+  },
+  "close-size0-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 305150,
+    "opaque_alpha_at_least_95_percent_px": 300522,
+    "integrated_coverage_px": 302956.28,
+    "enclosed_empty_px": 309,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 3,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.13
+    },
+    "gpu_timer": {}
+  },
+  "close-size0-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 305177,
+    "opaque_alpha_at_least_95_percent_px": 300569,
+    "integrated_coverage_px": 302999.15,
+    "enclosed_empty_px": 295,
+    "filled_baseline_enclosed_px": 15,
+    "foreground_added_px": 36,
+    "foreground_removed_px": 9,
+    "silhouette_iou": 0.9998525,
+    "changed_rgb_px": 40299,
+    "changed_rgb_px_by_at_least_8_levels": 135,
+    "baseline_foreground_mean_rgb_change_255": 0.0917,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.43
+    },
+    "gpu_timer": {}
+  },
+  "distant-size2-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 48082,
+    "opaque_alpha_at_least_95_percent_px": 47261,
+    "integrated_coverage_px": 47699.76,
+    "enclosed_empty_px": 48,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 0,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 1.0,
+    "changed_rgb_px": 0,
+    "changed_rgb_px_by_at_least_8_levels": 0,
+    "baseline_foreground_mean_rgb_change_255": 0.0,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.0,
+      "p95_ms": 1.53
+    },
+    "gpu_timer": {}
+  },
+  "distant-size2-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 48104,
+    "opaque_alpha_at_least_95_percent_px": 47299,
+    "integrated_coverage_px": 47737.28,
+    "enclosed_empty_px": 43,
+    "filled_baseline_enclosed_px": 5,
+    "foreground_added_px": 23,
+    "foreground_removed_px": 1,
+    "silhouette_iou": 0.9995011,
+    "changed_rgb_px": 20947,
+    "changed_rgb_px_by_at_least_8_levels": 233,
+    "baseline_foreground_mean_rgb_change_255": 0.4297,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 0.9,
+      "p95_ms": 1.56
+    },
+    "gpu_timer": {}
+  },
+  "distant-size0.7-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 48101,
+    "opaque_alpha_at_least_95_percent_px": 47264,
+    "integrated_coverage_px": 47711.82,
+    "enclosed_empty_px": 48,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 19,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 0.999605,
+    "changed_rgb_px": 74,
+    "changed_rgb_px_by_at_least_8_levels": 58,
+    "baseline_foreground_mean_rgb_change_255": 0.0317,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 0.8,
+      "p95_ms": 1.1
+    },
+    "gpu_timer": {}
+  },
+  "distant-size0.7-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 48124,
+    "opaque_alpha_at_least_95_percent_px": 47308,
+    "integrated_coverage_px": 47752.08,
+    "enclosed_empty_px": 43,
+    "filled_baseline_enclosed_px": 5,
+    "foreground_added_px": 43,
+    "foreground_removed_px": 1,
+    "silhouette_iou": 0.9990857,
+    "changed_rgb_px": 20987,
+    "changed_rgb_px_by_at_least_8_levels": 289,
+    "baseline_foreground_mean_rgb_change_255": 0.4609,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 1.1,
+      "p95_ms": 1.55
+    },
+    "gpu_timer": {}
+  },
+  "distant-size0-fill0": {
+    "foreground_alpha_at_least_10_percent_px": 48101,
+    "opaque_alpha_at_least_95_percent_px": 47264,
+    "integrated_coverage_px": 47711.82,
+    "enclosed_empty_px": 48,
+    "filled_baseline_enclosed_px": 0,
+    "foreground_added_px": 19,
+    "foreground_removed_px": 0,
+    "silhouette_iou": 0.999605,
+    "changed_rgb_px": 74,
+    "changed_rgb_px_by_at_least_8_levels": 58,
+    "baseline_foreground_mean_rgb_change_255": 0.0317,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 0.8,
+      "p95_ms": 1.16
+    },
+    "gpu_timer": {}
+  },
+  "distant-size0-fill1": {
+    "foreground_alpha_at_least_10_percent_px": 48124,
+    "opaque_alpha_at_least_95_percent_px": 47308,
+    "integrated_coverage_px": 47752.08,
+    "enclosed_empty_px": 43,
+    "filled_baseline_enclosed_px": 5,
+    "foreground_added_px": 43,
+    "foreground_removed_px": 1,
+    "silhouette_iou": 0.9990857,
+    "changed_rgb_px": 20987,
+    "changed_rgb_px_by_at_least_8_levels": 289,
+    "baseline_foreground_mean_rgb_change_255": 0.4609,
+    "synchronous_draw_plus_one_pixel_readback": {
+      "samples": 15,
+      "p50_ms": 0.9,
+      "p95_ms": 1.43
+    },
+    "gpu_timer": {}
+  }
+}

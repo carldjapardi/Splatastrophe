@@ -1,0 +1,550 @@
+{
+  "camera": {
+    "target": [
+      0,
+      0,
+      12
+    ],
+    "distance": 45,
+    "yaw": 3.14159,
+    "pitch": 0.1,
+    "rotationX": 0
+  },
+  "views": {
+    "random": {
+      "front": {
+        "interior_pixels": 132210,
+        "interior_below_90_percent_alpha": 1412,
+        "interior_below_95_percent_alpha": 3518,
+        "interior_mean_alpha": 0.9943733602661242,
+        "hole_core_pixels": 3064,
+        "hole_core_above_10_percent_alpha": 30,
+        "hole_core_above_50_percent_alpha": 4
+      },
+      "close": {
+        "interior_pixels": 261625,
+        "interior_below_90_percent_alpha": 12487,
+        "interior_below_95_percent_alpha": 24449,
+        "interior_mean_alpha": 0.9820044180883056,
+        "hole_core_pixels": 11084,
+        "hole_core_above_10_percent_alpha": 140,
+        "hole_core_above_50_percent_alpha": 23,
+        "close_rois": {
+          "Central arch recess": {
+            "bounds": [
+              372,
+              231,
+              429,
+              257
+            ],
+            "supported_pixels": 1482,
+            "supported_below_90_percent_alpha": 51,
+            "supported_mean_alpha": 0.9853986398878041,
+            "hole_core_pixels": 0,
+            "hole_core_above_10_percent_alpha": 0,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              82.0,
+              64.0,
+              49.0
+            ]
+          },
+          "Fa\u00e7ade scan seam": {
+            "bounds": [
+              241,
+              161,
+              280,
+              357
+            ],
+            "supported_pixels": 6254,
+            "supported_below_90_percent_alpha": 293,
+            "supported_mean_alpha": 0.9808218949022954,
+            "hole_core_pixels": 288,
+            "hole_core_above_10_percent_alpha": 3,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              162.0,
+              169.0,
+              171.0
+            ]
+          },
+          "Basin": {
+            "bounds": [
+              176,
+              459,
+              622,
+              530
+            ],
+            "supported_pixels": 15858,
+            "supported_below_90_percent_alpha": 814,
+            "supported_mean_alpha": 0.9811196921699693,
+            "hole_core_pixels": 10308,
+            "hole_core_above_10_percent_alpha": 111,
+            "hole_core_above_50_percent_alpha": 19,
+            "median_rendered_rgb": [
+              119.0,
+              122.0,
+              116.0
+            ]
+          },
+          "Rockwork": {
+            "bounds": [
+              197,
+              372,
+              486,
+              443
+            ],
+            "supported_pixels": 19124,
+            "supported_below_90_percent_alpha": 673,
+            "supported_mean_alpha": 0.986228849763429,
+            "hole_core_pixels": 200,
+            "hole_core_above_10_percent_alpha": 12,
+            "hole_core_above_50_percent_alpha": 4,
+            "median_rendered_rgb": [
+              173.0,
+              171.0,
+              166.0
+            ]
+          }
+        }
+      },
+      "side": {
+        "interior_pixels": 67665,
+        "interior_below_90_percent_alpha": 761,
+        "interior_below_95_percent_alpha": 1492,
+        "interior_mean_alpha": 0.9955960665504656,
+        "hole_core_pixels": 2647,
+        "hole_core_above_10_percent_alpha": 44,
+        "hole_core_above_50_percent_alpha": 12
+      }
+    },
+    "poisson": {
+      "front": {
+        "interior_pixels": 132210,
+        "interior_below_90_percent_alpha": 1,
+        "interior_below_95_percent_alpha": 19,
+        "interior_mean_alpha": 0.9992011916079243,
+        "hole_core_pixels": 3064,
+        "hole_core_above_10_percent_alpha": 50,
+        "hole_core_above_50_percent_alpha": 5
+      },
+      "close": {
+        "interior_pixels": 261625,
+        "interior_below_90_percent_alpha": 148,
+        "interior_below_95_percent_alpha": 1328,
+        "interior_mean_alpha": 0.9956999971895113,
+        "hole_core_pixels": 11084,
+        "hole_core_above_10_percent_alpha": 224,
+        "hole_core_above_50_percent_alpha": 28,
+        "close_rois": {
+          "Central arch recess": {
+            "bounds": [
+              372,
+              231,
+              429,
+              257
+            ],
+            "supported_pixels": 1482,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9973406366595221,
+            "hole_core_pixels": 0,
+            "hole_core_above_10_percent_alpha": 0,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              83.0,
+              65.0,
+              49.0
+            ]
+          },
+          "Fa\u00e7ade scan seam": {
+            "bounds": [
+              241,
+              161,
+              280,
+              357
+            ],
+            "supported_pixels": 6254,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9960297305149541,
+            "hole_core_pixels": 288,
+            "hole_core_above_10_percent_alpha": 5,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              166.0,
+              172.0,
+              175.0
+            ]
+          },
+          "Basin": {
+            "bounds": [
+              176,
+              459,
+              622,
+              530
+            ],
+            "supported_pixels": 15858,
+            "supported_below_90_percent_alpha": 9,
+            "supported_mean_alpha": 0.994840318941719,
+            "hole_core_pixels": 10308,
+            "hole_core_above_10_percent_alpha": 187,
+            "hole_core_above_50_percent_alpha": 24,
+            "median_rendered_rgb": [
+              125.0,
+              129.0,
+              121.0
+            ]
+          },
+          "Rockwork": {
+            "bounds": [
+              197,
+              372,
+              486,
+              443
+            ],
+            "supported_pixels": 19124,
+            "supported_below_90_percent_alpha": 1,
+            "supported_mean_alpha": 0.9966359213280238,
+            "hole_core_pixels": 200,
+            "hole_core_above_10_percent_alpha": 13,
+            "hole_core_above_50_percent_alpha": 4,
+            "median_rendered_rgb": [
+              175.0,
+              173.0,
+              168.0
+            ]
+          }
+        }
+      },
+      "side": {
+        "interior_pixels": 67665,
+        "interior_below_90_percent_alpha": 4,
+        "interior_below_95_percent_alpha": 82,
+        "interior_mean_alpha": 0.9989218125241179,
+        "hole_core_pixels": 2647,
+        "hole_core_above_10_percent_alpha": 69,
+        "hole_core_above_50_percent_alpha": 23
+      }
+    },
+    "poisson-local": {
+      "front": {
+        "interior_pixels": 132210,
+        "interior_below_90_percent_alpha": 0,
+        "interior_below_95_percent_alpha": 1,
+        "interior_mean_alpha": 0.9996081694155615,
+        "hole_core_pixels": 3064,
+        "hole_core_above_10_percent_alpha": 80,
+        "hole_core_above_50_percent_alpha": 5
+      },
+      "close": {
+        "interior_pixels": 261625,
+        "interior_below_90_percent_alpha": 7,
+        "interior_below_95_percent_alpha": 170,
+        "interior_mean_alpha": 0.9978659371886993,
+        "hole_core_pixels": 11084,
+        "hole_core_above_10_percent_alpha": 380,
+        "hole_core_above_50_percent_alpha": 37,
+        "close_rois": {
+          "Central arch recess": {
+            "bounds": [
+              372,
+              231,
+              429,
+              257
+            ],
+            "supported_pixels": 1482,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.998758081730218,
+            "hole_core_pixels": 0,
+            "hole_core_above_10_percent_alpha": 0,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              83.0,
+              65.0,
+              49.0
+            ]
+          },
+          "Fa\u00e7ade scan seam": {
+            "bounds": [
+              241,
+              161,
+              280,
+              357
+            ],
+            "supported_pixels": 6254,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9980741214511603,
+            "hole_core_pixels": 288,
+            "hole_core_above_10_percent_alpha": 10,
+            "hole_core_above_50_percent_alpha": 1,
+            "median_rendered_rgb": [
+              166.0,
+              173.0,
+              175.0
+            ]
+          },
+          "Basin": {
+            "bounds": [
+              176,
+              459,
+              622,
+              530
+            ],
+            "supported_pixels": 15858,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9973768008065041,
+            "hole_core_pixels": 10308,
+            "hole_core_above_10_percent_alpha": 300,
+            "hole_core_above_50_percent_alpha": 28,
+            "median_rendered_rgb": [
+              127.0,
+              131.0,
+              123.0
+            ]
+          },
+          "Rockwork": {
+            "bounds": [
+              197,
+              372,
+              486,
+              443
+            ],
+            "supported_pixels": 19124,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9982246583357598,
+            "hole_core_pixels": 200,
+            "hole_core_above_10_percent_alpha": 20,
+            "hole_core_above_50_percent_alpha": 4,
+            "median_rendered_rgb": [
+              176.0,
+              173.0,
+              169.0
+            ]
+          }
+        }
+      },
+      "side": {
+        "interior_pixels": 67665,
+        "interior_below_90_percent_alpha": 0,
+        "interior_below_95_percent_alpha": 6,
+        "interior_mean_alpha": 0.9994977950292411,
+        "hole_core_pixels": 2647,
+        "hole_core_above_10_percent_alpha": 90,
+        "hole_core_above_50_percent_alpha": 24
+      }
+    },
+    "poisson-guarded": {
+      "front": {
+        "interior_pixels": 132210,
+        "interior_below_90_percent_alpha": 0,
+        "interior_below_95_percent_alpha": 2,
+        "interior_mean_alpha": 0.999602889639329,
+        "hole_core_pixels": 3064,
+        "hole_core_above_10_percent_alpha": 38,
+        "hole_core_above_50_percent_alpha": 5
+      },
+      "close": {
+        "interior_pixels": 261625,
+        "interior_below_90_percent_alpha": 13,
+        "interior_below_95_percent_alpha": 207,
+        "interior_mean_alpha": 0.9978234126203436,
+        "hole_core_pixels": 11084,
+        "hole_core_above_10_percent_alpha": 158,
+        "hole_core_above_50_percent_alpha": 27,
+        "close_rois": {
+          "Central arch recess": {
+            "bounds": [
+              372,
+              231,
+              429,
+              257
+            ],
+            "supported_pixels": 1482,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.998749261287961,
+            "hole_core_pixels": 0,
+            "hole_core_above_10_percent_alpha": 0,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              83.0,
+              65.0,
+              49.0
+            ]
+          },
+          "Fa\u00e7ade scan seam": {
+            "bounds": [
+              241,
+              161,
+              280,
+              357
+            ],
+            "supported_pixels": 6254,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9980718222690421,
+            "hole_core_pixels": 288,
+            "hole_core_above_10_percent_alpha": 3,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              166.0,
+              173.0,
+              175.0
+            ]
+          },
+          "Basin": {
+            "bounds": [
+              176,
+              459,
+              622,
+              530
+            ],
+            "supported_pixels": 15858,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9973087128659005,
+            "hole_core_pixels": 10308,
+            "hole_core_above_10_percent_alpha": 129,
+            "hole_core_above_50_percent_alpha": 23,
+            "median_rendered_rgb": [
+              125.0,
+              129.0,
+              121.0
+            ]
+          },
+          "Rockwork": {
+            "bounds": [
+              197,
+              372,
+              486,
+              443
+            ],
+            "supported_pixels": 19124,
+            "supported_below_90_percent_alpha": 0,
+            "supported_mean_alpha": 0.9982213773747663,
+            "hole_core_pixels": 200,
+            "hole_core_above_10_percent_alpha": 10,
+            "hole_core_above_50_percent_alpha": 4,
+            "median_rendered_rgb": [
+              176.0,
+              173.0,
+              169.0
+            ]
+          }
+        }
+      },
+      "side": {
+        "interior_pixels": 67665,
+        "interior_below_90_percent_alpha": 0,
+        "interior_below_95_percent_alpha": 6,
+        "interior_mean_alpha": 0.9994702274614123,
+        "hole_core_pixels": 2647,
+        "hole_core_above_10_percent_alpha": 53,
+        "hole_core_above_50_percent_alpha": 20
+      }
+    },
+    "westmount-infill": {
+      "front": {
+        "interior_pixels": 132210,
+        "interior_below_90_percent_alpha": 175,
+        "interior_below_95_percent_alpha": 442,
+        "interior_mean_alpha": 0.999088704689954,
+        "hole_core_pixels": 3064,
+        "hole_core_above_10_percent_alpha": 161,
+        "hole_core_above_50_percent_alpha": 51
+      },
+      "close": {
+        "interior_pixels": 261625,
+        "interior_below_90_percent_alpha": 1991,
+        "interior_below_95_percent_alpha": 4512,
+        "interior_mean_alpha": 0.9962139693781638,
+        "hole_core_pixels": 11084,
+        "hole_core_above_10_percent_alpha": 784,
+        "hole_core_above_50_percent_alpha": 311,
+        "close_rois": {
+          "Central arch recess": {
+            "bounds": [
+              372,
+              231,
+              429,
+              257
+            ],
+            "supported_pixels": 1482,
+            "supported_below_90_percent_alpha": 2,
+            "supported_mean_alpha": 0.9988506963739161,
+            "hole_core_pixels": 0,
+            "hole_core_above_10_percent_alpha": 0,
+            "hole_core_above_50_percent_alpha": 0,
+            "median_rendered_rgb": [
+              83.0,
+              64.0,
+              49.0
+            ]
+          },
+          "Fa\u00e7ade scan seam": {
+            "bounds": [
+              241,
+              161,
+              280,
+              357
+            ],
+            "supported_pixels": 6254,
+            "supported_below_90_percent_alpha": 32,
+            "supported_mean_alpha": 0.9970570468886842,
+            "hole_core_pixels": 288,
+            "hole_core_above_10_percent_alpha": 25,
+            "hole_core_above_50_percent_alpha": 5,
+            "median_rendered_rgb": [
+              166.0,
+              173.0,
+              175.0
+            ]
+          },
+          "Basin": {
+            "bounds": [
+              176,
+              459,
+              622,
+              530
+            ],
+            "supported_pixels": 15858,
+            "supported_below_90_percent_alpha": 182,
+            "supported_mean_alpha": 0.9946066272811727,
+            "hole_core_pixels": 10308,
+            "hole_core_above_10_percent_alpha": 559,
+            "hole_core_above_50_percent_alpha": 213,
+            "median_rendered_rgb": [
+              129.0,
+              132.0,
+              125.0
+            ]
+          },
+          "Rockwork": {
+            "bounds": [
+              197,
+              372,
+              486,
+              443
+            ],
+            "supported_pixels": 19124,
+            "supported_below_90_percent_alpha": 187,
+            "supported_mean_alpha": 0.9954942836090025,
+            "hole_core_pixels": 200,
+            "hole_core_above_10_percent_alpha": 54,
+            "hole_core_above_50_percent_alpha": 20,
+            "median_rendered_rgb": [
+              175.0,
+              173.0,
+              168.0
+            ]
+          }
+        }
+      },
+      "side": {
+        "interior_pixels": 67665,
+        "interior_below_90_percent_alpha": 80,
+        "interior_below_95_percent_alpha": 195,
+        "interior_mean_alpha": 0.9993310373239175,
+        "hole_core_pixels": 2647,
+        "hole_core_above_10_percent_alpha": 114,
+        "hole_core_above_50_percent_alpha": 45
+      }
+    }
+  }
+}

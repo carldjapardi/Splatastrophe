@@ -1,0 +1,26 @@
+{
+  "front": {
+    "mean_rgb_delta_of_255": 3.333,
+    "changed_px_by_at_least_8_levels": 70796,
+    "native_disk_p50_draw_plus_readback_ms": 1.5,
+    "thin_3d_p50_draw_plus_readback_ms": 1.5
+  },
+  "close": {
+    "mean_rgb_delta_of_255": 4.287,
+    "changed_px_by_at_least_8_levels": 109815,
+    "native_disk_p50_draw_plus_readback_ms": 1.3,
+    "thin_3d_p50_draw_plus_readback_ms": 1.3
+  },
+  "distant": {
+    "mean_rgb_delta_of_255": 8.879,
+    "changed_px_by_at_least_8_levels": 140251,
+    "native_disk_p50_draw_plus_readback_ms": 0.9,
+    "thin_3d_p50_draw_plus_readback_ms": 1.1
+  },
+  "rear": {
+    "mean_rgb_delta_of_255": 5.883,
+    "changed_px_by_at_least_8_levels": 190170,
+    "native_disk_p50_draw_plus_readback_ms": 1.2,
+    "thin_3d_p50_draw_plus_readback_ms": 1.4
+  }
+}

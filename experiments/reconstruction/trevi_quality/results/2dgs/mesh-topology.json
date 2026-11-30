@@ -1,0 +1,9 @@
+{
+  "vertices": 52739,
+  "triangles": 91413,
+  "components": 683,
+  "largest_component_triangles": 83885,
+  "boundary_edges": 14103,
+  "nonmanifold_edges": 0,
+  "unique_edges": 144171
+}

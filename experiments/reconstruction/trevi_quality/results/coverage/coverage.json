@@ -1,0 +1,100 @@
+{
+  "inputs_sha256": {
+    "nbv.json": "2ef884779af9c58aab47ac6d32b0885b35c9041934299f6755a92ebf0bdd9279",
+    "nbv.ply": "863cf4c25b6524e8f6a6e405e0d0b2914e29eaa4333624feb361dd333ce8d96a",
+    "trevi.tsv": "8f65efefdea8765b72446cceeb90d51a72d0f222c267786dd7213ae14aea4a3b"
+  },
+  "frame": "PhotoTourism/NerfBaselines OpenCV, roughly +z toward facade and +y downward",
+  "target": [
+    0.0,
+    0.0,
+    9.5
+  ],
+  "train_points_scored": 80000,
+  "source_points": 580673,
+  "source_points_inside_crop": 559049,
+  "seed": 20261129,
+  "splits": {
+    "train": {
+      "camera_count": 1689,
+      "largest_azimuth_gap_degrees": 260.34845349118683,
+      "angle_extent_degrees": [
+        -51.458944899148676,
+        48.19260160966453
+      ],
+      "elevation_extent_degrees": [
+        -15.612334191901207,
+        10.925128758133738
+      ],
+      "cameras_on_rear_half": 0,
+      "cameras_10deg_above_target": 16,
+      "cameras_per_30deg_sector": [
+        0,
+        0,
+        0,
+        0,
+        124,
+        713,
+        759,
+        93,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all": {
+        "samples": 80000,
+        "visible_in_at_least_3_views_fraction": 0.9999875,
+        "visible_from_at_least_2_sectors_fraction": 0.99995,
+        "median_visible_views": 568.0
+      },
+      "upper_third_height": {
+        "samples": 26667,
+        "visible_in_at_least_3_views_fraction": 0.9999625004687441,
+        "visible_from_at_least_2_sectors_fraction": 0.9999625004687441,
+        "median_visible_views": 660.0
+      },
+      "middle_third_height": {
+        "samples": 26666,
+        "visible_in_at_least_3_views_fraction": 1.0,
+        "visible_from_at_least_2_sectors_fraction": 0.9999624990624766,
+        "median_visible_views": 726.0
+      },
+      "lower_third_height": {
+        "samples": 26667,
+        "visible_in_at_least_3_views_fraction": 1.0,
+        "visible_from_at_least_2_sectors_fraction": 0.9999250009374883,
+        "median_visible_views": 336.0
+      }
+    },
+    "test": {
+      "camera_count": 19,
+      "largest_azimuth_gap_degrees": 279.09991190529064,
+      "angle_extent_degrees": [
+        -41.413468304168696,
+        39.48661979054064
+      ],
+      "elevation_extent_degrees": [
+        -7.291120743462269,
+        3.0137628403054557
+      ],
+      "cameras_on_rear_half": 0,
+      "cameras_10deg_above_target": 0,
+      "cameras_per_30deg_sector": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        12,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "visibility_limits": "160px frustum and sparse same-cell depth proxy. No upstream feature tracks, dense occluders, or surface visibility beyond sampled points."
+}

@@ -1,0 +1,214 @@
+{
+  "fountain-seam": {
+    "0": {
+      "baseline": {
+        "below_90_percent_alpha": 118,
+        "below_95_percent_alpha": 391,
+        "hole_core_above_50_percent_alpha": 4242
+      },
+      "candidate": {
+        "below_90_percent_alpha": 50,
+        "below_95_percent_alpha": 328,
+        "hole_core_above_50_percent_alpha": 4242
+      },
+      "supported_interior_pixels": 442481,
+      "mesh_hole_core_pixels": 4242,
+      "changed_rgb_pixels": 3421,
+      "changed_rgb_pixels_by_8_or_more": 99,
+      "max_channel_difference": 27
+    },
+    "0.7": {
+      "baseline": {
+        "below_90_percent_alpha": 118,
+        "below_95_percent_alpha": 391,
+        "hole_core_above_50_percent_alpha": 4242
+      },
+      "candidate": {
+        "below_90_percent_alpha": 50,
+        "below_95_percent_alpha": 328,
+        "hole_core_above_50_percent_alpha": 4242
+      },
+      "supported_interior_pixels": 442481,
+      "mesh_hole_core_pixels": 4242,
+      "changed_rgb_pixels": 3421,
+      "changed_rgb_pixels_by_8_or_more": 99,
+      "max_channel_difference": 27
+    },
+    "2": {
+      "baseline": {
+        "below_90_percent_alpha": 118,
+        "below_95_percent_alpha": 391,
+        "hole_core_above_50_percent_alpha": 4242
+      },
+      "candidate": {
+        "below_90_percent_alpha": 50,
+        "below_95_percent_alpha": 328,
+        "hole_core_above_50_percent_alpha": 4242
+      },
+      "supported_interior_pixels": 442481,
+      "mesh_hole_core_pixels": 4242,
+      "changed_rgb_pixels": 3421,
+      "changed_rgb_pixels_by_8_or_more": 99,
+      "max_channel_difference": 27
+    }
+  },
+  "basin-rim": {
+    "0": {
+      "baseline": {
+        "below_90_percent_alpha": 60,
+        "below_95_percent_alpha": 212,
+        "hole_core_above_50_percent_alpha": 17129
+      },
+      "candidate": {
+        "below_90_percent_alpha": 39,
+        "below_95_percent_alpha": 195,
+        "hole_core_above_50_percent_alpha": 17129
+      },
+      "supported_interior_pixels": 226306,
+      "mesh_hole_core_pixels": 17855,
+      "changed_rgb_pixels": 1890,
+      "changed_rgb_pixels_by_8_or_more": 19,
+      "max_channel_difference": 14
+    },
+    "0.7": {
+      "baseline": {
+        "below_90_percent_alpha": 60,
+        "below_95_percent_alpha": 212,
+        "hole_core_above_50_percent_alpha": 17129
+      },
+      "candidate": {
+        "below_90_percent_alpha": 39,
+        "below_95_percent_alpha": 195,
+        "hole_core_above_50_percent_alpha": 17129
+      },
+      "supported_interior_pixels": 226306,
+      "mesh_hole_core_pixels": 17855,
+      "changed_rgb_pixels": 1890,
+      "changed_rgb_pixels_by_8_or_more": 19,
+      "max_channel_difference": 14
+    },
+    "2": {
+      "baseline": {
+        "below_90_percent_alpha": 60,
+        "below_95_percent_alpha": 212,
+        "hole_core_above_50_percent_alpha": 17129
+      },
+      "candidate": {
+        "below_90_percent_alpha": 39,
+        "below_95_percent_alpha": 195,
+        "hole_core_above_50_percent_alpha": 17129
+      },
+      "supported_interior_pixels": 226306,
+      "mesh_hole_core_pixels": 17855,
+      "changed_rgb_pixels": 1890,
+      "changed_rgb_pixels_by_8_or_more": 19,
+      "max_channel_difference": 14
+    }
+  },
+  "arch": {
+    "0": {
+      "baseline": {
+        "below_90_percent_alpha": 303,
+        "below_95_percent_alpha": 1085,
+        "hole_core_above_50_percent_alpha": 161
+      },
+      "candidate": {
+        "below_90_percent_alpha": 290,
+        "below_95_percent_alpha": 1070,
+        "hole_core_above_50_percent_alpha": 161
+      },
+      "supported_interior_pixels": 460370,
+      "mesh_hole_core_pixels": 161,
+      "changed_rgb_pixels": 1862,
+      "changed_rgb_pixels_by_8_or_more": 13,
+      "max_channel_difference": 10
+    },
+    "0.7": {
+      "baseline": {
+        "below_90_percent_alpha": 303,
+        "below_95_percent_alpha": 1085,
+        "hole_core_above_50_percent_alpha": 161
+      },
+      "candidate": {
+        "below_90_percent_alpha": 290,
+        "below_95_percent_alpha": 1070,
+        "hole_core_above_50_percent_alpha": 161
+      },
+      "supported_interior_pixels": 460370,
+      "mesh_hole_core_pixels": 161,
+      "changed_rgb_pixels": 1862,
+      "changed_rgb_pixels_by_8_or_more": 13,
+      "max_channel_difference": 10
+    },
+    "2": {
+      "baseline": {
+        "below_90_percent_alpha": 303,
+        "below_95_percent_alpha": 1085,
+        "hole_core_above_50_percent_alpha": 161
+      },
+      "candidate": {
+        "below_90_percent_alpha": 290,
+        "below_95_percent_alpha": 1070,
+        "hole_core_above_50_percent_alpha": 161
+      },
+      "supported_interior_pixels": 460370,
+      "mesh_hole_core_pixels": 161,
+      "changed_rgb_pixels": 1862,
+      "changed_rgb_pixels_by_8_or_more": 13,
+      "max_channel_difference": 10
+    }
+  },
+  "overview": {
+    "0": {
+      "baseline": {
+        "below_90_percent_alpha": 1,
+        "below_95_percent_alpha": 10,
+        "hole_core_above_50_percent_alpha": 10670
+      },
+      "candidate": {
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 9,
+        "hole_core_above_50_percent_alpha": 10670
+      },
+      "supported_interior_pixels": 239978,
+      "mesh_hole_core_pixels": 11084,
+      "changed_rgb_pixels": 724,
+      "changed_rgb_pixels_by_8_or_more": 4,
+      "max_channel_difference": 8
+    },
+    "0.7": {
+      "baseline": {
+        "below_90_percent_alpha": 1,
+        "below_95_percent_alpha": 10,
+        "hole_core_above_50_percent_alpha": 10670
+      },
+      "candidate": {
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 9,
+        "hole_core_above_50_percent_alpha": 10670
+      },
+      "supported_interior_pixels": 239978,
+      "mesh_hole_core_pixels": 11084,
+      "changed_rgb_pixels": 724,
+      "changed_rgb_pixels_by_8_or_more": 4,
+      "max_channel_difference": 8
+    },
+    "2": {
+      "baseline": {
+        "below_90_percent_alpha": 1,
+        "below_95_percent_alpha": 10,
+        "hole_core_above_50_percent_alpha": 10670
+      },
+      "candidate": {
+        "below_90_percent_alpha": 0,
+        "below_95_percent_alpha": 9,
+        "hole_core_above_50_percent_alpha": 10670
+      },
+      "supported_interior_pixels": 239978,
+      "mesh_hole_core_pixels": 11084,
+      "changed_rgb_pixels": 724,
+      "changed_rgb_pixels_by_8_or_more": 4,
+      "max_channel_difference": 8
+    }
+  }
+}
