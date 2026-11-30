@@ -72,9 +72,9 @@
       "id": "trevi-fountain",
       "name": "Trevi Fountain · Preview",
       "fixture": "static-sog",
-      "description": "Street photographs show the windows and doors on Palazzo Poli’s west elevation behind the fountain. Surveyed walls with missing photographic coverage have a neutral color.",
+      "description": "The fountain’s scanned rockwork, roof and cornice meet the surveyed Palazzo Poli street walls. Photographs supply the west wall’s windows and doors. Parts of the courtyard have limited photographic coverage.",
       "attribution": "Fountain scan by Miguel Bandera (CC BY 4.0) and fountain photograph by Wilfredor (CC0). Palazzo Poli street photographs by Lalupa and Kevin.B, with additional west-elevation imagery © Google, used with permission. Roof image adapted from AGEA and Regione Lazio (CC BY 4.0). Building volumes from Roma Capitale, GeoRoma and Dipartimento Protezione Civile. Outline © OpenStreetMap contributors (ODbL). Individual source credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
-      "asset": "models/trevi-fountain-surface-6b388b0a70dc.sog",
+      "asset": "models/trevi-fountain-surface-5d6d0727226e.sog",
       "camera": {
         "target": [
           0,
@@ -187,8 +187,8 @@
       "id": "golden-gate-bridge",
       "name": "Golden Gate Bridge · Preview",
       "fixture": "static-sog",
-      "description": "The road and north tower follow the laser survey. The cleaned main span preserves the modeled hangers and open truss bays. Some south-tower steel uses symmetry. A boat panorama adds color to 232 metres of the western stiffening truss at midspan.",
-      "asset": "models/golden-gate-bridge-surface-26b1a3dd010e.sog",
+      "description": "The deck and north tower follow the laser survey. The open spaces between the hangers and tower legs have been cleaned of stray scan returns. A boat panorama supplies color along 232 metres of the western truss. Some south-tower steel uses symmetry.",
+      "asset": "models/golden-gate-bridge-surface-963a4f0b21b9.sog",
       "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional exterior color from Google Street View.",
       "camera": {
         "target": [
@@ -226,9 +226,9 @@
       "id": "great-pyramid",
       "name": "Great Pyramid of Giza",
       "fixture": "static-sog",
-      "description": "Street View photographs cover all four faces of Khufu’s pyramid. The measured outer dimensions guide its shape. Individual stone courses and the obscured lower south face are approximate.",
-      "attribution": "Google Street View exterior photographs. Geometry and camera credits are listed in the dated reconstruction results.",
-      "asset": "models/great-pyramid-surface-f2a7e8d64e19.sog",
+      "description": "Nine full-resolution panoramas supply detail on four faces of the Great Pyramid. The stepped silhouette follows 203 surveyed course heights. Individual block depths and the summit surface remain approximate.",
+      "attribution": "W. M. Flinders Petrie, The Pyramids and Temples of Gizeh, Plate VIII. Surface color from Google Street View. Splatastrophe fitted the course outlines and aligned the panoramas.",
+      "asset": "models/great-pyramid-surface-910c0616caee.sog",
       "camera": {
         "target": [
           0,
@@ -284,9 +284,9 @@
       "id": "petra",
       "name": "Petra · Al-Khazneh",
       "fixture": "static-sog",
-      "description": "Four Street View photographs reconstruct the Treasury’s carved façade. A registered scan adds surfaces around the doorways. Upper cornices have gaps and the view behind the cliff is incomplete.",
-      "attribution": "ThomasNicodeme Studio design 3D, CC BY 4.0, https://doi.org/10.5281/zenodo.10241208. Google Street View photographs. The Splatastrophe reconstruction combines stereo observations and registered scan geometry.",
-      "asset": "models/petra-surface-4170c3d423e5.sog",
+      "description": "The Treasury’s six lower columns, central tholos and rock-cut doorway come from a 150-photo survey. The warm sandstone retains the overcast lighting of the capture. The model covers the cliff face.",
+      "attribution": "Joseph Azzam, RAW Petra Scan, https://www.gamedeveloper.com/production/scanning-the-iconic-treasury-al-khazneh-of-petra. Gaussian adaptation by Splatastrophe. Google Street View supplied an independent plaza comparison.",
+      "asset": "models/petra-surface-457c8da6fdc9.sog",
       "camera": {
         "target": [
           0,
@@ -322,18 +322,18 @@
       "id": "moai-tukuturi",
       "name": "Rapa Nui · Moai Tukuturi",
       "fixture": "static-sog",
-      "description": "The kneeling moai at Rano Raraku is shown under neutral lighting so the contours of its head and knees are visible. The archive supplies shape only.",
-      "attribution": "Scan The World, https://doi.org/10.5281/zenodo.21243638. Gaussian adaptation under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/.",
-      "asset": "models/moai-tukuturi-surface-23e00542173e.sog",
+      "description": "Three photographs of Tukuturi at Rano Raraku supply the warm volcanic stone color around the face, chest and knees. The back uses the measured stone color and shading from the scan.",
+      "attribution": "Scan The World, https://doi.org/10.5281/zenodo.21243638. Photos by Carlos Reusser Monsalvez, Otávio Nogueira and Pavel Špindler. Gaussian adaptation CC BY-NC-SA 4.0. Source photos and licenses at /results/assets/tukuturi-credits.json.",
+      "asset": "models/moai-tukuturi-surface-882e1c025487.sog",
       "camera": {
         "target": [
           0,
           0,
-          1.48
+          1.43
         ],
-        "distance": 4.95,
-        "yaw": -1.5,
-        "pitch": 0.13,
+        "distance": 5.25,
+        "yaw": 4.31176,
+        "pitch": 0.06981,
         "rotationX": 0
       }
     },
@@ -455,9 +455,9 @@
       "id": "michelangelo-david",
       "name": "Michelangelo’s David · Florence",
       "fixture": "static-sog",
-      "description": "Photographs of the original marble sculpture at the Galleria dell’Accademia supply front, back and side views. Five independent photographs check the outline. The face and fingers have limited relief.",
+      "description": "Forty-six registered photographs of the original sculpture in Florence reconstruct the arms, legs and marble surface. Five separate museum photographs check the outline. The face and individual fingers retain limited relief.",
       "attribution": "Wikimedia Commons photographers. Adapted by Splatastrophe under CC BY-SA 4.0. Full photo credits and licenses at /results/david-credits.html.",
-      "asset": "models/michelangelo-david-surface-0e65f2d37fe7.sog",
+      "asset": "models/michelangelo-david-surface-967061819151.sog",
       "camera": {
         "target": [
           -0.018,
