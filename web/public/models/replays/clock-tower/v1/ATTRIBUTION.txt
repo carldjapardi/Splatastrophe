@@ -1,0 +1,13 @@
+Montréal Clock Tower surface
+
+Photogrammetry mesh and original UAV photographs from Heritage3DMtl v3.
+Shende, Mudur, Popa, and Mendhurwar. https://doi.org/10.5281/zenodo.17063337
+Licensed CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+
+Changes include crop, coordinate alignment, vertex clustering, projection of the
+original photos into vertex colors, and deformation binding. Interior geometry
+and structural assumptions were made for this Splatastrophe experiment.
+
+Ground motion: 1978 Tabas fault-normal record from OpenSees Example 5.
+https://github.com/OpenSees/OpenSees/blob/master/EXAMPLES/ExampleScripts/tabasFN.txt
+The collapse case is an illustrative amplified record.
