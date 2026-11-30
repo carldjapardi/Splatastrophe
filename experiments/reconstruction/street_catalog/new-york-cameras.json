@@ -1,0 +1,148 @@
+{
+  "statue-of-liberty": [
+    {
+      "camera": {
+        "lat": 40.68873132271207,
+        "lng": -74.04450813864992,
+        "heading": 265.84216,
+        "tilt": 88.63259,
+        "roll": 1.0530343,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2014-07",
+        "imageWidth": 13312,
+        "imageHeight": 6656
+      },
+      "pitch": 34.63938422576902,
+      "heading": 0.6816742628916448,
+      "focal": 278.9923307540587,
+      "dist": 57.68099672939541,
+      "view": "v00.jpg",
+      "sha256": "a9225ef2a1ed8c0c1e18959b401c1fff9e3a896f6a716554f68145ee3d819a2f",
+      "panorama_sha256": "b78c4a3c4f99123a55aff4f3170bbba340d1d2cd0f6bccbd18e97e376f2fdad4"
+    },
+    {
+      "camera": {
+        "lat": 40.68896012728389,
+        "lng": -74.04510924333972,
+        "heading": 300.7342,
+        "tilt": 89.88525,
+        "roll": 0.3030559,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2014-07",
+        "imageWidth": 13312,
+        "imageHeight": 6656
+      },
+      "pitch": 33.30855637219955,
+      "heading": 57.892638202431385,
+      "focal": 278.9923307540587,
+      "dist": 60.64608852225038,
+      "view": "v01.jpg",
+      "sha256": "a09680a9f784d3a960950a0a93eeb7499c8133744cf6502143bf6447c636c01c",
+      "panorama_sha256": "e6b7f03d1c7ef6f4c897cdc4a261b10ac967e0470c7f885cb66660cc1fb4f079"
+    },
+    {
+      "camera": {
+        "lat": 40.68925255648223,
+        "lng": -74.04377776605915,
+        "heading": 3.8233402,
+        "tilt": 92.446465,
+        "roll": 1.061294,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2014-07",
+        "imageWidth": 13312,
+        "imageHeight": 6656
+      },
+      "pitch": 33.199611181970646,
+      "heading": 269.73253427357355,
+      "focal": 278.9923307540587,
+      "dist": 60.89808508258064,
+      "view": "v06.jpg",
+      "sha256": "dfdca10efa39e47dfc66cc6b127f20ff4728f8a91ab266597f5c71601798779b",
+      "panorama_sha256": "d2f637d64e0e7e7961d1171e070d8699433759d051d0df8768e74f185f7ae1c0"
+    },
+    {
+      "camera": {
+        "lat": 40.688981072652375,
+        "lng": -74.04385454830943,
+        "heading": 15.271445,
+        "tilt": 90.752075,
+        "roll": 1.2650174,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2014-07",
+        "imageWidth": 13312,
+        "imageHeight": 6656
+      },
+      "pitch": 32.68924423607549,
+      "heading": 298.78798920748204,
+      "focal": 280.51267947890966,
+      "dist": 62.098393206428206,
+      "view": "v07.jpg",
+      "sha256": "e94eecadbcbc0f14b43c9147e31e2a3a2ca9056efe6605be4441f33c8f5b5095",
+      "panorama_sha256": "52129c92c6f8f22e07d4a037c76743faa6f9611455b2496d3a143a744aa77aa5"
+    }
+  ],
+  "brooklyn-bridge": [
+    {
+      "camera": {
+        "lat": 40.707632491839334,
+        "lng": -74.00042964284054,
+        "heading": 236.94727,
+        "tilt": 88.874054,
+        "roll": 0.052153178,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2026-10",
+        "imageWidth": 16384,
+        "imageHeight": 8192
+      },
+      "pitch": 5.891899162815119,
+      "heading": 119.84422087644309,
+      "focal": 787.3166751664497,
+      "dist": 346.9091301748311,
+      "view": "v01.jpg",
+      "sha256": "af9973dbcdcf5163b8d64727895e4249ca43ff6fbb760bcc25ad97e5d6ba08b3",
+      "panorama_sha256": "8713294589693609b7815e8ac5285dc349e1b042606faea512e24ac17bdf0040"
+    }
+  ],
+  "brooklyn-bridge-second": [
+    {
+      "camera": {
+        "lat": 40.70244231171526,
+        "lng": -73.99710452059858,
+        "heading": 38.671707,
+        "tilt": 88.65454,
+        "roll": 359.61554,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2017-09",
+        "imageWidth": 13312,
+        "imageHeight": 6656
+      },
+      "pitch": 5.051089853659646,
+      "heading": 2.917207619500309,
+      "focal": 787.3166751664497,
+      "dist": 405.0358160546589,
+      "view": "v02.jpg",
+      "sha256": "8b7997850464d6325a73635293396c98e6c4b81be083875098e32013ef6adea7",
+      "panorama_sha256": "b0a25b1be1c0b1d094e5d8902fa2414af88a599a44e66525e617ecf6667231a0"
+    },
+    {
+      "camera": {
+        "lat": 40.702377747054065,
+        "lng": -73.99717964413634,
+        "heading": 35.525787,
+        "tilt": 92.637886,
+        "roll": 0.46487907,
+        "copyright": "From the Owner, Photo by: Google",
+        "date": "2014-07",
+        "imageWidth": 13312,
+        "imageHeight": 6656
+      },
+      "pitch": 4.959295813153805,
+      "heading": 3.7448541467158214,
+      "focal": 787.3166751664497,
+      "dist": 412.5714529575917,
+      "view": "v03.jpg",
+      "sha256": "db5b716b832daeb6b4219480a6b1be7bae4d42648179bcb54cf515b404dbc03b",
+      "panorama_sha256": "c0440046cc229fa64ce000d5ff3ca7cd0a6b43c0de74a9ac0fb9318dbd1b7b60"
+    }
+  ]
+}

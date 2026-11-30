@@ -1,0 +1,74 @@
+{
+  "model": "Parthenon, Athens",
+  "model_sha256": "e3937b64a859d2faf49faa738574c9df742a1afd150cd355818369b416386d9e",
+  "audit": "Three June 2025 Google panoramas. v00 and v01 show the Acropolis west entrance buildings on the crest above the western fortifications. The small freestanding temple on the right is consistent with Athena Nike on its bastion. v02 is heavily obstructed by tree branches. No distinctive Parthenon pediment, column group or row of metopes could be localized in these frames; 0 verified surface correspondences. The photos cannot support a calibrated retexture or measurable held-out photometric comparison.",
+  "references": [
+    "https://www.ysma.gr/en/monuments/propylaia/",
+    "https://www.ysma.gr/en/monuments/temple-of-athena-nike/"
+  ],
+  "photos": [
+    {
+      "file": "v00.jpg",
+      "sha256": "336cf409948f9397b61a03963dd9611942a431d76bbc007a1c2d5cfb0656a995",
+      "optics": {
+        "camera": {
+          "lat": 37.972306226121965,
+          "lng": 23.72332246526864,
+          "heading": 85.00747,
+          "tilt": 88.752235,
+          "roll": 354.63412,
+          "copyright": "From the Owner, Photo by: Google",
+          "date": "2025-06",
+          "imageWidth": 16384,
+          "imageHeight": 8192
+        },
+        "pitch": 0.8776144320780066,
+        "heading": 106.16264292325026,
+        "focal": 787.3166751664497,
+        "dist": 310.08340133441186
+      }
+    },
+    {
+      "file": "v01.jpg",
+      "sha256": "1990016afd654f44a9be6890920efe729e14ffad540134b547357e2bc93c412d",
+      "optics": {
+        "camera": {
+          "lat": 37.9722686041654,
+          "lng": 23.723245016040767,
+          "heading": 45.067738,
+          "tilt": 77.063446,
+          "roll": 356.65964,
+          "copyright": "From the Owner, Photo by: Google",
+          "date": "2025-06",
+          "imageWidth": 16384,
+          "imageHeight": 8192
+        },
+        "pitch": 0.8625627883676513,
+        "heading": 105.08963016385626,
+        "focal": 787.3166751664497,
+        "dist": 315.4951681957286
+      }
+    },
+    {
+      "file": "v02.jpg",
+      "sha256": "6a31b9de5b8f62baa5d36fc3198909af9ec2c15d8ab603a08b904c33f586c745",
+      "optics": {
+        "camera": {
+          "lat": 37.972211053290856,
+          "lng": 23.723318016251163,
+          "heading": 299.68472,
+          "tilt": 69.193115,
+          "roll": 352.31512,
+          "copyright": "From the Owner, Photo by: Google",
+          "date": "2025-06",
+          "imageWidth": 16384,
+          "imageHeight": 8192
+        },
+        "pitch": 0.8844574279635264,
+        "heading": 104.24917654759078,
+        "focal": 787.3166751664497,
+        "dist": 307.683927268021
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from pipeline.reconstruction.streetview import (
     GOOGLE_ATTRIBUTION,
     StreetView,
+    google_authored,
     main,
     tile_grid,
 )
@@ -21,6 +22,12 @@ def response(payload, status=200):
 
 
 class StreetViewTest(unittest.TestCase):
+    def test_exact_google_credit_formats(self):
+        for credit in (GOOGLE_ATTRIBUTION, "© 2026 Google", "© Google"):
+            self.assertTrue(google_authored(credit))
+        for credit in (None, "Google Maps contributor", "© 2026 Google, third party"):
+            self.assertFalse(google_authored(credit))
+
     def test_deduplicates_stations_and_keeps_credentials_out_of_process_arguments(self):
         calls = []
 

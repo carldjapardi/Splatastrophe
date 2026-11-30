@@ -1,0 +1,28 @@
+{
+  "scene": "sather-tower",
+  "source_asset": "sather-tower-surface-c706bbb3b5a8.sog",
+  "sha256": "16a76405df80c7184f2c09399d80bc3350399bc0cad271e5749341f9cfc91a47",
+  "selected": 46730,
+  "changed": 46728,
+  "total": 445816,
+  "region": "north clock, three belfry arches and upper granite shaft",
+  "photograph": {
+    "camera": {
+      "lat": 37.87280689328303,
+      "lng": -122.2578200290187,
+      "heading": 346.91266,
+      "tilt": 76.66103,
+      "roll": 359.27274,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2025-03",
+      "imageWidth": 16384,
+      "imageHeight": 8192
+    },
+    "pitch": 25.88248106973575,
+    "heading": 179.3927186805213,
+    "focal": 372.29765418896034,
+    "dist": 83.0591984660687
+  },
+  "calibration_photo_luminance_mae_before": 86.62680264228639,
+  "calibration_photo_luminance_mae_after": 41.42228802406741
+}

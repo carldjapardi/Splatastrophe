@@ -1,0 +1,28 @@
+{
+  "scene": "montreal-clock-tower",
+  "source_asset": "montreal-clock-tower-surface-f965d8e25ba9.sog",
+  "sha256": "ced8342e7d97f1c15c960fb75f8893944bdef3d12b186fb401d46dd39574f6db",
+  "selected": 3680,
+  "changed": 3647,
+  "total": 465590,
+  "region": "diagonal survey-face clock, numeral ring; central hands retained",
+  "photograph": {
+    "camera": {
+      "lat": 45.512137869763066,
+      "lng": -73.54607960252643,
+      "heading": 280.07367,
+      "tilt": 93.62949,
+      "roll": 357.69394,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2015-07",
+      "imageWidth": 13312,
+      "imageHeight": 6656
+    },
+    "pitch": 28.48418156046773,
+    "heading": 357.2913725401533,
+    "focal": 315.1621250155296,
+    "dist": 33.63445975875403
+  },
+  "calibration_photo_luminance_mae_before": 31.928687079697063,
+  "calibration_photo_luminance_mae_after": 21.512342650534713
+}

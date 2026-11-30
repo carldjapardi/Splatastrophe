@@ -1,0 +1,46 @@
+{
+  "training_cameras": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "evaluation_camera": 3,
+  "pnp_calibration_inliers": 31,
+  "all_heldout_feature_candidates": 25,
+  "heldout_feature_candidates_under_6px": 11,
+  "median_all_heldout_candidate_px": 7.213740646670407,
+  "f": 895.959142535155,
+  "R": [
+    [
+      0.9996271708483607,
+      0.026835227207225892,
+      0.005038837409439348
+    ],
+    [
+      -0.026121172468187084,
+      0.993623340523916,
+      -0.10968291350516436
+    ],
+    [
+      -0.007950072363785591,
+      0.10951040017656179,
+      0.9939538563749224
+    ]
+  ],
+  "t": [
+    -3.11568308471857,
+    8.407549905005588,
+    5.35644272970938
+  ],
+  "dense_stereo": {
+    "pixels": 31010,
+    "mean_abs_rgb": 37.59699021820918,
+    "visible_projection_pixels": 110613
+  },
+  "combined": {
+    "pixels": 72116,
+    "mean_abs_rgb": 39.40086804592601,
+    "visible_projection_pixels": 299984
+  }
+}

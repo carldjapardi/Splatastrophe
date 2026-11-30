@@ -5,9 +5,9 @@
       "id": "westmount-city-hall",
       "name": "Westmount City Hall",
       "fixture": "static-sog",
-      "description": "Photo-colored Gaussian splats show the front, rear, and both ends of City Hall. A tree obscures part of one corner.",
-      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Westmount City Hall Metashape mesh from drone photographs (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled and cropped the photo-colored surface.",
-      "asset": "models/westmount-city-hall.sog",
+      "description": "Photo-colored Gaussian splats show the front, rear, and both ends of City Hall. A tree obscures part of one corner. Street View adds detail to the front clock and surrounding stonework.",
+      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Westmount City Hall Metashape mesh from drone photographs (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled and cropped the photo-colored surface. Additional surface color from Google Street View.",
+      "asset": "models/westmount-city-hall-surface-68bcd099a797.sog",
       "camera": {
         "target": [
           0,
@@ -34,9 +34,9 @@
       "id": "montreal-clock-tower",
       "name": "Montréal Clock Tower",
       "fixture": "static-sog",
-      "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry.",
-      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos.",
-      "asset": "models/montreal-clock-tower-surface-f965d8e25ba9.sog",
+      "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry. Street View also supplies color around one clock’s numeral ring.",
+      "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos. Additional surface color from Google Street View.",
+      "asset": "models/montreal-clock-tower-surface-ced8342e7d97.sog",
       "camera": {
         "target": [
           0,
@@ -53,9 +53,9 @@
       "id": "brandenburg-gate",
       "name": "Brandenburg Gate · Preview",
       "fixture": "static-sog",
-      "description": "Terrestrial scans and photos define the central passages and horses. Berlin’s 2025 aerial survey supplies roof and plinth surfaces. Survey dimensions and registered stonework guide the two approximate side porticos.",
-      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0), Michael F. Mehnert (CC BY 3.0) and Jean-Pierre Dalbéra (CC BY 2.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surveyed geometry and color: 3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH, https://daten.berlin.de/datensaetze/3d-meshmodell-berlin.",
-      "asset": "models/brandenburg-gate-surface-a97ee897df7d.sog",
+      "description": "Terrestrial scans and photos define the central passages and horses. Berlin’s 2025 aerial survey supplies roof and plinth surfaces. Survey dimensions and registered stonework guide the two approximate side porticos. A registered street photograph supplies detail on the western frieze.",
+      "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0), Michael F. Mehnert (CC BY 3.0) and Jean-Pierre Dalbéra (CC BY 2.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surveyed geometry and color: 3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH, https://daten.berlin.de/datensaetze/3d-meshmodell-berlin. Additional exterior color from Google Street View.",
+      "asset": "models/brandenburg-gate-surface-35b57e695cb0.sog",
       "camera": {
         "target": [
           -4.5,
@@ -91,9 +91,9 @@
       "id": "westminster",
       "name": "Palace of Westminster · Preview",
       "fixture": "static-sog",
-      "description": "The one-metre elevation survey covers the Palace roofs, towers and courtyards. Photographs provide the riverfront and the visible stonework on Victoria Tower’s south face and adjoining range. Other walls reuse photographed window bays.",
-      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency, 2022 composite DSM, 1 m. Façade photo by Domob, https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg. Splatastrophe cropped the survey and mapped the photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional photograph by Carlos Cunha, https://commons.wikimedia.org/wiki/File:Exterior_of_the_Palace_of_Westminster,_March_2015.jpg (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0). Splatastrophe rectified the south-garden elevation of Victoria Tower and the adjacent range from this photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/.",
-      "asset": "models/westminster-surface-5317de1f319d.sog",
+      "description": "The one-metre elevation survey covers the Palace roofs, towers and courtyards. Photographs provide the riverfront and the visible stonework on Victoria Tower’s south face and adjoining range. Other walls reuse photographed window bays. River panoramas supply detail on the east face of Elizabeth Tower and the north pavilion.",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency, 2022 composite DSM, 1 m. Façade photo by Domob, https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg. Splatastrophe cropped the survey and mapped the photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional photograph by Carlos Cunha, https://commons.wikimedia.org/wiki/File:Exterior_of_the_Palace_of_Westminster,_March_2015.jpg (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0). Splatastrophe rectified the south-garden elevation of Victoria Tower and the adjacent range from this photograph. Adaptation CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Additional exterior color from Google Street View.",
+      "asset": "models/westminster-surface-6c4eeeb77cf8.sog",
       "camera": {
         "target": [
           0,
@@ -110,9 +110,9 @@
       "id": "taj-mahal",
       "name": "Taj Mahal · Preview",
       "fixture": "static-sog",
-      "description": "Photographs supply the dome, arch and minaret detail. Camera masks help suppress floating points around the upper ornaments. The marble deck and portions of two minarets use inferred geometry.",
-      "attribution": "MegaScenes 113/197 component 0 and Wikimedia Commons contributors. Splatastrophe reconstructed the surface, inferred the platform and portions of two minarets, and refined appearance on 178 calibrated photographs. Photo credits and licenses: https://splatastrophe.vercel.app/results/assets/taj-detail-photo-credits.json.",
-      "asset": "models/taj-mahal-surface-a40357ccd4aa.sog",
+      "description": "Photographs supply the dome, arch and minaret detail. Camera masks help suppress floating points around the upper ornaments. The marble deck and portions of two minarets use inferred geometry. Registered Google street photographs refine surface color on parts of the east and north elevations.",
+      "attribution": "MegaScenes 113/197 component 0 and Wikimedia Commons contributors. Splatastrophe reconstructed the surface, inferred the platform and portions of two minarets, and refined appearance on 178 calibrated photographs. Photo credits and licenses: https://splatastrophe.vercel.app/results/assets/taj-detail-photo-credits.json. Additional surface color from Google Street View.",
+      "asset": "models/taj-mahal-surface-bf9eed62efae.sog",
       "camera": {
         "target": [
           0,
@@ -129,9 +129,9 @@
       "id": "reichstag",
       "name": "Reichstag Building · Preview",
       "fixture": "static-sog",
-      "description": "The 2025 Berlin aerial photographs supply the west portico, east façade, roof and courtyards. Street-level details under overhangs have less coverage.",
-      "attribution": "3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH. Splatastrophe cropped the geographically registered textured survey and sampled it as Gaussians. https://daten.berlin.de/datensaetze/3d-meshmodell-berlin",
-      "asset": "models/reichstag-surface-c67fc59c2b06.sog",
+      "description": "The 2025 Berlin aerial photographs supply the west portico, east façade, roof and courtyards. Street-level details under overhangs have less coverage. Two March 2022 Google photographs add portal detail on the north and south walls.",
+      "attribution": "3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH. Splatastrophe cropped the geographically registered textured survey and sampled it as Gaussians. https://daten.berlin.de/datensaetze/3d-meshmodell-berlin Additional surface color from Google Street View.",
+      "asset": "models/reichstag-surface-40003acdd4f8.sog",
       "camera": {
         "target": [
           0,
@@ -167,9 +167,9 @@
       "id": "sather-tower",
       "name": "Sather Tower (Berkeley Campanile) · Preview",
       "fixture": "static-sog",
-      "description": "Four exterior photographs show the faces of Berkeley’s Campanile. Laser measurements define its profile. The marble spire’s color was corrected to remove the blue cast.",
-      "asset": "models/sather-tower-surface-c706bbb3b5a8.sog",
-      "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Sather Tower photographs by BrokenSphere, Falcorian and Daniel L. Lu. Splatastrophe fitted the survey profile and rectified each photographed elevation. Adaptation CC BY-SA 4.0. Photo credits and licenses at https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "description": "Four exterior photographs show the faces of Berkeley’s Campanile. Laser measurements define its profile. The marble spire’s color was corrected to remove the blue cast. A Berkeley Street View photograph supplies the lighting on the north face.",
+      "asset": "models/sather-tower-surface-16a76405df80.sog",
+      "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Sather Tower photographs by BrokenSphere, Falcorian and Daniel L. Lu. Splatastrophe fitted the survey profile and rectified each photographed elevation. Adaptation CC BY-SA 4.0. Photo credits and licenses at https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surface color from Google Street View.",
       "camera": {
         "target": [
           0,
@@ -187,9 +187,9 @@
       "id": "golden-gate-bridge",
       "name": "Golden Gate Bridge · Preview",
       "fixture": "static-sog",
-      "description": "The road and north tower follow the laser survey. The cleaned main span preserves the modeled hangers and open truss bays. Some south-tower steel uses symmetry.",
-      "asset": "models/golden-gate-bridge-surface-bfa401e5f0b7.sog",
-      "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "description": "The road and north tower follow the laser survey. The cleaned main span preserves the modeled hangers and open truss bays. Some south-tower steel uses symmetry. A boat panorama adds color to 232 metres of the western stiffening truss at midspan.",
+      "asset": "models/golden-gate-bridge-surface-26b1a3dd010e.sog",
+      "attribution": "USGS 3DEP, California San Francisco 2023 lidar, public domain. Splatastrophe cropped, colored and sampled the survey and completed sparse steel members. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional exterior color from Google Street View.",
       "camera": {
         "target": [
           0,
@@ -206,9 +206,9 @@
       "id": "eiffel-tower",
       "name": "Eiffel Tower · Preview",
       "fixture": "static-sog",
-      "description": "A Paris photogrammetric scan supplies measured surfaces. An architectural model resolves thin lattice members. The ironwork uses a consistent warm-brown palette around the tower.",
-      "asset": "models/eiffel-tower-surface-c2d9944903b1.sog",
-      "attribution": "Eiffel Tower by Johnson Martin, https://sketchfab.com/3d-models/6830e60d2c1048f2a33e92679664f652. Paris photogrammetry by Brian Trepanier, https://sketchfab.com/3d-models/a68b9ffb898d4aa7a44505926a536ce3. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Splatastrophe sampled the lattice and mapped the scan’s color by height. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json.",
+      "description": "A Paris photogrammetric scan supplies measured surfaces. An architectural model resolves thin lattice members. The ironwork uses a consistent warm-brown palette around the tower. A Street View photograph adds detail to the northwest panel band at the first observation deck.",
+      "asset": "models/eiffel-tower-surface-4381c5325fd8.sog",
+      "attribution": "Eiffel Tower by Johnson Martin, https://sketchfab.com/3d-models/6830e60d2c1048f2a33e92679664f652. Paris photogrammetry by Brian Trepanier, https://sketchfab.com/3d-models/a68b9ffb898d4aa7a44505926a536ce3. Both CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Splatastrophe sampled the lattice and mapped the scan’s color by height. Photo-based adaptation CC BY-SA 4.0. Individual credits and licenses: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surface color from Google Street View.",
       "camera": {
         "target": [
           0,
@@ -220,6 +220,216 @@
         "pitch": 0.1,
         "rotationX": 0,
         "eyeHeight": 0.0054
+      }
+    },
+    {
+      "id": "great-pyramid",
+      "name": "Great Pyramid of Giza",
+      "fixture": "static-sog",
+      "description": "Street View photographs cover all four faces of Khufu’s pyramid. The measured outer dimensions guide its shape. Individual stone courses and the obscured lower south face are approximate.",
+      "attribution": "Google Street View exterior photographs. Geometry and camera credits are listed in the dated reconstruction results.",
+      "asset": "models/great-pyramid-surface-f2a7e8d64e19.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          45
+        ],
+        "distance": 385,
+        "yaw": 0.58,
+        "pitch": 0.22,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "chichen-itza",
+      "name": "Chichén Itzá · El Castillo",
+      "fixture": "static-sog",
+      "description": "Photographs show El Castillo’s terraces, steps and summit temple. Hidden stair edges and summit surfaces follow the measured architectural form.",
+      "attribution": "Google Street View exterior photographs. Geometry and camera credits are listed in the dated reconstruction results.",
+      "asset": "models/chichen-itza-surface-7389df25c85a.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          10
+        ],
+        "distance": 95,
+        "yaw": 0.58,
+        "pitch": 0.22,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "brooklyn-bridge",
+      "name": "Brooklyn Bridge · Survey preview",
+      "fixture": "static-sog",
+      "description": "The suspended spans come from New York City laser returns. Two Street View photos color parts of the Manhattan tower and the deck facing Brooklyn Bridge Park. Fine cables and the reverse side have sparse coverage.",
+      "attribution": "USGS 3D Elevation Program, NY_NewYorkCity survey. Additional surface color from Google Street View. Local scan coordinates use 100 metres per viewer unit.",
+      "asset": "models/brooklyn-bridge-surface-ceeb72dac4c5.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.36
+        ],
+        "distance": 9.4,
+        "yaw": -1.32,
+        "pitch": 0.16,
+        "rotationX": 0,
+        "eyeHeight": 0.017
+      }
+    },
+    {
+      "id": "petra",
+      "name": "Petra · Al-Khazneh",
+      "fixture": "static-sog",
+      "description": "Four Street View photographs reconstruct the Treasury’s carved façade. A registered scan adds surfaces around the doorways. Upper cornices have gaps and the view behind the cliff is incomplete.",
+      "attribution": "ThomasNicodeme Studio design 3D, CC BY 4.0, https://doi.org/10.5281/zenodo.10241208. Google Street View photographs. The Splatastrophe reconstruction combines stereo observations and registered scan geometry.",
+      "asset": "models/petra-surface-4170c3d423e5.sog",
+      "camera": {
+        "target": [
+          0,
+          0.015,
+          0.49
+        ],
+        "distance": 1.56,
+        "yaw": -1.79,
+        "pitch": -0.123,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "statue-of-liberty",
+      "name": "Statue of Liberty",
+      "fixture": "static-sog",
+      "description": "The Liberty Island video scan is aligned to New York laser returns. Three Google panoramas supply color on visible surfaces. The fort retains its scan colors, and copper shading on unseen areas is estimated.",
+      "attribution": "Mesheritage, CC BY 4.0, https://doi.org/10.5281/zenodo.10387158. USGS 3DEP NY_NewYorkCity survey and Google Street View, July 2014. Splatastrophe registered and recolored the video scan.",
+      "asset": "models/statue-of-liberty-surface-6d2cc66538b7.sog",
+      "camera": {
+        "target": [
+          -0.2,
+          0,
+          2.03
+        ],
+        "distance": 9.8,
+        "yaw": -1.03,
+        "pitch": 0.14,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "moai-tukuturi",
+      "name": "Rapa Nui · Moai Tukuturi",
+      "fixture": "static-sog",
+      "description": "The kneeling moai at Rano Raraku is shown under neutral lighting so the contours of its head and knees are visible. The archive supplies shape only.",
+      "attribution": "Scan The World, https://doi.org/10.5281/zenodo.21243638. Gaussian adaptation under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/.",
+      "asset": "models/moai-tukuturi-surface-23e00542173e.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          1.48
+        ],
+        "distance": 4.95,
+        "yaw": -1.5,
+        "pitch": 0.13,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "colosseum",
+      "name": "Colosseum",
+      "fixture": "static-sog",
+      "description": "The model covers the exterior ring and arena. Three registered Street View panoramas add color to parts of the exterior. The interior follows an archived city model.",
+      "attribution": "Brian Trepanier, CMBC Rome model (CC BY 4.0), https://doi.org/10.5281/zenodo.10386979. OpenStreetMap contributors, relation 1834818 (ODbL). Additional exterior photographs from Google Street View.",
+      "asset": "models/colosseum-surface-98a2de0658d0.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.19
+        ],
+        "distance": 1.394,
+        "yaw": 0.856,
+        "pitch": 0.375,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "venus-de-milo",
+      "name": "Venus de Milo",
+      "fixture": "static-sog",
+      "description": "Photographs taken at the Louvre in July 2022 capture the marble surface and folds of the drapery.",
+      "attribution": "urbandave, CC BY 4.0, https://doi.org/10.5281/zenodo.10337496. Splatastrophe resampled the original photo texture and surface.",
+      "asset": "models/venus-de-milo-surface-6a28ccb998a6.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          1.48
+        ],
+        "distance": 4.75,
+        "yaw": -1.5,
+        "pitch": 0.07,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "great-wall",
+      "name": "Great Wall · Huanghuacheng",
+      "fixture": "static-sog",
+      "description": "A survey from 156 drone photographs covers the wall and adjoining hillside between Shihuyucun and Huanghuachengcun.",
+      "attribution": "Lionel, CC BY 4.0, https://doi.org/10.5281/zenodo.10219301. Splatastrophe resampled the photo-textured surface.",
+      "asset": "models/great-wall-surface-f812890c5f5e.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.36
+        ],
+        "distance": 4.0,
+        "yaw": -1.2,
+        "pitch": 0.48,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "parthenon",
+      "name": "Acropolis of Athens · Parthenon",
+      "fixture": "static-sog",
+      "description": "A drone-video reconstruction captures the Parthenon and surrounding Acropolis terrain. The source author repaired parts of the mesh and texture.",
+      "attribution": "aumakua, CC BY 4.0, https://doi.org/10.5281/zenodo.10319004. Splatastrophe resampled the photo texture and geometry.",
+      "asset": "models/parthenon-surface-e3937b64a859.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0.3
+        ],
+        "distance": 4.2,
+        "yaw": -1.35,
+        "pitch": 0.5,
+        "rotationX": 0
+      }
+    },
+    {
+      "id": "machu-picchu",
+      "name": "Machu Picchu · Temple of the Sun",
+      "fixture": "static-sog",
+      "description": "A 2009 laser survey records the Torreón’s curved masonry, windows and rock foundation. The surface uses the survey’s grayscale values. A separate Street View photograph confirms visible features from a distance.",
+      "attribution": "Instituto Nacional de Cultura, Center for Advanced Spatial Technologies (University of Arkansas), and Cotsen Institute for Archaeology (UCLA). Snow Winters, CAST Technical Publications no. 7349. CC BY-NC 3.0. Comparison imagery from Google Street View.",
+      "asset": "models/machu-picchu-surface-1ace6fc20196.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "distance": 20,
+        "yaw": 0.35,
+        "pitch": 0.385,
+        "rotationX": 0
       }
     },
     {

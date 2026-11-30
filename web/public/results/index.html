@@ -36,6 +36,57 @@
     </section>
     <section class="study" id="progress" aria-labelledby="progress-title">
       <h2 id="progress-title">Project updates</h2>
+      <article id="street-view-catalog">
+        <h3><time datetime="2026-11-29">November 29, 2026</time> · Reconstructing landmarks from street and survey photographs</h3>
+        <p>Each entry identifies the photographed part of the landmark and what we could check from another camera. An exterior street photo can reveal stonework or color on a particular wall. Surfaces hidden from that camera need their own evidence.</p>
+        <figure class="benchmark-orbit"><img src="assets/street-landmarks.webp" alt="Six rendered reconstructions including Giza, El Castillo, the Statue of Liberty, Moai Tukuturi, Venus de Milo and Petra"><figcaption>Renders from the Gaussian models in the playground.</figcaption></figure>
+        <details open><summary>Coverage and accuracy by landmark</summary><dl>
+          <dt><a href="../?building=westmount-city-hall">Westmount City Hall</a></dt>
+          <dd>City Hall’s clock and front stonework. Detail correlation increased in four separate street views. One clock and portal region still had slightly higher overall color error.</dd>
+          <dt><a href="../?building=montreal-clock-tower">Montréal Clock Tower</a></dt>
+          <dd>One clock numeral ring. Checked against the fitting photograph. The drone survey supplies the rest of the tower.</dd>
+          <dt><a href="../?building=brandenburg-gate">Brandenburg Gate</a></dt>
+          <dd>Western frieze. A second panorama tested 56,189 samples. After correcting for exposure, mean absolute error fell from 59.2 to 16.5/255.</dd>
+          <dt><a href="../?building=trevi-fountain">Trevi Fountain</a></dt>
+          <dd>Six west-facing bays behind the fountain. A third Google camera tested the Via Poli wall. More of the courtyard needs coverage.</dd>
+          <dt><a href="../?building=westminster">Palace of Westminster</a></dt>
+          <dd>East clock slab and north river pavilion. On a separate river camera the tested clock-slab samples improved from 93.2 to 84.5/255 mean color error.</dd>
+          <dt><a href="../?building=taj-mahal">Taj Mahal</a></dt>
+          <dd>East and north elevation details. The separate southeast view improved from 17.82 to 17.87 dB in the tested region. The 21-image historical test changed by less than 0.002 dB.</dd>
+          <dt><a href="../?building=reichstag">Reichstag Building</a></dt>
+          <dd>North and south portals. The tested portal region improved in all three independent street views.</dd>
+          <dt><a href="../?building=nara-temple">Tōdai-ji (Nara)</a></dt>
+          <dd>Existing roof and exterior reconstruction. The first two searches around the Great Buddha Hall found no Google-attributed cameras.</dd>
+          <dt><a href="../?building=sather-tower">Sather Tower (Berkeley Campanile)</a></dt>
+          <dd>North face of the Berkeley Campanile. The north photograph supplies lighting around the clock and bell chamber. Checked against the fitting photograph.</dd>
+          <dt><a href="../?building=golden-gate-bridge">Golden Gate Bridge</a></dt>
+          <dd>232 metres of the western stiffening truss at midspan. A separate boat view confirmed mean color error dropped from 40.9 to 27.9/255 for the tested truss patch.</dd>
+          <dt><a href="../?building=eiffel-tower">Eiffel Tower</a></dt>
+          <dd>Northwest panel band on the first observation deck. Checked against the fitting photograph. The remainder uses the previous ironwork reconstruction.</dd>
+          <dt><a href="../?building=great-pyramid">Great Pyramid of Giza</a></dt>
+          <dd>Four exterior faces. The model covers 92% silhouette intersection-over-union in one separate image. Individual blocks and occluded sections are approximate.</dd>
+          <dt><a href="../?building=chichen-itza">Chichén Itzá · El Castillo</a></dt>
+          <dd>El Castillo’s terraces, steps and temple. The model covers 88% silhouette intersection-over-union in one separate image. Hidden staircase sides and summit details are inferred.</dd>
+          <dt><a href="../?building=brooklyn-bridge">Brooklyn Bridge · Survey preview</a></dt>
+          <dd>Suspended spans between the approaches. The USGS survey supplied 268,452 retained returns. Two Google photos colored 28,511 samples. A third camera had mean color error of 34.3/255 across 20,811 samples. Cables have sparse coverage.</dd>
+          <dt><a href="../?building=petra">Petra · Al-Khazneh</a></dt>
+          <dd>Al-Khazneh’s carved façade. Four Google panoramas supplied stereo observations. Adding an archived scan extended coverage in the fifth camera. Some upper cornices and the rear cliff remain incomplete.</dd>
+          <dt><a href="../?building=statue-of-liberty">Statue of Liberty</a></dt>
+          <dd>Statue, pedestal and fort. Three Google panoramas colored 67,562 samples on the registered video scan. A fourth camera gave mean color error of 39.2/255 over 31,167 samples. The reverse side uses estimated shading.</dd>
+          <dt><a href="../?building=moai-tukuturi">Rapa Nui · Moai Tukuturi</a></dt>
+          <dd>Kneeling moai at Rano Raraku. A Scan the World surface records its shape. Neutral lighting shows relief. Its color has no photographic validation.</dd>
+          <dt><a href="../?building=colosseum">Colosseum</a></dt>
+          <dd>Amphitheatre exterior and arena. Three Google cameras supplied exterior color. Five of six separate camera comparisons improved, and mean color error in the sixth rose from 32.1 to 38.8/255.</dd>
+          <dt><a href="../?building=great-wall">Great Wall · Huanghuacheng</a></dt>
+          <dd>Wall segment near Huanghuacheng. The source used 156 original drone photographs. Trees hide portions of the outer masonry.</dd>
+          <dt><a href="../?building=parthenon">Acropolis of Athens · Parthenon</a></dt>
+          <dd>Parthenon and surrounding Acropolis terrain. The source used drone video and manual texture and geometry repairs. The matched Google camera nearby was obstructed.</dd>
+          <dt><a href="../?building=machu-picchu">Machu Picchu · Temple of the Sun</a></dt>
+          <dd>Temple of the Sun (Torreón). The 2009 laser survey supplies 546,137 triangles. A separate Google photograph shows the high window and curved wall. Grayscale and coverage follow the original scan.</dd>
+          <dt><a href="../?building=venus-de-milo">Venus de Milo</a></dt>
+          <dd>Original sculpture at the Louvre. A July 2022 museum photogrammetry scan supplies both surface and texture. The Google camera matches showed streets outside the museum.</dd>
+        </dl></details>
+      </article>
       <article id="trevi-via-poli-update">
         <h3><time datetime="2026-11-29">November 29, 2026</time> · Palazzo Poli’s west elevation</h3>
         <p>Two August 2020 Google Street View panoramas add the shutters, trim and doorways across six window bays behind Trevi Fountain. The photographs supply color to the surveyed wall. Against a third panorama, mean color error fell from 52.4 to 35.5 on a 255-point scale over 10,139 visible wall pixels. Twelve withheld features had a median placement error of 26 pixels in a 4,096-pixel panorama. Courtyard and rear surfaces beyond the cameras still have partial coverage.</p>

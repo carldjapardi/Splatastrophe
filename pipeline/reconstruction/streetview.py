@@ -5,6 +5,7 @@ import io
 import json
 import math
 import os
+import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from itertools import product
@@ -14,6 +15,13 @@ from urllib.parse import urlencode
 HOST = "https://tile.googleapis.com/v1/"
 DEFAULT_KEY = Path.home() / ".config" / "splatastrophe" / "maps-api-key"
 GOOGLE_ATTRIBUTION = "From the Owner, Photo by: Google"
+
+
+def google_authored(credit):
+    """Match only the two observed formats for Google's own panoramas."""
+    return credit == GOOGLE_ATTRIBUTION or bool(
+        re.fullmatch(r"©\s*(?:[0-9]{4}\s+)?Google", credit or "")
+    )
 
 
 def credential(key_file):
@@ -223,7 +231,7 @@ def main():
         selected = {
             pano: row
             for pano, row in survey.items()
-            if row["metadata"].get("copyright") == GOOGLE_ATTRIBUTION
+            if google_authored(row["metadata"].get("copyright"))
         }
         capture_ids = list(selected)[: args.max_panoramas] if args.capture else []
         if args.capture:

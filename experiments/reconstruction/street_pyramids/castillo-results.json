@@ -1,0 +1,143 @@
+{
+  "scene": "castillo",
+  "splats": 1181336,
+  "faces": [
+    {
+      "face": "north",
+      "primary_camera": 1,
+      "primary_source": {
+        "lat": 20.68333570397844,
+        "lng": -88.56839881405591,
+        "date": "2011-05",
+        "heading": 109.17304,
+        "tilt": 89.300896,
+        "roll": 357.17758,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 213237,
+      "fallback_samples": 98084
+    },
+    {
+      "face": "east",
+      "primary_camera": 2,
+      "primary_source": {
+        "lat": 20.68264876685573,
+        "lng": -88.56820603149794,
+        "date": "2011-05",
+        "heading": 291.56842,
+        "tilt": 91.00564,
+        "roll": 359.5558,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 215358,
+      "fallback_samples": 74647
+    },
+    {
+      "face": "south",
+      "primary_camera": 11,
+      "primary_source": {
+        "lat": 20.6825124156293,
+        "lng": -88.56878887423699,
+        "date": "2011-05",
+        "heading": 279.47144,
+        "tilt": 89.9961,
+        "roll": 353.19412,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 209384,
+      "fallback_samples": 80621
+    },
+    {
+      "face": "west",
+      "primary_camera": 4,
+      "primary_source": {
+        "lat": 20.68315005021803,
+        "lng": -88.56911455794757,
+        "date": "2011-05",
+        "heading": 300.00302,
+        "tilt": 88.648094,
+        "roll": 359.87018,
+        "imageHeight": 6656,
+        "imageWidth": 13312,
+        "copyright": "From the Owner, Photo by: Google"
+      },
+      "photo_samples": 214995,
+      "fallback_samples": 75010
+    }
+  ],
+  "heldout": {
+    "camera_id": 13,
+    "source": {
+      "lat": 20.68254172074936,
+      "lng": -88.56892101088597,
+      "date": "2011-05",
+      "heading": 283.7527,
+      "tilt": 91.58153,
+      "roll": 356.5424,
+      "imageHeight": 6656,
+      "imageWidth": 13312,
+      "copyright": "From the Owner, Photo by: Google"
+    },
+    "registration_controls": {
+      "b3": [
+        5,
+        394
+      ],
+      "b2": [
+        666,
+        337
+      ],
+      "t3": [
+        332,
+        178
+      ],
+      "t2": [
+        417,
+        183
+      ],
+      "s21": [
+        360,
+        377
+      ],
+      "s20": [
+        519,
+        360
+      ],
+      "u21": [
+        346,
+        210
+      ],
+      "u20": [
+        407,
+        213
+      ]
+    },
+    "alignment_median_px": 6.892382721979367,
+    "alignment_max_px": 33.695605562619996,
+    "reference_frame": [
+      800,
+      600
+    ],
+    "heldout_crop_zoom": 1.0
+  },
+  "check": {
+    "valid_pixels": 61543,
+    "silhouette_iou": 0.8802654201590372,
+    "rgb_mae": 34.409296481051186,
+    "best_constant_rgb_mae": 30.917244853192077,
+    "sog_sha256": "7389df25c85adc4b5fb8f7257eeed375ea5e3ed01e95cec5aa9a54bb610f1553"
+  },
+  "source_policy": "Project owner confirmed separate permission for Google imagery used in local reconstruction. Raw photographs remain external.",
+  "method": "Approximate current measured envelope with manually registered photographic surface controls and masked-pixel fallback.",
+  "measurements": [
+    "https://doi.org/10.5194/isprs-archives-XLVIII-M-9-2025-1303-2025",
+    "https://revistas.inah.gob.mx/index.php/arqueologia/article/download/13161/14281/26315"
+  ],
+  "secondary_camera": null
+}

@@ -1,0 +1,45 @@
+{
+  "region": "west entablature above the six main colonnade columns, 14.0\u201317.02 m; excludes sculpture, lamppost and traffic signal",
+  "source": {
+    "camera": {
+      "lat": 52.51605044154487,
+      "lng": 13.377025272023364,
+      "heading": 319.0266,
+      "tilt": 90.65296,
+      "roll": 358.33386,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2022-07",
+      "imageWidth": 16384,
+      "imageHeight": 8192
+    },
+    "pitch": 10.611033961438633,
+    "heading": 61.865337047177476,
+    "focal": 757.9811102483926,
+    "dist": 51.7763438474278
+  },
+  "check": {
+    "camera": {
+      "lat": 52.51623951199966,
+      "lng": 13.376295258014782,
+      "heading": 262.26764,
+      "tilt": 90.79145,
+      "roll": 1.817967,
+      "copyright": "From the Owner, Photo by: Google",
+      "date": "2022-07",
+      "imageWidth": 16384,
+      "imageHeight": 8192
+    },
+    "pitch": 5.822795870193726,
+    "heading": 87.95739539575891,
+    "focal": 787.3166751664497,
+    "dist": 95.11829370208514
+  },
+  "check_samples": 56189,
+  "independent_centered_mae_before": 59.2333440597386,
+  "independent_centered_mae_after": 16.515407530816415,
+  "source_asset": "brandenburg-gate-surface-a97ee897df7d.sog",
+  "selected": 56189,
+  "changed": 56187,
+  "total": 1866775,
+  "sha256": "35b57e695cb0673b6b721386d628b00ab5b63c4ba0b999679da3effad47e0d09"
+}
