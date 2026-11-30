@@ -29,3 +29,9 @@ python3 "$src/score.py"
 ```
 
 The final comparison uses a distinct camera center for each landmark. Its image is excluded from texture construction. The silhouette polygons are manually traced and the camera pose is fit with landmark controls on that image. The supplied results distinguish localization residuals from the interior color error. The held-out median-color comparator uses the actual reference image and is an oracle baseline. Spirula renders use blank target images to request camera views, so the scores printed by Spirula itself do not measure photo fidelity.
+
+## Full-resolution Great Pyramid courses
+
+Capture each of the three `giza-course-*-stations.json` lists into the corresponding `full`, `extra`, or `west` folder inside a private output directory. Use `pipeline/reconstruction/streetview.py` with a 4 m radius, zoom 5 and capture limits of 6 panoramas and 2100 tiles for the largest list. Run `python giza_courses.py OUTPUT giza-course-cameras.json` from this directory. Pack `OUTPUT/model.ply` using splat-transform v3.12.0 with CPU SOG v2.
+
+The 203 risers and treads use Petrie's surveyed northeast corner elevations. Heights, source footprints, the held-out camera and packed-model comparison are recorded in the adjacent course JSON files. The rectangular shape of individual stones is visible in registered color where source resolution supports it. Individual block depths were not recovered.

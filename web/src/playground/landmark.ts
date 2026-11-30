@@ -82,7 +82,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
       preset.rotationX, motion, earthquake, options, bridge, fragments?.releaseForSplat);
-    const controller = mountLandmarkMotion(app, landmark, motion, options, hazards.motion);
+    const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
     hazards.bind(controller.reset);
     disposeMotion = () => { hazards.dispose(); controller.dispose(); fractureTimes.destroy(); fragments?.dispose(); };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);

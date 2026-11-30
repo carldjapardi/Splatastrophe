@@ -1,0 +1,201 @@
+{
+  "Ministry": {
+    "title": "Machupicchu",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "creators": [
+      {
+        "name": "MinisteriodeCulturaPeru",
+        "affiliation": "none"
+      }
+    ],
+    "file": {
+      "id": "5eab4b9f-58b4-4701-ac4a-64c66967fe09",
+      "key": "d59370ac4a444628b95081f5bb7bbd02.glb",
+      "size": 3863852,
+      "checksum": "md5:1438108e517f95882cf4f0f70278ce92",
+      "links": {
+        "self": "https://zenodo.org/api/records/10326006/files/d59370ac4a444628b95081f5bb7bbd02.glb/content"
+      }
+    }
+  },
+  "photo": {
+    "id": 0,
+    "title": "File:80 - Machu Picchu - Juin 2009 - edit.2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg",
+    "author": "Martin St-Amant (S23678)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg/1920px-80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "independent_photo": {
+    "id": 5,
+    "title": "File:Machu Picchu, Peru.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Peru.jpg",
+    "author": "Pedro Szekely at https://www.flickr.com/photos/pedrosz/",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Machu_Picchu%2C_Peru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Machu_Picchu%2C_Peru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "other_sources": {
+    "footprints": "https://api.openstreetmap.org/api/0.6/map?bbox=-72.553,-13.171,-72.539,-13.153",
+    "OSM_attribution": "© OpenStreetMap contributors, ODbL 1.0",
+    "terrain": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S14_00_W073_00_DEM/Copernicus_DSM_COG_10_S14_00_W073_00_DEM.tif",
+    "terrain_attribution": "Copernicus DEM GLO-30. © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018. Provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+    "terrain_color": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0",
+    "Google_camera_records": [
+      {
+        "camera": {
+          "lat": -13.16493756321682,
+          "lng": -72.54508832237732,
+          "heading": 253.62811,
+          "tilt": 85.80938,
+          "roll": 357.83118,
+          "copyright": "From the Owner, Photo by: Google",
+          "date": "2015-08",
+          "imageWidth": 13312,
+          "imageHeight": 6656
+        },
+        "pitch": 4.881940228662697,
+        "heading": 357.4382040804447,
+        "focal": 787.3166751664497,
+        "dist": 197.86277472420556
+      },
+      {
+        "camera": {
+          "lat": -13.163969638467858,
+          "lng": -72.54553957430294,
+          "heading": 16.494606,
+          "tilt": 81.180595,
+          "roll": 356.9714,
+          "copyright": "From the Owner, Photo by: Google",
+          "date": "2015-08",
+          "imageWidth": 13312,
+          "imageHeight": 6656
+        },
+        "pitch": 9.733282765423372,
+        "heading": 23.96387320279443,
+        "focal": 787.3166751664497,
+        "dist": 98.52443265077507
+      },
+      {
+        "camera": {
+          "lat": -13.162371839001802,
+          "lng": -72.54561211708521,
+          "heading": 173.53941,
+          "tilt": 90.26029,
+          "roll": 359.88144,
+          "copyright": "From the Owner, Photo by: Google",
+          "date": "2015-08",
+          "imageWidth": 13312,
+          "imageHeight": 6656
+        },
+        "pitch": 9.605038775257768,
+        "heading": 151.35615482330152,
+        "focal": 787.3166751664497,
+        "dist": 99.86538846075736
+      },
+      {
+        "camera": {
+          "lat": -13.162405314544271,
+          "lng": -72.54474540579446,
+          "heading": 322.5171,
+          "tilt": 90.67534,
+          "roll": 351.66702,
+          "copyright": "From the Owner, Photo by: Google",
+          "date": "2015-08",
+          "imageWidth": 13312,
+          "imageHeight": 6656
+        },
+        "pitch": 10.01593557675431,
+        "heading": 208.715259123933,
+        "focal": 787.3166751664497,
+        "dist": 95.68902787776778
+      }
+    ]
+  },
+  "output": {
+    "sha256": "e6c2d849543eaa028599f86f8da05f8d7bd0b04b78f7dbbc25e76d151052c4a7",
+    "bytes": 13701499,
+    "camera": {
+      "target": [
+        -14,
+        95,
+        85
+      ],
+      "distance": 342.498175,
+      "yaw": -1.7827173,
+      "pitch": 0.170164,
+      "rotationX": 0
+    },
+    "counts": {
+      "excluded_plinth": 267075,
+      "reverse_wall": 777,
+      "st_amant": {
+        "city": 345965,
+        "land": 102701
+      },
+      "total": 2822840,
+      "site": 2080000,
+      "hill": 742840,
+      "terrain_photo": 769,
+      "city_photo": 18359,
+      "daylight_sandstone": [
+        114.0,
+        115.0,
+        103.0
+      ],
+      "daylight_retaining_stone": [
+        111.0,
+        109.0,
+        102.0
+      ],
+      "daylight_lawn": [
+        83.0,
+        91.0,
+        60.0
+      ],
+      "daylight_forest": [
+        51.0,
+        63.0,
+        58.0
+      ],
+      "summit_camera_projection_error_px": [
+        1.2218442696039742,
+        1.0694000122643537
+      ]
+    }
+  },
+  "reverse_photograph": {
+    "author": "Martin St-Amant (S23678)",
+    "title": "Mosaique du Machu Picchu depuis le Huayna Picchu",
+    "page": "https://commons.wikimedia.org/wiki/File:Mosaique_du_Machu_Picchu_depuis_le_Huayna_Picchu.jpg",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/",
+    "contribution": "Two north-facing storehouse masonry planes, 777 samples. Tree canopy and thatched roofs are excluded."
+  },
+  "modifications": "Georeferenced Ministry architecture and terraces; bounded DEM sampling including the Urubamba valley; approximate smooth corrections at two under-resolved summit observations; calibrated satellite terrain and photographic luminosity to measured daytime material samples. Southern photo transfer uses measured visibility and incidence, excluding oversized Ministry plinth walls. Two north-facing storehouse planes use manually registered Huayna Picchu photographs. Wall shading derives from local geometry.",
+  "reverse_holdout": {
+    "title": "Machu Picchu from Wayna Picchu",
+    "author": "Gedankenstuecke",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_from_Wayna_Picchu.jpg",
+    "role": "Independent correspondence check on two storehouse walls; 4 withheld eave endpoints, 2.18 px median, 3.09 px maximum at 4000×3000."
+  },
+  "replay": {
+    "source_ply_sha256": "45b007a9d78f3ca037ed1157e9b276e9de41a7c88cb5044f6c8e7f61c816bd5c",
+    "replayed_payloads_byte_identical": true,
+    "sog_member_sha256": {
+      "means_l.webp": "ffd82c7a4f471e21b854c270736aa5e20e30cfff1e0274c07b0eb8bc5c3114cf",
+      "means_u.webp": "ec88d1ef42a5cd42c57890a1f8b098a89fab22bdb49b6b838eb20947c9aa074b",
+      "quats.webp": "4d7ca85faf735ad8d8606279bd519d1574be60b0daaf07c7a90396aa8cd82492",
+      "scales.webp": "5a5bd8109c31eb89c41d61b1abe86f2b047cb466a3204d33555c8452951727c5",
+      "sh0.webp": "b5d7849385541564125738f080681b4fafa31c1da5fa64eba1dfcbe36e535b25",
+      "meta.json": "cb936b0644ce47ce308f83d193404867fe6607de9d0285fe128d454a2eedc82a"
+    },
+    "packing_note": "splat-transform 3.12.0 writes the current time into ZIP headers. All six member payloads and the source PLY replayed byte-identically."
+  }
+}

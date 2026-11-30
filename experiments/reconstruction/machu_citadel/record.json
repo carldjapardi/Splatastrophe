@@ -1,0 +1,21 @@
+{
+  "title": "Machupicchu",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "creators": [
+    {
+      "name": "MinisteriodeCulturaPeru",
+      "affiliation": "none"
+    }
+  ],
+  "file": {
+    "id": "5eab4b9f-58b4-4701-ac4a-64c66967fe09",
+    "key": "d59370ac4a444628b95081f5bb7bbd02.glb",
+    "size": 3863852,
+    "checksum": "md5:1438108e517f95882cf4f0f70278ce92",
+    "links": {
+      "self": "https://zenodo.org/api/records/10326006/files/d59370ac4a444628b95081f5bb7bbd02.glb/content"
+    }
+  }
+}

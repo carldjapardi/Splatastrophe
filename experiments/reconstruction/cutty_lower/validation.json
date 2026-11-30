@@ -1,0 +1,57 @@
+{
+  "heldout_photo": 28423190,
+  "pose_from_four_draft_marks_and_outline": [
+    35.94092749839069,
+    -0.015023705426244822,
+    3.851234938533915,
+    3.1720568034457197,
+    0.21856200995833056,
+    0.015135707104140788,
+    5.696152802343616
+  ],
+  "unseen_draft_controls": 7,
+  "unseen_draft_error_px": [
+    1.24480196800381,
+    5.852782674738212,
+    2.541830632413697,
+    0.8897470495209263,
+    0.874920077398952,
+    3.1763467260295064,
+    0.636311593600595
+  ],
+  "median_unseen_error_px": 1.24480196800381,
+  "under_pavilion_observed_test_pixels": 26852,
+  "rgb_mae": 62.35843388450271,
+  "transverse_cross_check": [
+    {
+      "level_ft": 2.5,
+      "body_half_width_m": 1.840683495821727,
+      "waterline_half_width_m": 1.818146610952294,
+      "absolute_error_m": 0.02253688486943317
+    },
+    {
+      "level_ft": 5,
+      "body_half_width_m": 3.774566155988858,
+      "waterline_half_width_m": 3.880751097684014,
+      "absolute_error_m": 0.10618494169515591
+    },
+    {
+      "level_ft": 10,
+      "body_half_width_m": 5.157020427112349,
+      "waterline_half_width_m": 4.980807799442897,
+      "absolute_error_m": 0.176212627669452
+    },
+    {
+      "level_ft": 15,
+      "body_half_width_m": 5.281285979572887,
+      "waterline_half_width_m": 5.393327057160816,
+      "absolute_error_m": 0.11204107758792858
+    },
+    {
+      "level_ft": 20,
+      "body_half_width_m": 5.281285979572887,
+      "waterline_half_width_m": 5.484996845592149,
+      "absolute_error_m": 0.2037108660192617
+    }
+  ]
+}

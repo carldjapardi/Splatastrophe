@@ -1,0 +1,246 @@
+{
+  "scene": "Petra \u2014 Al-Khazneh (The Treasury)",
+  "date": "2026-11-29",
+  "credit": "Joseph Azzam, RAW Petra Scan (published January 2019). Derived surface Gaussian representation by Splatastrophe.",
+  "source": "https://www.gamedeveloper.com/production/scanning-the-iconic-treasury-al-khazneh-of-petra",
+  "archive": "https://www.mediafire.com/file/a2f9k48ay3a30et/petra.zip/file",
+  "permission": "The photographer publishes the RAW Petra Scan for use in projects in the last paragraph of the linked article. No standardized Creative Commons license is stated for this archive.",
+  "acquisition": "RealityCapture 1.0.3.5753 OBJ. Author reports 150 aligned photographs under overcast light, supplementary overhead imagery used for alignment and geometry, original photographs only for texture.",
+  "hashes": {
+    "azzam.zip": "9866814cb485d7a5e47c6d4fcdfb8b8db1bf07f8beaa8cb5ce83c8b503939e8b",
+    "petra.obj": "af157ee0ca56bcf6f02adea37bb68994fa0a790ea0098278a3d422bf12e9dbd6",
+    "petra_u1_v1.png": "81831848bffe279820d70aa6a2e85e0bf3857472f03307cbac3560411a58ed05",
+    "model.sog": "457c8da6fdc902e8d7e94603a2d7b288fdcded67a795a46f7ddd3e02e82b9a3d"
+  },
+  "conversion": {
+    "center": [
+      0.559503932237642,
+      -0.3139350490569903,
+      -0.6813813864886761
+    ],
+    "scale": 22.7912349126041,
+    "gaussians": 2650000,
+    "triangles": 3000453,
+    "vertices": 1501840,
+    "texture": [
+      8192,
+      8192
+    ],
+    "sigma_tangent": 0.0007058662452400533
+  },
+  "validation": {
+    "camera": {
+      "photo": 3,
+      "fit_count": 12,
+      "test_indices": [
+        2,
+        5,
+        8,
+        11,
+        13,
+        16
+      ],
+      "test_median_error_px": 4.265802996399023,
+      "test_max_error_px": 8.712702119009206,
+      "projection": [
+        [
+          258.15355891306956,
+          318.8189527021367
+        ],
+        [
+          454.4503545966737,
+          266.5913188100638
+        ],
+        [
+          268.84983131409746,
+          372.761884607207
+        ],
+        [
+          448.078066492785,
+          342.62145073175174
+        ],
+        [
+          357.347077502238,
+          311.82163247497425
+        ],
+        [
+          332.70234503430765,
+          372.5359578972402
+        ],
+        [
+          390.208502383008,
+          366.29210259825976
+        ],
+        [
+          347.9359486040568,
+          464.2877497340053
+        ],
+        [
+          265.4573903860101,
+          487.06981518365376
+        ],
+        [
+          455.32409401704535,
+          485.97621082925565
+        ],
+        [
+          448.5672486037135,
+          457.7706777247687
+        ],
+        [
+          277.0947872568266,
+          462.1408253425507
+        ],
+        [
+          277.5247314285834,
+          511.3631350321131
+        ],
+        [
+          307.0780584021378,
+          512.6548884696148
+        ],
+        [
+          335.44925447621785,
+          513.5606211615241
+        ],
+        [
+          380.3236173336213,
+          514.8977154370269
+        ],
+        [
+          411.1031469017001,
+          515.0645279205057
+        ],
+        [
+          449.4446806394532,
+          515.488597663622
+        ]
+      ],
+      "resolution": [
+        700,
+        640
+      ]
+    },
+    "comparison": {
+      "sha256": "457c8da6fdc902e8d7e94603a2d7b288fdcded67a795a46f7ddd3e02e82b9a3d",
+      "regions": {
+        "upper_architecture": [
+          [
+            275,
+            378
+          ],
+          [
+            346,
+            333
+          ],
+          [
+            435,
+            345
+          ],
+          [
+            444,
+            456
+          ],
+          [
+            273,
+            461
+          ]
+        ],
+        "lower_pediment": [
+          [
+            270,
+            479
+          ],
+          [
+            346,
+            464
+          ],
+          [
+            442,
+            476
+          ],
+          [
+            453,
+            489
+          ],
+          [
+            452,
+            505
+          ],
+          [
+            269,
+            499
+          ]
+        ],
+        "doorway_and_columns": [
+          [
+            276,
+            516
+          ],
+          [
+            444,
+            518
+          ],
+          [
+            450,
+            628
+          ],
+          [
+            276,
+            610
+          ]
+        ]
+      },
+      "results": {
+        "previous": {
+          "upper_architecture": {
+            "pixels": 18812,
+            "covered_fraction": 0.9588028917712099,
+            "photo_edge_recall_within_3px": 0.9547905433430112,
+            "rgb_mae": 54.481341696789286
+          },
+          "lower_pediment": {
+            "pixels": 5821,
+            "covered_fraction": 0.9792131936093454,
+            "photo_edge_recall_within_3px": 0.9899289099526066,
+            "rgb_mae": 56.822023707266794
+          },
+          "doorway_and_columns": {
+            "pixels": 17687,
+            "covered_fraction": 0.9796460677333635,
+            "photo_edge_recall_within_3px": 0.9020491803278688,
+            "rgb_mae": 31.199901999585382
+          }
+        },
+        "candidate": {
+          "upper_architecture": {
+            "pixels": 18812,
+            "covered_fraction": 1.0,
+            "photo_edge_recall_within_3px": 0.9790543343011199,
+            "rgb_mae": 60.444432631653555
+          },
+          "lower_pediment": {
+            "pixels": 5821,
+            "covered_fraction": 1.0,
+            "photo_edge_recall_within_3px": 1.0,
+            "rgb_mae": 74.45862681097177
+          },
+          "doorway_and_columns": {
+            "pixels": 17687,
+            "covered_fraction": 1.0,
+            "photo_edge_recall_within_3px": 0.8815573770491804,
+            "rgb_mae": 71.96206253180301
+          }
+        }
+      }
+    },
+    "independent_photo": "Google Street View panorama from previous petra-photos/3.jpg. Used only to resect the evaluation camera and compare visual footprint. No Street View pixels in the exported appearance."
+  },
+  "survey_alternative": {
+    "publisher": "Global Digital Heritage",
+    "url": "https://gdh.org/petra/",
+    "license": "CC BY-NC 4.0 on Sketchfab model 966b88f5768d43ed9ebf4cc726c42f3d",
+    "outcome": "Official download requires an authenticated Sketchfab account. That model was not used."
+  },
+  "limits": "Bounded facade and bordering cliff. Ground steps and lateral and upper cut edges follow the source survey boundaries. No separately reconstructed interior chamber or rear. Overcast source appearance differs from hard-sun and deep shadow in Google observation; raw RGB error rises across all three independently checked regions."
+}

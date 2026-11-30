@@ -11,6 +11,7 @@ from scipy.spatial import cKDTree
 
 from ..survey_landmarks import save
 from .camera import grid, sample
+from .appearance import composite
 
 
 def main():
@@ -141,10 +142,7 @@ def main():
         )
         > 0
     )
-    # Use the south camera, filling its masked pixels from the central camera.
-    weight = np.where(southblock, 1, 0.0)
-    weight = np.where(cw, 0, weight)
-    rgb = (weight[:, :, None] * Cwarp + (1 - weight[:, :, None]) * S).astype("uint8")
+    rgb, weight = composite(Cwarp, S, cw, southblock)
     # Keep all new carrier points on confidently observed west wall. Exclude adjacent building's
     # pilasters and vehicle/streetscape, and terminate the face at its photographed cornice.
     inside = (

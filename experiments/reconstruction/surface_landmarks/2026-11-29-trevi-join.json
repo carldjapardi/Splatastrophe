@@ -1,0 +1,91 @@
+{
+  "geometry": {
+    "restored_native_triangles": {
+      "roof": 51,
+      "corner": 40,
+      "basin": 6,
+      "rockwork": 22
+    },
+    "roof_fit": {
+      "measured_tile_pitch": 0.37605052227740415,
+      "modified": 19807,
+      "max_rise": 2.7908638111062416,
+      "supported_seam": 8629
+    },
+    "median_original_eave_gap": 0.2913572588785235,
+    "old_photo_adjusted": 10936,
+    "native_edge_adjusted": 1257,
+    "wall_adjusted": 21279,
+    "added": {
+      "measured_faces": 28468,
+      "roof_to_eave": 7150,
+      "west_return": 343,
+      "bounded_apron": 778
+    },
+    "output_points": 2173359,
+    "source_mesh_sha256": "dd8fb5e1d29c1f32a28915e43f8e5156f87c8715f6a5065aa8cd7b98ff954388"
+  },
+  "appearance": {
+    "source_boundary_mean_absolute_rgb_step": {
+      "old": 26.947984395318596,
+      "new": 7.259969657563935
+    },
+    "heldout_mae": [
+      35.4743400072328,
+      35.30121313739028
+    ],
+    "heldout_correlation": [
+      0.3290531250011495,
+      0.3188263743920864
+    ],
+    "heldout_pixels": 10139,
+    "protected_geometry_and_opacity_equal": true,
+    "changed_points": 607465,
+    "total": 2136620,
+    "sha256": "bd0b5e8644c88db00876df4008a84d71400cfe5a4675d1adf852ec75775ede70"
+  },
+  "matched_views": [
+    {
+      "view": "West/front",
+      "added_pixels": 1259,
+      "lost_pixels": 0,
+      "before_foreground": 99721,
+      "after_foreground": 100980
+    },
+    {
+      "view": "West/front corner",
+      "added_pixels": 1855,
+      "lost_pixels": 0,
+      "before_foreground": 242923,
+      "after_foreground": 244778
+    },
+    {
+      "view": "Roof and west",
+      "added_pixels": 2706,
+      "lost_pixels": 5,
+      "before_foreground": 189400,
+      "after_foreground": 192101
+    },
+    {
+      "view": "Rear/roof",
+      "added_pixels": 1577,
+      "lost_pixels": 57,
+      "before_foreground": 175880,
+      "after_foreground": 177400
+    },
+    {
+      "view": "Basin steps",
+      "added_pixels": 660,
+      "lost_pixels": 0,
+      "before_foreground": 238917,
+      "after_foreground": 239577
+    },
+    {
+      "view": "Fountain front",
+      "added_pixels": 63,
+      "lost_pixels": 4,
+      "before_foreground": 58090,
+      "after_foreground": 58149
+    }
+  ]
+}
