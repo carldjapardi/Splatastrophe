@@ -1,9 +1,12 @@
-import { Application, Asset, Color, Entity, FILLMODE_NONE, RESOLUTION_AUTO } from 'playcanvas';
+import { Application, Asset, BoundingBox, Color, Entity, FILLMODE_NONE, Mat4, RESOLUTION_AUTO } from 'playcanvas';
 import type { LandmarkEntry } from './catalog';
 import { inferLandmarkMotion, mountLandmarkMotion } from './landmarkMotion';
 import { createLandmarkEarthquake } from './landmarkEarthquake';
-import { loadWestmountFragments } from './westmountFragments';
-import { createQuakeTexture } from './quakeTexture';
+import { createCellChunkTexture, createChunkPoseTexture, loadClumpIdTexture } from './quakeTexture';
+import { createLandmarkQuakeSim } from './landmarkQuakeSim';
+import { profileForLandmark } from './landmarkQuakeProfile';
+import { createSandCastleQuakeSim, sandCastlePoseWidth } from './sandCastleQuakeSim';
+import { createStructuralQuakeSim, loadStructuralLayout } from './structuralQuakeSim';
 import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
@@ -66,28 +69,64 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const resource = asset.resource;
     if (!resource) throw new Error(`${entry.name} loaded without a Gaussian splat resource`);
     const motion = entry.motion ?? inferLandmarkMotion(resource.aabb, preset.rotationX);
-    // The authored fracture map is in the Westmount SOG's unrotated, Z-up coordinates.
-    let fragments: Awaited<ReturnType<typeof loadWestmountFragments>> | undefined;
-    if (entry.id === 'westmount-city-hall' && preset.rotationX === 0) {
-      try {
-        fragments = await loadWestmountFragments(app.graphicsDevice, landmark.gsplat!, source, motion,
-          Math.max(.001, resource.aabb.getMax().z-motion.base[2]), signal);
-      } catch (error) {
-        signal.throwIfAborted();
-        console.warn('Using the standard earthquake groups for this asset.', error);
-      }
-    }
-    const fractureTimes = createQuakeTexture(app.graphicsDevice);
-    landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
-    const bridge = entry.id === 'golden-gate-bridge';
-    if (bridge) app.scene.gsplat.minPixelSize = .7; // Hangers remain visible in the full-span view.
-    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, !!fragments, bridge);
+    const bridge = entry.id === 'golden-gate-bridge' || entry.id === 'brooklyn-bridge';
+    if (entry.id === 'golden-gate-bridge') app.scene.gsplat.minPixelSize = .7; // Hangers remain visible in the full-span view.
+    const worldBounds = new BoundingBox();
+    worldBounds.setFromTransformedAabb(resource.aabb, new Mat4().setFromEulerAngles(preset.rotationX, 0, 0));
+    const height = Math.max(.001, worldBounds.getMax().z - motion.base[2]);
+    const sandCastle = entry.fixture === 'static-sog' && entry.physics?.kind === 'sand-clumps';
+    const structural = entry.physics?.kind === 'structural-parts' ? entry.physics : null;
+    // Use the visual AABB, not a padded catalog motion box (Westmount).
+    const extents = {
+      halfWidth: Math.max(worldBounds.halfExtents.x, .001),
+      halfDepth: Math.max(worldBounds.halfExtents.y, .001),
+      height,
+    };
+    const profile = profileForLandmark(entry.id, entry.name, extents);
+    const physics = sandCastle
+      ? await createSandCastleQuakeSim()
+      : structural
+        ? await createStructuralQuakeSim(await loadStructuralLayout(structural.layout, signal), { base: motion.base })
+      : await createLandmarkQuakeSim({
+          halfWidth: profile.halfWidth,
+          halfDepth: profile.halfDepth,
+          height: profile.height,
+          cells: profile.cells,
+          group: profile.group,
+          material: profile.material,
+        });
+    const poseTexture = createChunkPoseTexture(app.graphicsDevice,
+      sandCastle ? sandCastlePoseWidth : structural ? Math.max(physics.layout.chunks.length, 1) : undefined);
+    const clumpIds = (sandCastle || structural) && entry.physics?.splatIds
+      ? await loadClumpIdTexture(app.graphicsDevice, entry.physics.splatIds, signal)
+      : null;
+    const fractureTimes = !sandCastle && !structural && 'cellToChunk' in physics.layout
+      ? createCellChunkTexture(app.graphicsDevice, physics.layout.cellToChunk, physics.layout.cells)
+      : null;
+    if (fractureTimes) landmark.gsplat!.setParameter('uQuakeBreaks', fractureTimes);
+    const earthquake = createLandmarkEarthquake(landmark.gsplat!, resource.aabb, preset.rotationX, motion, {
+      rubble: false, bridge: false, physics, poseTexture, clumpIds: clumpIds?.texture ?? null,
+      grainScatter: sandCastle,
+      // WebGL sorts on the CPU from resource.centers, so feed it the moved centers.
+      // WebGPU's GPU sort already reads the moved work buffer.
+      sortCenters: !app.graphicsDevice.isWebGPU && 'centers' in resource && resource.centers
+        ? {
+          resource: resource as { centers: Float32Array | null; centersVersion: number }, node: landmark, ids: clumpIds?.ids ?? null,
+          createWorker: () => new Worker(new URL('./quakeSortWorker.ts', import.meta.url), { type: 'module' }),
+        }
+        : null,
+    });
     const hazards = createLandmarkHazards(app, camera.camera!, landmark.gsplat!,
       'centers' in resource ? resource.centers : null,
-      preset.rotationX, motion, earthquake, options, bridge, fragments?.releaseForSplat);
+      preset.rotationX, motion, earthquake, options, false,
+      undefined,
+      (cell) => physics.releaseForCell(cell));
     const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
     hazards.bind(controller.reset);
-    disposeMotion = () => { hazards.dispose(); controller.dispose(); fractureTimes.destroy(); fragments?.dispose(); };
+    disposeMotion = () => {
+      hazards.dispose(); controller.dispose(); earthquake.dispose(); fractureTimes?.destroy(); poseTexture.destroy();
+      clumpIds?.texture.destroy(); physics.dispose();
+    };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
     const cameraFollow = app.on('update', navigation.update);
     disposeCamera = () => { cameraFollow.off(); navigation.dispose(); };
@@ -95,10 +134,12 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
     const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
-    legend.querySelector('p')!.textContent = bridge ? 'Blue to red shows relative bending in this illustrative span model.' : 'Blue to red shows tensile strain up to the model’s assumed fracture threshold.';
-    document.querySelector('#landmark-earthquake-hint')!.textContent = bridge
-      ? 'The span sways under milder shaking. The strongest demo settings can drop a section of roadway.'
-      : 'Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.';
+    legend.querySelector('p')!.textContent = 'Blue to red shows joint stress up to the assumed break threshold.';
+    document.querySelector('#landmark-earthquake-hint')!.textContent = sandCastle
+      ? 'Earthquake shakes the beach under thousands of weak sand clumps. They crumble under shear and tension instead of breaking into large masonry blocks.'
+      : structural
+        ? 'Earthquake shakes a model built from real structural members. Mortar beds are weak in tension and slide on friction; steel bends into plastic hinges before it breaks. Broken pieces are solid inside. Strengths are assumed.'
+      : 'Earthquake shakes the ground under a rigid-body model. Gravity always acts. Joints break from strain, moment, or loss of support. Material strength is assumed.';
     const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
     function setTension(enabled: boolean) {
       tension.setAttribute('aria-pressed', String(enabled));

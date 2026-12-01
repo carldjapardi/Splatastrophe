@@ -38,5 +38,10 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # The layout tests re-derive splat-to-body maps with the Python build scripts.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pip install numpy pillow scipy
       - run: npm ci
       - run: npm run check

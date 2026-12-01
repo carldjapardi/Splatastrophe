@@ -1,15 +1,39 @@
 // A dimensionless, educational cantilever with a square section one height wide.
 // Every landmark displays this same proxy. Material and geometry are assumed.
-export const quakeDuration = 4.8;
+// BSSA14 median PGA in g, global strike-slip scenario, Rjb 15 km, Vs30 760 m/s (Mw 4 to 8 in 0.25 steps).
+const pgaCurve = [0.006414, 0.010108, 0.016031, 0.025585, 0.041092, 0.066416, 0.108027, 0.118236, 0.129409, 0.141639, 0.155023, 0.169673, 0.185708, 0.203257, 0.222465, 0.243488, 0.266498];
+/** Highest magnitude the playground accepts. Mw 10 is hypothetical: no fault on Earth is long enough. */
+export const maxMagnitude = 10;
+/** Above Mw 8 the PGA is extrapolated with the Mw 7.75 to 8 log slope (about x1.44 per unit). */
+const extrapolationSlope = 4 * Math.log(pgaCurve[16] / pgaCurve[15]);
+const m8Strength = pgaCurve[16] / pgaCurve[10];
+const baseWindow = 3.4, tail = 1.4;
+
+/**
+ * Magnitude units above Mw 8 implied by a ground-motion strength (0 at or below Mw 8).
+ * Strength is monotonic in magnitude, so headless runs that pass a strength get the
+ * same duration and long-period content as the slider.
+ */
+export function magnitudeExcess(strength: number) {
+  return strength > m8Strength ? Math.min(2, Math.log(strength / m8Strength) / extrapolationSlope) : 0;
+}
+/** Strong-shaking window: grows with rupture length above Mw 8 (3.4 s, M9 5.4 s, M10 7.5 s). */
+export function shakingWindow(strength: number) { return baseWindow * (1 + 0.6 * magnitudeExcess(strength)); }
+export function quakeDurationFor(strength: number) { return shakingWindow(strength) + tail; }
+/** Playback length for the current magnitude (live binding; 4.8 s up to Mw 8). */
+export let quakeDuration = quakeDurationFor(1);
 export const grid = { x: 12, y: 6, z: 7 };
 const frequency = 2.25, damping = .05, strainLimit = .012;
 const omega = 2 * Math.PI * frequency;
 
 export function ground(time: number, strength: number) {
-  const envelope = time > 0 && time < 3.4 ? Math.sin(Math.PI * time / 3.4) ** 2 : 0;
+  const excess = magnitudeExcess(strength), window = baseWindow * (1 + 0.6 * excess);
+  const envelope = time > 0 && time < window ? Math.sin(Math.PI * time / window) ** 2 : 0;
+  // Great earthquakes add long-period (0.7 to 1.1 Hz) ground displacement on top of the
+  // high-frequency shaking; zero at or below Mw 8 so the calibrated range is unchanged.
   return [
-    strength * envelope * (.005 * Math.sin(14 * time) + .0015 * Math.sin(23 * time)),
-    strength * envelope * .0028 * Math.sin(16 * time),
+    strength * envelope * (.005 * Math.sin(14 * time) + .0015 * Math.sin(23 * time) + .006 * excess * Math.sin(4.4 * time)),
+    strength * envelope * (.0028 * Math.sin(16 * time) + .004 * excess * Math.sin(6.9 * time + .7)),
   ];
 }
 
@@ -20,7 +44,7 @@ export function fiberStrain(x: number, y: number, z: number, ux: number, uy: num
 
 export function simulateProxy(strength = 1, hz = 240) {
   const dt = 1 / hz;
-  const frames = Array.from({length: Math.ceil(quakeDuration * hz) + 1}, () => [0, 0, 0, 0]);
+  const frames = Array.from({length: Math.ceil(quakeDurationFor(strength) * hz) + 1}, () => [0, 0, 0, 0]);
   const release = new Float32Array(grid.x * grid.y * grid.z).fill(Infinity);
   const supportLost = new Uint8Array(release.length);
   let ux = 0, uy = 0, vx = 0, vy = 0;
@@ -55,14 +79,15 @@ export function simulateProxy(strength = 1, hz = 240) {
 }
 
 let reference: ReturnType<typeof simulateProxy> | undefined;
-// BSSA14 median PGA in g, global strike-slip scenario, Rjb 15 km, Vs30 760 m/s.
-const pgaCurve = [0.006414, 0.010108, 0.016031, 0.025585, 0.041092, 0.066416, 0.108027, 0.118236, 0.129409, 0.141639, 0.155023, 0.169673, 0.185708, 0.203257, 0.222465, 0.243488, 0.266498];
 let magnitude = 6.5;
 export function setMagnitude(value: number) {
-  magnitude = Number.isFinite(value) ? Math.max(4,Math.min(8,value)) : 6.5;
+  magnitude = Number.isFinite(value) ? Math.max(4,Math.min(maxMagnitude,value)) : 6.5;
   reference = undefined;
+  quakeDuration = quakeDurationFor(scenarioPga()/pgaCurve[10]);
 }
+export function currentMagnitude() { return magnitude; }
 export function scenarioPga() {
+  if (magnitude > 8) return pgaCurve[16]*Math.exp(extrapolationSlope*(magnitude-8));
   const i = (magnitude-4)*4, lo = Math.floor(i), hi = Math.min(lo+1,pgaCurve.length-1);
   return pgaCurve[lo]+(pgaCurve[hi]-pgaCurve[lo])*(i-lo);
 }

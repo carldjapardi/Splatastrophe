@@ -5,6 +5,12 @@ import { earthquakeDuration, earthquakeStatus } from './landmarkEarthquake';
 import type { createLandmarkEarthquake } from './landmarkEarthquake';
 import { createGuide } from './hazardGuide';
 import { createLandmarkWater } from './landmarkWater';
+import { attachFlood, floodFroude, type FloodLoads, type FloodTarget } from './floodPhysics';
+import { createMeteorVisual } from './meteorVisual';
+import {
+  hasMeteorPhysics, meteorDuration, meteorImpactTime, meteorStatus,
+  planMeteorFlight,
+} from './meteorStrike';
 import { proxyScenario } from './quakeProxy';
 import table from './tableRecording.json';
 
@@ -23,18 +29,26 @@ void modifySplatColor(vec3 center, inout vec4 color) {}
 
 export function createLandmarkHazards(app: Application, camera: CameraComponent, splats: GSplatComponent,
   centers: Float32Array | null, rotation: number, spec: LandmarkMotionSpec,
-  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, bridge = false, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
+  quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, bridge = false, releaseForSplat?: (id: number) => {time: number; supportLost: boolean},
+  releaseForCell?: (cell: number) => {time: number; supportLost: boolean}) {
   const { height } = quake;
-  const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat);
+  const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat,releaseForCell);
   const roof = guide.sample(.8,0);
   const base = guide.sample(.04,0);
   const span = bridge ? guide.sample(bridgePanel.elevation, bridgePanel.station) : roof;
   const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
   const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
   const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
-  let mode: 'quake' | 'water' | 'record' | null = null;
+  let mode: 'quake' | 'water' | 'record' | 'meteor' | null = null;
   let anchor: Vec3 = roof;
   let water: ReturnType<typeof createLandmarkWater> | undefined;
+  // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
+  const floodTarget = !bridge && quake.physics && 'setLoadHook' in quake.physics ? quake.physics as unknown as FloodTarget : null;
+  let flood: FloodLoads | undefined;
+  let floodClock = 0;
+  let meteor = hasMeteorPhysics(quake.physics) ? quake.physics : null;
+  let meteorVisual: ReturnType<typeof createMeteorVisual> | undefined;
+  let meteorStruck = false;
   let elapsed = 0;
   let running = false;
   const shift = new Float32Array([spec.base[2],height,0,0]);
@@ -60,8 +74,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     anchor = event?.point ?? (time < 1 ? roof : base);
     if (time >= earthquakeDuration) {
       title='Shaking complete';
-      body=!Number.isFinite(proxyScenario().firstBreak) ? 'The sway subsided and all fragments remained attached at this magnitude.' : releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
-        : 'The remaining cells stayed attached in this model. The falling and settling paths use approximate ground contact.';
+      body=!Number.isFinite(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'The sway subsided and all fragments remained attached at this magnitude.' : releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
+        : 'Detached pieces fall under gravity and settle on the ground. Joints that remain standing still carry their own weight.';
     } else if (event?.phase === 'support') {
       title='A fragment loses support';
       body='The model released the support below this fragment. The marker shows where the fragment started before it fell.';
@@ -76,12 +90,14 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       body='A horizontal pulse drives a damped bending model. The assumed stiffness and mass determine how the upper structure follows the base.';
     } else {
       title='The response decays';
-      body=time<proxyScenario().firstBreak ? 'Damping reduces the sway. The model has kept its connections intact so far.' : 'Damping reduces the sway. Detached fragments fall and settle onto an approximate ground plane.';
+      body=time<(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'Damping reduces the sway. The model has kept its connections intact so far.' : 'Detached fragments fall under gravity and collide with the ground and with each other.';
     }
     guide.show({title,body,source:'NIST · how collapse is assessed',url:nist},'Illustrative structural model');
   }
   function reset() {
     if (mode === 'record') splats.setWorkBufferModifier(null);
+    meteorVisual?.reset(); meteorStruck=false;
+    flood?.dispose(); flood=undefined; floodClock=0;
     water?.dispose(); water=undefined;
     mode=null; running=false; elapsed=0;
     tension.disabled=false;
@@ -121,9 +137,16 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   function stepWater(delta: number) {
     const sample=water!.advance(delta);
     anchor=water!.anchor;
+    if (flood && floodTarget) {
+      // Physics follows the water clock, converted to scene seconds by Froude scaling.
+      floodClock+=Math.max(0,delta)*water!.timeScale/floodFroude(floodTarget.gravity,water!.scale);
+      quake.update(floodClock);
+      sample.damaged=flood.broken>0;
+    }
     const wet=sample.depth > .025;
     const title=sample.damaged ? 'Floodwater dislodges exposed pieces' : sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
-    const body=sample.damaged ? 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.' : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
+    const body=sample.damaged ? (flood ? 'Drag and buoyancy from the flow exceeded the assumed bond strength of some submerged pieces. Members still pinned by the weight above stay in place; freed pieces are carried inland, tumble, and settle under gravity.'
+      : 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.') : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
       : wet ? 'The dry shelf is now wet. The depth is computed along one shoreline transect. Flow around individual walls is outside this model.'
       : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
     guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
@@ -131,10 +154,40 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     running=sample.time < 150;
     setStatus(running ? 'Tsunami moving across an idealized coast.' : 'Tsunami playback complete.');
   }
+  function stepMeteor(delta: number) {
+    elapsed+=Math.max(0,delta);
+    if (meteor && !meteorStruck && elapsed>=meteorImpactTime) {
+      meteor.applyMeteorStrike();
+      meteorStruck=true;
+    }
+    quake.update(elapsed);
+    const sample=meteorVisual?.update(elapsed);
+    if (sample) {
+      splats.setParameter('uMeteorLight', sample.light);
+      splats.setParameter('uMeteorFlash', sample.flash);
+    }
+    const phase=meteorStatus(elapsed, meteorImpactTime, meteorDuration, quake.firstBreak?.() ?? Infinity);
+    setStatus(phase);
+    const incoming=elapsed<meteorImpactTime;
+    const flash=elapsed>=meteorImpactTime && elapsed<meteorImpactTime+0.45;
+    guide.show({
+      title: incoming ? 'A meteor is incoming' : flash ? 'The meteor hits the landmark' : elapsed<meteorDuration ? 'Debris falls under gravity' : 'The impact is over',
+      body: incoming ? 'An orange fireball is aimed at the building’s center of mass. It will not slow or bounce when it hits. Joints have not yet been released.'
+        : flash ? 'The meteor plows through the mass center at constant speed. A radial blast opens nearby joints; pieces in the path are shoved aside.'
+        : 'The meteor continues into the ground and fades once it is well past the building. Broken pieces lose energy when they hit the ground and settle under gravity. The strike is illustrative, not a cratering model.',
+      source:'Illustrative impact model', url:shakingSource,
+    }, incoming ? 'Approaching the mass center' : flash ? 'Impulse and blast at the mass center' : 'Gravity and contact');
+    anchor=roof;
+    running=elapsed<meteorDuration;
+  }
   const playback=app.on('update',(dt: number) => {
     if (!mode) return;
     if (running && mode==='record') { elapsed+=dt; stepRecord(elapsed); }
     if (running && mode==='water') stepWater(dt);
+    if (mode==='meteor') {
+      // Keep stepping after the official duration so leftover debris can settle.
+      if (running || elapsed<meteorDuration+6) stepMeteor(dt);
+    }
     guide.aim(anchor);
   });
   function bind(resetMotion: () => void) {
@@ -144,8 +197,26 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     },options);
     document.querySelector('#landmark-tsunami')!.addEventListener('click',() => {
       resetMotion(); mode='water'; running=true; tension.disabled=true; legend.hidden=true;
-      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation); stepWater(0);
+      if (floodTarget) quake.startStill();
+      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation,!!floodTarget);
+      if (floodTarget) flood=attachFlood(floodTarget,{field: water.field, scale: water.scale, froude: floodFroude(floodTarget.gravity, water.scale)});
+      stepWater(0);
+    },options);
+    document.querySelector('#landmark-meteor')!.addEventListener('click',() => {
+      resetMotion();
+      if (!meteor) {
+        setStatus('This landmark has no rigid-body assembly to strike.');
+        return;
+      }
+      mode='meteor'; running=true; meteorStruck=false; elapsed=0;
+      tension.disabled=false;
+      legend.hidden=tension.getAttribute('aria-pressed') !== 'true';
+      quake.startStill();
+      const flight=planMeteorFlight(meteor.centerOfMass(), height);
+      meteorVisual ??= createMeteorVisual(app, { base: spec.base });
+      meteorVisual.start(flight);
+      stepMeteor(0);
     },options);
   }
-  return { motion,bind,dispose() { reset(); playback.off(); } };
+  return { motion,bind,dispose() { meteorVisual?.dispose(); meteorVisual=undefined; reset(); playback.off(); } };
 }

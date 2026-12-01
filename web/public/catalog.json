@@ -54,9 +54,9 @@
       "id": "brandenburg-gate",
       "name": "Brandenburg Gate · Preview",
       "fixture": "static-sog",
-      "description": "Terrestrial scans and photos define the central passages and horses. Berlin’s 2025 aerial survey supplies roof and plinth surfaces. Survey dimensions and registered stonework guide the two approximate side porticos. A registered street photograph supplies detail on the western frieze.",
+      "description": "Terrestrial scans and photos define the central passages and horses. Berlin’s 2025 aerial survey supplies roof and plinth surfaces. Survey dimensions and registered stonework guide the two approximate side porticos. A registered street photograph supplies detail on the western frieze. Earthquake physics uses 72 structural members (column drums, transverse walls, entablature lintels, attic, Quadriga and guardhouse porticos) with solid interiors.",
       "attribution": "CyArk and the University of Stuttgart IfP, via Open Heritage 3D (https://doi.org/10.26301/d51v-fq77). Fovea optimized the mesh (https://sketchfab.com/3d-models/1df210f3fec941768ceb50c375856c10, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Splatastrophe cropped, sampled and infilled it. This Gaussian adaptation is shared under CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Additional photos by Pierre-Selim Huard (CC BY 4.0), Michael F. Mehnert (CC BY 3.0) and Jean-Pierre Dalbéra (CC BY 2.0). Sources and license links: https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surveyed geometry and color: 3D-Meshmodell Berlin 2025 © Berlin Partner für Wirtschaft und Technologie GmbH, https://daten.berlin.de/datensaetze/3d-meshmodell-berlin. Additional exterior color from Google Street View.",
-      "asset": "models/brandenburg-gate-surface-35b57e695cb0.sog",
+      "asset": "models/brandenburg-gate-parts-surface-9a444b329e71.sog",
       "camera": {
         "target": [
           -4.5,
@@ -67,6 +67,11 @@
         "yaw": 1.57,
         "pitch": 0.1,
         "rotationX": 0
+      },
+      "physics": {
+        "kind": "structural-parts",
+        "layout": "models/brandenburg-gate-parts.json",
+        "splatIds": "models/brandenburg-gate-part-ids.bin"
       }
     },
     {
@@ -168,8 +173,8 @@
       "id": "sather-tower",
       "name": "Sather Tower (Berkeley Campanile) · Preview",
       "fixture": "static-sog",
-      "description": "Four exterior photographs show the faces of Berkeley’s Campanile. Laser measurements define its profile. The marble spire’s color was corrected to remove the blue cast. A Berkeley Street View photograph supplies the lighting on the north face.",
-      "asset": "models/sather-tower-surface-16a76405df80.sog",
+      "description": "Four exterior photographs show the faces of Berkeley’s Campanile. Laser measurements define its profile. The marble spire’s color was corrected to remove the blue cast. A Berkeley Street View photograph supplies the lighting on the north face. Earthquake physics uses 42 structural members (steel-frame core courses, granite facing, belfry piers, bells, crown and spire) with solid interiors.",
+      "asset": "models/sather-tower-parts-surface-4412d94e23ba.sog",
       "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Sather Tower photographs by BrokenSphere, Falcorian and Daniel L. Lu. Splatastrophe fitted the survey profile and rectified each photographed elevation. Adaptation CC BY-SA 4.0. Photo credits and licenses at https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surface color from Google Street View.",
       "camera": {
         "target": [
@@ -182,6 +187,11 @@
         "pitch": 0.055,
         "rotationX": 0,
         "eyeHeight": 0.018
+      },
+      "physics": {
+        "kind": "structural-parts",
+        "layout": "models/sather-tower-parts.json",
+        "splatIds": "models/sather-tower-part-ids.bin"
       }
     },
     {
@@ -469,6 +479,30 @@
         "yaw": -0.89,
         "pitch": 0.027,
         "rotationX": 0
+      }
+    },
+    {
+      "id": "sand-castle",
+      "name": "Sand Castle (imaginary)",
+      "fixture": "static-sog",
+      "description": "An original house-sized sand castle, about 10 meters tall with a 12-meter footprint, a central keep, drip-sand spires, merlon railings and a front gateway. The Gaussian-splat model fills the solid volume so broken pieces are sand, not a hollow shell. Color comes from known-pose orbit views, detailed with an image model and projected onto the mesh. Crumbly damp-sand physics uses many small rigid clumps with weak tensile and shear joints.",
+      "attribution": "Original imaginary design for Splatastrophe. Multi-view images generated for this project. Not a depiction of a real place or a real sculpture.",
+      "asset": "models/sand-castle-surface-aeb06885b0a1.sog",
+      "camera": {
+        "target": [
+          0,
+          0,
+          4.8
+        ],
+        "distance": 24,
+        "yaw": 0.35,
+        "pitch": 0.16,
+        "rotationX": 0
+      },
+      "physics": {
+        "kind": "sand-clumps",
+        "layout": "models/sand-castle-clumps.json",
+        "splatIds": "models/sand-castle-clump-ids.bin"
       }
     },
     {

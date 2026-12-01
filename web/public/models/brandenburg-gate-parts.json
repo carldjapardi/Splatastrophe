@@ -1,0 +1,3883 @@
+{
+ "schemaVersion": 1,
+ "id": "brandenburg-gate",
+ "asset": "models/brandenburg-gate-parts-surface-9a444b329e71.sog",
+ "metersPerUnit": 1.0,
+ "frame": "SOG model frame (rotationX 0, z up). The runtime subtracts the motion base.",
+ "method": "Grok Bot structural proposal from SOG renders + cited sources, refit to splat percentiles; see scripts/structural_parts.py.",
+ "summary": "Unreinforced sandstone portal: 6 column groups (front Doric column + back column + transverse wall), entablature lintels spanning the 5 passages, a stepped attic and the copper Quadriga on the central attic. Load path: Quadriga -> central attic -> entablature lintels -> column drums -> plinth. Side guardhouse porticos are separate light colonnades. Mortar beds carry no meaningful tension, so failure is rocking/sliding of drums and lintels dropping out of the spans.",
+ "sources": [
+  "Brandenburg Gate (Langhans, 1788-91): sandstone, ~26 m tall, 65.5 m wide, 11 m deep; 12 Doric columns (6 per facade) forming 5 passages, central passage ~5.65 m; transverse walls between the column rows; Quadriga by Schadow (copper), restored 1958. https://en.wikipedia.org/wiki/Brandenburg_Gate",
+  "Yushan's PR #39 (codex/task2-part-decomposition): 13 hand-fitted cuboids (6 column groups, 6 roof sections, sculpture), contact pairs and ground anchors on brandenburg-spirula.sog."
+ ],
+ "seismic": {
+  "period_s": 0.2,
+  "elf_k": 1.0,
+  "spectral_g": 0.85,
+  "note": "Equivalent-lateral-force demand: base shear coefficient spectral_g at the M6.5 reference, distributed by m*z^k, timed by the proxy oscillator."
+ },
+ "materials": {
+  "granite-cladding": {
+   "density": 2700,
+   "ductile": false,
+   "tensile": 100000.0,
+   "cohesion": 200000.0,
+   "friction": 0.7,
+   "compressive": 100000000.0,
+   "note": "Sierra granite ashlar facing set in lime-cement mortar with metal cramps. Mortar beds are weak in tension; stone carries compression and friction."
+  },
+  "cladding-tie": {
+   "density": 2700,
+   "ductile": false,
+   "tensile": 8000.0,
+   "cohesion": 10000.0,
+   "friction": 0.0,
+   "compressive": 100000000.0,
+   "note": "Cramps/anchors tying the facing back to the concrete-encased frame, smeared over the panel area. Fails first under out-of-plane inertia (spalling)."
+  },
+  "steel-frame": {
+   "density": 7850,
+   "ductile": true,
+   "yield_": 230000000.0,
+   "hinge_rotation": 0.12,
+   "note": "1914 riveted structural steel (~33 ksi yield) encased in concrete. Ductile: forms plastic hinges and bends before fracture."
+  },
+  "sandstone-masonry": {
+   "density": 2150,
+   "ductile": false,
+   "tensile": 150000.0,
+   "cohesion": 200000.0,
+   "friction": 0.65,
+   "compressive": 35000000.0,
+   "note": "Elbe sandstone blocks and column drums in lime mortar with iron dowels. Brittle: beds open in tension, then blocks rock and slide on friction."
+  },
+  "sandstone-lintel": {
+   "density": 2150,
+   "ductile": false,
+   "tensile": 100000.0,
+   "cohesion": 150000.0,
+   "friction": 0.6,
+   "compressive": 35000000.0,
+   "note": "Butt joints between architrave/frieze blocks over the columns, with iron cramps. Lintel joints open when a supporting column is lost."
+  },
+  "copper-sculpture": {
+   "density": 8900,
+   "ductile": true,
+   "yield_": 70000000.0,
+   "hinge_rotation": 0.25,
+   "note": "Hammered copper sheet on an iron armature, bolted to the attic. Ductile and light for its size."
+  }
+ },
+ "parts": [
+  {
+   "id": "col-1-front-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.68180274963379,
+    -29.985719680786133,
+    0.0
+   ],
+   "max": [
+    -18.71510124206543,
+    -27.189319610595703,
+    6.7
+   ],
+   "rationale": "End pier 1, front row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 113529.83967913955
+  },
+  {
+   "id": "col-1-front-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.68180274963379,
+    -29.985719680786133,
+    6.7
+   ],
+   "max": [
+    -18.71510124206543,
+    -27.189319610595703,
+    13.4
+   ],
+   "rationale": "End pier 1, front row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 113529.83967913955
+  },
+  {
+   "id": "col-1-back-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.68180274963379,
+    -21.998876571655273,
+    0.0
+   ],
+   "max": [
+    -18.702457427978516,
+    -18.64772720336914,
+    6.7
+   ],
+   "rationale": "End pier 1, back row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 136631.70781254032
+  },
+  {
+   "id": "col-1-back-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.68180274963379,
+    -21.998876571655273,
+    6.7
+   ],
+   "max": [
+    -18.702457427978516,
+    -18.64772720336914,
+    13.4
+   ],
+   "rationale": "End pier 1, back row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 136631.70781254032
+  },
+  {
+   "id": "wall-1-lower",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.63180274963379,
+    -27.189319610595703,
+    0.0
+   ],
+   "max": [
+    -18.76510124206543,
+    -21.998876571655273,
+    6.7
+   ],
+   "rationale": "Transverse wall 1 (lower) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 203621.56549410027
+  },
+  {
+   "id": "wall-1-upper",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.63180274963379,
+    -27.189319610595703,
+    6.7
+   ],
+   "max": [
+    -18.76510124206543,
+    -21.998876571655273,
+    13.4
+   ],
+   "rationale": "Transverse wall 1 (upper) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 203621.56549410027
+  },
+  {
+   "id": "col-2-front-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -15.064701080322266,
+    -29.973277282714843,
+    0.0
+   ],
+   "max": [
+    -13.107563018798828,
+    -27.124990463256836,
+    6.7
+   ],
+   "rationale": "Doric column 2, front row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 63035.920990378996
+  },
+  {
+   "id": "col-2-front-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -15.064701080322266,
+    -29.973277282714843,
+    6.7
+   ],
+   "max": [
+    -13.107563018798828,
+    -27.124990463256836,
+    13.4
+   ],
+   "rationale": "Doric column 2, front row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 63035.920990378996
+  },
+  {
+   "id": "col-2-back-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -15.073291778564453,
+    -22.065113067626953,
+    0.0
+   ],
+   "max": [
+    -13.115107536315918,
+    -19.058462142944336,
+    6.7
+   ],
+   "rationale": "Doric column 2, back row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 66576.27307147357
+  },
+  {
+   "id": "col-2-back-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -15.073291778564453,
+    -22.065113067626953,
+    6.7
+   ],
+   "max": [
+    -13.115107536315918,
+    -19.058462142944336,
+    13.4
+   ],
+   "rationale": "Doric column 2, back row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 66576.27307147357
+  },
+  {
+   "id": "wall-2-lower",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -15.014701080322265,
+    -27.124990463256836,
+    0.0
+   ],
+   "max": [
+    -13.165107536315919,
+    -22.065113067626953,
+    6.7
+   ],
+   "rationale": "Transverse wall 2 (lower) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 128071.69650495586
+  },
+  {
+   "id": "wall-2-upper",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -15.014701080322265,
+    -27.124990463256836,
+    6.7
+   ],
+   "max": [
+    -13.165107536315919,
+    -22.065113067626953,
+    13.4
+   ],
+   "rationale": "Transverse wall 2 (upper) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 128071.69650495586
+  },
+  {
+   "id": "col-3-front-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -9.477676391601562,
+    -29.912538528442383,
+    0.0
+   ],
+   "max": [
+    -7.611920356750488,
+    -27.20238494873047,
+    6.7
+   ],
+   "rationale": "Doric column 3, front row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 57178.35762971344
+  },
+  {
+   "id": "col-3-front-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -9.477676391601562,
+    -29.912538528442383,
+    6.7
+   ],
+   "max": [
+    -7.611920356750488,
+    -27.20238494873047,
+    13.4
+   ],
+   "rationale": "Doric column 3, front row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 57178.35762971344
+  },
+  {
+   "id": "col-3-back-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -9.465360641479492,
+    -22.016889572143555,
+    0.0
+   ],
+   "max": [
+    -7.682188510894775,
+    -18.973398208618164,
+    6.7
+   ],
+   "rationale": "Doric column 3, back row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 61368.888985644924
+  },
+  {
+   "id": "col-3-back-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -9.465360641479492,
+    -22.016889572143555,
+    6.7
+   ],
+   "max": [
+    -7.682188510894775,
+    -18.973398208618164,
+    13.4
+   ],
+   "rationale": "Doric column 3, back row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 61368.888985644924
+  },
+  {
+   "id": "wall-3-lower",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -9.415360641479491,
+    -27.20238494873047,
+    0.0
+   ],
+   "max": [
+    -7.732188510894775,
+    -22.016889572143555,
+    6.7
+   ],
+   "rationale": "Transverse wall 3 (lower) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 119441.61058587128
+  },
+  {
+   "id": "wall-3-upper",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -9.415360641479491,
+    -27.20238494873047,
+    6.7
+   ],
+   "max": [
+    -7.732188510894775,
+    -22.016889572143555,
+    13.4
+   ],
+   "rationale": "Transverse wall 3 (upper) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 119441.61058587128
+  },
+  {
+   "id": "col-4-front-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -2.0064585494995115,
+    -29.82918357849121,
+    0.0
+   ],
+   "max": [
+    -0.11123116225004212,
+    -27.147606201171875,
+    6.7
+   ],
+   "rationale": "Doric column 4, front row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 57469.123843899266
+  },
+  {
+   "id": "col-4-front-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -2.0064585494995115,
+    -29.82918357849121,
+    6.7
+   ],
+   "max": [
+    -0.11123116225004212,
+    -27.147606201171875,
+    13.4
+   ],
+   "rationale": "Doric column 4, front row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 57469.123843899266
+  },
+  {
+   "id": "col-4-back-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -1.9879704713821411,
+    -22.055166244506836,
+    0.0
+   ],
+   "max": [
+    -0.11114442855119726,
+    -18.910815925598143,
+    6.7
+   ],
+   "rationale": "Doric column 4, back row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 66732.5723829593
+  },
+  {
+   "id": "col-4-back-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -1.9879704713821411,
+    -22.055166244506836,
+    6.7
+   ],
+   "max": [
+    -0.11114442855119726,
+    -18.910815925598143,
+    13.4
+   ],
+   "rationale": "Doric column 4, back row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 66732.5723829593
+  },
+  {
+   "id": "wall-4-lower",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -1.937970471382141,
+    -27.147606201171875,
+    0.0
+   ],
+   "max": [
+    -0.16123116225004214,
+    -22.055166244506836,
+    6.7
+   ],
+   "rationale": "Transverse wall 4 (lower) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 123818.77297218516
+  },
+  {
+   "id": "wall-4-upper",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -1.937970471382141,
+    -27.147606201171875,
+    6.7
+   ],
+   "max": [
+    -0.16123116225004214,
+    -22.055166244506836,
+    13.4
+   ],
+   "rationale": "Transverse wall 4 (upper) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 123818.77297218516
+  },
+  {
+   "id": "col-5-front-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    3.6057355403900146,
+    -29.746545791625977,
+    0.0
+   ],
+   "max": [
+    5.620013236999512,
+    -27.134513549804687,
+    6.7
+   ],
+   "rationale": "Doric column 5, front row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 59495.0449134671
+  },
+  {
+   "id": "col-5-front-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    3.6057355403900146,
+    -29.746545791625977,
+    6.7
+   ],
+   "max": [
+    5.620013236999512,
+    -27.134513549804687,
+    13.4
+   ],
+   "rationale": "Doric column 5, front row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 59495.0449134671
+  },
+  {
+   "id": "col-5-back-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    3.6134046649932863,
+    -22.04743194580078,
+    0.0
+   ],
+   "max": [
+    5.567137241363525,
+    -18.84552574157715,
+    6.7
+   ],
+   "rationale": "Doric column 5, back row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 70738.62974423976
+  },
+  {
+   "id": "col-5-back-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    3.6134046649932863,
+    -22.04743194580078,
+    6.7
+   ],
+   "max": [
+    5.567137241363525,
+    -18.84552574157715,
+    13.4
+   ],
+   "rationale": "Doric column 5, back row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.785,
+   "mass_kg": 70738.62974423976
+  },
+  {
+   "id": "wall-5-lower",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    3.663404664993286,
+    -27.134513549804687,
+    0.0
+   ],
+   "max": [
+    5.517137241363526,
+    -22.04743194580078,
+    6.7
+   ],
+   "rationale": "Transverse wall 5 (lower) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 129048.40891000068
+  },
+  {
+   "id": "wall-5-upper",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    3.663404664993286,
+    -27.134513549804687,
+    6.7
+   ],
+   "max": [
+    5.517137241363526,
+    -22.04743194580078,
+    13.4
+   ],
+   "rationale": "Transverse wall 5 (upper) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 129048.40891000068
+  },
+  {
+   "id": "col-6-front-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    9.22517204284668,
+    -29.708253860473633,
+    0.0
+   ],
+   "max": [
+    12.384382247924805,
+    -27.113758087158203,
+    6.7
+   ],
+   "rationale": "End pier 6, front row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 112167.84057779291
+  },
+  {
+   "id": "col-6-front-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    9.22517204284668,
+    -29.708253860473633,
+    6.7
+   ],
+   "max": [
+    12.384382247924805,
+    -27.113758087158203,
+    13.4
+   ],
+   "rationale": "End pier 6, front row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 112167.84057779291
+  },
+  {
+   "id": "col-6-back-lower",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    9.238300323486328,
+    -22.021303176879883,
+    0.0
+   ],
+   "max": [
+    12.372939109802246,
+    -18.577836990356445,
+    6.7
+   ],
+   "rationale": "End pier 6, back row, lower drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 147713.50170103754
+  },
+  {
+   "id": "col-6-back-upper",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    9.238300323486328,
+    -22.021303176879883,
+    6.7
+   ],
+   "max": [
+    12.372939109802246,
+    -18.577836990356445,
+    13.4
+   ],
+   "rationale": "End pier 6, back row, upper drums. Compression member; mortar beds between drums carry almost no tension, so lateral load is resisted by self-weight (rocking) and bed friction. Slender drums are the first to rock.",
+   "solid_fraction": 0.95,
+   "mass_kg": 147713.50170103754
+  },
+  {
+   "id": "wall-6-lower",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    9.288300323486329,
+    -27.113758087158203,
+    0.0
+   ],
+   "max": [
+    12.322939109802245,
+    -22.021303176879883,
+    6.7
+   ],
+   "rationale": "Transverse wall 6 (lower) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 211480.8584215273
+  },
+  {
+   "id": "wall-6-upper",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    9.288300323486329,
+    -27.113758087158203,
+    6.7
+   ],
+   "max": [
+    12.322939109802245,
+    -22.021303176879883,
+    13.4
+   ],
+   "rationale": "Transverse wall 6 (upper) between front and back columns. Stiff in its own plane (front-back), it braces the column pair; out of plane it is a thin masonry wall.",
+   "solid_fraction": 0.95,
+   "mass_kg": 211480.8584215273
+  },
+  {
+   "id": "lintel-1",
+   "role": "lintel",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.6,
+    -30.3,
+    13.4
+   ],
+   "max": [
+    -14.45,
+    -18.6,
+    17.5
+   ],
+   "rationale": "Entablature (architrave, triglyph frieze and cornice) over the side passage 1, butt-jointed over the column axes. Spans in flexure; drops out if a supporting column group rocks away.",
+   "solid_fraction": 0.9,
+   "mass_kg": 663676.9425000001
+  },
+  {
+   "id": "lintel-2",
+   "role": "lintel",
+   "material": "sandstone-masonry",
+   "min": [
+    -14.45,
+    -30.3,
+    13.4
+   ],
+   "max": [
+    -8.7,
+    -18.6,
+    17.5
+   ],
+   "rationale": "Entablature (architrave, triglyph frieze and cornice) over the side passage 2, butt-jointed over the column axes. Spans in flexure; drops out if a supporting column group rocks away.",
+   "solid_fraction": 0.9,
+   "mass_kg": 533726.2124999999
+  },
+  {
+   "id": "lintel-3",
+   "role": "lintel",
+   "material": "sandstone-masonry",
+   "min": [
+    -8.7,
+    -30.3,
+    13.4
+   ],
+   "max": [
+    -1.2,
+    -18.6,
+    17.5
+   ],
+   "rationale": "Entablature (architrave, triglyph frieze and cornice) over the central passage 3, butt-jointed over the column axes. Spans in flexure; drops out if a supporting column group rocks away.",
+   "solid_fraction": 0.9,
+   "mass_kg": 696164.6249999999
+  },
+  {
+   "id": "lintel-4",
+   "role": "lintel",
+   "material": "sandstone-masonry",
+   "min": [
+    -1.2,
+    -30.3,
+    13.4
+   ],
+   "max": [
+    4.55,
+    -18.6,
+    17.5
+   ],
+   "rationale": "Entablature (architrave, triglyph frieze and cornice) over the side passage 4, butt-jointed over the column axes. Spans in flexure; drops out if a supporting column group rocks away.",
+   "solid_fraction": 0.9,
+   "mass_kg": 533726.2124999999
+  },
+  {
+   "id": "lintel-5",
+   "role": "lintel",
+   "material": "sandstone-masonry",
+   "min": [
+    4.55,
+    -30.3,
+    13.4
+   ],
+   "max": [
+    12.3,
+    -18.6,
+    17.5
+   ],
+   "rationale": "Entablature (architrave, triglyph frieze and cornice) over the side passage 5, butt-jointed over the column axes. Spans in flexure; drops out if a supporting column group rocks away.",
+   "solid_fraction": 0.9,
+   "mass_kg": 719370.1125000002
+  },
+  {
+   "id": "attic-west",
+   "role": "attic",
+   "material": "sandstone-masonry",
+   "min": [
+    -21.6,
+    -29.966289978027344,
+    17.5
+   ],
+   "max": [
+    -8.9,
+    -18.759735145568847,
+    20.6
+   ],
+   "rationale": "Stepped attic storey with relief panels. Heavy, high mass resting on the entablature; adds overturning demand to the columns.",
+   "solid_fraction": 0.75,
+   "mass_kg": 711438.3278031498
+  },
+  {
+   "id": "attic-center",
+   "role": "attic",
+   "material": "sandstone-masonry",
+   "min": [
+    -8.9,
+    -30.103884382247927,
+    17.5
+   ],
+   "max": [
+    -0.4,
+    -18.625994157791137,
+    20.6
+   ],
+   "rationale": "Stepped attic storey with relief panels. Heavy, high mass resting on the entablature; adds overturning demand to the columns.",
+   "solid_fraction": 0.75,
+   "mass_kg": 487688.381955779
+  },
+  {
+   "id": "attic-east",
+   "role": "attic",
+   "material": "sandstone-masonry",
+   "min": [
+    -0.4,
+    -29.894363479614256,
+    17.5
+   ],
+   "max": [
+    12.3,
+    -18.701099300384524,
+    20.6
+   ],
+   "rationale": "Stepped attic storey with relief panels. Heavy, high mass resting on the entablature; adds overturning demand to the columns.",
+   "solid_fraction": 0.75,
+   "mass_kg": 710594.5823122431
+  },
+  {
+   "id": "quadriga-plinth",
+   "role": "attic",
+   "material": "sandstone-masonry",
+   "min": [
+    -8.865545272827148,
+    -29.640623092651367,
+    20.6
+   ],
+   "max": [
+    -0.43792268306016907,
+    -18.82800266265869,
+    21.6
+   ],
+   "rationale": "Raised central attic step that carries the Quadriga.",
+   "solid_fraction": 0.9,
+   "mass_kg": 176326.26390838964
+  },
+  {
+   "id": "quadriga",
+   "role": "sculpture",
+   "material": "copper-sculpture",
+   "min": [
+    -8.476097345352173,
+    -26.96603006362915,
+    21.6
+   ],
+   "max": [
+    -1.1374205350875854,
+    -18.788219451904297,
+    27.7
+   ],
+   "rationale": "Schadow's Quadriga: hollow hammered copper on an iron armature, bolted down. Light for its size but at the very top, so its anchors see the largest accelerations; ductile anchors bend before letting go.",
+   "mass_kg": 12000.0,
+   "hollow": {
+    "wall_m": 0.25,
+    "floors": 0,
+    "stair": false
+   }
+  },
+  {
+   "id": "portico-west-1-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -36.351234436035156,
+    -29.850372314453125,
+    0.0
+   ],
+   "max": [
+    -35.51017761230469,
+    -28.634845733642578,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 15528.890412306959
+  },
+  {
+   "id": "portico-west-1-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -36.351234436035156,
+    -19.954721450805664,
+    0.0
+   ],
+   "max": [
+    -35.51017761230469,
+    -18.45001220703125,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 19223.327007276752
+  },
+  {
+   "id": "portico-west-2-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -33.35879135131836,
+    -29.850372314453125,
+    0.0
+   ],
+   "max": [
+    -32.413185119628906,
+    -28.72188461303711,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16209.058216948013
+  },
+  {
+   "id": "portico-west-2-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -33.35879135131836,
+    -19.57830177307129,
+    0.0
+   ],
+   "max": [
+    -32.413185119628906,
+    -18.45001220703125,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16206.212295065092
+  },
+  {
+   "id": "portico-west-3-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -30.52508544921875,
+    -29.850372314453125,
+    0.0
+   ],
+   "max": [
+    -29.55928611755371,
+    -28.72209358215332,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16552.13152175557
+  },
+  {
+   "id": "portico-west-3-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -30.52508544921875,
+    -19.578157424926758,
+    0.0
+   ],
+   "max": [
+    -29.55928611755371,
+    -18.45001220703125,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16550.172832012777
+  },
+  {
+   "id": "portico-west-4-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -27.71247100830078,
+    -29.850372314453125,
+    0.0
+   ],
+   "max": [
+    -26.80309295654297,
+    -28.720616550445556,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 15605.570858927247
+  },
+  {
+   "id": "portico-west-4-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -27.71247100830078,
+    -19.579837646484375,
+    0.0
+   ],
+   "max": [
+    -26.80309295654297,
+    -18.45001220703125,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 15606.533301551915
+  },
+  {
+   "id": "portico-west-5-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -24.86713409423828,
+    -29.850372314453125,
+    0.0
+   ],
+   "max": [
+    -23.919647216796875,
+    -28.72198434829712,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16239.859805949702
+  },
+  {
+   "id": "portico-west-5-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    -24.86713409423828,
+    -19.578232879638673,
+    0.0
+   ],
+   "max": [
+    -23.919647216796875,
+    -18.45001220703125,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (west, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16237.452102343408
+  },
+  {
+   "id": "portico-west-guardhouse",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    -36.351234436035156,
+    -26.32025718688965,
+    0.0
+   ],
+   "max": [
+    -35.21468734741211,
+    -21.63290023803711,
+    9.0
+   ],
+   "rationale": "Guardhouse end wall block (west) between the portico column rows. Squat masonry, braces the portico roof against sway.",
+   "solid_fraction": 0.9,
+   "mass_kg": 92776.70397626662
+  },
+  {
+   "id": "portico-west-roof-1",
+   "role": "lintel",
+   "material": "sandstone-lintel",
+   "min": [
+    -37.0,
+    -29.850372314453125,
+    9.0
+   ],
+   "max": [
+    -29.65,
+    -18.45001220703125,
+    10.9
+   ],
+   "rationale": "Portico entablature and flat roof. Light spans on slender columns; slides off when columns rock.",
+   "solid_fraction": 0.55,
+   "mass_kg": 188261.1291744233
+  },
+  {
+   "id": "portico-west-roof-2",
+   "role": "lintel",
+   "material": "sandstone-lintel",
+   "min": [
+    -29.65,
+    -29.850372314453125,
+    9.0
+   ],
+   "max": [
+    -22.3,
+    -18.45001220703125,
+    10.9
+   ],
+   "rationale": "Portico entablature and flat roof. Light spans on slender columns; slides off when columns rock.",
+   "solid_fraction": 0.55,
+   "mass_kg": 188261.1291744232
+  },
+  {
+   "id": "portico-east-1-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    15.079916954040527,
+    -29.10009765625,
+    0.0
+   ],
+   "max": [
+    16.077632904052734,
+    -28.40468978881836,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 10538.945070636659
+  },
+  {
+   "id": "portico-east-1-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    15.112617492675781,
+    -18.92831329345703,
+    0.0
+   ],
+   "max": [
+    16.075807571411133,
+    -17.80014991760254,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16505.72569974668
+  },
+  {
+   "id": "portico-east-2-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    17.91766929626465,
+    -29.10009765625,
+    0.0
+   ],
+   "max": [
+    18.89506546020508,
+    -28.406099319458008,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 10303.379253905625
+  },
+  {
+   "id": "portico-east-2-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    17.962223052978516,
+    -18.92877197265625,
+    0.0
+   ],
+   "max": [
+    18.89478874206543,
+    -17.80014991760254,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 15987.427637649746
+  },
+  {
+   "id": "portico-east-3-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    20.81329917907715,
+    -29.10009765625,
+    0.0
+   ],
+   "max": [
+    21.785972595214844,
+    -28.40468978881836,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 10274.41899091446
+  },
+  {
+   "id": "portico-east-3-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    20.82029914855957,
+    -18.928319664001464,
+    0.0
+   ],
+   "max": [
+    21.781099319458008,
+    -17.80014991760254,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16464.863970893803
+  },
+  {
+   "id": "portico-east-4-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    23.593673706054688,
+    -29.10009765625,
+    0.0
+   ],
+   "max": [
+    24.597097396850586,
+    -28.406099319458008,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 10577.752624834317
+  },
+  {
+   "id": "portico-east-4-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    23.651594161987305,
+    -18.928759231567383,
+    0.0
+   ],
+   "max": [
+    24.597097396850586,
+    -17.80014991760254,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 16209.039296697134
+  },
+  {
+   "id": "portico-east-5-front",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    26.42943048477173,
+    -29.10009765625,
+    0.0
+   ],
+   "max": [
+    27.39451026916504,
+    -28.426307678222656,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, front row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 9877.303342020346
+  },
+  {
+   "id": "portico-east-5-back",
+   "role": "column",
+   "material": "sandstone-masonry",
+   "min": [
+    26.495201110839844,
+    -18.930361423492432,
+    0.0
+   ],
+   "max": [
+    27.39451026916504,
+    -17.80014991760254,
+    9.0
+   ],
+   "rationale": "Guardhouse portico column (east, back row). Slender monolith; rocks and topples on its base bed.",
+   "solid_fraction": 0.785,
+   "mass_kg": 15439.007085017183
+  },
+  {
+   "id": "portico-east-guardhouse",
+   "role": "wall",
+   "material": "sandstone-masonry",
+   "min": [
+    26.515789031982422,
+    -26.144916534423828,
+    0.0
+   ],
+   "max": [
+    27.647624969482422,
+    -21.301621942520143,
+    9.0
+   ],
+   "rationale": "Guardhouse end wall block (east) between the portico column rows. Squat masonry, braces the portico roof against sway.",
+   "solid_fraction": 0.9,
+   "mass_kg": 95465.80604840342
+  },
+  {
+   "id": "portico-east-roof-1",
+   "role": "lintel",
+   "material": "sandstone-lintel",
+   "min": [
+    12.9,
+    -29.10009765625,
+    9.0
+   ],
+   "max": [
+    20.6,
+    -17.80014991760254,
+    10.9
+   ],
+   "rationale": "Portico entablature and flat roof. Light spans on slender columns; slides off when columns rock.",
+   "solid_fraction": 0.55,
+   "mass_kg": 195488.81337990766
+  },
+  {
+   "id": "portico-east-roof-2",
+   "role": "lintel",
+   "material": "sandstone-lintel",
+   "min": [
+    20.6,
+    -29.10009765625,
+    9.0
+   ],
+   "max": [
+    28.3,
+    -17.80014991760254,
+    10.9
+   ],
+   "rationale": "Portico entablature and flat roof. Light spans on slender columns; slides off when columns rock.",
+   "solid_fraction": 0.55,
+   "mass_kg": 195488.81337990766
+  }
+ ],
+ "joints": [
+  {
+   "id": "col-1-front-lower|col-1-front-upper",
+   "bodyA": "col-1-front-upper",
+   "bodyB": "col-1-front-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.19845199584961,
+    -28.587519645690918,
+    6.7
+   ],
+   "area": 8.296084303998214,
+   "b": 2.9667015075683594,
+   "d": 2.7964000701904297
+  },
+  {
+   "id": "col-1-front-lower|wall-1-lower",
+   "bodyA": "wall-1-lower",
+   "bodyB": "col-1-front-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -20.19845199584961,
+    -27.189319610595703,
+    3.35
+   ],
+   "area": 19.206900100707998,
+   "b": 2.866701507568358,
+   "d": 6.7
+  },
+  {
+   "id": "col-1-front-upper|wall-1-upper",
+   "bodyA": "wall-1-upper",
+   "bodyB": "col-1-front-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -20.19845199584961,
+    -27.189319610595703,
+    10.05
+   ],
+   "area": 19.206900100707998,
+   "b": 2.866701507568358,
+   "d": 6.7
+  },
+  {
+   "id": "col-1-front-upper|lintel-1",
+   "bodyA": "lintel-1",
+   "bodyB": "col-1-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.157550621032716,
+    -28.587519645690918,
+    13.4
+   ],
+   "area": 8.06733108918052,
+   "b": 2.8848987579345717,
+   "d": 2.7964000701904297
+  },
+  {
+   "id": "col-1-back-lower|col-1-back-upper",
+   "bodyA": "col-1-back-upper",
+   "bodyB": "col-1-back-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.192130088806152,
+    -20.32330188751221,
+    6.7
+   ],
+   "area": 9.984231192571317,
+   "b": 2.9793453216552734,
+   "d": 3.3511493682861335
+  },
+  {
+   "id": "wall-1-lower|col-1-back-lower",
+   "bodyA": "col-1-back-lower",
+   "bodyB": "wall-1-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -20.19845199584961,
+    -21.998876571655273,
+    3.35
+   ],
+   "area": 19.206900100707998,
+   "b": 2.866701507568358,
+   "d": 6.7
+  },
+  {
+   "id": "wall-1-upper|col-1-back-upper",
+   "bodyA": "col-1-back-upper",
+   "bodyB": "wall-1-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -20.19845199584961,
+    -21.998876571655273,
+    10.05
+   ],
+   "area": 19.206900100707998,
+   "b": 2.866701507568358,
+   "d": 6.7
+  },
+  {
+   "id": "col-1-back-upper|lintel-1",
+   "bodyA": "lintel-1",
+   "bodyB": "col-1-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.15122871398926,
+    -20.32330188751221,
+    13.4
+   ],
+   "area": 9.71009795981198,
+   "b": 2.897542572021486,
+   "d": 3.3511493682861335
+  },
+  {
+   "id": "wall-1-lower|wall-1-upper",
+   "bodyA": "wall-1-upper",
+   "bodyB": "wall-1-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.19845199584961,
+    -24.59409809112549,
+    6.7
+   ],
+   "area": 14.879450884678219,
+   "b": 2.866701507568358,
+   "d": 5.19044303894043
+  },
+  {
+   "id": "wall-1-upper|lintel-1",
+   "bodyA": "lintel-1",
+   "bodyB": "wall-1-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.182550621032718,
+    -24.59409809112549,
+    13.4
+   ],
+   "area": 14.714380524222364,
+   "b": 2.834898757934571,
+   "d": 5.19044303894043
+  },
+  {
+   "id": "col-2-front-lower|col-2-front-upper",
+   "bodyA": "col-2-front-upper",
+   "bodyB": "col-2-front-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.086132049560547,
+    -28.54913387298584,
+    6.7
+   ],
+   "area": 5.574490544496801,
+   "b": 1.9571380615234375,
+   "d": 2.848286819458007
+  },
+  {
+   "id": "col-2-front-lower|wall-2-lower",
+   "bodyA": "wall-2-lower",
+   "bodyB": "col-2-front-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -14.089904308319092,
+    -27.124990463256836,
+    3.35
+   ],
+   "area": 12.39227674484252,
+   "b": 1.8495935440063462,
+   "d": 6.7
+  },
+  {
+   "id": "col-2-front-upper|wall-2-upper",
+   "bodyA": "wall-2-upper",
+   "bodyB": "col-2-front-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -14.089904308319092,
+    -27.124990463256836,
+    10.05
+   ],
+   "area": 12.39227674484252,
+   "b": 1.8495935440063462,
+   "d": 6.7
+  },
+  {
+   "id": "col-2-front-upper|lintel-1",
+   "bodyA": "lintel-1",
+   "bodyB": "col-2-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.757350540161132,
+    -28.54913387298584,
+    13.4
+   ],
+   "area": 1.750844984988509,
+   "b": 0.6147010803222663,
+   "d": 2.848286819458007
+  },
+  {
+   "id": "col-2-front-upper|lintel-2",
+   "bodyA": "lintel-2",
+   "bodyB": "col-2-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -13.778781509399414,
+    -28.54913387298584,
+    13.4
+   ],
+   "area": 3.823645559508292,
+   "b": 1.3424369812011712,
+   "d": 2.848286819458007
+  },
+  {
+   "id": "col-2-back-lower|col-2-back-upper",
+   "bodyA": "col-2-back-upper",
+   "bodyB": "col-2-back-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.094199657440186,
+    -20.561787605285645,
+    6.7
+   ],
+   "area": 5.887576462655488,
+   "b": 1.9581842422485352,
+   "d": 3.006650924682617
+  },
+  {
+   "id": "wall-2-lower|col-2-back-lower",
+   "bodyA": "col-2-back-lower",
+   "bodyB": "wall-2-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -14.089904308319092,
+    -22.065113067626953,
+    3.35
+   ],
+   "area": 12.39227674484252,
+   "b": 1.8495935440063462,
+   "d": 6.7
+  },
+  {
+   "id": "wall-2-upper|col-2-back-upper",
+   "bodyA": "col-2-back-upper",
+   "bodyB": "wall-2-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -14.089904308319092,
+    -22.065113067626953,
+    10.05
+   ],
+   "area": 12.39227674484252,
+   "b": 1.8495935440063462,
+   "d": 6.7
+  },
+  {
+   "id": "col-2-back-upper|lintel-1",
+   "bodyA": "lintel-1",
+   "bodyB": "col-2-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.761645889282226,
+    -20.561787605285645,
+    13.4
+   ],
+   "area": 1.8740208023678881,
+   "b": 0.6232917785644538,
+   "d": 3.006650924682617
+  },
+  {
+   "id": "col-2-back-upper|lintel-2",
+   "bodyA": "lintel-2",
+   "bodyB": "col-2-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -13.782553768157959,
+    -20.561787605285645,
+    13.4
+   ],
+   "area": 4.0135556602876,
+   "b": 1.3348924636840813,
+   "d": 3.006650924682617
+  },
+  {
+   "id": "wall-2-lower|wall-2-upper",
+   "bodyA": "wall-2-upper",
+   "bodyB": "wall-2-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.089904308319092,
+    -24.595051765441895,
+    6.7
+   ],
+   "area": 9.358716564420677,
+   "b": 1.8495935440063462,
+   "d": 5.059877395629883
+  },
+  {
+   "id": "wall-2-upper|lintel-1",
+   "bodyA": "lintel-1",
+   "bodyB": "wall-2-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.732350540161132,
+    -24.595051765441895,
+    13.4
+   ],
+   "area": 2.8573182316104067,
+   "b": 0.5647010803222656,
+   "d": 5.059877395629883
+  },
+  {
+   "id": "wall-2-upper|lintel-2",
+   "bodyA": "lintel-2",
+   "bodyB": "wall-2-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -13.807553768157959,
+    -24.595051765441895,
+    13.4
+   ],
+   "area": 6.50139833281027,
+   "b": 1.2848924636840806,
+   "d": 5.059877395629883
+  },
+  {
+   "id": "col-3-front-lower|col-3-front-upper",
+   "bodyA": "col-3-front-upper",
+   "bodyB": "col-3-front-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.544798374176025,
+    -28.557461738586426,
+    6.7
+   ],
+   "area": 5.0564853967207455,
+   "b": 1.8657560348510742,
+   "d": 2.710153579711914
+  },
+  {
+   "id": "col-3-front-lower|wall-3-lower",
+   "bodyA": "wall-3-lower",
+   "bodyB": "col-3-front-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -8.573774576187134,
+    -27.20238494873047,
+    3.35
+   ],
+   "area": 11.2772532749176,
+   "b": 1.6831721305847163,
+   "d": 6.7
+  },
+  {
+   "id": "col-3-front-upper|wall-3-upper",
+   "bodyA": "wall-3-upper",
+   "bodyB": "col-3-front-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -8.573774576187134,
+    -27.20238494873047,
+    10.05
+   ],
+   "area": 11.2772532749176,
+   "b": 1.6831721305847163,
+   "d": 6.7
+  },
+  {
+   "id": "col-3-front-upper|lintel-2",
+   "bodyA": "lintel-2",
+   "bodyB": "col-3-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -9.088838195800781,
+    -28.557461738586426,
+    13.4
+   ],
+   "area": 2.1076224565564208,
+   "b": 0.7776763916015632,
+   "d": 2.710153579711914
+  },
+  {
+   "id": "col-3-front-upper|lintel-3",
+   "bodyA": "lintel-3",
+   "bodyB": "col-3-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.155960178375244,
+    -28.557461738586426,
+    13.4
+   ],
+   "area": 2.9488629401643247,
+   "b": 1.088079643249511,
+   "d": 2.710153579711914
+  },
+  {
+   "id": "col-3-back-lower|col-3-back-upper",
+   "bodyA": "col-3-back-upper",
+   "bodyB": "col-3-back-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.573774576187134,
+    -20.49514389038086,
+    6.7
+   ],
+   "area": 5.427068979113756,
+   "b": 1.7831721305847168,
+   "d": 3.0434913635253906
+  },
+  {
+   "id": "wall-3-lower|col-3-back-lower",
+   "bodyA": "col-3-back-lower",
+   "bodyB": "wall-3-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -8.573774576187134,
+    -22.016889572143555,
+    3.35
+   ],
+   "area": 11.2772532749176,
+   "b": 1.6831721305847163,
+   "d": 6.7
+  },
+  {
+   "id": "wall-3-upper|col-3-back-upper",
+   "bodyA": "col-3-back-upper",
+   "bodyB": "wall-3-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -8.573774576187134,
+    -22.016889572143555,
+    10.05
+   ],
+   "area": 11.2772532749176,
+   "b": 1.6831721305847163,
+   "d": 6.7
+  },
+  {
+   "id": "col-3-back-upper|lintel-2",
+   "bodyA": "lintel-2",
+   "bodyB": "col-3-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -9.082680320739746,
+    -20.49514389038086,
+    13.4
+   ],
+   "area": 2.3293685023250896,
+   "b": 0.7653606414794929,
+   "d": 3.0434913635253906
+  },
+  {
+   "id": "col-3-back-upper|lintel-3",
+   "bodyA": "lintel-3",
+   "bodyB": "col-3-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.191094255447387,
+    -20.49514389038086,
+    13.4
+   ],
+   "area": 3.097700476788666,
+   "b": 1.017811489105224,
+   "d": 3.0434913635253906
+  },
+  {
+   "id": "wall-3-lower|wall-3-upper",
+   "bodyA": "wall-3-upper",
+   "bodyB": "wall-3-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.573774576187134,
+    -24.60963726043701,
+    6.7
+   ],
+   "area": 8.728081301146991,
+   "b": 1.6831721305847163,
+   "d": 5.185495376586914
+  },
+  {
+   "id": "wall-3-upper|lintel-2",
+   "bodyA": "lintel-2",
+   "bodyB": "wall-3-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -9.057680320739745,
+    -24.60963726043701,
+    13.4
+   ],
+   "area": 3.7094992989841558,
+   "b": 0.7153606414794922,
+   "d": 5.185495376586914
+  },
+  {
+   "id": "wall-3-upper|lintel-3",
+   "bodyA": "lintel-3",
+   "bodyB": "wall-3-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.216094255447388,
+    -24.60963726043701,
+    13.4
+   ],
+   "area": 5.018582002162836,
+   "b": 0.9678114891052241,
+   "d": 5.185495376586914
+  },
+  {
+   "id": "col-4-front-lower|col-4-front-upper",
+   "bodyA": "col-4-front-upper",
+   "bodyB": "col-4-front-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.0588448558747767,
+    -28.488394889831543,
+    6.7
+   ],
+   "area": 5.082198886524209,
+   "b": 1.8952273872494694,
+   "d": 2.6815773773193357
+  },
+  {
+   "id": "col-4-front-lower|wall-4-lower",
+   "bodyA": "wall-4-lower",
+   "bodyB": "col-4-front-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -1.0496008168160915,
+    -27.147606201171875,
+    3.35
+   ],
+   "area": 11.904153371185062,
+   "b": 1.7767393091320989,
+   "d": 6.7
+  },
+  {
+   "id": "col-4-front-upper|wall-4-upper",
+   "bodyA": "wall-4-upper",
+   "bodyB": "col-4-front-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -1.0496008168160915,
+    -27.147606201171875,
+    10.05
+   ],
+   "area": 11.904153371185062,
+   "b": 1.7767393091320989,
+   "d": 6.7
+  },
+  {
+   "id": "col-4-front-upper|lintel-3",
+   "bodyA": "lintel-3",
+   "bodyB": "col-4-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.6032292747497556,
+    -28.488394889831543,
+    13.4
+   ],
+   "area": 2.162581002083656,
+   "b": 0.8064585494995116,
+   "d": 2.6815773773193357
+  },
+  {
+   "id": "col-4-front-upper|lintel-4",
+   "bodyA": "lintel-4",
+   "bodyB": "col-4-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -0.655615581125021,
+    -28.488394889831543,
+    13.4
+   ],
+   "area": 2.9196178844405534,
+   "b": 1.0887688377499578,
+   "d": 2.6815773773193357
+  },
+  {
+   "id": "col-4-back-lower|col-4-back-upper",
+   "bodyA": "col-4-back-upper",
+   "bodyB": "col-4-back-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.049557449966669,
+    -20.48299108505249,
+    6.7
+   ],
+   "area": 5.9013985663116175,
+   "b": 1.8768260428309438,
+   "d": 3.1443503189086925
+  },
+  {
+   "id": "wall-4-lower|col-4-back-lower",
+   "bodyA": "col-4-back-lower",
+   "bodyB": "wall-4-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -1.0496008168160915,
+    -22.055166244506836,
+    3.35
+   ],
+   "area": 11.904153371185062,
+   "b": 1.7767393091320989,
+   "d": 6.7
+  },
+  {
+   "id": "wall-4-upper|col-4-back-upper",
+   "bodyA": "col-4-back-upper",
+   "bodyB": "wall-4-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    -1.0496008168160915,
+    -22.055166244506836,
+    10.05
+   ],
+   "area": 11.904153371185062,
+   "b": 1.7767393091320989,
+   "d": 6.7
+  },
+  {
+   "id": "col-4-back-upper|lintel-3",
+   "bodyA": "lintel-3",
+   "bodyB": "col-4-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.5939852356910706,
+    -20.48299108505249,
+    13.4
+   ],
+   "area": 2.4776552029810683,
+   "b": 0.7879704713821412,
+   "d": 3.1443503189086925
+  },
+  {
+   "id": "col-4-back-upper|lintel-4",
+   "bodyA": "lintel-4",
+   "bodyB": "col-4-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -0.6555722142755986,
+    -20.48299108505249,
+    13.4
+   ],
+   "area": 3.423743363330549,
+   "b": 1.0888555714488026,
+   "d": 3.1443503189086925
+  },
+  {
+   "id": "wall-4-lower|wall-4-upper",
+   "bodyA": "wall-4-upper",
+   "bodyB": "wall-4-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.0496008168160915,
+    -24.601386222839356,
+    6.7
+   ],
+   "area": 9.047938250401737,
+   "b": 1.7767393091320989,
+   "d": 5.092439956665039
+  },
+  {
+   "id": "wall-4-upper|lintel-3",
+   "bodyA": "lintel-3",
+   "bodyB": "wall-4-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.5689852356910705,
+    -24.601386222839356,
+    13.4
+   ],
+   "area": 3.7580703153053494,
+   "b": 0.7379704713821411,
+   "d": 5.092439956665039
+  },
+  {
+   "id": "wall-4-upper|lintel-4",
+   "bodyA": "lintel-4",
+   "bodyB": "wall-4-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -0.6806155811250211,
+    -24.601386222839356,
+    13.4
+   ],
+   "area": 5.289867935096388,
+   "b": 1.0387688377499578,
+   "d": 5.092439956665039
+  },
+  {
+   "id": "col-5-front-lower|col-5-front-upper",
+   "bodyA": "col-5-front-upper",
+   "bodyB": "col-5-front-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.612874388694763,
+    -28.440529670715332,
+    6.7
+   ],
+   "area": 5.261358287525527,
+   "b": 2.014277696609497,
+   "d": 2.6120322418212893
+  },
+  {
+   "id": "col-5-front-lower|wall-5-lower",
+   "bodyA": "wall-5-lower",
+   "bodyB": "col-5-front-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    4.590270953178406,
+    -27.134513549804687,
+    3.35
+   ],
+   "area": 12.420008261680605,
+   "b": 1.8537325763702395,
+   "d": 6.7
+  },
+  {
+   "id": "col-5-front-upper|wall-5-upper",
+   "bodyA": "wall-5-upper",
+   "bodyB": "col-5-front-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    4.590270953178406,
+    -27.134513549804687,
+    10.05
+   ],
+   "area": 12.420008261680605,
+   "b": 1.8537325763702395,
+   "d": 6.7
+  },
+  {
+   "id": "col-5-front-upper|lintel-4",
+   "bodyA": "lintel-4",
+   "bodyB": "col-5-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.077867770195008,
+    -28.440529670715332,
+    13.4
+   ],
+   "area": 2.466449213307238,
+   "b": 0.9442644596099852,
+   "d": 2.6120322418212893
+  },
+  {
+   "id": "col-5-front-upper|lintel-5",
+   "bodyA": "lintel-5",
+   "bodyB": "col-5-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    5.085006618499756,
+    -28.440529670715332,
+    13.4
+   ],
+   "area": 2.79490907421829,
+   "b": 1.070013236999512,
+   "d": 2.6120322418212893
+  },
+  {
+   "id": "col-5-back-lower|col-5-back-upper",
+   "bodyA": "col-5-back-upper",
+   "bodyB": "col-5-back-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.590270953178406,
+    -20.446478843688965,
+    6.7
+   ],
+   "area": 6.255668457673691,
+   "b": 1.9537325763702391,
+   "d": 3.201906204223633
+  },
+  {
+   "id": "wall-5-lower|col-5-back-lower",
+   "bodyA": "col-5-back-lower",
+   "bodyB": "wall-5-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    4.590270953178406,
+    -22.04743194580078,
+    3.35
+   ],
+   "area": 12.420008261680605,
+   "b": 1.8537325763702395,
+   "d": 6.7
+  },
+  {
+   "id": "wall-5-upper|col-5-back-upper",
+   "bodyA": "col-5-back-upper",
+   "bodyB": "wall-5-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    4.590270953178406,
+    -22.04743194580078,
+    10.05
+   ],
+   "area": 12.420008261680605,
+   "b": 1.8537325763702395,
+   "d": 6.7
+  },
+  {
+   "id": "col-5-back-upper|lintel-4",
+   "bodyA": "lintel-4",
+   "bodyB": "col-5-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.0817023324966435,
+    -20.446478843688965,
+    13.4
+   ],
+   "area": 2.998890414004908,
+   "b": 0.9365953350067135,
+   "d": 3.201906204223633
+  },
+  {
+   "id": "col-5-back-upper|lintel-5",
+   "bodyA": "lintel-5",
+   "bodyB": "col-5-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    5.058568620681763,
+    -20.446478843688965,
+    13.4
+   ],
+   "area": 3.256778043668783,
+   "b": 1.0171372413635256,
+   "d": 3.201906204223633
+  },
+  {
+   "id": "wall-5-lower|wall-5-upper",
+   "bodyA": "wall-5-upper",
+   "bodyB": "wall-5-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.590270953178406,
+    -24.590972747802734,
+    6.7
+   ],
+   "area": 9.430088887995812,
+   "b": 1.8537325763702395,
+   "d": 5.087081604003906
+  },
+  {
+   "id": "wall-5-upper|lintel-4",
+   "bodyA": "lintel-4",
+   "bodyB": "wall-5-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.106702332496643,
+    -24.590972747802734,
+    13.4
+   ],
+   "area": 4.5101828189083335,
+   "b": 0.8865953350067137,
+   "d": 5.087081604003906
+  },
+  {
+   "id": "wall-5-upper|lintel-5",
+   "bodyA": "lintel-5",
+   "bodyB": "wall-5-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    5.033568620681763,
+    -24.590972747802734,
+    13.4
+   ],
+   "area": 4.919906069087477,
+   "b": 0.9671372413635257,
+   "d": 5.087081604003906
+  },
+  {
+   "id": "col-6-front-lower|col-6-front-upper",
+   "bodyA": "col-6-front-upper",
+   "bodyB": "col-6-front-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.804777145385742,
+    -28.411005973815918,
+    6.7
+   ],
+   "area": 8.196557524090167,
+   "b": 3.159210205078125,
+   "d": 2.5944957733154297
+  },
+  {
+   "id": "col-6-front-lower|wall-6-lower",
+   "bodyA": "wall-6-lower",
+   "bodyB": "col-6-front-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    10.805619716644287,
+    -27.113758087158203,
+    3.35
+   ],
+   "area": 20.33207986831664,
+   "b": 3.0346387863159165,
+   "d": 6.7
+  },
+  {
+   "id": "col-6-front-upper|wall-6-upper",
+   "bodyA": "wall-6-upper",
+   "bodyB": "col-6-front-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    10.805619716644287,
+    -27.113758087158203,
+    10.05
+   ],
+   "area": 20.33207986831664,
+   "b": 3.0346387863159165,
+   "d": 6.7
+  },
+  {
+   "id": "col-6-front-upper|lintel-5",
+   "bodyA": "lintel-5",
+   "bodyB": "col-6-front-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.76258602142334,
+    -28.411005973815918,
+    13.4
+   ],
+   "area": 7.977628138506408,
+   "b": 3.074827957153321,
+   "d": 2.5944957733154297
+  },
+  {
+   "id": "col-6-back-lower|col-6-back-upper",
+   "bodyA": "col-6-back-upper",
+   "bodyB": "col-6-back-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.805619716644287,
+    -20.299570083618164,
+    6.7
+   ],
+   "area": 10.79402266764373,
+   "b": 3.134638786315918,
+   "d": 3.4434661865234375
+  },
+  {
+   "id": "wall-6-lower|col-6-back-lower",
+   "bodyA": "col-6-back-lower",
+   "bodyB": "wall-6-lower",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    10.805619716644287,
+    -22.021303176879883,
+    3.35
+   ],
+   "area": 20.33207986831664,
+   "b": 3.0346387863159165,
+   "d": 6.7
+  },
+  {
+   "id": "wall-6-upper|col-6-back-upper",
+   "bodyA": "col-6-back-upper",
+   "bodyB": "wall-6-upper",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 1,
+   "center": [
+    10.805619716644287,
+    -22.021303176879883,
+    10.05
+   ],
+   "area": 20.33207986831664,
+   "b": 3.0346387863159165,
+   "d": 6.7
+  },
+  {
+   "id": "col-6-back-upper|lintel-5",
+   "bodyA": "lintel-5",
+   "bodyB": "col-6-back-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.769150161743164,
+    -20.310651588439942,
+    13.4
+   ],
+   "area": 10.475002829908334,
+   "b": 3.0616996765136726,
+   "d": 3.4213031768798814
+  },
+  {
+   "id": "wall-6-lower|wall-6-upper",
+   "bodyA": "wall-6-upper",
+   "bodyB": "wall-6-lower",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.805619716644287,
+    -24.567530632019043,
+    6.7
+   ],
+   "area": 15.453761188295532,
+   "b": 3.0346387863159165,
+   "d": 5.09245491027832
+  },
+  {
+   "id": "wall-6-upper|lintel-5",
+   "bodyA": "lintel-5",
+   "bodyB": "wall-6-upper",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.794150161743165,
+    -24.567530632019043,
+    13.4
+   ],
+   "area": 15.336944805945677,
+   "b": 3.011699676513672,
+   "d": 5.09245491027832
+  },
+  {
+   "id": "lintel-1|lintel-2",
+   "bodyA": "lintel-2",
+   "bodyB": "lintel-1",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    -14.45,
+    -24.450000000000003,
+    15.45
+   ],
+   "area": 47.96999999999999,
+   "b": 11.7,
+   "d": 4.1
+  },
+  {
+   "id": "lintel-1|attic-west",
+   "bodyA": "attic-west",
+   "bodyB": "lintel-1",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -18.025,
+    -24.363012561798094,
+    17.5
+   ],
+   "area": 80.12686705207828,
+   "b": 7.150000000000002,
+   "d": 11.206554832458497
+  },
+  {
+   "id": "lintel-2|lintel-3",
+   "bodyA": "lintel-3",
+   "bodyB": "lintel-2",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    -8.7,
+    -24.450000000000003,
+    15.45
+   ],
+   "area": 47.96999999999999,
+   "b": 11.7,
+   "d": 4.1
+  },
+  {
+   "id": "lintel-2|attic-west",
+   "bodyA": "attic-west",
+   "bodyB": "lintel-2",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -11.675,
+    -24.363012561798094,
+    17.5
+   ],
+   "area": 62.19637932014465,
+   "b": 5.549999999999999,
+   "d": 11.206554832458497
+  },
+  {
+   "id": "lintel-2|attic-center",
+   "bodyA": "attic-center",
+   "bodyB": "lintel-2",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.8,
+    -24.364939270019534,
+    17.5
+   ],
+   "area": 2.29557804489137,
+   "b": 0.20000000000000107,
+   "d": 11.47789022445679
+  },
+  {
+   "id": "lintel-3|lintel-4",
+   "bodyA": "lintel-4",
+   "bodyB": "lintel-3",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    -1.2,
+    -24.450000000000003,
+    15.45
+   ],
+   "area": 47.96999999999999,
+   "b": 11.7,
+   "d": 4.1
+  },
+  {
+   "id": "lintel-3|attic-center",
+   "bodyA": "attic-center",
+   "bodyB": "lintel-3",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -4.949999999999999,
+    -24.364939270019534,
+    17.5
+   ],
+   "area": 86.08417668342591,
+   "b": 7.499999999999999,
+   "d": 11.47789022445679
+  },
+  {
+   "id": "lintel-4|lintel-5",
+   "bodyA": "lintel-5",
+   "bodyB": "lintel-4",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    4.55,
+    -24.450000000000003,
+    15.45
+   ],
+   "area": 47.96999999999999,
+   "b": 11.7,
+   "d": 4.1
+  },
+  {
+   "id": "lintel-4|attic-center",
+   "bodyA": "attic-center",
+   "bodyB": "lintel-4",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -0.8,
+    -24.364939270019534,
+    17.5
+   ],
+   "area": 9.18231217956543,
+   "b": 0.7999999999999999,
+   "d": 11.47789022445679
+  },
+  {
+   "id": "lintel-4|attic-east",
+   "bodyA": "attic-east",
+   "bodyB": "lintel-4",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    2.0749999999999997,
+    -24.29773138999939,
+    17.5
+   ],
+   "area": 55.40665768718718,
+   "b": 4.95,
+   "d": 11.193264179229732
+  },
+  {
+   "id": "lintel-5|attic-east",
+   "bodyA": "attic-east",
+   "bodyB": "lintel-5",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    8.425,
+    -24.29773138999939,
+    17.5
+   ],
+   "area": 86.74779738903044,
+   "b": 7.750000000000001,
+   "d": 11.193264179229732
+  },
+  {
+   "id": "attic-west|attic-center",
+   "bodyA": "attic-center",
+   "bodyB": "attic-west",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    -8.9,
+    -24.363012561798094,
+    19.05
+   ],
+   "area": 34.74031998062136,
+   "b": 11.206554832458497,
+   "d": 3.1000000000000014
+  },
+  {
+   "id": "attic-center|attic-east",
+   "bodyA": "attic-east",
+   "bodyB": "attic-center",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    -0.4,
+    -24.29773138999939,
+    19.05
+   ],
+   "area": 34.699118955612185,
+   "b": 11.193264179229732,
+   "d": 3.1000000000000014
+  },
+  {
+   "id": "attic-center|quadriga-plinth",
+   "bodyA": "quadriga-plinth",
+   "bodyB": "attic-center",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -4.651733977943659,
+    -24.23431287765503,
+    20.6
+   ],
+   "area": 91.12468419038224,
+   "b": 8.42762258976698,
+   "d": 10.812620429992677
+  },
+  {
+   "id": "quadriga-plinth|quadriga",
+   "bodyA": "quadriga",
+   "bodyB": "quadriga-plinth",
+   "kind": "bed",
+   "material": "copper-sculpture",
+   "axis": 2,
+   "center": [
+    -4.806758940219879,
+    -22.89701636314392,
+    21.6
+   ],
+   "area": 59.72235296879972,
+   "b": 7.338676810264587,
+   "d": 8.138027400970461,
+   "steel_area": 0.012,
+   "steel_depth": 3.6693384051322937
+  },
+  {
+   "id": "portico-west-1-front|portico-west-roof-1",
+   "bodyA": "portico-west-roof-1",
+   "bodyB": "portico-west-1-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -35.93070602416992,
+    -29.24260902404785,
+    9.0
+   ],
+   "area": 1.0223269252164755,
+   "b": 0.8410568237304688,
+   "d": 1.2155265808105469
+  },
+  {
+   "id": "portico-west-1-back|portico-west-roof-1",
+   "bodyA": "portico-west-roof-1",
+   "bodyB": "portico-west-1-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -35.93070602416992,
+    -19.202366828918457,
+    9.0
+   ],
+   "area": 1.2655459772067843,
+   "b": 0.8410568237304688,
+   "d": 1.504709243774414
+  },
+  {
+   "id": "portico-west-2-front|portico-west-roof-1",
+   "bodyA": "portico-west-roof-1",
+   "bodyB": "portico-west-2-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -32.88598823547363,
+    -29.286128463745115,
+    9.0
+   ],
+   "area": 1.0671050028438922,
+   "b": 0.9456062316894531,
+   "d": 1.1284877014160166
+  },
+  {
+   "id": "portico-west-2-back|portico-west-roof-1",
+   "bodyA": "portico-west-roof-1",
+   "bodyB": "portico-west-2-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -32.88598823547363,
+    -19.01415699005127,
+    9.0
+   ],
+   "area": 1.0669176447976492,
+   "b": 0.9456062316894531,
+   "d": 1.1282895660400385
+  },
+  {
+   "id": "portico-west-3-front|portico-west-roof-1",
+   "bodyA": "portico-west-roof-1",
+   "bodyB": "portico-west-3-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -30.087542724609374,
+    -29.286232948303223,
+    9.0
+   ],
+   "area": 0.987340301298538,
+   "b": 0.8750854492187514,
+   "d": 1.1282787322998047
+  },
+  {
+   "id": "portico-west-3-back|portico-west-roof-1",
+   "bodyA": "portico-west-roof-1",
+   "bodyB": "portico-west-3-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -30.087542724609374,
+    -19.014084815979004,
+    9.0
+   ],
+   "area": 0.9872234647860767,
+   "b": 0.8750854492187514,
+   "d": 1.1281452178955078
+  },
+  {
+   "id": "portico-west-4-front|portico-west-roof-2",
+   "bodyA": "portico-west-roof-2",
+   "bodyB": "portico-west-4-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -27.257781982421875,
+    -29.28549443244934,
+    9.0
+   ],
+   "area": 1.0273750956353624,
+   "b": 0.9093780517578125,
+   "d": 1.1297557640075695
+  },
+  {
+   "id": "portico-west-4-back|portico-west-roof-2",
+   "bodyA": "portico-west-roof-2",
+   "bodyB": "portico-west-4-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -27.257781982421875,
+    -19.014924926757814,
+    9.0
+   ],
+   "area": 1.027438456956297,
+   "b": 0.9093780517578125,
+   "d": 1.1298254394531249
+  },
+  {
+   "id": "portico-west-5-front|portico-west-roof-2",
+   "bodyA": "portico-west-roof-2",
+   "bodyB": "portico-west-5-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -24.393390655517578,
+    -29.286178331375122,
+    9.0
+   ],
+   "area": 1.0691327905956123,
+   "b": 0.9474868774414062,
+   "d": 1.128387966156005
+  },
+  {
+   "id": "portico-west-5-back|portico-west-roof-2",
+   "bodyA": "portico-west-roof-2",
+   "bodyB": "portico-west-5-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -24.393390655517578,
+    -19.014122543334963,
+    9.0
+   ],
+   "area": 1.06897428215365,
+   "b": 0.9474868774414062,
+   "d": 1.1282206726074229
+  },
+  {
+   "id": "portico-west-guardhouse|portico-west-roof-1",
+   "bodyA": "portico-west-roof-1",
+   "bodyB": "portico-west-guardhouse",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -35.78296089172363,
+    -23.97657871246338,
+    9.0
+   ],
+   "area": 5.327401893555361,
+   "b": 1.1365470886230469,
+   "d": 4.687356948852539
+  },
+  {
+   "id": "portico-west-roof-1|portico-west-roof-2",
+   "bodyA": "portico-west-roof-2",
+   "bodyB": "portico-west-roof-1",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    -29.65,
+    -24.150192260742188,
+    9.95
+   ],
+   "area": 21.660684204101567,
+   "b": 11.400360107421875,
+   "d": 1.9000000000000004
+  },
+  {
+   "id": "portico-east-1-front|portico-east-roof-1",
+   "bodyA": "portico-east-roof-1",
+   "bodyB": "portico-east-1-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    15.57877492904663,
+    -28.75239372253418,
+    9.0
+   ],
+   "area": 0.6938195211005223,
+   "b": 0.997715950012207,
+   "d": 0.6954078674316406
+  },
+  {
+   "id": "portico-east-1-back|portico-east-roof-1",
+   "bodyA": "portico-east-roof-1",
+   "bodyB": "portico-east-1-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    15.594212532043457,
+    -18.364231605529785,
+    9.0
+   ],
+   "area": 1.0866357708156276,
+   "b": 0.9631900787353516,
+   "d": 1.1281633758544913
+  },
+  {
+   "id": "portico-east-2-front|portico-east-roof-1",
+   "bodyA": "portico-east-roof-1",
+   "bodyB": "portico-east-2-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    18.40636737823486,
+    -28.753098487854004,
+    9.0
+   ],
+   "area": 0.6783113121615316,
+   "b": 0.9773961639404298,
+   "d": 0.6939983367919922
+  },
+  {
+   "id": "portico-east-2-back|portico-east-roof-1",
+   "bodyA": "portico-east-roof-1",
+   "bodyB": "portico-east-2-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    18.428505897521973,
+    -18.364460945129395,
+    9.0
+   ],
+   "area": 1.052514204489853,
+   "b": 0.9325656890869141,
+   "d": 1.128622055053711
+  },
+  {
+   "id": "portico-east-3-front|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-3-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    21.299635887145996,
+    -28.75239372253418,
+    9.0
+   ],
+   "area": 0.6764047460237634,
+   "b": 0.9726734161376953,
+   "d": 0.6954078674316406
+  },
+  {
+   "id": "portico-east-3-back|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-3-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    21.30069923400879,
+    -18.364234790802,
+    9.0
+   ],
+   "area": 1.0839456851425338,
+   "b": 0.9608001708984375,
+   "d": 1.1281697463989246
+  },
+  {
+   "id": "portico-east-4-front|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-4-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    24.095385551452637,
+    -28.753098487854004,
+    9.0
+   ],
+   "area": 0.6963743725100358,
+   "b": 1.0034236907958984,
+   "d": 0.6939983367919922
+  },
+  {
+   "id": "portico-east-4-back|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-4-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    24.124345779418945,
+    -18.36445457458496,
+    9.0
+   ],
+   "area": 1.067103757250589,
+   "b": 0.9455032348632812,
+   "d": 1.1286093139648443
+  },
+  {
+   "id": "portico-east-5-front|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-5-front",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    26.911970376968384,
+    -28.763202667236328,
+    9.0
+   ],
+   "area": 0.6502610867210024,
+   "b": 0.9650797843933105,
+   "d": 0.6737899780273438
+  },
+  {
+   "id": "portico-east-5-back|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-5-back",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    26.94485569000244,
+    -18.365255670547484,
+    9.0
+   ],
+   "area": 1.0164095580912909,
+   "b": 0.8993091583251953,
+   "d": 1.1302115058898927
+  },
+  {
+   "id": "portico-east-guardhouse|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-guardhouse",
+   "kind": "bed",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    27.081707000732422,
+    -23.723269238471985,
+    9.0
+   ],
+   "area": 5.481814875015988,
+   "b": 1.1318359375,
+   "d": 4.843294591903685
+  },
+  {
+   "id": "portico-east-roof-1|portico-east-roof-2",
+   "bodyA": "portico-east-roof-2",
+   "bodyB": "portico-east-roof-1",
+   "kind": "head",
+   "material": "sandstone-lintel",
+   "axis": 0,
+   "center": [
+    20.6,
+    -23.45012378692627,
+    9.95
+   ],
+   "area": 21.46990070343018,
+   "b": 11.299947738647461,
+   "d": 1.9000000000000004
+  },
+  {
+   "id": "__ground__|col-1-front-lower",
+   "bodyA": "col-1-front-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.19845199584961,
+    -28.587519645690918,
+    0.0
+   ],
+   "area": 8.296084303998214,
+   "b": 2.9667015075683594,
+   "d": 2.7964000701904297
+  },
+  {
+   "id": "__ground__|col-1-back-lower",
+   "bodyA": "col-1-back-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.192130088806152,
+    -20.32330188751221,
+    0.0
+   ],
+   "area": 9.984231192571317,
+   "b": 2.9793453216552734,
+   "d": 3.3511493682861335
+  },
+  {
+   "id": "__ground__|wall-1-lower",
+   "bodyA": "wall-1-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -20.19845199584961,
+    -24.59409809112549,
+    0.0
+   ],
+   "area": 14.879450884678219,
+   "b": 2.866701507568358,
+   "d": 5.19044303894043
+  },
+  {
+   "id": "__ground__|col-2-front-lower",
+   "bodyA": "col-2-front-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.086132049560547,
+    -28.54913387298584,
+    0.0
+   ],
+   "area": 5.574490544496801,
+   "b": 1.9571380615234375,
+   "d": 2.848286819458007
+  },
+  {
+   "id": "__ground__|col-2-back-lower",
+   "bodyA": "col-2-back-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.094199657440186,
+    -20.561787605285645,
+    0.0
+   ],
+   "area": 5.887576462655488,
+   "b": 1.9581842422485352,
+   "d": 3.006650924682617
+  },
+  {
+   "id": "__ground__|wall-2-lower",
+   "bodyA": "wall-2-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -14.089904308319092,
+    -24.595051765441895,
+    0.0
+   ],
+   "area": 9.358716564420677,
+   "b": 1.8495935440063462,
+   "d": 5.059877395629883
+  },
+  {
+   "id": "__ground__|col-3-front-lower",
+   "bodyA": "col-3-front-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.544798374176025,
+    -28.557461738586426,
+    0.0
+   ],
+   "area": 5.0564853967207455,
+   "b": 1.8657560348510742,
+   "d": 2.710153579711914
+  },
+  {
+   "id": "__ground__|col-3-back-lower",
+   "bodyA": "col-3-back-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.573774576187134,
+    -20.49514389038086,
+    0.0
+   ],
+   "area": 5.427068979113756,
+   "b": 1.7831721305847168,
+   "d": 3.0434913635253906
+  },
+  {
+   "id": "__ground__|wall-3-lower",
+   "bodyA": "wall-3-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -8.573774576187134,
+    -24.60963726043701,
+    0.0
+   ],
+   "area": 8.728081301146991,
+   "b": 1.6831721305847163,
+   "d": 5.185495376586914
+  },
+  {
+   "id": "__ground__|col-4-front-lower",
+   "bodyA": "col-4-front-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.0588448558747767,
+    -28.488394889831543,
+    0.0
+   ],
+   "area": 5.082198886524209,
+   "b": 1.8952273872494694,
+   "d": 2.6815773773193357
+  },
+  {
+   "id": "__ground__|col-4-back-lower",
+   "bodyA": "col-4-back-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.049557449966669,
+    -20.48299108505249,
+    0.0
+   ],
+   "area": 5.9013985663116175,
+   "b": 1.8768260428309438,
+   "d": 3.1443503189086925
+  },
+  {
+   "id": "__ground__|wall-4-lower",
+   "bodyA": "wall-4-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -1.0496008168160915,
+    -24.601386222839356,
+    0.0
+   ],
+   "area": 9.047938250401737,
+   "b": 1.7767393091320989,
+   "d": 5.092439956665039
+  },
+  {
+   "id": "__ground__|col-5-front-lower",
+   "bodyA": "col-5-front-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.612874388694763,
+    -28.440529670715332,
+    0.0
+   ],
+   "area": 5.261358287525527,
+   "b": 2.014277696609497,
+   "d": 2.6120322418212893
+  },
+  {
+   "id": "__ground__|col-5-back-lower",
+   "bodyA": "col-5-back-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.590270953178406,
+    -20.446478843688965,
+    0.0
+   ],
+   "area": 6.255668457673691,
+   "b": 1.9537325763702391,
+   "d": 3.201906204223633
+  },
+  {
+   "id": "__ground__|wall-5-lower",
+   "bodyA": "wall-5-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    4.590270953178406,
+    -24.590972747802734,
+    0.0
+   ],
+   "area": 9.430088887995812,
+   "b": 1.8537325763702395,
+   "d": 5.087081604003906
+  },
+  {
+   "id": "__ground__|col-6-front-lower",
+   "bodyA": "col-6-front-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.804777145385742,
+    -28.411005973815918,
+    0.0
+   ],
+   "area": 8.196557524090167,
+   "b": 3.159210205078125,
+   "d": 2.5944957733154297
+  },
+  {
+   "id": "__ground__|col-6-back-lower",
+   "bodyA": "col-6-back-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.805619716644287,
+    -20.299570083618164,
+    0.0
+   ],
+   "area": 10.79402266764373,
+   "b": 3.134638786315918,
+   "d": 3.4434661865234375
+  },
+  {
+   "id": "__ground__|wall-6-lower",
+   "bodyA": "wall-6-lower",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    10.805619716644287,
+    -24.567530632019043,
+    0.0
+   ],
+   "area": 15.453761188295532,
+   "b": 3.0346387863159165,
+   "d": 5.09245491027832
+  },
+  {
+   "id": "__ground__|portico-west-1-front",
+   "bodyA": "portico-west-1-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -35.93070602416992,
+    -29.24260902404785,
+    0.0
+   ],
+   "area": 1.0223269252164755,
+   "b": 0.8410568237304688,
+   "d": 1.2155265808105469
+  },
+  {
+   "id": "__ground__|portico-west-1-back",
+   "bodyA": "portico-west-1-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -35.93070602416992,
+    -19.202366828918457,
+    0.0
+   ],
+   "area": 1.2655459772067843,
+   "b": 0.8410568237304688,
+   "d": 1.504709243774414
+  },
+  {
+   "id": "__ground__|portico-west-2-front",
+   "bodyA": "portico-west-2-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -32.88598823547363,
+    -29.286128463745115,
+    0.0
+   ],
+   "area": 1.0671050028438922,
+   "b": 0.9456062316894531,
+   "d": 1.1284877014160166
+  },
+  {
+   "id": "__ground__|portico-west-2-back",
+   "bodyA": "portico-west-2-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -32.88598823547363,
+    -19.01415699005127,
+    0.0
+   ],
+   "area": 1.0669176447976492,
+   "b": 0.9456062316894531,
+   "d": 1.1282895660400385
+  },
+  {
+   "id": "__ground__|portico-west-3-front",
+   "bodyA": "portico-west-3-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -30.04218578338623,
+    -29.286232948303223,
+    0.0
+   ],
+   "area": 1.089690845587029,
+   "b": 0.9657993316650391,
+   "d": 1.1282787322998047
+  },
+  {
+   "id": "__ground__|portico-west-3-back",
+   "bodyA": "portico-west-3-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -30.04218578338623,
+    -19.014084815979004,
+    0.0
+   ],
+   "area": 1.0895618974645913,
+   "b": 0.9657993316650391,
+   "d": 1.1281452178955078
+  },
+  {
+   "id": "__ground__|portico-west-4-front",
+   "bodyA": "portico-west-4-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -27.257781982421875,
+    -29.28549443244934,
+    0.0
+   ],
+   "area": 1.0273750956353624,
+   "b": 0.9093780517578125,
+   "d": 1.1297557640075695
+  },
+  {
+   "id": "__ground__|portico-west-4-back",
+   "bodyA": "portico-west-4-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -27.257781982421875,
+    -19.014924926757814,
+    0.0
+   ],
+   "area": 1.027438456956297,
+   "b": 0.9093780517578125,
+   "d": 1.1298254394531249
+  },
+  {
+   "id": "__ground__|portico-west-5-front",
+   "bodyA": "portico-west-5-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -24.393390655517578,
+    -29.286178331375122,
+    0.0
+   ],
+   "area": 1.0691327905956123,
+   "b": 0.9474868774414062,
+   "d": 1.128387966156005
+  },
+  {
+   "id": "__ground__|portico-west-5-back",
+   "bodyA": "portico-west-5-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -24.393390655517578,
+    -19.014122543334963,
+    0.0
+   ],
+   "area": 1.06897428215365,
+   "b": 0.9474868774414062,
+   "d": 1.1282206726074229
+  },
+  {
+   "id": "__ground__|portico-west-guardhouse",
+   "bodyA": "portico-west-guardhouse",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    -35.78296089172363,
+    -23.97657871246338,
+    0.0
+   ],
+   "area": 5.327401893555361,
+   "b": 1.1365470886230469,
+   "d": 4.687356948852539
+  },
+  {
+   "id": "__ground__|portico-east-1-front",
+   "bodyA": "portico-east-1-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    15.57877492904663,
+    -28.75239372253418,
+    0.0
+   ],
+   "area": 0.6938195211005223,
+   "b": 0.997715950012207,
+   "d": 0.6954078674316406
+  },
+  {
+   "id": "__ground__|portico-east-1-back",
+   "bodyA": "portico-east-1-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    15.594212532043457,
+    -18.364231605529785,
+    0.0
+   ],
+   "area": 1.0866357708156276,
+   "b": 0.9631900787353516,
+   "d": 1.1281633758544913
+  },
+  {
+   "id": "__ground__|portico-east-2-front",
+   "bodyA": "portico-east-2-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    18.40636737823486,
+    -28.753098487854004,
+    0.0
+   ],
+   "area": 0.6783113121615316,
+   "b": 0.9773961639404298,
+   "d": 0.6939983367919922
+  },
+  {
+   "id": "__ground__|portico-east-2-back",
+   "bodyA": "portico-east-2-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    18.428505897521973,
+    -18.364460945129395,
+    0.0
+   ],
+   "area": 1.052514204489853,
+   "b": 0.9325656890869141,
+   "d": 1.128622055053711
+  },
+  {
+   "id": "__ground__|portico-east-3-front",
+   "bodyA": "portico-east-3-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    21.299635887145996,
+    -28.75239372253418,
+    0.0
+   ],
+   "area": 0.6764047460237634,
+   "b": 0.9726734161376953,
+   "d": 0.6954078674316406
+  },
+  {
+   "id": "__ground__|portico-east-3-back",
+   "bodyA": "portico-east-3-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    21.30069923400879,
+    -18.364234790802,
+    0.0
+   ],
+   "area": 1.0839456851425338,
+   "b": 0.9608001708984375,
+   "d": 1.1281697463989246
+  },
+  {
+   "id": "__ground__|portico-east-4-front",
+   "bodyA": "portico-east-4-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    24.095385551452637,
+    -28.753098487854004,
+    0.0
+   ],
+   "area": 0.6963743725100358,
+   "b": 1.0034236907958984,
+   "d": 0.6939983367919922
+  },
+  {
+   "id": "__ground__|portico-east-4-back",
+   "bodyA": "portico-east-4-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    24.124345779418945,
+    -18.36445457458496,
+    0.0
+   ],
+   "area": 1.067103757250589,
+   "b": 0.9455032348632812,
+   "d": 1.1286093139648443
+  },
+  {
+   "id": "__ground__|portico-east-5-front",
+   "bodyA": "portico-east-5-front",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    26.911970376968384,
+    -28.763202667236328,
+    0.0
+   ],
+   "area": 0.6502610867210024,
+   "b": 0.9650797843933105,
+   "d": 0.6737899780273438
+  },
+  {
+   "id": "__ground__|portico-east-5-back",
+   "bodyA": "portico-east-5-back",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    26.94485569000244,
+    -18.365255670547484,
+    0.0
+   ],
+   "area": 1.0164095580912909,
+   "b": 0.8993091583251953,
+   "d": 1.1302115058898927
+  },
+  {
+   "id": "__ground__|portico-east-guardhouse",
+   "bodyA": "portico-east-guardhouse",
+   "bodyB": "__ground__",
+   "kind": "ground",
+   "material": "sandstone-masonry",
+   "axis": 2,
+   "center": [
+    27.081707000732422,
+    -23.723269238471985,
+    0.0
+   ],
+   "area": 5.481814875015988,
+   "b": 1.1318359375,
+   "d": 4.843294591903685
+  }
+ ],
+ "interior": {
+  "count": 119065,
+  "spacing_m": 0.3,
+  "perPart": {
+   "col-1-front-lower": 1782,
+   "col-1-front-upper": 1782,
+   "col-1-back-lower": 1980,
+   "col-1-back-upper": 1980,
+   "wall-1-lower": 3366,
+   "wall-1-upper": 3366,
+   "col-2-front-lower": 748,
+   "col-2-front-upper": 748,
+   "col-2-back-lower": 770,
+   "col-2-back-upper": 770,
+   "wall-2-lower": 1760,
+   "wall-2-upper": 1760,
+   "col-3-front-lower": 638,
+   "col-3-front-upper": 638,
+   "col-3-back-lower": 660,
+   "col-3-back-upper": 660,
+   "wall-3-lower": 1870,
+   "wall-3-upper": 1870,
+   "col-4-front-lower": 660,
+   "col-4-front-upper": 660,
+   "col-4-back-lower": 792,
+   "col-4-back-upper": 792,
+   "wall-4-lower": 1760,
+   "wall-4-upper": 1760,
+   "col-5-front-lower": 682,
+   "col-5-front-upper": 682,
+   "col-5-back-lower": 814,
+   "col-5-back-upper": 814,
+   "wall-5-lower": 1760,
+   "wall-5-upper": 1760,
+   "col-6-front-lower": 1760,
+   "col-6-front-upper": 1760,
+   "col-6-back-lower": 2420,
+   "col-6-back-upper": 2420,
+   "wall-6-lower": 3168,
+   "wall-6-upper": 3168,
+   "lintel-1": 6215,
+   "lintel-2": 6333,
+   "lintel-3": 8312,
+   "lintel-4": 5822,
+   "lintel-5": 7258,
+   "attic-west": 6582,
+   "attic-center": 7491,
+   "attic-east": 6647,
+   "quadriga-plinth": 65,
+   "quadriga": 0,
+   "portico-west-1-front": 60,
+   "portico-west-1-back": 90,
+   "portico-west-2-front": 60,
+   "portico-west-2-back": 60,
+   "portico-west-3-front": 60,
+   "portico-west-3-back": 60,
+   "portico-west-4-front": 60,
+   "portico-west-4-back": 60,
+   "portico-west-5-front": 60,
+   "portico-west-5-back": 60,
+   "portico-west-guardhouse": 1350,
+   "portico-west-roof-1": 1302,
+   "portico-west-roof-2": 1550,
+   "portico-east-1-front": 30,
+   "portico-east-1-back": 60,
+   "portico-east-2-front": 30,
+   "portico-east-2-back": 60,
+   "portico-east-3-front": 30,
+   "portico-east-3-back": 60,
+   "portico-east-4-front": 30,
+   "portico-east-4-back": 60,
+   "portico-east-5-front": 30,
+   "portico-east-5-back": 60,
+   "portico-east-guardhouse": 1350,
+   "portico-east-roof-1": 1586,
+   "portico-east-roof-2": 1342
+  }
+ },
+ "meansAabb": [
+  [
+   -36.869999,
+   -31.582451,
+   -0.1
+  ],
+  [
+   28.166882,
+   -10.435556,
+   27.633911
+  ]
+ ]
+}

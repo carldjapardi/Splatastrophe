@@ -23,6 +23,7 @@
     "src/deformation/test",
     "src/impact/src",
     "src/impact/test",
+    "src/physics",
     "src/playground",
     "test"
   ]

@@ -6,7 +6,8 @@ import { fiberStrain, proxyCell, proxyScenario } from './quakeProxy';
 
 export interface Note { title: string; body: string; source: string; url: string; }
 export function createGuide(camera: CameraComponent, centers: Float32Array | null, rotation: number,
-  spec: LandmarkMotionSpec, height: number, options: AddEventListenerOptions, releaseForSplat?: (id: number) => {time: number; supportLost: boolean}) {
+  spec: LandmarkMotionSpec, height: number, options: AddEventListenerOptions, releaseForSplat?: (id: number) => {time: number; supportLost: boolean},
+  releaseForCell?: (cell: number) => {time: number; supportLost: boolean}) {
   const overlay = document.querySelector<HTMLElement>('#hazard-guide')!;
   const card = overlay.querySelector<HTMLElement>('.guide-card')!;
   const toggle = overlay.querySelector<HTMLButtonElement>('button')!;
@@ -33,7 +34,7 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
     const release = releaseForSplat?.(index * stride / 3) ?? {
       time: proxyScenario().release[cell], supportLost: !!proxyScenario().supportLost[cell],
     };
-    return {point, x, y, z, release};
+    return {point, x, y, z, cell, release};
   }).filter(p => p.z > .045 && p.z <= 1);
   toggle.addEventListener('click', () => {
     content.hidden = !content.hidden;
@@ -47,14 +48,16 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
       let nearest: typeof surface[number] | undefined, closest = Infinity;
       let hottest: typeof nearest, maximum = 0;
       for (const p of surface) {
-        const difference = time-p.release.time;
+        const release = releaseForCell?.(p.cell) ?? p.release;
+        const difference = time-release.time;
         if (difference >= 0 && difference < closest) { nearest=p; closest=difference; }
         if (difference >= 0) continue;
         const strain = fiberStrain(p.x,p.y,p.z,frame[2],frame[3]);
         if (strain > maximum) { hottest=p; maximum=strain; }
       }
       if (nearest && closest < .18) {
-        return {point:nearest.point, phase:nearest.release.supportLost ? 'support' : 'fracture'} as const;
+        const phase = (releaseForCell?.(nearest.cell) ?? nearest.release).supportLost ? 'support' : 'fracture';
+        return {point:nearest.point, phase} as const;
       }
       if (hottest && maximum > .001) return {point:hottest.point,phase:'strain'} as const;
       return undefined;

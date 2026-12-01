@@ -8,13 +8,33 @@ import fragmentGLSL from './coastalSurface.frag?raw';
 import type { Application, GSplatComponent } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
 import { coastalWave, shoreStation } from './shallowWater';
+import type { WaterColumn } from './floodPhysics';
 
-export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, amplitude: number, bridge: boolean, splats: GSplatComponent, rotation: number) {
+/**
+ * Water column on the transect at a landmark-relative inland offset `y`
+ * (scene units from the motion base), linearly interpolated between cells.
+ */
+export function sampleTransect(water: { depth: ArrayLike<number>; discharge: ArrayLike<number>; dx: number }, scale: number, y: number): WaterColumn {
+  const at = (shoreStation + y / scale) / water.dx;
+  const n = water.depth.length;
+  if (!Number.isFinite(at)) return { depth: 0, velocity: 0 };
+  const i = Math.max(0, Math.min(n - 2, Math.floor(at)));
+  const t = Math.max(0, Math.min(1, at - i));
+  const depth = water.depth[i] + t * (water.depth[i + 1] - water.depth[i]);
+  const discharge = water.discharge[i] + t * (water.discharge[i + 1] - water.discharge[i]);
+  return { depth, velocity: depth > 0.045 ? discharge / depth : 0 };
+}
+
+/**
+ * `physics`: the landmark's Rapier assembly carries the flood (floodPhysics.ts),
+ * so the illustrative debris shader stays off and the earthquake pose shader moves the splats.
+ */
+export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, amplitude: number, bridge: boolean, splats: GSplatComponent, rotation: number, physics = false) {
   const water = coastalWave(amplitude);
   const timeScale = 8;
   const scale = bridge ? 1 / 2000 : 2 * Math.max(spec.halfWidth, spec.halfDepth) / 45;
   const damage = new InundationDamage();
-  const releaseMap = bridge ? undefined : new Texture(app.graphicsDevice, {
+  const releaseMap = bridge || physics ? undefined : new Texture(app.graphicsDevice, {
     name: 'Wet fragment release times', width: heightBands*resistanceBands, height: exposureRows,
     format: PIXELFORMAT_RGBA32F, mipmaps: false, minFilter: FILTER_NEAREST, magFilter: FILTER_NEAREST,
     addressU: ADDRESS_CLAMP_TO_EDGE, addressV: ADDRESS_CLAMP_TO_EDGE,
@@ -122,6 +142,11 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, 
   app.root.addChild(surface);
   return {
     anchor,
+    scale,
+    timeScale,
+    get time() { return time; },
+    /** Depth and inland velocity at a landmark-relative y (scene units). */
+    field(y: number) { return sampleTransect(water, scale, y); },
     advance(delta: number) {
       const dt = Math.min(150-time, delta*timeScale);
       // Sample contact with bounded timesteps even when playback drops frames.
