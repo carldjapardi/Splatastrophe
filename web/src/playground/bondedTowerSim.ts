@@ -33,7 +33,7 @@
  */
 import { RAPIER, ensureRapier } from '../physics/rapier';
 import type { BodyState, JointState } from '../physics';
-import { ground as groundMotion, shakingWindow } from './quakeProxy';
+import { ground as groundMotion, magnitudeExcess, shakingWindow } from './quakeProxy';
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
 import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import { applyMeteorImpact, centerOfMass, planMeteorStrike, stepMeteorPlow, type MeteorPlan, type PhysicsDrive } from './meteorStrike';
@@ -99,6 +99,13 @@ export const bondedTowerTuning = {
   impactThresholdG: 1.5,
   /** Vertical PGA over horizontal PGA (the DEM's record). */
   verticalRatio: 0.6,
+  /** Plastic hinge length (m): the offline DEM's bond length, over which steel flow localizes. */
+  hingeLength: 0.25,
+  /** Steel sections grow as (weight above / weight above this level)^power below it. */
+  steelGradeLevel: 12,
+  steelGradePower: 1,
+  /** Calibrated (2): the lower shaft outlasts the belfry, so failure starts at the top like the DEM. */
+  hingeGradePower: 2,
 };
 
 /** Bond laws in strain form (also used by tests). */
@@ -242,6 +249,35 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   const linkH = new Float64Array(L);
   for (let j = 0; j < L; j++) linkH[j] = j + 1 < L ? base[j + 1] - base[j] : Math.max(...levelMembers[j].map((i) => (rest[i][2] + half[i][2]) * mpu)) - base[j];
 
+  // ---------------------------------------------------------------- belfry racking
+  // The belfry is an open arcade on four steel piers: it sways as a story (piers in double
+  // curvature) long before the rigid-link tilts would let it. One sway DOF per axis carries it:
+  // elastic 12EI/h^3 per pier, yielding at the steel limit plus the gravity rocking of the piers,
+  // fracturing after the DEM's 1.5% plastic strain in a 0.25 m hinge at the (weak) pier splice.
+  const piers = parts.map((part, i) => [part, i] as const).filter(([part]) => part.role === 'pier').map(([, i]) => i);
+  const rackLevel = piers.length ? level[piers[0]] : -1;
+  const rack = (() => {
+    if (rackLevel < 0) return null;
+    const h = linkH[rackLevel];
+    let k = 0, c = 0;
+    for (const i of piers) {
+      const b = 2 * half[i][0] * mpu, d = 2 * half[i][1] * mpu;
+      const Ip = 0.5 * (b * d ** 3 + d * b ** 3) / 12;
+      k += 12 * (json.materials[parts[i].material].E ?? E) * Ip / h ** 3;
+      c += 0.5 * 0.5 * (b + d) / piers.length;
+    }
+    const mat = json.materials[parts[piers[0]].material];
+    const epsY = mat.eps_y ?? 3.07e-4, epsU = mat.eps_u ?? 0.015;
+    const yieldDisp = epsY * h * h / (6 * c);
+    const fractureDisp = epsU * weakFactor * tune.hingeLength * h / c;
+    return { h, k, c, yieldDisp, fractureDisp, count: piers.length };
+  })();
+  /** Horizontal shape of the racking sway at height z (real m) in link j. */
+  const rackShape = (j: number, z: number) => rack === null ? 0 : j > rackLevel ? 1 : j === rackLevel ? Math.min(1, Math.max(0, (z - base[j]) / rack.h)) : 0;
+  let rackOn = false;
+  const rackPlastic = [0, 0];
+  let rackAccum = 0, rackWeight = 0;
+
   // ---------------------------------------------------------------- bonds
   const bonds: Bond[] = json.joints.map((joint, index) => {
     const a = partIndex.get(joint.bodyA)!;
@@ -249,17 +285,35 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     const mat = json.materials[joint.material];
     const law = mat.law === 'steel' ? Law.Steel : mat.law === 'tie' ? Law.Tie : Law.Mortar;
     const c = toPhys(joint.center);
-    const gauge = Math.max(joint.gauge_m ?? 1, 0.1);
     const la = level[a], lb = b < 0 ? -1 : level[b];
     const iface = joint.axis === 2 && (b < 0 ? la === 0 : Math.abs(la - lb) === 1) ? (b < 0 ? 0 : Math.max(la, lb)) : -1;
+    // A bed between links stands for the flexibility of half of each link it joins, so its gauge is
+    // the link spacing (strain = relative tilt x lever / spacing), not the member half-heights.
+    const gauge = iface >= 0 ? 0.5 * (linkH[iface] + linkH[Math.max(0, iface - 1)]) : Math.max(joint.gauge_m ?? 1, 0.1);
     return {
       index, id: joint.id, a, b, kind: joint.kind, law, weak: joint.weak ? weakFactor : 1,
       area: Math.max(joint.area, 1e-4), gauge, k: (mat.E ?? E) * Math.max(joint.area, 1e-4) / gauge,
       x: c[0] * mpu, y: c[1] * mpu, z: c[2] * mpu, iface, level: iface >= 0 ? iface : la,
-      eps_t: mat.eps_t ?? 2.5e-4, eps_s: mat.eps_s ?? 5e-4, mu: mat.mu ?? 0.7, eps_y: mat.eps_y ?? 3.07e-4, eps_u: mat.eps_u ?? 0.015,
+      eps_t: mat.eps_t ?? 2.5e-4, eps_s: mat.eps_s ?? 5e-4, mu: mat.mu ?? 0.7, eps_y: mat.eps_y ?? 3.07e-4,
+      // Plastic flow localizes in a hinge as long as the DEM's bond (0.25 m), not over the whole gauge.
+      eps_u: (mat.eps_u ?? 0.015) * Math.min(1, tune.hingeLength / gauge),
       broken: false, plastic: 0, accumulated: 0, yielded: false, N0: 0, epsC0: 0, demand: 0,
     };
   });
+  // Column and girder sections grow with the gravity load they carry (the 1914 frame was sized
+  // story by story): steel bonds at level j are scaled by (weight above j / weight above the
+  // belfry floor)^p, never below 1. The granite facing is the same thickness all the way up.
+  {
+    const weightAt = new Float64Array(L + 1);
+    for (let j = L - 1; j >= 0; j--) weightAt[j] = weightAt[j + 1] + levelMembers[j].reduce((s, i) => s + massReal[i], 0);
+    const ref = weightAt[Math.min(L - 1, tune.steelGradeLevel)];
+    for (const bond of bonds) if (bond.law === Law.Steel) {
+      const scale = Math.max(1, (weightAt[bond.level] / ref) ** tune.steelGradePower);
+      bond.area *= scale; bond.k *= scale;
+      // Deeper built-up sections spread their plastic hinge over a longer length (Lp ~ depth / 2).
+      bond.eps_u *= scale ** tune.hingeGradePower;
+    }
+  }
   const fibers: Bond[][] = Array.from({ length: L }, () => []);
   const intraByLevel: Bond[][] = Array.from({ length: L }, () => []);
   const bondsOf: Bond[][] = parts.map(() => []);
@@ -287,22 +341,24 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   let pgaScale = 1;
   let loadHook: ((dt: number) => void) | null = null;
   let hydroLoads: Map<string, HydroLoad> | null = null;
-  let prevGround: [number, number] = [0, 0], hereGround: [number, number] = [0, 0];
+  let hereGround: [number, number] = [0, 0];
   let groundAccel: [number, number] = [0, 0];
 
   // Chain state (real units): absolute tilts and rates per link, two axes.
-  const phiX = new Float64Array(L), phiY = new Float64Array(L), velX = new Float64Array(L), velY = new Float64Array(L);
-  const accX = new Float64Array(L), accY = new Float64Array(L);
+  // Generalized coordinates per axis: link tilts 0..active-1, then the belfry racking sway (m) at index `active`.
+  const phiX = new Float64Array(L + 1), phiY = new Float64Array(L + 1), velX = new Float64Array(L + 1), velY = new Float64Array(L + 1);
+  const accX = new Float64Array(L + 1), accY = new Float64Array(L + 1);
   const delta0 = new Float64Array(L);
   let active = L;
-  let M = new Float64Array(L * L), A = new Float64Array(L * L);
-  const linkMass = new Float64Array(L), linkCom = new Float64Array(L), pDelta = new Float64Array(L), groundShare = new Float64Array(L);
+  let M = new Float64Array((L + 1) * (L + 1)), A = new Float64Array((L + 1) * (L + 1));
+  const linkMass = new Float64Array(L), linkCom = new Float64Array(L), pDelta = new Float64Array(L + 1), groundShare = new Float64Array(L + 1);
   let nSub = 8;
-  const extQX = new Float64Array(L), extQY = new Float64Array(L);
+  const extQX = new Float64Array(L + 1), extQY = new Float64Array(L + 1);
   const extFX = new Float64Array(L), extFY = new Float64Array(L);
   let rockingSeen = 0;
 
   function rebuildChain() {
+    const wasRack = rackOn ? [phiX[active], phiY[active], velX[active], velY[active]] : [0, 0, 0, 0];
     active = 0;
     while (active < L && levelMembers[active].some((i) => standing[i])) active += 1;
     const La = active;
@@ -326,20 +382,32 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     const I = new Float64Array(L);
     for (let j = 0; j < L; j++) I[j] = 0.5 * (Ix[j] + Iy[j]);
     // D[j][a] = d X_j / d phi_a
-    const D = (j: number, a: number) => a < j ? linkH[a] : a === j ? linkCom[j] : 0;
-    M = new Float64Array(La * La);
-    for (let a = 0; a < La; a++) for (let b = 0; b < La; b++) {
-      let s = a === b ? I[a] : 0;
-      for (let j = Math.max(a, b); j < La; j++) s += linkMass[j] * D(j, a) * D(j, b);
-      M[a * La + b] = s;
+    rackOn = rack !== null && !rackBroken && La > rackLevel + 1;
+    const nq = La + (rackOn ? 1 : 0);
+    nQ = nq;
+    if (rackOn) [phiX[La], phiY[La], velX[La], velY[La]] = wasRack;
+    const D = (j: number, a: number) => a === La ? rackShape(j, base[j] + linkCom[j]) : a < j ? linkH[a] : a === j ? linkCom[j] : 0;
+    M = new Float64Array(nq * nq);
+    for (let a = 0; a < nq; a++) for (let b = 0; b < nq; b++) {
+      let s = a === b && a < La ? I[a] : 0;
+      for (let j = 0; j < La; j++) s += linkMass[j] * D(j, a) * D(j, b);
+      M[a * nq + b] = s;
     }
     for (let a = 0; a < La; a++) {
       let above = 0;
       for (let j = a + 1; j < La; j++) above += linkMass[j];
       pDelta[a] = G * (linkH[a] * above + linkCom[a] * linkMass[a]);
+    }
+    for (let a = 0; a < nq; a++) {
       let s = 0;
-      for (let j = a; j < La; j++) s += linkMass[j] * D(j, a);
+      for (let j = 0; j < La; j++) s += linkMass[j] * D(j, a);
       groundShare[a] = s;
+    }
+    if (rackOn) {
+      rackWeight = 0;
+      for (let j = rackLevel + 1; j < La; j++) rackWeight += linkMass[j] * G;
+      rackWeight += 0.5 * linkMass[rackLevel] * G;
+      pDelta[La] = 1.2 * rackWeight / rack!.h; // story P-delta (double-curvature piers)
     }
     // Gravity precompression of each fiber (uniform over the section), from the settled state.
     for (let k = 0; k < L; k++) {
@@ -349,40 +417,42 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       for (const f of fibers[k]) { f.N0 = W * f.area / Math.max(fiberArea[k], 1e-9); f.epsC0 = f.N0 / (f.k * f.gauge); }
     }
     // Stiffness K (elastic, for damping and the stability estimate).
-    const K = new Float64Array(La * La);
+    const K = new Float64Array(nq * nq);
     for (let k = 0; k < La; k++) {
       const intact = fibers[k].filter((f) => !f.broken).length / Math.max(fibers[k].length, 1);
       const kk = K0[k] * Math.max(0.05, intact);
-      K[k * La + k] += kk;
-      if (k > 0) { K[(k - 1) * La + k - 1] += kk; K[k * La + k - 1] -= kk; K[(k - 1) * La + k] -= kk; }
+      K[k * nq + k] += kk;
+      if (k > 0) { K[(k - 1) * nq + k - 1] += kk; K[k * nq + k - 1] -= kk; K[(k - 1) * nq + k] -= kk; }
     }
-    const Minv = invert(M, La);
+    if (rackOn) K[La * nq + La] = rack!.k;
+    const Minv = invert(M, nq);
     // Lowest and highest modes by power iteration on Minv K and on K^-1 M.
-    const MK = new Float64Array(La * La);
-    for (let a = 0; a < La; a++) for (let b = 0; b < La; b++) { let s = 0; for (let c = 0; c < La; c++) s += Minv[a * La + c] * K[c * La + b]; MK[a * La + b] = s; }
+    const MK = new Float64Array(nq * nq);
+    for (let a = 0; a < nq; a++) for (let b = 0; b < nq; b++) { let s = 0; for (let c = 0; c < nq; c++) s += Minv[a * nq + c] * K[c * nq + b]; MK[a * nq + b] = s; }
     const power = (mat: Float64Array) => {
-      let v = new Float64Array(La).fill(1), lam = 0;
+      let v = new Float64Array(nq).fill(1), lam = 0;
       for (let it = 0; it < 60; it++) {
-        const w = new Float64Array(La);
-        for (let a = 0; a < La; a++) { let s = 0; for (let b = 0; b < La; b++) s += mat[a * La + b] * v[b]; w[a] = s; }
+        const w = new Float64Array(nq);
+        for (let a = 0; a < nq; a++) { let s = 0; for (let b = 0; b < nq; b++) s += mat[a * nq + b] * v[b]; w[a] = s; }
         const norm = Math.hypot(...w) || 1e-30; lam = norm / (Math.hypot(...v) || 1); v = w.map((x) => x / norm);
       }
       return lam;
     };
     const wMax = Math.sqrt(Math.max(power(MK), 1e-9));
-    const KinvM = new Float64Array(La * La);
-    const Kinv = invert(K, La);
-    for (let a = 0; a < La; a++) for (let b = 0; b < La; b++) { let s = 0; for (let c = 0; c < La; c++) s += Kinv[a * La + c] * M[c * La + b]; KinvM[a * La + b] = s; }
+    const KinvM = new Float64Array(nq * nq);
+    const Kinv = invert(K, nq);
+    for (let a = 0; a < nq; a++) for (let b = 0; b < nq; b++) { let s = 0; for (let c = 0; c < nq; c++) s += Kinv[a * nq + c] * M[c * nq + b]; KinvM[a * nq + b] = s; }
     const w1 = 1 / Math.sqrt(Math.max(power(KinvM), 1e-12));
     if (!fundamental) fundamental = w1;
     nSub = Math.min(64, Math.max(4, Math.ceil(dtReal * wMax / 1.2)));
     const dt = dtReal / nSub;
     const beta = 2 * tune.damping / fundamental;
-    const MC = new Float64Array(La * La);
-    for (let i = 0; i < La * La; i++) MC[i] = M[i] + dt * beta * K[i];
-    A = invert(MC, La);
+    const MC = new Float64Array(nq * nq);
+    for (let i = 0; i < nq * nq; i++) MC[i] = M[i] + dt * beta * K[i];
+    A = invert(MC, nq);
   }
   let fundamental = 0;
+  let nQ = 0, rackBroken = false;
   /** Effective-gravity factor 1 + a_z/g from the vertical ground motion (DEM: 0.6 x PGA). */
   let vScale = 1;
   const weightAbove = new Float64Array(L);
@@ -393,7 +463,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     if (!list.length) return [0, 0];
     const force = (f: Bond, d: number) => {
       const strain = (d - dX * f.x - dY * f.y) / f.gauge;
-      if (f.broken) return Math.min(f.k * f.gauge * strain, f.N0 * vScale);
+      if (f.broken) return Math.min(f.k * f.gauge * strain, f.N0);
       if (f.law === Law.Steel) {
         const e = strain - f.plastic;
         return f.k * f.gauge * Math.max(-f.eps_y, Math.min(f.eps_y, e));
@@ -402,7 +472,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     };
     const slope = (f: Bond, d: number) => {
       const strain = (d - dX * f.x - dY * f.y) / f.gauge;
-      if (f.broken) return f.k * f.gauge * strain < f.N0 * vScale ? f.k : 0;
+      if (f.broken) return f.k * f.gauge * strain < f.N0 ? f.k : 0;
       if (f.law === Law.Steel) { const e = strain - f.plastic; return Math.abs(e) < f.eps_y ? f.k : 0; }
       return f.k;
     };
@@ -459,7 +529,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   }
 
   // ---------------------------------------------------------------- chain step
-  const QX = new Float64Array(L), QY = new Float64Array(L), RX = new Float64Array(L), RY = new Float64Array(L);
+  const QX = new Float64Array(L + 1), QY = new Float64Array(L + 1), RX = new Float64Array(L + 1), RY = new Float64Array(L + 1);
   function chainSubsteps(agx: number, agy: number) {
     const La = active;
     if (!La) return;
@@ -479,19 +549,55 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
         QX[a] += vScale * pDelta[a] * Math.sin(phiX[a]) - agx * groundShare[a] + extQX[a];
         QY[a] += vScale * pDelta[a] * Math.sin(phiY[a]) - agy * groundShare[a] + extQY[a];
       }
-      for (let a = 0; a < La; a++) {
+      if (rackOn) {
+        const [fx, fy] = rackForces();
+        QX[La] = -fx + vScale * pDelta[La] * phiX[La] - agx * groundShare[La] + extQX[La];
+        QY[La] = -fy + vScale * pDelta[La] * phiY[La] - agy * groundShare[La] + extQY[La];
+      }
+      const nq = nQ;
+      for (let a = 0; a < nq; a++) {
         let rx = 0, ry = 0;
-        for (let b = 0; b < La; b++) { const m = M[a * La + b]; rx += m * velX[b]; ry += m * velY[b]; }
+        for (let b = 0; b < nq; b++) { const m = M[a * nq + b]; rx += m * velX[b]; ry += m * velY[b]; }
         RX[a] = rx + dt * QX[a]; RY[a] = ry + dt * QY[a];
       }
-      for (let a = 0; a < La; a++) {
+      for (let a = 0; a < nq; a++) {
         let vx = 0, vy = 0;
-        for (let b = 0; b < La; b++) { const m = A[a * La + b]; vx += m * RX[b]; vy += m * RY[b]; }
+        for (let b = 0; b < nq; b++) { const m = A[a * nq + b]; vx += m * RX[b]; vy += m * RY[b]; }
         accX[a] = (vx - velX[a]) / dt; accY[a] = (vy - velY[a]) / dt;
         velX[a] = vx; velY[a] = vy;
       }
-      for (let a = 0; a < La; a++) { phiX[a] += velX[a] * dt; phiY[a] += velY[a] * dt; }
+      for (let a = 0; a < nq; a++) { phiX[a] += velX[a] * dt; phiY[a] += velY[a] * dt; }
     }
+  }
+
+  /** Belfry racking: elastic-perfectly-plastic per axis, capacity = steel yield + pier rocking. */
+  function rackForces(): [number, number] {
+    const r = rack!;
+    const capacity = r.k * r.yieldDisp + vScale * rackWeight * 2 * r.c / r.h;
+    const out: [number, number] = [0, 0];
+    for (let axis = 0; axis < 2; axis++) {
+      const u = axis ? phiY[active] : phiX[active];
+      let f = r.k * (u - rackPlastic[axis]);
+      if (Math.abs(f) > capacity) {
+        const target = u - Math.sign(f) * capacity / r.k;
+        rackAccum += Math.abs(target - rackPlastic[axis]);
+        rackPlastic[axis] = target;
+        f = Math.sign(f) * capacity;
+      }
+      out[axis] = f;
+    }
+    rackDemand = Math.max(rackDemand, Math.hypot(out[0], out[1]) / capacity, rackAccum / r.fractureDisp);
+    if (rackAccum >= r.fractureDisp) fractureRack();
+    return out;
+  }
+  let rackDemand = 0;
+  function fractureRack() {
+    if (rackBroken) return;
+    rackBroken = true;
+    const t = rackPlastic;
+    void t;
+    for (const f of fibers[rackLevel]) breakBond(f, 'belfry piers fracture (racking)');
+    for (const f of intraByLevel[rackLevel]) breakBond(f, 'belfry piers fracture (racking)');
   }
 
   /** Shear, intra-link bonds, flood demand, and rocking release (once per physics substep). */
@@ -505,6 +611,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
         const d = a < k ? linkH[a] : a === k ? linkCom[k] : 0;
         ax += d * accX[a]; ay += d * accY[a];
       }
+      if (rackOn) { const d = rackShape(k, base[k] + linkCom[k]); ax += d * accX[La]; ay += d * accY[La]; }
       vx += linkMass[k] * ax - extFX[k]; vy += linkMass[k] * ay - extFY[k];
       const list = fibers[k];
       if (!list.length) continue;
@@ -515,7 +622,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
         if (f.broken) continue;
         if (f.law !== Law.Steel) {
           const strain = (delta0[k] - dX * f.x - dY * f.y) / f.gauge;
-          const lim = (f.eps_s + f.mu * Math.max(0, f.epsC0 * vScale - strain)) * f.weak;
+          const lim = (f.eps_s + f.mu * Math.max(0, f.epsC0 - strain)) * f.weak;
           f.demand = Math.max(f.demand, gamma / lim);
           if (gamma >= lim) { breakBond(f, f.law === Law.Tie ? 'tie fails' : 'bed slides (Mohr-Coulomb)'); continue; }
         }
@@ -624,13 +731,13 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       ux += linkH[a] * Math.sin(phiX[a]); uy += linkH[a] * Math.sin(phiY[a]);
       uz += linkH[a] * (Math.cos(phiX[a]) * Math.cos(phiY[a]) - 1);
     }
+    if (rackOn) { const sh = rackShape(j, rest[i][2] * mpu); ux += sh * phiX[active]; uy += sh * phiY[active]; }
     const fx = j < active ? phiX[j] : 0, fy = j < active ? phiY[j] : 0;
     const q = quatFromRotationVector(-fy, fx, 0);
     const local = [rest[i][0], rest[i][1], rest[i][2] - base[j] / mpu];
     const r = rotateVec(q, local);
-    const [gx, gy] = drive === 'quake' ? hereGroundScene() : [0, 0];
     return {
-      position: [gx + ux / mpu + r[0], gy + uy / mpu + r[1], base[j] / mpu + uz / mpu + r[2]],
+      position: [ux / mpu + r[0], uy / mpu + r[1], base[j] / mpu + uz / mpu + r[2]],
       rotation: q,
     };
   }
@@ -638,21 +745,18 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     const j = level[i];
     let vx = 0, vy = 0;
     for (let a = 0; a < j && a < active; a++) { vx += linkH[a] * velX[a]; vy += linkH[a] * velY[a]; }
+    if (rackOn) { const sh = rackShape(j, rest[i][2] * mpu); vx += sh * velX[active]; vy += sh * velY[active]; }
     const wx = j < active ? velX[j] : 0, wy = j < active ? velY[j] : 0;
     const z = rest[i][2] * mpu - base[j];
     vx += wx * z; vy += wy * z;
     const vz = -(wx * rest[i][0] + wy * rest[i][1]) * mpu;
-    // ground velocity (scene)
-    const gvx = drive === 'quake' ? (hereGround[0] - prevGround[0]) * height / sub : 0;
-    const gvy = drive === 'quake' ? (hereGround[1] - prevGround[1]) * height / sub : 0;
-    return [vx * toScene + gvx, vy * toScene + gvy, vz * toScene];
+    return [vx * toScene, vy * toScene, vz * toScene];
   }
   function hereGroundScene(): [number, number] { return [hereGround[0] * height, hereGround[1] * height]; }
 
   function syncKinematic(teleport: boolean) {
     if (teleport) {
-      const [gx, gy] = drive === 'quake' ? hereGroundScene() : [0, 0];
-      groundBody.setTranslation({ x: gx, y: gy, z: -ghz }, false);
+      groundBody.setTranslation({ x: 0, y: 0, z: -ghz }, false);
     }
     for (let i = 0; i < n; i++) {
       const body = kin[i];
@@ -790,7 +894,8 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       const body = cluster.body;
       if (body.isSleeping()) continue;
       const v = body.linvel(), w = body.angvel();
-      const dv = [v.x - cluster.prevLin[0], v.y - cluster.prevLin[1], v.z - cluster.prevLin[2] + gravity * sub];
+      const gv = world.gravity;
+      const dv = [v.x - cluster.prevLin[0] - gv.x * sub, v.y - cluster.prevLin[1] - gv.y * sub, v.z - cluster.prevLin[2] - gv.z * sub];
       const aG = Math.hypot(dv[0], dv[1], dv[2]) / sub / gravity;
       const prevLin = cluster.prevLin, prevAng = cluster.prevAng;
       cluster.prevLin = [v.x, v.y, v.z]; cluster.prevAng = [w.x, w.y, w.z];
@@ -798,16 +903,20 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       const dyn = aG - 1;
       const F = cluster.massReal * dyn * G;
       const memberSet = new Set(cluster.members);
-      const contact = new Set<number>();
+      const contact = new Set<number>(), struck = new Set<number>();
       for (const i of cluster.members) {
         const col = colliderOf[i]!;
         world.contactPairsWith(col, (other) => {
           const o = ownerOfCollider.get(other.handle);
           if (o !== undefined && memberSet.has(o)) return;
-          world.contactPair(col, other, (manifold) => { if (manifold.numContacts() > 0) contact.add(i); });
+          world.contactPair(col, other, (manifold) => {
+            if (manifold.numContacts() > 0) { contact.add(i); if (o !== undefined && standing[o]) struck.add(o); }
+          });
         });
       }
       if (!contact.size) continue;
+      // The standing stump takes the same force through the bonds under the struck members.
+      if (struck.size) crushStanding(struck, F);
       const layer = cluster.members.flatMap((i) => contact.has(i) ? bondsOf[i].filter((b) => !b.broken && b.b >= 0 && memberSet.has(b.a === i ? b.b : b.a) && !(contact.has(b.a) && contact.has(b.b))) : []);
       const area = layer.reduce((s, b) => s + b.area, 0);
       if (!layer.length || area <= 0) continue;
@@ -832,6 +941,26 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       const ang = [0, 1, 2].map((k) => prevAng[k] + ([w.x, w.y, w.z][k] - prevAng[k]) * keep);
       const rest_ = new Set(comps.filter((comp) => !comp.some((i) => contact.has(i))).flat());
       splitCluster(cluster, comps, { lin, ang, members: rest_ });
+    }
+  }
+
+  function crushStanding(struck: Set<number>, F: number) {
+    const layer: Bond[] = [];
+    for (const i of struck) for (const b of bondsOf[i]) {
+      if (b.broken) continue;
+      const o = b.a === i ? b.b : b.a;
+      if (o >= 0 && struck.has(o)) continue;
+      layer.push(b);
+    }
+    const area = layer.reduce((s, b) => s + b.area, 0);
+    if (!layer.length || area <= 0) return;
+    const eps = F / (E * area);
+    for (const b of layer) {
+      if (b.law === Law.Steel) {
+        const s = bondLaw.steel(eps, b.plastic, b.accumulated, b, b.weak);
+        b.plastic = s.plastic; b.accumulated = s.accumulated;
+        if (s.fractured) breakBond(b, 'crushed: steel fractures');
+      } else if (eps >= b.eps_t * b.weak) breakBond(b, 'crushed: bond breaks');
     }
   }
 
@@ -873,28 +1002,38 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     return peak;
   }
   const proxyPga = measurePga();
-  /** Vertical record of the DEM study: same envelope, 25 and 33 rad/s, peak 0.6 x the horizontal PGA. */
-  const verticalShape = (t: number, s: number) => {
-    const window = shakingWindow(s);
-    const env = t > 0 && t < window ? Math.sin(Math.PI * t / window) ** 2 : 0;
-    return env * (0.0010 * Math.sin(25 * t) + 0.0006 * Math.sin(33 * t + 1.3));
-  };
-  const verticalPeak = (s: number) => {
-    const dt = 1 / 480;
-    let peak = 1e-12;
-    for (let t = dt; t < shakingWindow(s); t += dt) {
-      peak = Math.max(peak, Math.abs(verticalShape(t + dt, s) - 2 * verticalShape(t, s) + verticalShape(t - dt, s)) / (dt * dt));
+  /**
+   * The offline DEM's ground record, in real metres and seconds: the playground proxy's
+   * high-frequency shape scaled to the scenario PGA, plus the long-period sway of great
+   * earthquakes (0.25 m at 4.4 rad/s, 0.10 m at 6.9 rad/s, times excess/2) and a vertical
+   * component at 0.6 x PGA. Same envelope and window as quakeProxy.ground().
+   */
+  const record = (() => {
+    let key = -1, hfScale = 1, vScalePeak = 1, lpa = 0, window = 1;
+    const env = (t: number) => t > 0 && t < window ? Math.sin(Math.PI * t / window) ** 2 : 0;
+    const hf = (t: number) => [env(t) * (0.005 * Math.sin(14 * t) + 0.0015 * Math.sin(23 * t)), env(t) * 0.0028 * Math.sin(16 * t)];
+    const vz = (t: number) => env(t) * (0.0010 * Math.sin(25 * t) + 0.0006 * Math.sin(33 * t + 1.3));
+    const h = 1e-3;
+    const acc = (f: (t: number) => number, t: number) => (f(t + h) - 2 * f(t) + f(t - h)) / (h * h);
+    function prepare(s: number) {
+      if (key === s) return;
+      key = s; window = shakingWindow(s); lpa = magnitudeExcess(s) / 2;
+      let peakH = 1e-12, peakV = 1e-12;
+      for (let t = 0; t < window; t += 1 / 600) {
+        peakH = Math.max(peakH, Math.hypot(acc((u) => hf(u)[0], t), acc((u) => hf(u)[1], t)));
+        peakV = Math.max(peakV, Math.abs(acc(vz, t)));
+      }
+      const pga = 0.155023 * s * G;
+      hfScale = pga / peakH; vScalePeak = tune.verticalRatio * pga / peakV;
     }
-    return peak;
-  };
-  let verticalNorm = { strength: -1, peak: 1 };
-  function verticalAccel(t: number) {
-    if (tune.verticalRatio <= 0 || strength <= 0) return 0;
-    if (verticalNorm.strength !== strength) verticalNorm = { strength, peak: verticalPeak(strength) };
-    const dt = sub / lambda;
-    const a = (verticalShape(t + dt, strength) - 2 * verticalShape(t, strength) + verticalShape(t - dt, strength)) / (dt * dt);
-    return tune.verticalRatio * 0.155023 * strength * G * a / verticalNorm.peak;
-  }
+    return (t: number, s: number): [number, number, number] => {
+      if (s <= 0 || t <= 0 || t >= window && key === s) return [0, 0, 0];
+      prepare(s);
+      const ux = (u: number) => hfScale * hf(u)[0] + env(u) * lpa * 0.25 * Math.sin(4.4 * u);
+      const uy = (u: number) => hfScale * hf(u)[1] + env(u) * lpa * 0.10 * Math.sin(6.9 * u + 0.7);
+      return [acc(ux, t), acc(uy, t), vScalePeak * acc(vz, t)];
+    };
+  })();
 
   function runSubsteps(maxSubsteps: number, timeBudgetMs: number): number {
     const started = performance.now();
@@ -910,17 +1049,16 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       if (hydroLoads) foldHydro();
       const c0 = performance.now();
       if (drive === 'quake') {
-        prevGround = hereGround;
         hereGround = groundMotion(time, strength) as [number, number];
         const next = groundMotion(time + sub, strength);
         // Second difference of the proxy record (scene units), as real acceleration scaled to the scenario PGA.
-        const sx = (next[0] - 2 * hereGround[0] + prevGround[0]) * height / (sub * sub);
-        const sy = (next[1] - 2 * hereGround[1] + prevGround[1]) * height / (sub * sub);
-        groundAccel = [sx / gravity * G * pgaScale, sy / gravity * G * pgaScale];
-        vScale = 1 + verticalAccel(time) / G;
+        void next;
+        const [ax, ay, az] = record(time * lambda, strength);
+        groundAccel = [ax, ay];
+        vScale = 1 + az / G;
       } else {
         vScale = 1;
-        prevGround = [0, 0]; hereGround = [0, 0]; groundAccel = [0, 0];
+        hereGround = [0, 0]; groundAccel = [0, 0];
       }
       chainSubsteps(groundAccel[0], groundAccel[1]);
       checkBonds(groundAccel[0], groundAccel[1]);
@@ -928,8 +1066,9 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       const c1 = performance.now();
       chainMs += c1 - c0;
       if (dynamicCount > 0) {
-        const [gx, gy] = drive === 'quake' ? hereGroundScene() : [0, 0];
-        groundBody.setNextKinematicTranslation({ x: gx, y: gy, z: -ghz });
+        // Rapier runs in the ground's frame: the record's acceleration enters as a pseudo-gravity
+        // (the visual ground offset of quakeProxy.ground() is added only to reported poses).
+        world.gravity = { x: -gravity * groundAccel[0] / G, y: -gravity * groundAccel[1] / G, z: -gravity * vScale };
         syncKinematic(false);
         world.step();
         checkImpacts();
@@ -965,6 +1104,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       const fx = load.drag[0] * massReal[i] * G, fy = load.drag[1] * massReal[i] * G;
       const z = load.centerZ * mpu - base[j];
       for (let a = 0; a <= j; a++) { const d = a < j ? linkH[a] : z; extQX[a] += fx * d; extQY[a] += fy * d; }
+      if (rackOn) { const sh = rackShape(j, load.centerZ * mpu); extQX[active] += fx * sh; extQY[active] += fy * sh; }
       extFX[j] += fx; extFY[j] += fy;
     }
   }
@@ -986,13 +1126,14 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     const j = level[i];
     if (j >= active) return;
     const z = rest[i][2] * mpu - base[j];
-    const La = active;
-    const qx = new Float64Array(La), qy = new Float64Array(La);
+    const La = active, nq = nQ;
+    const qx = new Float64Array(nq), qy = new Float64Array(nq);
     for (let a = 0; a <= j; a++) { const d = a < j ? linkH[a] : z; qx[a] = ix * d; qy[a] = iy * d; }
-    const Minv = invert(M, La);
-    for (let a = 0; a < La; a++) {
+    if (rackOn) { const sh = rackShape(j, rest[i][2] * mpu); qx[La] = ix * sh; qy[La] = iy * sh; }
+    const Minv = invert(M, nq);
+    for (let a = 0; a < nq; a++) {
       let dx = 0, dy = 0;
-      for (let b = 0; b < La; b++) { dx += Minv[a * La + b] * qx[b]; dy += Minv[a * La + b] * qy[b]; }
+      for (let b = 0; b < nq; b++) { dx += Minv[a * nq + b] * qx[b]; dy += Minv[a * nq + b] * qy[b]; }
       velX[a] += dx; velY[a] += dy;
     }
   }
@@ -1000,12 +1141,13 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   // ---------------------------------------------------------------- facade for flood / meteor
   const bodyIds = parts.map((part) => part.id);
   function bodyState(i: number): BodyState {
+    const [gx, gy] = drive === 'quake' ? hereGroundScene() : [0, 0];
     if (standing[i]) {
       const pose = standingPose(i);
-      return { id: parts[i].id, position: pose.position, rotation: pose.rotation };
+      return { id: parts[i].id, position: [pose.position[0] + gx, pose.position[1] + gy, pose.position[2]], rotation: pose.rotation };
     }
     const pose = memberWorld(i);
-    return { id: parts[i].id, position: pose.p as [number, number, number], rotation: pose.q as [number, number, number, number] };
+    return { id: parts[i].id, position: [pose.p[0] + gx, pose.p[1] + gy, pose.p[2]], rotation: pose.q as [number, number, number, number] };
   }
   function jointState(b: Bond): JointState {
     return { id: b.id, bodyA: parts[b.a].id, bodyB: b.b < 0 ? GROUND : parts[b.b].id, intact: !b.broken, separation: 0, angle: 0,
@@ -1089,8 +1231,20 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
         standing: standingCount, released: n - standingCount, clusters: clusters.size, substepsPerStep: nSub,
         fundamentalPeriodS: 2 * Math.PI / fundamental, chainMs: lastChainMs, rapierMs: lastRapierMs, rocking: rockingSeen,
         pgaScale,
+        rack: rack ? { on: rackOn, broken: rackBroken, accumOverFracture: +(rackAccum / rack.fractureDisp).toFixed(3), demand: +rackDemand.toFixed(2), periodS: +(2 * Math.PI / Math.sqrt(rack.k / Math.max(rackWeight / G, 1))).toFixed(2), yieldDispMm: +(rack.yieldDisp * 1e3).toFixed(2), fractureDispMm: +(rack.fractureDisp * 1e3).toFixed(1) } : null,
         debug: { K0: [...K0].map((v) => +v.toExponential(2)), fibers: fibers.map((f) => f.length), linkH: [...linkH].map((v) => +v.toFixed(2)), linkMass: [...linkMass].map((v) => Math.round(v / 1000)), base: [...base].map((v) => +v.toFixed(1)) },
       };
+    },
+    /** Per-interface peak demand of the steel and mortar fibers (diagnostics). */
+    interfaceDemand() {
+      return fibers.map((list) => {
+        let steel = 0, mortar = 0, plastic = 0;
+        for (const f of list) {
+          if (f.law === Law.Steel) { steel = Math.max(steel, f.demand); plastic = Math.max(plastic, f.accumulated / f.eps_u); }
+          else mortar = Math.max(mortar, f.broken ? 1 : f.demand);
+        }
+        return [+steel.toFixed(2), +plastic.toFixed(2), +mortar.toFixed(2)];
+      });
     },
     /** Top of the standing tower and its lean (real metres), from the chain. */
     standingTop() {
@@ -1110,6 +1264,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       time = 0; firstBreak = Infinity; lastStepMs = 0; lastSubsteps = 0; leftover = 0; rockingSeen = 0;
       meteorPlan = null;
       standing.fill(1); parked.fill(0);
+      rackBroken = false; rackOn = false; rackPlastic[0] = rackPlastic[1] = 0; rackAccum = 0; rackDemand = 0;
       stress.fill(0); release.fill(Infinity);
       breakLog.length = 0; events.length = 0;
       for (const b of bonds) { b.broken = false; b.plastic = 0; b.accumulated = 0; b.yielded = false; b.demand = 0; }
@@ -1120,7 +1275,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       pgaScale = REFERENCE_PGA / proxyPga;
       buildWorld();
       rebuildChain();
-      prevGround = groundMotion(-sub, strength) as [number, number]; hereGround = groundMotion(0, strength) as [number, number];
+      hereGround = groundMotion(0, strength) as [number, number];
     },
     step(dt: number, limits?: QuakeStepLimits) {
       leftover += Number.isFinite(dt) ? Math.max(0, dt) : 0;
@@ -1162,7 +1317,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     },
     setDrive(next: PhysicsDrive) {
       drive = next;
-      if (drive === 'still') { hereGround = [0, 0]; prevGround = [0, 0]; }
+      if (drive === 'still') { hereGround = [0, 0]; }
     },
     centerOfMass(): [number, number, number] {
       const c = centerOfMass(parts.map((_p, i) => ({ mass: sceneMass[i], position: bodyState(i).position })));
