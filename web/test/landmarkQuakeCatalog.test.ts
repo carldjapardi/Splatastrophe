@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import catalog from '../public/catalog.json';
 import {
   catalogQuakeProfiles,
@@ -11,7 +13,8 @@ import {
 import { createLandmarkQuakeSim, quakeFrameLimits } from '../src/playground/landmarkQuakeSim';
 import type { BodyState } from '../src/physics';
 
-const artifacts = '/workspace/splatastrophe-gravity-artifacts';
+// Debug snapshots: SPLATASTROPHE_ARTIFACTS overrides; otherwise a temp dir (CI has no /workspace).
+const artifacts = process.env.SPLATASTROPHE_ARTIFACTS ?? join(tmpdir(), 'splatastrophe-gravity-artifacts');
 const snapTimes = [0, 2, 4.8, 6];
 
 const catalogNames = Object.fromEntries(
