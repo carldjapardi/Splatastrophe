@@ -57,3 +57,26 @@ The slider goes up to Mw 10. Above Mw 8 the motion is extrapolated, not taken fr
 |---|---|---|
 | Sather | top story (belfry piers, arcades, crown, spire) and level-6/2 cladding fall onto the plaza; bells stay on the core | shaft breaks at the 4th course; upper half, bells and belfry fall; bottom 3 courses stand |
 | Gate | entablature, attic and Quadriga drop; most upper drums and both porticos fall (about 60/72) | about 62/72 down, lower drums of groups 1/3/5 stand |
+
+## Sather Tower v2: bonded-tower model (CB-5)
+
+`web/scripts/sather_tower_v2.py` re-splits the Campanile by construction: 495 bodies, 1797 bonds
+(steel frame columns/girders per story, 2–3 m granite cladding panels, floors and stair core,
+belfry piers/arches/bells, crown ring, hollow spire and lantern). Layout `model: "bonded-tower"`
+dispatches to `web/src/playground/bondedTowerSim.ts`:
+
+- Standing tower = 19-link reduced fiber chain (two tilt axes per link) plus a belfry racking DOF;
+  members are kinematic Rapier boxes. Released bonded clusters become compound dynamic bodies.
+- Bond laws from the offline DEM: mortar tension 2.5e-4, Mohr-Coulomb 5e-4 + 0.7 x compression,
+  ties 1e-4 (200 kPa at E = 2 GPa), steel EPP yield 3.07e-4 with fracture after 1.5% plastic
+  strain localized in a 0.25 m hinge, weak splices 0.35x on fracture (as in the DEM kernel).
+  Strains are relative to the gravity-settled state, so gravity alone breaks nothing.
+- Driven by the DEM ground record in real seconds (lambda = 1, real gravity): proxy HF shape
+  scaled to the scenario PGA, long-period sway above Mw 8, vertical at 0.6 x PGA. Rapier runs
+  in the ground frame with the record as pseudo-gravity; the visual ground offset is added to poses.
+- Calibration knobs: `steelGradePower` 1 and `hingeGradePower` 2 (lower columns are deeper, so
+  they are stronger and spread their hinges), damping 4%.
+
+Outcomes (headless, 60 Hz): M6.5 ~11-19 mortar beds crack, all standing; M8 ~45-70 cracks incl.
+belfry beds, all standing; M9 steel yields, all standing; M10 belfry piers fracture first (~2.9 s),
+belfry, crown and spire fall, the shaft frame stands to ~60 m with cladding stripped.

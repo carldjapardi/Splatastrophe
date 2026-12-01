@@ -10,6 +10,7 @@ import { parseCatalog } from '../src/playground/catalog';
 import { earthquakeDuration } from '../src/playground/landmarkEarthquake';
 import { currentMagnitude, ground, magnitudeExcess, maxMagnitude, scenarioPga, setMagnitude } from '../src/playground/quakeProxy';
 import { quakeFrameLimits } from '../src/playground/landmarkQuakeSim';
+import { bondLaw } from '../src/playground/bondedTowerSim';
 import { createStructuralQuakeSim, leverShares, STATIC_CHUNK_ID, type StructuralLayoutJson } from '../src/playground/structuralQuakeSim';
 
 type Layout = StructuralLayoutJson & { meansAabb: [number[], number[]] };
@@ -26,7 +27,9 @@ describe.each(landmarks)('%s structural layout', (name) => {
 
   it('has named members with rationale, materials, and non-overlapping boxes', () => {
     expect(json.parts.length).toBeGreaterThan(30);
-    expect(json.parts.length + 1).toBeLessThanOrEqual(80);
+    // Sather Tower v2 follows the construction member by member (~500 bodies); the Gate stays coarse.
+    if (name === 'sather-tower') { expect(json.parts.length).toBeGreaterThanOrEqual(300); expect(json.parts.length).toBeLessThanOrEqual(1000); }
+    else expect(json.parts.length + 1).toBeLessThanOrEqual(80);
     const tol = 1e-4 * (json.metersPerUnit > 10 ? 1 : 50);
     for (const part of json.parts) {
       expect(part.rationale.length).toBeGreaterThan(30);
@@ -98,18 +101,34 @@ const dropOf = (sim: Awaited<ReturnType<typeof createStructuralQuakeSim>>, id: s
   return (rest[2] - sim.pose(id).position[2]) / sim.layout.height;
 };
 
-it('Sather Tower: M6.5 yields the belfry and shaft without collapse; M8 drops the spire', async () => {
+const standingCount = (sim: { isStanding?: (id: string) => boolean }, json: Layout) => json.parts.filter((part) => sim.isStanding!(part.id)).length;
+
+it('Sather Tower: gravity alone breaks nothing (pre-settled bonds)', async () => {
+  const json = load('sather-tower');
+  const sim = await createStructuralQuakeSim(json, { base: baseOf(json), strength: 0 });
+  for (let f = 1; f <= 4 * 60; f++) sim.advanceTo(f / 60);
+  expect(sim.events.length).toBe(0);
+  expect(standingCount(sim as never, json)).toBe(json.parts.length);
+  sim.dispose();
+}, 60_000);
+
+it('Sather Tower: M6.5 stands with minor mortar cracks; M8 cracks more, into the belfry, and still stands', async () => {
   const json = load('sather-tower');
   const m65 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: 1 });
-  m65.advanceTo(8);
-  expect(m65.events.some((event) => event.mode === 'plastic hinge' && event.joint.includes('belfry-pier'))).toBe(true);
-  expect(dropOf(m65, 'crown')).toBeLessThan(0.05);
-  expect(dropOf(m65, 'core-6')).toBeLessThan(0.05);
+  for (let f = 1; f <= 8 * 60; f++) m65.advanceTo(f / 60);
+  expect(standingCount(m65 as never, json)).toBe(json.parts.length);
+  expect(m65.events.length).toBeGreaterThan(0);
+  expect(m65.events.length).toBeLessThan(0.05 * json.joints.length);
+  expect(m65.events.every((event) => event.mode.startsWith('bed opens'))).toBe(true);
+  expect(dropOf(m65, 'finial')).toBeLessThan(0.01);
+  const cracks65 = m65.events.length;
   m65.dispose();
   const m8 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: 0.266498 / 0.155023 });
-  m8.advanceTo(8);
-  expect(dropOf(m8, 'spire-upper')).toBeGreaterThan(0.3);
-  expect(dropOf(m8, 'core-6')).toBeLessThan(0.05);
+  for (let f = 1; f <= 8 * 60; f++) m8.advanceTo(f / 60);
+  expect(m8.events.length).toBeGreaterThan(cracks65);
+  expect(m8.events.some((event) => event.joint.includes('belfry'))).toBe(true);
+  expect(m8.events.some((event) => /fractures/.test(event.mode))).toBe(false);
+  expect(standingCount(m8 as never, json)).toBe(json.parts.length);
   m8.dispose();
 }, 60_000);
 
@@ -201,17 +220,21 @@ describe('Mw 9 and 10 stress tests', () => {
     sim.dispose();
   }, 60_000);
 
-  it('Sather Tower: Mw 9 drops the belfry, crown and spire; Mw 10 brings down the upper shaft', async () => {
+  it('Sather Tower: Mw 9 yields steel but stands; Mw 10 fails from the top (belfry piers, crown, spire) and leaves the shaft frame', async () => {
     const json = load('sather-tower');
     const m9 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: strengthAt(9) });
     play(m9, 12);
-    for (const id of ['crown', 'spire-upper', 'belfry-pier-ne']) expect(dropOf(m9, id)).toBeGreaterThan(0.05);
-    expect(dropOf(m9, 'core-3')).toBeLessThan(0.05);
+    expect(m9.events.some((event) => event.mode === 'steel yields')).toBe(true);
+    for (const id of ['belfry-pier-ne', 'crown-truss', 'finial', 's6-col-e1']) expect(dropOf(m9, id)).toBeLessThan(0.05);
     m9.dispose();
     const m10 = await createStructuralQuakeSim(json, { base: baseOf(json), strength: strengthAt(10) });
     play(m10, 12);
-    expect(dropOf(m10, 'core-5')).toBeGreaterThan(0.05);
-    expect(json.parts.filter((part) => dropOf(m10, part.id) > 0.05).length).toBeGreaterThanOrEqual(20);
+    const fractures = m10.events.filter((event) => /fractures/.test(event.mode));
+    expect(fractures[0].joint).toContain('belfry-pier');
+    for (const id of ['spire-2-e', 'finial', 'lantern']) expect(dropOf(m10, id)).toBeGreaterThan(0.5);
+    for (const id of ['belfry-pier-ne', 'belfry-pier-sw', 'crown-truss']) expect((m10 as { isStanding?: (id: string) => boolean }).isStanding!(id)).toBe(false);
+    for (const id of ['s1-col-e1', 's6-col-e1']) expect(dropOf(m10, id)).toBeLessThan(0.05);
+    expect(json.parts.filter((part) => dropOf(m10, part.id) > 0.05).length).toBeGreaterThanOrEqual(60);
     m10.dispose();
   }, 60_000);
 
@@ -227,4 +250,29 @@ describe('Mw 9 and 10 stress tests', () => {
     expect(json.parts.filter((part) => dropOf(m10, part.id) > 0.05).length).toBeGreaterThanOrEqual(50);
     m10.dispose();
   }, 60_000);
+});
+
+describe('bonded-tower bond laws (DEM)', () => {
+  const mortar = { eps_t: 2.5e-4, eps_s: 5e-4, mu: 0.7 };
+  const steel = { eps_y: 3.07e-4, eps_u: 0.015 };
+  it('mortar opens in tension at 2.5e-4 and slides at 5e-4 + 0.7 x compression; weak courses at 0.35x', () => {
+    expect(bondLaw.mortarFails(2.4e-4, 0, 0, mortar)).toBeNull();
+    expect(bondLaw.mortarFails(2.5e-4, 0, 0, mortar)).toBe('bed opens (tension)');
+    expect(bondLaw.mortarFails(0.9e-4, 0, 0, mortar, 0.35)).toBe('bed opens (tension)');
+    expect(bondLaw.mortarFails(0, 5.5e-4, 1e-4, mortar)).toBeNull();
+    expect(bondLaw.mortarFails(0, 5.8e-4, 1e-4, mortar)).toBe('bed slides (Mohr-Coulomb)');
+  });
+  it('steel is elastic-perfectly-plastic and fractures after 1.5% accumulated plastic strain (0.525% weak)', () => {
+    const e = bondLaw.steel(2e-4, 0, 0, steel);
+    expect(e.plastic).toBe(0); expect(e.stress).toBeCloseTo(2e-4, 12);
+    const y = bondLaw.steel(1e-3, 0, 0, steel);
+    expect(y.stress).toBeCloseTo(3.07e-4, 12); expect(y.accumulated).toBeCloseTo(1e-3 - 3.07e-4, 12); expect(y.fractured).toBe(false);
+    let p = 0, acc = 0, broke = -1;
+    for (let cycle = 0; cycle < 40 && broke < 0; cycle++) {
+      for (const strain of [4e-3, -4e-3]) { const r = bondLaw.steel(strain, p, acc, steel); p = r.plastic; acc = r.accumulated; if (r.fractured) { broke = cycle; break; } }
+    }
+    expect(acc).toBeGreaterThanOrEqual(0.015);
+    expect(bondLaw.steel(0.006, 0, 0, steel, 0.35).fractured).toBe(true);
+    expect(bondLaw.steel(0.006, 0, 0, steel, 1).fractured).toBe(false);
+  });
 });
