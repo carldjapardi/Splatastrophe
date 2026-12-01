@@ -392,7 +392,43 @@ def section_for(j, kind, mat, byid, landmark, mpu):
     return sec
 
 
+def build_layout_sather_v2():
+    import sather_tower_v2 as v2
+    pr = v2.proposal()
+    d = load_ply("/workspace/structural-parts/work/sather.ply")
+    P = np.stack([d["x"], d["y"], d["z"]], 1).astype(np.float64)
+    parts = v2.fit(P)
+    mpu = pr["metersPerUnit"]
+    tol = 1e-4
+    bad = overlaps(parts, tol)
+    byid = {p["id"]: p for p in parts}
+    joints = []
+    for j in make_joints(parts, tol, 0.0, min_overlap=0.2 / mpu):
+        kind, mat = v2.joint_material(j, byid)
+        dims = [v * mpu for v in j["dims"]]
+        o = [k for k in range(3) if k != j["axis"]]
+        up = byid[j["upper"]]; lo = byid.get(j["lower"])
+        ext = lambda p: (p["max"][j["axis"]] - p["min"][j["axis"]]) * mpu
+        gauge = 0.5 * ext(up) + (0.5 * ext(lo) if lo else 0.5 * ext(up))
+        joints.append(dict(id=f"{j['lower']}|{j['upper']}", bodyA=j["upper"], bodyB=j["lower"], kind=kind, material=mat,
+                           axis=j["axis"], center=[float(v) for v in j["center"]], area=float(dims[o[0]] * dims[o[1]]),
+                           b=float(dims[o[0]]), d=float(dims[o[1]]), gauge_m=float(gauge), weak=bool(v2.is_weak(j))))
+    layout = dict(schemaVersion=2, id=pr["id"], model="bonded-tower", asset=f"models/{pr['asset']}", metersPerUnit=mpu,
+                  frame="SOG model frame (rotationX 0, z up). The runtime subtracts the motion base.",
+                  method="Grok Bot structural decomposition from SOG renders + cited sources, refit to splat percentiles; bond laws ported from the offline 303k-body DEM study. See scripts/sather_tower_v2.py.",
+                  summary=pr["summary"], sources=pr["sources"],
+                  seismic=dict(period_s=pr["period_s"], elf_k=pr["elf_k"], spectral_g=pr["spectral_g"],
+                               note="Bonded-tower model: the standing tower is a fiber-section chain driven by the ground acceleration; these ELF values are informative only."),
+                  bondLaws=dict(E=v2.E_SOFT, weakFactor=v2.WEAK_FACTOR, weakCourses=v2.WEAK_Z,
+                                note="Strains are measured from the gravity-settled state (pre-settle zeroes them), as in the DEM."),
+                  materials={k: dict(v) for k, v in v2.LAWS.items()},
+                  parts=parts, joints=joints, overlaps=bad)
+    return layout, P, d
+
+
 def build_layout(name):
+    if name == "sather-tower":
+        return build_layout_sather_v2()
     pr_fn, fit = {"sather-tower": (_sather_proposal, fit_sather), "brandenburg-gate": (_gate_proposal, fit_gate)}[name]
     pr = pr_fn()
     d = load_ply(f"/workspace/structural-parts/work/{'sather' if name == 'sather-tower' else 'gate'}.ply")
@@ -538,7 +574,7 @@ def fill_interior(layout, d, P):
         c = col[ijk[:, 0], ijk[:, 1], ijk[:, 2]] * 0.9
         pts.append(q + rng.uniform(-0.2, 0.2, q.shape) * sc); cols.append(np.clip(c, 0, 1)); owner.append(np.full(len(q), part["id"]))
         return len(q)
-    def emit_prism(part, round_):
+    def emit_prism(part, round_, color=None):
         sc = s
         inset = 0.18 / mpu
         a = np.array(part["min"]) + inset; b = np.array(part["max"]) - inset
@@ -550,14 +586,52 @@ def fill_interior(layout, d, P):
         if not len(g):
             return 0
         ijk = np.clip(np.floor((g - lo) / s).astype(int), 0, np.array(shape) - 1)
-        c = col[ijk[:, 0], ijk[:, 1], ijk[:, 2]] * 0.92
+        c = col[ijk[:, 0], ijk[:, 1], ijk[:, 2]] * 0.92 if color is None else np.tile(np.asarray(color, float), (len(g), 1)) * rng.uniform(0.93, 1.05, (len(g), 1))
         pts.append(g + rng.uniform(-0.2, 0.2, g.shape) * sc); cols.append(np.clip(c, 0, 1)); owner.append(np.full(len(g), part["id"]))
         return len(g)
     stats = {}
     concrete = (0.60, 0.58, 0.54); steel = (0.30, 0.30, 0.32); bronze = (0.55, 0.40, 0.18)
+    v2 = layout.get("model") == "bonded-tower"
     for part in layout["parts"]:
         role = part["role"]; n = 0
-        if role == "core":
+        if v2 and role in ("column", "girder"):
+            n += emit_prism(part, round_=False, color=concrete)
+        elif v2 and role == "pier":
+            n += emit_prism(part, round_=False)
+        elif v2 and role == "floor":
+            n += emit(in_box(part, 0.25 * s), part, concrete)
+        elif v2 and role == "stair":
+            # light shaft wall around the elevator plus switchback steel flights rising through the story
+            a = np.array(part["min"]); b = np.array(part["max"])
+            m = in_box(part, 0.3 * s)
+            r = np.maximum(np.abs(centers[..., 0] - 0.5 * (a[0] + b[0])), np.abs(centers[..., 1] - 0.5 * (a[1] + b[1])))
+            half = 0.5 * (b[0] - a[0])
+            n += emit(m & (r >= half - 1.3 * s), part, concrete)
+            h = b[2] - a[2]; flights = 4
+            fz = (centers[..., 2] - a[2]) / h * flights
+            k = np.floor(fz); frac = fz - k
+            run = a[1] + 0.2 * (b[1] - a[1]) + frac * 0.6 * (b[1] - a[1])
+            xs = np.where(k % 2 == 0, 0.25, -0.25) * (b[0] - a[0]) + 0.5 * (a[0] + b[0])
+            on = (np.abs(centers[..., 1] - run) <= 0.8 * s) & (np.abs(centers[..., 0] - xs) <= 0.2 * (b[0] - a[0]))
+            n += emit(m & on & (r < half - 1.3 * s), part, steel)
+        elif v2 and role == "mass":
+            a = np.array(part["min"]); b = np.array(part["max"])
+            bells = []
+            for fx, fy, rm in [(0.0, 0.0, 0.8), (0.55, 0.55, 0.35), (-0.55, 0.5, 0.3), (0.5, -0.6, 0.28)]:
+                cx = 0.5 * (a[0] + b[0]) + fx * 0.5 * (b[0] - a[0]); cy = 0.5 * (a[1] + b[1]) + fy * 0.5 * (b[1] - a[1])
+                rr = rm / mpu; top = a[2] + 0.75 * (b[2] - a[2])
+                for tt in np.linspace(0, 1, 9):
+                    rad = rr * (0.55 + 0.45 * tt); z = top - tt * 2.2 * rr
+                    for ang in np.linspace(0, 2 * np.pi, max(8, int(2 * np.pi * rad / (0.5 * s))), endpoint=False):
+                        bells.append((cx + rad * np.cos(ang), cy + rad * np.sin(ang), z))
+            n += emit(np.array(bells), part, bronze)
+            frame = in_box(part, 0.5 * s) & (np.abs(centers[..., 2] - (b[2] - s)) <= 0.5 * s)
+            n += emit(frame, part, steel)
+        elif v2 and role == "ring":
+            n += emit_facing(part)
+            if not n:
+                n += emit(in_box(part) & inside & ~near, part)
+        elif role == "core":
             # procedural hollow course: wall band, floors, elevator shaft and switchback stair
             a = np.array(part["min"]); b = np.array(part["max"])
             wall = part["hollow"]["wall_m"] / mpu
@@ -640,14 +714,27 @@ def assign_ids(points, parts, mpu, static_z_m=0.35, tol_m=1.5):
     lo = np.array([p["min"] for p in parts]); hi = np.array([p["max"] for p in parts])
     vol = np.prod(hi - lo, 1)
     best = np.full(len(points), -1); bestd = np.full(len(points), np.inf)
-    for s0 in range(0, len(points), 100_000):
-        q = points[s0:s0 + 100_000, None, :]
-        out = np.maximum(lo[None] - q, 0) + np.maximum(q - hi[None], 0)
+    many = len(parts) > 120
+    if many:
+        # Hundreds of members: score only the 48 boxes whose surfaces are nearest by center + half-diagonal.
+        from scipy.spatial import cKDTree
+        tree = cKDTree(0.5 * (lo + hi))
+    step = 20_000 if many else 100_000
+    for s0 in range(0, len(points), step):
+        q = points[s0:s0 + step, None, :]
+        if many:
+            _, cand = tree.query(points[s0:s0 + step], k=min(48, len(parts)))
+            L, H = lo[cand], hi[cand]
+        else:
+            cand = None; L, H = lo[None], hi[None]
+        out = np.maximum(L - q, 0) + np.maximum(q - H, 0)
         dist = np.linalg.norm(out, axis=2)
-        depth = np.minimum(q - lo[None], hi[None] - q).min(2)  # >0 inside
-        score = dist - 1e-6 * np.clip(depth, 0, None) / np.maximum(vol[None], 1e-12) ** (1 / 3)
+        depth = np.minimum(q - L, H - q).min(2)  # >0 inside
+        v = vol[cand] if many else vol[None]
+        score = dist - 1e-6 * np.clip(depth, 0, None) / np.maximum(v, 1e-12) ** (1 / 3)
         k = score.argmin(1)
-        best[s0:s0 + len(k)] = k; bestd[s0:s0 + len(k)] = dist[np.arange(len(k)), k]
+        r = np.arange(len(k))
+        best[s0:s0 + len(k)] = cand[r, k] if many else k; bestd[s0:s0 + len(k)] = dist[r, k]
     ids = best + 1
     zmin = min(p["min"][2] for p in parts)
     static = ((points[:, 2] - zmin) * mpu < static_z_m) & (bestd > 0) | (bestd * mpu > tol_m)
@@ -682,7 +769,9 @@ def main():
         print(json.dumps(report(sys.argv[2])))
         return
     name = sys.argv[2]
-    work = Path("/workspace/structural-parts/work")
+    import os
+    work = Path(os.environ.get("STRUCTURAL_WORK", "/workspace/structural-parts/work"))
+    work.mkdir(parents=True, exist_ok=True)
     if cmd == "build":
         layout, P, d = build_layout(name)
         Q, Cc, O, s, stats = fill_interior(layout, d, P)

@@ -174,7 +174,7 @@
       "name": "Sather Tower (Berkeley Campanile) · Preview",
       "fixture": "static-sog",
       "description": "Four exterior photographs show the faces of Berkeley’s Campanile. Laser measurements define its profile. The marble spire’s color was corrected to remove the blue cast. A Berkeley Street View photograph supplies the lighting on the north face. Earthquake physics uses 42 structural members (steel-frame core courses, granite facing, belfry piers, bells, crown and spire) with solid interiors.",
-      "asset": "models/sather-tower-parts-surface-8c77fba66a9d.sog",
+      "asset": "models/sather-tower-parts-surface-4412d94e23ba.sog",
       "attribution": "USGS 3DEP Alameda County 2021 lidar, public domain. Sather Tower photographs by BrokenSphere, Falcorian and Daniel L. Lu. Splatastrophe fitted the survey profile and rectified each photographed elevation. Adaptation CC BY-SA 4.0. Photo credits and licenses at https://splatastrophe.vercel.app/results/assets/catalog-detail-photo-credits.json. Additional surface color from Google Street View.",
       "camera": {
         "target": [

@@ -21,6 +21,7 @@ import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
 import { ground as groundMotion, magnitudeExcess, scenarioPga } from './quakeProxy';
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
 import type { HydroLoad, HydroMaterial } from './floodPhysics';
+import { createBondedTowerSim, isBondedTowerLayout } from './bondedTowerSim';
 import {
   applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
   planMeteorStrike, type PhysicsDrive,
@@ -139,6 +140,12 @@ export async function loadStructuralLayout(path: string, signal?: AbortSignal): 
 }
 
 export async function createStructuralQuakeSim(json: StructuralLayoutJson, options: StructuralQuakeSimOptions) {
+  // Sather Tower v2: ~500 construction members with the DEM bond laws (bondedTowerSim.ts).
+  if (isBondedTowerLayout(json)) return createBondedTowerSim(json, options);
+  return createLoadPathSim(json, options);
+}
+
+async function createLoadPathSim(json: StructuralLayoutJson, options: StructuralQuakeSimOptions) {
   const mpu = json.metersPerUnit;
   const material = structuralMaterial;
   const groundTop = Math.min(...json.parts.map((part) => part.min[2])) - options.base[2];
