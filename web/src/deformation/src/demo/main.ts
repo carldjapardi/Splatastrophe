@@ -6,6 +6,10 @@ import { mountViewer } from '../../../playground/viewer';
 import { scenarioPga, setMagnitude } from '../../../playground/quakeProxy';
 const picker = required<HTMLDetailsElement>('scene-picker');
 const gallery = required<HTMLElement>('scene-gallery');
+const featuredScenes = required<HTMLElement>('scene-featured');
+const moreScenes = required<HTMLElement>('scene-additional');
+const moreToggle = required<HTMLButtonElement>('scene-more');
+const featuredIds = ['westmount-city-hall', 'montreal-clock-tower', 'sather-tower'];
 const sceneName = required<HTMLElement>('scene-name');
 const reload = required<HTMLButtonElement>('reload');
 const retry = required<HTMLButtonElement>('retry');
@@ -19,6 +23,12 @@ const description = required<HTMLElement>('building-description');
 const attribution = required<HTMLElement>('attribution');
 const events = new AbortController();
 const options = { signal: events.signal };
+moreToggle.addEventListener('click', () => {
+  const expanded = moreScenes.hidden;
+  moreScenes.hidden = !expanded;
+  moreToggle.setAttribute('aria-expanded', String(expanded));
+  moreToggle.textContent = expanded ? 'See less' : 'See more';
+}, options);
 const sidebarTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.sidebar-tabs [role="tab"]'));
 function showSidebar(index: number) {
   sidebarTabs.forEach((tab, i) => {
@@ -61,7 +71,7 @@ async function load() {
       const entry = entries.find((entry) => entry.id === requestedId) ?? entries[0];
       selectedId = entry.id;
       sceneName.textContent = entry.name;
-      const cards = entries.map(scene => {
+      const cards = new Map(entries.map(scene => {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.scene = scene.id;
@@ -75,9 +85,17 @@ async function load() {
         const name = document.createElement('span');
         name.textContent = scene.name;
         button.append(image,name);
-        return button;
+        return [scene.id, button] as const;
+      }));
+      const featuredCards = featuredIds.flatMap(id => {
+        const card = cards.get(id);
+        if (!card) return [];
+        cards.delete(id);
+        return [card];
       });
-      gallery.replaceChildren(...cards);
+      featuredScenes.replaceChildren(...featuredCards);
+      moreScenes.replaceChildren(...cards.values());
+      moreToggle.hidden = cards.size === 0;
       description.textContent = entry.description;
       attribution.textContent = entry.attribution;
       if (entry.fixture === 'static-sog') return { landmark: true, ...await mountLandmark(entry, signal) };

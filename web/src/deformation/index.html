@@ -20,7 +20,11 @@
       <section class="landmark-selection">
         <details id="scene-picker">
           <summary><span>Landmarks</span><strong id="scene-name">Loading gallery…</strong></summary>
-          <div id="scene-gallery" role="group" aria-label="Choose a scene"></div>
+          <div id="scene-gallery" role="group" aria-label="Choose a scene">
+            <div id="scene-featured" class="scene-grid" role="group" aria-label="Featured landmarks"></div>
+            <button id="scene-more" class="quiet-action" type="button" aria-controls="scene-additional" aria-expanded="false" hidden>See more</button>
+            <div id="scene-additional" class="scene-grid" role="group" aria-label="More landmarks" hidden></div>
+          </div>
         </details>
         <p id="load-status" role="status" data-state="loading">Loading building…</p>
         <div id="load-error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">Retry loading</button></div>
