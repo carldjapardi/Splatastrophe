@@ -5,6 +5,7 @@ import { earthquakeDuration, earthquakeStatus } from './landmarkEarthquake';
 import type { createLandmarkEarthquake } from './landmarkEarthquake';
 import { createGuide } from './hazardGuide';
 import { createLandmarkWater } from './landmarkWater';
+import { attachFlood, floodFroude, type FloodLoads, type FloodTarget } from './floodPhysics';
 import { createMeteorVisual } from './meteorVisual';
 import {
   hasMeteorPhysics, meteorDuration, meteorImpactTime, meteorStatus,
@@ -41,6 +42,10 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   let mode: 'quake' | 'water' | 'record' | 'meteor' | null = null;
   let anchor: Vec3 = roof;
   let water: ReturnType<typeof createLandmarkWater> | undefined;
+  // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
+  const floodTarget = !bridge && quake.physics && 'setLoadHook' in quake.physics ? quake.physics as unknown as FloodTarget : null;
+  let flood: FloodLoads | undefined;
+  let floodClock = 0;
   let meteor = hasMeteorPhysics(quake.physics) ? quake.physics : null;
   let meteorVisual: ReturnType<typeof createMeteorVisual> | undefined;
   let meteorStruck = false;
@@ -92,6 +97,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   function reset() {
     if (mode === 'record') splats.setWorkBufferModifier(null);
     meteorVisual?.reset(); meteorStruck=false;
+    flood?.dispose(); flood=undefined; floodClock=0;
     water?.dispose(); water=undefined;
     mode=null; running=false; elapsed=0;
     tension.disabled=false;
@@ -131,9 +137,16 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   function stepWater(delta: number) {
     const sample=water!.advance(delta);
     anchor=water!.anchor;
+    if (flood && floodTarget) {
+      // Physics follows the water clock, converted to scene seconds by Froude scaling.
+      floodClock+=Math.max(0,delta)*water!.timeScale/floodFroude(floodTarget.gravity,water!.scale);
+      quake.update(floodClock);
+      sample.damaged=flood.broken>0;
+    }
     const wet=sample.depth > .025;
     const title=sample.damaged ? 'Floodwater dislodges exposed pieces' : sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
-    const body=sample.damaged ? 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.' : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
+    const body=sample.damaged ? (flood ? 'Drag and buoyancy from the flow exceeded the assumed bond strength of some submerged pieces. Members still pinned by the weight above stay in place; freed pieces are carried inland, tumble, and settle under gravity.'
+      : 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.') : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
       : wet ? 'The dry shelf is now wet. The depth is computed along one shoreline transect. Flow around individual walls is outside this model.'
       : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
     guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
@@ -184,7 +197,10 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     },options);
     document.querySelector('#landmark-tsunami')!.addEventListener('click',() => {
       resetMotion(); mode='water'; running=true; tension.disabled=true; legend.hidden=true;
-      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation); stepWater(0);
+      if (floodTarget) quake.startStill();
+      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation,!!floodTarget);
+      if (floodTarget) flood=attachFlood(floodTarget,{field: water.field, scale: water.scale, froude: floodFroude(floodTarget.gravity, water.scale)});
+      stepWater(0);
     },options);
     document.querySelector('#landmark-meteor')!.addEventListener('click',() => {
       resetMotion();

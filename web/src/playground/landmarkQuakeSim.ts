@@ -1,6 +1,7 @@
 import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
 import { fiberStrain, grid as defaultGrid, ground as groundMotion, scenarioPga } from './quakeProxy';
 import type { LandmarkMotionSpec } from './catalog';
+import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import {
   applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
   planMeteorStrike, type PhysicsDrive,
@@ -296,6 +297,9 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   let strength = options.strength ?? scenarioStrength();
   const breakLog: string[] = [];
   const nudged = new Set<string>();
+  // Tsunami loads (floodPhysics.ts): a per-substep hook plus the latest loads.
+  let loadHook: ((dt: number) => void) | null = null;
+  let hydroLoads: Map<string, HydroLoad> | null = null;
   function setStrength(value: number) {
     strength = Number.isFinite(value) ? Math.max(0, value) : scenarioStrength();
   }
@@ -434,7 +438,12 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
           const imperfection = material.slendernessImperfection * Math.max(comZ, 0.01 * height);
           const lean = Math.max(offset, radius < imperfection ? imperfection : 0);
           const gravityMoment = mass * gravity * lean;
-          const inertiaMoment = mass * inertial * Math.max(comZ, 0);
+          let inertiaMoment = mass * inertial * Math.max(comZ, 0);
+          // Flow drag on the members of a still-grounded group overturns it like inertia.
+          if (hydroLoads) for (const id of group.ids) {
+            const load = hydroLoads.get(id);
+            if (load) inertiaMoment += assembly.bodyMass(id) * gravity * Math.hypot(load.drag[0], load.drag[1]) * Math.max(load.centerZ, 0);
+          }
           const capacity = 0.45 * material.density * gravity * joint.area * joint.lever * group.ids.length * scale;
           // Share the component moment across remaining ground joints.
           const groundJoints = layout.joints.filter((entry) => entry.kind === 'ground' && intact.get(entry.id) && group.ids.includes(entry.bodyA)).length || 1;
@@ -537,6 +546,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       if (performance.now() - started > budget) break;
       leftover -= sub;
       time += sub;
+      loadHook?.(sub);
       if (drive === 'quake') {
         const sample = groundMotion(time, strength);
         assembly.setGroundTranslation(sample[0] * height, sample[1] * height, -groundHz);
@@ -571,6 +581,11 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     layout,
     gravity,
     assembly,
+    bodyIds: layout.chunks.map((chunk) => chunk.id),
+    /** Building chunks are mostly air; flooded rubble still sinks. */
+    hydroMaterial: { bodyDensity: 1200, friction: material.friction, cohesion: 1 } as HydroMaterial,
+    setLoadHook(hook: ((dt: number) => void) | null) { loadHook = hook; },
+    setHydroLoads(loads: Map<string, HydroLoad> | null) { hydroLoads = loads; },
     /** Break bonds from outside (e.g. a meteor blast) and release whatever loses its support. */
     breakJoints(ids: string[]): number {
       const broken = ids.filter((id) => assembly.breakJoint(id));

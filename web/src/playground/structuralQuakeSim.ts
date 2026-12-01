@@ -20,6 +20,7 @@
 import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
 import { ground as groundMotion, magnitudeExcess, scenarioPga } from './quakeProxy';
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
+import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import {
   applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
   planMeteorStrike, type PhysicsDrive,
@@ -221,9 +222,12 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
   const jointsBy = {
     supports: new Map<string, StructuralJoint[]>(),
     others: new Map<string, StructuralJoint[]>(),
+    /** Beds resting on this member (it is their bodyB). */
+    carries: new Map<string, StructuralJoint[]>(),
   };
-  for (const part of parts) { jointsBy.supports.set(part.id, []); jointsBy.others.set(part.id, []); }
+  for (const part of parts) { jointsBy.supports.set(part.id, []); jointsBy.others.set(part.id, []); jointsBy.carries.set(part.id, []); }
   for (const joint of json.joints) {
+    if (joint.kind === 'bed' && joint.bodyB !== GROUND_ID) jointsBy.carries.get(joint.bodyB)!.push(joint);
     if (joint.kind === 'bed' || joint.kind === 'ground') jointsBy.supports.get(joint.bodyA)!.push(joint);
     else {
       jointsBy.others.get(joint.bodyA)!.push(joint);
@@ -249,6 +253,9 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
   let prevGround = groundMotion(-material.fixedTimestep, 1), hereGround = groundMotion(0, 1);
   let strength = options.strength ?? structuralStrength();
   const omega = 2 * Math.PI * oscillator.frequency;
+  // Tsunami loads (floodPhysics.ts): per-substep hook and the latest drag/buoyancy in g units.
+  let loadHook: ((dt: number) => void) | null = null;
+  let hydroLoads: Map<string, HydroLoad> | null = null;
 
   function advanceOscillator(dt: number) {
     const next = groundMotion(time + dt, strength);
@@ -276,8 +283,18 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
     const drift = Math.hypot(ux, uy);
     const peak = oscillatorPeak();
     const r = drift / peak; // ELF timing signal, scales with strength
-    const dir: [number, number] = drift > 1e-12 ? [ux / drift, uy / drift] : [1, 0];
+    let dir: [number, number] = drift > 1e-12 ? [ux / drift, uy / drift] : [1, 0];
     const cs = json.seismic.spectral_g * r * longPeriodBoost();
+    if (hydroLoads && cs < 1e-9) {
+      // No shaking: the flow sets the lateral load direction.
+      let fx = 0, fy = 0;
+      for (const [id, load] of hydroLoads) {
+        const m = massReal[partIndex.get(id) ?? -1] ?? 0;
+        fx += m * load.drag[0]; fy += m * load.drag[1];
+      }
+      const f = Math.hypot(fx, fy);
+      if (f > 0) dir = [fx / f, fy / f];
+    }
     stress.fill(0);
     const toBreak = new Map<string, string>();
     const toYield = new Map<string, { axis: [number, number]; mp: number }>();
@@ -319,6 +336,13 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
       // Lateral inertia of this member (only while it is still attached to something).
       const attached = jointsBy.supports.get(part.id)!.some(isIntact) || jointsBy.others.get(part.id)!.some(isIntact);
       let Fi = attached ? cs * elfShape[i] * massReal[i] * G : 0;
+      // Floodwater: drag adds lateral load, buoyancy and uplift take weight off the beds.
+      const load = attached || jointsBy.carries.get(part.id)!.some(isIntact) ? hydroLoads?.get(part.id) : undefined;
+      // Drag acts at the wetted centroid, not the member's centre.
+      const Fh = load ? Math.max(0, load.drag[0] * dir[0] + load.drag[1] * dir[1]) * massReal[i] * G : 0;
+      const zi = Fi + Fh > 0 ? (Fi * p[2] + Fh * (load ? load.centerZ * mpu : p[2])) / (Fi + Fh) : p[2];
+      Fi += Fh;
+      const weight = massReal[i] * G * (load ? Math.max(0, 1 - load.buoyancy - Math.max(0, load.drag[2])) : 1);
       // Cladding hands its lateral load to the core through its ties.
       const core = tieCore.get(part.id);
       if (part.role === 'cladding' && core) {
@@ -334,24 +358,27 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
           const ci = partIndex.get(core)!;
           const c = incoming[ci];
           const moved = Fi + own.F;
-          c.zF = (c.zF * c.F + Fi * p[2] + own.F * own.zF) / Math.max(c.F + moved, 1e-9);
+          c.zF = (c.zF * c.F + Fi * zi + own.F * own.zF) / Math.max(c.F + moved, 1e-9);
           c.F += moved;
           Fi = 0; own.F = 0;
         }
       }
-      const W = massReal[i] * G + own.W;
-      const cx = (massReal[i] * G * p[0] + own.W * own.cx) / W;
-      const cy = (massReal[i] * G * p[1] + own.W * own.cy) / W;
+      const W = Math.max(weight + own.W, 1e-9);
+      const cx = (weight * p[0] + own.W * own.cx) / W;
+      const cy = (weight * p[1] + own.W * own.cy) / W;
       const F = Fi + own.F;
-      const zF = F > 0 ? (Fi * p[2] + own.F * own.zF) / F : p[2];
+      const zF = F > 0 ? (Fi * zi + own.F * own.zF) / F : p[2];
       const supports = jointsBy.supports.get(part.id)!.filter(isIntact);
       if (!supports.length) {
         // Hanging: weight goes into head joints / ties as shear on cohesion only.
         const holds = jointsBy.others.get(part.id)!.filter(isIntact);
+        // Under flow, a member swept off its base also hangs from the beds it carries
+        // (a column from its lintel), which then take the weight and drag in shear.
+        if (load) for (const joint of jointsBy.carries.get(part.id)!) if (isIntact(joint)) holds.push(joint);
         for (const joint of holds) {
           const mat = json.materials[joint.material];
           const cap = mat.ductile ? 0.3 * (joint.steel_area ?? 0.02) * (mat.yield_ ?? 2e8) : (mat.cohesion ?? 1e5) * joint.area;
-          demandOf(joint, W / holds.length / cap, 'hanging shear');
+          demandOf(joint, (load ? Math.hypot(W, F) : W) / holds.length / cap, 'hanging shear');
         }
         continue;
       }
@@ -509,6 +536,7 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
       if (performance.now() - started > budget) break;
       leftover -= sub;
       time += sub;
+      loadHook?.(sub);
       if (drive === 'quake') {
         const g = groundMotion(time, strength);
         assembly.setGroundTranslation(g[0] * height, g[1] * height, -ghz);
@@ -548,6 +576,13 @@ export async function createStructuralQuakeSim(json: StructuralLayoutJson, optio
     get release() { return release; },
     get groundDisplacement(): [number, number] { return [hereGround[0] * height, hereGround[1] * height]; },
     get strainLimit() { return 1; },
+    assembly,
+    bodyIds: parts.map((part) => part.id),
+    /** Bulk density per part (mass over its bounding box), for buoyancy. */
+    hydroMaterial: { bodyDensity: meanDensity, friction: 0.6, cohesion: 0.3 } as HydroMaterial,
+    densityOf(id: string) { const i = partIndex.get(id); return i === undefined ? meanDensity : massReal[i] / realVolume(parts[i]); },
+    setLoadHook(hook: ((dt: number) => void) | null) { loadHook = hook; },
+    setHydroLoads(loads: Map<string, HydroLoad> | null) { hydroLoads = loads; },
     setStrength(value: number) { strength = Number.isFinite(value) ? Math.max(0, value) : structuralStrength(); },
     start(nextStrength?: number) {
       assembly.reset();

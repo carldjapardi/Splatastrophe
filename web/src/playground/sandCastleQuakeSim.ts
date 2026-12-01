@@ -6,6 +6,7 @@ import { ground, quakeDuration } from './quakeProxy';
 import { quakeFrameLimits, scenarioStrength, type QuakeStepLimits } from './landmarkQuakeSim';
 import { createSandCastleAssembly, sandCastleLayout, type SandCastleAssembly } from './sandCastlePhysics';
 import type { BodyState } from '../physics';
+import type { HydroMaterial } from './floodPhysics';
 import {
   applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
   planMeteorStrike, type PhysicsDrive,
@@ -40,6 +41,7 @@ export async function createSandCastleQuakeSim() {
   let drive: PhysicsDrive = 'quake';
   let strength = scenarioStrength();
   const MAX_CATCH_UP_SUBSTEPS = 120 * 60;
+  let loadHook: ((dt: number) => void) | null = null;
 
   function applyGround(at: number) {
     const [gx, gy] = ground(at, strength);
@@ -82,6 +84,7 @@ export async function createSandCastleQuakeSim() {
       time += sub;
       if (drive === 'quake') applyGround(time);
       else castle.assembly.setGroundTranslation(0, 0, -8);
+      loadHook?.(sub);
       const broken = castle.step(sub);
       if (broken.length && firstBreak === Infinity) firstBreak = time;
       if (drive === 'still') {
@@ -100,6 +103,18 @@ export async function createSandCastleQuakeSim() {
   const sim = {
     layout,
     height,
+    assembly: castle.assembly,
+    bodyIds: layout.chunks.map((chunk) => chunk.id),
+    gravity: 9.81,
+    hydroMaterial: {
+      bodyDensity: castle.material.density, friction: castle.material.friction, cohesion: castle.material.cohesion,
+    } as HydroMaterial,
+    setLoadHook(hook: ((dt: number) => void) | null) { loadHook = hook; },
+    breakJoints(ids: string[]): number {
+      const broken = castle.breakJoints(ids);
+      if (broken.length && firstBreak === Infinity) firstBreak = time;
+      return broken.length;
+    },
     get time() { return time; },
     get firstBreak() { return firstBreak; },
     get lastStepMs() { return lastStepMs; },
@@ -108,7 +123,8 @@ export async function createSandCastleQuakeSim() {
     get chunkCount() { return layout.chunks.length; },
     get releaseTime() { return castle.released; },
     start(nextStrength?: number) {
-      if (nextStrength !== undefined) strength = nextStrength;
+      // Re-read the magnitude so a still start (strength 0) does not stick for the next earthquake.
+      strength = nextStrength ?? scenarioStrength();
       drive = 'quake';
       castle.reset();
       time = 0;
