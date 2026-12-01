@@ -36,7 +36,7 @@ import type { BodyState, JointState } from '../physics';
 import { ground as groundMotion, shakingWindow } from './quakeProxy';
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
 import type { HydroLoad, HydroMaterial } from './floodPhysics';
-import { applyMeteorImpact, centerOfMass, planMeteorStrike, type PhysicsDrive } from './meteorStrike';
+import { applyMeteorImpact, centerOfMass, planMeteorStrike, stepMeteorPlow, type MeteorPlan, type PhysicsDrive } from './meteorStrike';
 import type { StructuralChunk, StructuralJoint, StructuralLayoutJson, StructuralMaterial, StructuralQuakeSimOptions } from './structuralQuakeSim';
 
 const G = 9.81;
@@ -282,6 +282,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   const events: { time: number; joint: string; mode: string }[] = [];
   let time = 0, firstBreak = Infinity, lastStepMs = 0, lastSubsteps = 0, leftover = 0, lastChainMs = 0, lastRapierMs = 0;
   let drive: PhysicsDrive = 'quake';
+  let meteorPlan: MeteorPlan | null = null;
   let strength = options.strength ?? 1;
   let pgaScale = 1;
   let loadHook: ((dt: number) => void) | null = null;
@@ -936,6 +937,16 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
         limitDebris();
       }
       rapierMs += performance.now() - c1;
+      if (meteorPlan) {
+        const plowed = stepMeteorPlow(assembly, meteorPlan, time, {
+          breakJoints: (ids) => {
+            const broken = ids.filter((id) => { const b = bondById.get(id); return !!b && breakBond(b, 'meteor'); });
+            if (broken.length) settleTopology();
+            return broken;
+          },
+        });
+        if (plowed?.broken.length && firstBreak === Infinity) firstBreak = time;
+      }
       updateStress();
       guard += 1;
     }
@@ -1097,6 +1108,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     start(nextStrength?: number) {
       drive = 'quake';
       time = 0; firstBreak = Infinity; lastStepMs = 0; lastSubsteps = 0; leftover = 0; rockingSeen = 0;
+      meteorPlan = null;
       standing.fill(1); parked.fill(0);
       stress.fill(0); release.fill(Infinity);
       breakLog.length = 0; events.length = 0;
@@ -1160,6 +1172,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       const xs = parts.map((part) => Math.abs(0.5 * (part.min[0] + part.max[0]) - options.base[0]));
       const ys = parts.map((part) => Math.abs(0.5 * (part.min[1] + part.max[1]) - options.base[1]));
       const plan = planMeteorStrike(assembly, { height, halfWidth: Math.max(0.05, ...xs), halfDepth: Math.max(0.05, ...ys), gravity });
+      meteorPlan = plan;
       const result = applyMeteorImpact(assembly, plan, {
         breakJoints: (ids) => {
           const broken = ids.filter((id) => { const b = bondById.get(id); return !!b && breakBond(b, 'meteor'); });
@@ -1167,6 +1180,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
           return broken;
         },
       });
+      if (result.broken.length && firstBreak === Infinity) firstBreak = time;
       return result;
     },
     dispose() { world?.free(); },

@@ -24,7 +24,7 @@ import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import { createBondedTowerSim, isBondedTowerLayout } from './bondedTowerSim';
 import {
   applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
-  planMeteorStrike, type PhysicsDrive,
+  planMeteorStrike, stepMeteorPlow, type MeteorPlan, type PhysicsDrive,
 } from './meteorStrike';
 
 export interface StructuralMaterial {
@@ -255,6 +255,7 @@ async function createLoadPathSim(json: StructuralLayoutJson, options: Structural
   const events: { time: number; joint: string; mode: string }[] = [];
   let time = 0, firstBreak = Infinity, lastStepMs = 0, lastSubsteps = 0, leftover = 0;
   let drive: PhysicsDrive = 'quake';
+  let meteorPlan: MeteorPlan | null = null;
   let ux = 0, uy = 0, vx = 0, vy = 0, gax = 0, gay = 0;
   const grounded = new Set(parts.map((part) => part.id));
   let prevGround = groundMotion(-material.fixedTimestep, 1), hereGround = groundMotion(0, 1);
@@ -557,6 +558,10 @@ async function createLoadPathSim(json: StructuralLayoutJson, options: Structural
         assembly.clampMotion(maxLinear, maxAngular, -height);
         assembly.dampenGroundBounce(0, meteorGroundRestitution, 0.06 * height);
       }
+      if (meteorPlan) {
+        const plowed = stepMeteorPlow(assembly, meteorPlan, time);
+        if (plowed?.broken.length && firstBreak === Infinity) firstBreak = time;
+      }
       guard += 1; since += 1;
       if (since === 4) { evaluate(); since = 0; }
     }
@@ -595,6 +600,7 @@ async function createLoadPathSim(json: StructuralLayoutJson, options: Structural
       assembly.reset();
       drive = 'quake';
       time = 0; firstBreak = Infinity; lastStepMs = 0; lastSubsteps = 0; leftover = 0;
+      meteorPlan = null;
       ux = uy = vx = vy = 0;
       stress.fill(0); release.fill(Infinity); lostSupport.fill(0);
       grounded.clear(); for (const part of parts) grounded.add(part.id);
@@ -664,6 +670,7 @@ async function createLoadPathSim(json: StructuralLayoutJson, options: Structural
         halfDepth: Math.max(0.05, ...ys),
         gravity,
       });
+      meteorPlan = plan;
       const result = applyMeteorImpact(assembly, plan);
       if (result.broken.length && firstBreak === Infinity) firstBreak = time;
       return result;

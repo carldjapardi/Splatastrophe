@@ -46,12 +46,15 @@ vec3 quakeTurn(vec4 rotation, vec3 offset) {
 }
 
 void applyMeteorLight(vec3 worldCenter, inout vec3 rgb) {
-    float intensity = uMeteorLight.w + uMeteorFlash;
+    // Most of the flash is already in uMeteorLight.w; keep a small extra pop at impact.
+    float intensity = uMeteorLight.w + 0.12 * uMeteorFlash;
     if (intensity < 0.001) return;
     vec3 delta = worldCenter - uMeteorLight.xyz;
     float height = max(uQuakeBaseHeight.w, 0.05);
-    float atten = intensity / (1.0 + dot(delta, delta) * 5.5 / (height * height));
-    rgb += vec3(atten, atten, atten * 0.94);
+    // Tighter than a scene-wide wash: a warm local glow that leaves albedo readable.
+    float atten = intensity / (1.0 + dot(delta, delta) * 8.0 / (height * height));
+    // Molten orange #ff7a1a, clamped so a close splat cannot blow out to white.
+    rgb += vec3(1.0, 0.478, 0.102) * min(atten, 0.55);
 }
 
 vec3 quakeCell(vec3 local, float height) {

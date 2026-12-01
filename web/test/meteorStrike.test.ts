@@ -2,14 +2,24 @@ import { expect, it } from 'vitest';
 import { createBreakableAssembly } from '../src/physics';
 import { createLandmarkQuakeSim } from '../src/playground/landmarkQuakeSim';
 import {
+  METEOR_CORE,
+  METEOR_LAMP_FLASH,
+  METEOR_LAMP_GLOW,
+  METEOR_ORANGE,
+  METEOR_SHADER_FLASH,
+  METEOR_SHADER_GLOW,
   assemblyCenterOfMass,
+  applyMeteorPlow,
   blastFalloff,
   centerOfMass,
   dampenUpwardBounce,
   meteorDuration,
+  meteorFadeDuration,
   meteorFlash,
   meteorImpactTime,
+  meteorLampIntensity,
   meteorPosition,
+  meteorShaderIntensity,
   meteorStatus,
   normalize,
   planMeteorFlight,
@@ -46,12 +56,62 @@ it('flies along a straight path that hits the mass center at the impact time', (
   expect(start.position[2]).toBeCloseTo(13, 8);
   const hit = meteorPosition(flight, 1);
   expect(hit.impacted).toBe(true);
+  expect(hit.visible).toBe(true);
   expect(hit.position[0]).toBeCloseTo(com[0], 8);
   expect(hit.position[1]).toBeCloseTo(com[1], 8);
   expect(hit.position[2]).toBeCloseTo(com[2], 8);
   expect(meteorFlash(0.5, 1)).toBe(0);
   expect(meteorFlash(1, 1)).toBeGreaterThan(0.9);
   expect(meteorFlash(2, 1)).toBe(0);
+});
+
+it('keeps constant speed after impact, stays visible through the building, and fades only well past it', () => {
+  const com = [1, -2, 5] as const;
+  const flight = planMeteorFlight(com, 4, { direction: [0, 0, -1], impactTime: 1, standoff: 8 });
+  // 0.4 s after impact the meteor has traveled 3.2 units past the mass center
+  // (still inside / just below the structure) and must remain visible.
+  const through = meteorPosition(flight, 1.4);
+  expect(through.impacted).toBe(true);
+  expect(through.visible).toBe(true);
+  expect(through.glow).toBeCloseTo(1, 8);
+  expect(through.position[0]).toBeCloseTo(1, 8);
+  expect(through.position[1]).toBeCloseTo(-2, 8);
+  expect(through.position[2]).toBeCloseTo(5 - 8 * 0.4, 8);
+  // Fade starts only after traveling past the building into the ground.
+  expect(flight.fadeDistance).toBeGreaterThan(5);
+  const fadeStart = 1 + flight.fadeDistance / flight.speed;
+  const enteringGround = meteorPosition(flight, fadeStart - 0.05);
+  expect(enteringGround.visible).toBe(true);
+  expect(enteringGround.glow).toBeCloseTo(1, 8);
+  expect(enteringGround.position[2]).toBeLessThan(0);
+  const midFade = meteorPosition(flight, fadeStart + 0.5 * meteorFadeDuration);
+  expect(midFade.visible).toBe(true);
+  expect(midFade.glow).toBeGreaterThan(0.2);
+  expect(midFade.glow).toBeLessThan(0.85);
+  const gone = meteorPosition(flight, fadeStart + meteorFadeDuration + 0.05);
+  expect(gone.visible).toBe(false);
+  expect(gone.glow).toBe(0);
+});
+
+it('uses a molten orange light that stays well below saturation', () => {
+  expect(METEOR_ORANGE[0]).toBeCloseTo(1, 8);
+  expect(METEOR_ORANGE[1]).toBeCloseTo(0x7a / 255, 8);
+  expect(METEOR_ORANGE[2]).toBeCloseTo(0x1a / 255, 8);
+  expect(METEOR_ORANGE[0]).toBeGreaterThan(METEOR_ORANGE[1]);
+  expect(METEOR_ORANGE[1]).toBeGreaterThan(METEOR_ORANGE[2]);
+  // Core is a hotter yellow-orange, still clearly not white.
+  expect(METEOR_CORE[0]).toBe(1);
+  expect(METEOR_CORE[1]).toBeGreaterThan(METEOR_ORANGE[1]);
+  expect(METEOR_CORE[1]).toBeLessThan(0.95);
+  expect(METEOR_CORE[2]).toBeGreaterThan(METEOR_ORANGE[2]);
+  expect(METEOR_CORE[2]).toBeLessThan(0.45);
+  expect(METEOR_LAMP_GLOW).toBeLessThan(3);
+  expect(METEOR_LAMP_FLASH).toBeLessThan(6);
+  expect(METEOR_SHADER_GLOW).toBeLessThan(1);
+  expect(METEOR_SHADER_FLASH).toBeLessThan(1.5);
+  expect(meteorLampIntensity(1, 1)).toBeLessThan(6);
+  expect(meteorShaderIntensity(1, 1)).toBeLessThan(1.5);
+  expect(meteorShaderIntensity(1, 0)).toBeLessThan(0.7);
 });
 
 it('reports inbound, impact, settling, and completion status', () => {
@@ -141,4 +201,41 @@ it('breaks nearby joints, shoves the structure at its mass center, and keeps deb
   const fallen = poses.filter((pose, i) => sim.layout.chunks[i].pivot[2] > 0.55 && pose.position[2] < 0.55);
   expect(fallen.length).toBeGreaterThan(0);
   sim.dispose();
+});
+
+it('plows through a block at constant inbound speed as if the meteor had infinite mass', async () => {
+  const assembly = await createBreakableAssembly({
+    gravity: [0, 0, 0],
+    density: 600,
+    friction: 0,
+    restitution: 0,
+    linearDamping: 0,
+    angularDamping: 0,
+    fixedTimestep: 1 / 120,
+    groundHalfExtents: [4, 4, 0.25],
+    bodies: [{ id: 'block', halfExtents: [0.2, 0.2, 0.2], position: [0, 0, 1] }],
+    joints: [],
+  });
+  const flight = planMeteorFlight([0, 0, 1], 2, { direction: [0, 0, -1], impactTime: 0.5, standoff: 4, radius: 0.25 });
+  const plan = {
+    flight,
+    peakImpulse: 0,
+    blastRadius: 0.5,
+    breakThreshold: 0.18,
+    maxLinear: 20,
+    maxAngular: 25,
+    totalMass: assembly.bodyMass('block'),
+  };
+  const atBlock = meteorPosition(flight, 0.5);
+  expect(atBlock.position[2]).toBeCloseTo(1, 8);
+  const hit = applyMeteorPlow(assembly, plan, atBlock.position);
+  expect(hit.applied.length).toBe(1);
+  assembly.step(1 / 120);
+  const velocity = assembly.bodyVelocity('block');
+  // Kinematic / infinite-mass contact: the block is brought up to the meteor speed
+  // along the inbound path and does not bounce the meteor back.
+  expect(velocity[2]).toBeLessThan(-flight.speed * 0.85);
+  expect(Math.hypot(velocity[0], velocity[1])).toBeLessThan(0.5);
+  expect(Math.hypot(...velocity)).toBeLessThanOrEqual(plan.maxLinear + 1e-6);
+  assembly.dispose();
 });

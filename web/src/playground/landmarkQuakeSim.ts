@@ -4,7 +4,7 @@ import type { LandmarkMotionSpec } from './catalog';
 import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import {
   applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
-  planMeteorStrike, type PhysicsDrive,
+  planMeteorStrike, stepMeteorPlow, type MeteorPlan, type PhysicsDrive,
 } from './meteorStrike';
 
 export const quakeGrid = defaultGrid;
@@ -286,6 +286,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
   const kicked = new Uint8Array(layout.chunks.length);
   let time = 0;
   let firstBreak = Infinity;
+  let meteorPlan: MeteorPlan | null = null;
   let lastStepMs = 0;
   let lastSubsteps = 0;
   let leftover = 0;
@@ -559,6 +560,12 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
         assembly.clampMotion(maxLinear, 25, -height);
         assembly.dampenGroundBounce(0, meteorGroundRestitution, 0.06 * height);
       }
+      if (meteorPlan) {
+        const plowed = stepMeteorPlow(assembly, meteorPlan, time, {
+          breakJoints: (ids) => { sim.breakJoints(ids); return ids.filter((id) => !assembly.getJoints().find((joint) => joint.id === id)?.intact); },
+        });
+        if (plowed?.broken.length && firstBreak === Infinity) firstBreak = time;
+      }
       guard += 1;
       sinceBreak += 1;
       if (sinceBreak === 4) {
@@ -613,6 +620,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
       drive = 'quake';
       time = 0;
       firstBreak = Infinity;
+      meteorPlan = null;
       lastStepMs = 0;
       lastSubsteps = 0;
       leftover = 0;
@@ -712,6 +720,7 @@ export async function createLandmarkQuakeSim(options: LandmarkQuakeSimOptions) {
     },
     applyMeteorStrike() {
       const plan = planMeteorStrike(assembly, { height, halfWidth, halfDepth, gravity });
+      meteorPlan = plan;
       const result = applyMeteorImpact(assembly, plan, {
         breakJoints: (ids) => { sim.breakJoints(ids); return ids.filter((id) => !assembly.getJoints().find((joint) => joint.id === id)?.intact); },
       });

@@ -9,7 +9,7 @@ import type { BodyState } from '../physics';
 import type { HydroMaterial } from './floodPhysics';
 import {
   applyMeteorImpact, assemblyCenterOfMass, meteorGroundRestitution,
-  planMeteorStrike, type PhysicsDrive,
+  planMeteorStrike, stepMeteorPlow, type MeteorPlan, type PhysicsDrive,
 } from './meteorStrike';
 
 /** Pose texture must be at least as wide as the clump count (one texel column each). */
@@ -35,6 +35,7 @@ export async function createSandCastleQuakeSim() {
   const groundHz = 8;
   let time = 0;
   let firstBreak = Infinity;
+  let meteorPlan: MeteorPlan | null = null;
   let lastStepMs = 0;
   let lastSubsteps = 0;
   let leftover = 0;
@@ -92,6 +93,12 @@ export async function createSandCastleQuakeSim() {
         castle.assembly.clampMotion(maxLinear, 25, -height);
         castle.assembly.dampenGroundBounce(0, meteorGroundRestitution, 0.05 * height);
       }
+      if (meteorPlan) {
+        const plowed = stepMeteorPlow(castle.assembly, meteorPlan, time, {
+          breakJoints: (ids) => castle.breakJoints(ids),
+        });
+        if (plowed?.broken.length && firstBreak === Infinity) firstBreak = time;
+      }
       guard += 1;
     }
     if (guard) updateStress();
@@ -129,6 +136,7 @@ export async function createSandCastleQuakeSim() {
       castle.reset();
       time = 0;
       firstBreak = Infinity;
+      meteorPlan = null;
       lastStepMs = 0;
       lastSubsteps = 0;
       leftover = 0;
@@ -191,6 +199,7 @@ export async function createSandCastleQuakeSim() {
         halfDepth: Math.max(0.05, 0.5 * (aabb.max[1] - aabb.min[1])),
         gravity: 9.81,
       });
+      meteorPlan = plan;
       const result = applyMeteorImpact(castle.assembly, plan, {
         breakJoints: (ids) => castle.breakJoints(ids),
       });

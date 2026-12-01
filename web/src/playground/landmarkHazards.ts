@@ -172,9 +172,9 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     const flash=elapsed>=meteorImpactTime && elapsed<meteorImpactTime+0.45;
     guide.show({
       title: incoming ? 'A meteor is incoming' : flash ? 'The meteor hits the landmark' : elapsed<meteorDuration ? 'Debris falls under gravity' : 'The impact is over',
-      body: incoming ? 'A bright, heavy projectile is aimed at the building’s center of mass. Joints have not yet been released.'
-        : flash ? 'The impact delivers a concentrated impulse and a radial blast. Nearby joints break; farther pieces are shoved and then fall.'
-        : 'Broken pieces fly, lose energy when they hit the ground, and settle under gravity. Velocities are clamped so debris cannot fly off to infinity. The strike is illustrative, not a cratering model.',
+      body: incoming ? 'An orange fireball is aimed at the building’s center of mass. It will not slow or bounce when it hits. Joints have not yet been released.'
+        : flash ? 'The meteor plows through the mass center at constant speed. A radial blast opens nearby joints; pieces in the path are shoved aside.'
+        : 'The meteor continues into the ground and fades once it is well past the building. Broken pieces lose energy when they hit the ground and settle under gravity. The strike is illustrative, not a cratering model.',
       source:'Illustrative impact model', url:shakingSource,
     }, incoming ? 'Approaching the mass center' : flash ? 'Impulse and blast at the mass center' : 'Gravity and contact');
     anchor=roof;

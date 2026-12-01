@@ -1,5 +1,5 @@
 /**
- * PlayCanvas overlay for the meteor: an emissive white sphere, a soft
+ * PlayCanvas overlay for the meteor: an emissive orange fireball, a soft
  * additive halo, a short trail, a local omni light, an impact flash,
  * and a brief dust puff. Splat lighting is applied separately through
  * uMeteorLight / uMeteorFlash on the earthquake work-buffer shader.
@@ -7,8 +7,12 @@
 import { BLEND_ADDITIVE, Color, CULLFACE_NONE, Entity, StandardMaterial } from 'playcanvas';
 import type { Application } from 'playcanvas';
 import {
+  METEOR_CORE,
+  METEOR_ORANGE,
   meteorFlash,
+  meteorLampIntensity,
   meteorPosition,
+  meteorShaderIntensity,
   type MeteorFlight,
 } from './meteorStrike';
 
@@ -23,10 +27,10 @@ export function createMeteorVisual(app: Application, options: MeteorVisualOption
   root.enabled = false;
   app.root.addChild(root);
 
-  const bodyMat = lit(false, [1, 1, 1], 1, 18);
-  const haloMat = lit(false, [1, 0.98, 0.92], 0.45, 10, true);
-  const trailMat = lit(false, [1, 0.96, 0.88], 0.28, 8, true);
-  const dustMat = lit(false, [0.72, 0.64, 0.5], 0.55, 0.6, true);
+  const bodyMat = lit(false, METEOR_CORE, 1, 7);
+  const haloMat = lit(false, METEOR_ORANGE, 0.4, 4, true);
+  const trailMat = lit(false, [1, 0.55, 0.16], 0.26, 3.2, true);
+  const dustMat = lit(false, [0.62, 0.42, 0.22], 0.55, 0.5, true);
 
   const body = sphere('Meteor', bodyMat, 1);
   const halo = sphere('Meteor halo', haloMat, 2.4);
@@ -52,9 +56,9 @@ export function createMeteorVisual(app: Application, options: MeteorVisualOption
   const lamp = new Entity('Meteor light');
   lamp.addComponent('light', {
     type: 'omni',
-    color: new Color(1, 0.98, 0.94),
+    color: new Color(METEOR_ORANGE[0], METEOR_ORANGE[1], METEOR_ORANGE[2]),
     intensity: 0,
-    range: 8,
+    range: 5,
     castShadows: false,
   });
   root.addChild(lamp);
@@ -79,7 +83,7 @@ export function createMeteorVisual(app: Application, options: MeteorVisualOption
   function start(next: MeteorFlight) {
     flight = next;
     radius = next.radius;
-    range = Math.max(4 * next.radius, 1.8 * Math.max(next.com[2], next.standoff * 0.3));
+    range = Math.max(5 * next.radius, 0.55 * Math.max(next.com[2], next.standoff * 0.22));
     if (lamp.light) lamp.light.range = range;
     trailPath.length = 0;
     dustSpawned = false;
@@ -152,7 +156,7 @@ export function createMeteorVisual(app: Application, options: MeteorVisualOption
       place(body, sample.position, size * 2);
       place(halo, sample.position, size * 5.5);
     }
-    if (!sample.impacted) {
+    if (sample.visible) {
       const w = world(sample.position);
       if (!trailPath.length || Math.hypot(w[0] - trailPath[0][0], w[1] - trailPath[0][1], w[2] - trailPath[0][2]) > radius * 0.7) {
         trailPath.unshift(w);
@@ -162,7 +166,7 @@ export function createMeteorVisual(app: Application, options: MeteorVisualOption
     for (let i = 0; i < trail.length; i++) {
       const point = trailPath[i];
       const bead = trail[i];
-      if (!point || sample.impacted && i > 2) {
+      if (!point || !sample.visible && i > 2) {
         bead.enabled = false;
         continue;
       }
@@ -177,11 +181,11 @@ export function createMeteorVisual(app: Application, options: MeteorVisualOption
 
     const [lx, ly, lz] = world(sample.position);
     lamp.setLocalPosition(lx, ly, lz);
-    if (lamp.light) lamp.light.intensity = 6 * sample.glow + 28 * flash;
+    if (lamp.light) lamp.light.intensity = meteorLampIntensity(sample.glow, flash);
     light[0] = lx;
     light[1] = ly;
     light[2] = lz;
-    light[3] = (4.5 * sample.glow + 18 * flash);
+    light[3] = meteorShaderIntensity(sample.glow, flash);
     return { light, flash, impacted: sample.impacted };
   }
 
