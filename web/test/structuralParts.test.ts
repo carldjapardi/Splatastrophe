@@ -276,3 +276,26 @@ describe('bonded-tower bond laws (DEM)', () => {
     expect(bondLaw.steel(0.006, 0, 0, steel, 1).fractured).toBe(false);
   });
 });
+
+it('Sather Tower: the app path (no strength option, start() after the slider) shakes at the slider magnitude', async () => {
+  const json = load('sather-tower');
+  const sim = await createStructuralQuakeSim(json, { base: baseOf(json) });
+  setMagnitude(10);
+  try {
+    sim.start();
+    for (let f = 1; f <= 6 * 60; f++) sim.advanceTo(f / 60, quakeFrameLimits);
+    expect((sim as { isStanding?: (id: string) => boolean }).isStanding!('belfry-pier-ne')).toBe(false);
+  } finally { setMagnitude(6.5); sim.dispose(); }
+}, 60_000);
+
+it('Sather Tower: at M10 a slow (10 fps) tab still brings the spire down (sim plays slow-mo, never skips time)', async () => {
+  const json = load('sather-tower');
+  const sim = await createStructuralQuakeSim(json, { base: baseOf(json) });
+  setMagnitude(10);
+  try {
+    sim.start();
+    for (let f = 1; f <= 200; f++) sim.advanceTo(f / 10, quakeFrameLimits);
+    const z = sim.pose('spire-2-e').position[2] * json.metersPerUnit;
+    expect(z).toBeLessThan(30);
+  } finally { setMagnitude(6.5); sim.dispose(); }
+}, 60_000);

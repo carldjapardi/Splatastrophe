@@ -33,7 +33,10 @@
  */
 import { RAPIER, ensureRapier } from '../physics/rapier';
 import type { BodyState, JointState } from '../physics';
-import { ground as groundMotion, magnitudeExcess, shakingWindow } from './quakeProxy';
+import { ground as groundMotion, magnitudeExcess, scenarioPga, shakingWindow } from './quakeProxy';
+
+/** The UI's magnitude slider as a strength (PGA / M6.5 PGA), like structuralStrength(). */
+const sliderStrength = () => scenarioPga() / 0.155023;
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
 import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import { applyMeteorImpact, centerOfMass, planMeteorStrike, stepMeteorPlow, type MeteorPlan, type PhysicsDrive } from './meteorStrike';
@@ -334,10 +337,10 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   const release = new Float32Array(chunks.length).fill(Infinity);
   const breakLog: string[] = [];
   const events: { time: number; joint: string; mode: string }[] = [];
-  let time = 0, firstBreak = Infinity, lastStepMs = 0, lastSubsteps = 0, leftover = 0, lastChainMs = 0, lastRapierMs = 0;
+  let time = 0, firstBreak = Infinity, lastStepMs = 0, lastSubsteps = 0, leftover = 0, lastTarget = 0, lastChainMs = 0, lastRapierMs = 0;
   let drive: PhysicsDrive = 'quake';
   let meteorPlan: MeteorPlan | null = null;
-  let strength = options.strength ?? 1;
+  let strength = options.strength ?? sliderStrength();
   let pgaScale = 1;
   let loadHook: ((dt: number) => void) | null = null;
   let hydroLoads: Map<string, HydroLoad> | null = null;
@@ -594,10 +597,11 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   function fractureRack() {
     if (rackBroken) return;
     rackBroken = true;
-    const t = rackPlastic;
-    void t;
+    // A racked-out pier is rubble top and bottom: every bond of the belfry-level members goes, so
+    // the crown/spire block loses its seat and drops 7 m instead of resting on the pier stubs.
     for (const f of fibers[rackLevel]) breakBond(f, 'belfry piers fracture (racking)');
     for (const f of intraByLevel[rackLevel]) breakBond(f, 'belfry piers fracture (racking)');
+    for (const i of levelMembers[rackLevel]) for (const f of bondsOf[i]) breakBond(f, 'belfry piers fracture (racking)');
   }
 
   /** Shear, intra-link bonds, flood demand, and rocking release (once per physics substep). */
@@ -1218,7 +1222,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     densityOf(id: string) { const i = partIndex.get(id); return i === undefined ? meanDensityReal : massReal[i] / (volume[i] * mpu ** 3); },
     setLoadHook(hook: ((dt: number) => void) | null) { loadHook = hook; },
     setHydroLoads(loads: Map<string, HydroLoad> | null) { hydroLoads = loads; },
-    setStrength(value: number) { strength = Number.isFinite(value) ? Math.max(0, value) : 1; },
+    setStrength(value: number) { strength = Number.isFinite(value) ? Math.max(0, value) : sliderStrength(); },
     /** Diagnostics for tests and the docs. */
     stats() {
       const intact = bonds.filter((b) => !b.broken).length;
@@ -1261,7 +1265,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     isStanding(id: string) { const i = partIndex.get(id); return i !== undefined && !!standing[i]; },
     start(nextStrength?: number) {
       drive = 'quake';
-      time = 0; firstBreak = Infinity; lastStepMs = 0; lastSubsteps = 0; leftover = 0; rockingSeen = 0;
+      time = 0; firstBreak = Infinity; lastStepMs = 0; lastSubsteps = 0; leftover = 0; lastTarget = 0; rockingSeen = 0;
       meteorPlan = null;
       standing.fill(1); parked.fill(0);
       rackBroken = false; rackOn = false; rackPlastic[0] = rackPlastic[1] = 0; rackAccum = 0; rackDemand = 0;
@@ -1271,7 +1275,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       phiX.fill(0); phiY.fill(0); velX.fill(0); velY.fill(0); accX.fill(0); accY.fill(0); delta0.fill(0);
       pending.changed = false;
       if (nextStrength !== undefined) sim.setStrength(nextStrength);
-      else if (options.strength === undefined) sim.setStrength(1);
+      else if (options.strength === undefined) sim.setStrength(sliderStrength());
       pgaScale = REFERENCE_PGA / proxyPga;
       buildWorld();
       rebuildChain();
@@ -1294,7 +1298,13 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       leftover = target - time;
       const defaultCap = Math.min(Math.ceil(leftover / sub) + 2, 120 * 60);
       runSubsteps(limits?.maxSubsteps ?? defaultCap, limits?.timeBudgetMs ?? Infinity);
-      if (limits && time < target - 1e-12) { time = target; leftover = 0; }
+      // A slow tab (frames up to 0.25 s apart) that falls behind plays in slow motion: skipping the
+      // unsimulated remainder every frame stole physics time from the falling debris, so on a slow
+      // browser the released top hung in mid-air. A real stall (one long gap) is still dropped, and
+      // the per-call cap bounds the work either way, so lag cannot snowball.
+      const stall = target - lastTarget > 0.25;
+      lastTarget = target;
+      if (limits && time < target - 1e-12) { if (stall) time = target; leftover = 0; }
     },
     poses(): BodyState[] {
       const [gx, gy] = sim.groundDisplacement;
