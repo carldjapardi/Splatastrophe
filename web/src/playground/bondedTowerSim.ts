@@ -109,6 +109,8 @@ export const bondedTowerTuning = {
   steelGradePower: 1,
   /** Calibrated (2): the lower shaft outlasts the belfry, so failure starts at the top like the DEM. */
   hingeGradePower: 2,
+  /** Assumed out-of-plane anchorage capacity of the granite facing (Pa). Not calibrated. */
+  veneerAnchoragePa: 60000,
 };
 
 /** Bond laws in strain form (also used by tests). */
@@ -659,6 +661,10 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     if (hydroLoads) for (const [id, load] of hydroLoads) {
       const i = partIndex.get(id);
       if (i === undefined || !standing[i]) continue;
+      if (parts[i].role === 'cladding' && (load.surfacePressurePa ?? 0) >= tune.veneerAnchoragePa) {
+        for (const bond of bondsOf[i]) if (!bond.broken) breakBond(bond, 'flood: facing anchorage fails');
+        continue;
+      }
       const F = Math.hypot(load.drag[0], load.drag[1]) * massReal[i] * G;
       if (F <= 0) continue;
       const own = bondsOf[i].filter((b) => !b.broken);

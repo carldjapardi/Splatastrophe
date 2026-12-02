@@ -138,7 +138,8 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
       clumpIds?.texture.destroy(); physics.dispose();
     };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
-    hazards.bind(controller.reset, (plan, groundTop) => navigation.frameOski(plan.faceX, plan.height, groundTop));
+    hazards.bind(controller.reset, (plan, groundTop) => navigation.frameOski(plan.faceX, plan.height, groundTop),
+      (scale, groundTop) => navigation.frameWater(scale, groundTop));
     const cameraFollow = app.on('update', navigation.update);
     disposeCamera = () => { cameraFollow.off(); navigation.dispose(); };
 

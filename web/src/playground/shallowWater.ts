@@ -7,7 +7,7 @@ export class ShallowWater {
   private readonly dh: Float64Array;
   private readonly dq: Float64Array;
 
-  constructor(readonly bed: Float64Array, readonly dx: number) {
+  constructor(readonly bed: Float64Array, readonly dx: number, readonly manning = 0) {
     this.depth = bed.map(z => Math.max(0, -z));
     this.discharge = new Float64Array(bed.length);
     this.dh = new Float64Array(bed.length);
@@ -47,6 +47,7 @@ export class ShallowWater {
       for (let i = 0; i < h.length; i++) {
         h[i] = Math.max(0, h[i] + dt/this.dx * dh[i]);
         q[i] = h[i] > 1e-6 ? q[i] + dt/this.dx*dq[i] : 0;
+        if (this.manning > 0 && h[i] > 1e-6) q[i] /= 1 + dt * gravity * this.manning ** 2 * Math.abs(q[i]) / h[i] ** (7 / 3);
       }
       seconds -= dt;
     }
@@ -56,8 +57,8 @@ export class ShallowWater {
 export const shoreStation = 270;
 export function coastalWave(amplitude = 1.3) {
   const dx = 2;
-  const bed = Float64Array.from({ length: 213 }, (_, i) => Math.min(1.9, -4 + Math.max(0, i*dx - 100)*0.026));
-  const wave = new ShallowWater(bed, dx);
+  const bed = Float64Array.from({ length: 513 }, (_, i) => -4 + Math.max(0, i*dx - 100)*0.026);
+  const wave = new ShallowWater(bed, dx, .025);
   for (let i = 0; i < bed.length; i++) {
     const still = wave.depth[i];
     if (!still) continue;
