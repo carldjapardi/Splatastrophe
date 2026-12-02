@@ -35,12 +35,13 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     canvas.style.removeProperty('height');
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   };
-  // Giant Oski is staged for the Campanile only for now; other landmarks hide the tab.
-  const oskiTab = document.querySelector<HTMLInputElement>('input[name="simulation"][value="oski"]');
-  if (oskiTab) {
-    const oskiAvailable = entry.id === 'sather-tower';
-    oskiTab.closest('label')!.hidden = !oskiAvailable;
-    if (!oskiAvailable && oskiTab.checked) {
+  // Giant Oski and the giant cat are staged for the Campanile only for now; other landmarks hide their tabs.
+  for (const value of ['oski', 'cat']) {
+    const tab = document.querySelector<HTMLInputElement>(`input[name="simulation"][value="${value}"]`);
+    if (!tab) continue;
+    const available = entry.id === 'sather-tower';
+    tab.closest('label')!.hidden = !available;
+    if (!available && tab.checked) {
       const quakeTab = document.querySelector<HTMLInputElement>('input[name="simulation"][value="earthquake"]')!;
       quakeTab.checked = true;
       quakeTab.dispatchEvent(new Event('change'));
@@ -139,7 +140,8 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
     hazards.bind(controller.reset, (plan, groundTop) => navigation.frameOski(plan.faceX, plan.height, groundTop),
-      (scale, groundTop) => navigation.frameWater(scale, groundTop));
+      (scale, groundTop) => navigation.frameWater(scale, groundTop),
+      (plan, groundTop) => navigation.frameCat(.35 * plan.origin[0], plan.size, groundTop));
     const cameraFollow = app.on('update', navigation.update);
     disposeCamera = () => { cameraFollow.off(); navigation.dispose(); };
 

@@ -70,6 +70,17 @@ export interface BondedTowerLayoutJson extends StructuralLayoutJson {
   joints: BondedJoint[];
 }
 
+export type ObstacleShape =
+  | { kind: 'hull'; points: Float32Array; offset?: readonly [number, number, number]; rotation?: readonly [number, number, number, number] }
+  | { kind: 'capsule'; halfHeight: number; radius: number; offset?: readonly [number, number, number]; rotation?: readonly [number, number, number, number] };
+
+/** A kinematic body of convex shapes in the physics frame (scene units from the motion base, z up). */
+export interface ObstacleSpec {
+  position: readonly [number, number, number];
+  rotation?: readonly [number, number, number, number];
+  shapes: readonly ObstacleShape[];
+}
+
 export function isBondedTowerLayout(json: StructuralLayoutJson): json is BondedTowerLayoutJson {
   return (json as Partial<BondedTowerLayoutJson>).model === 'bonded-tower';
 }
@@ -754,6 +765,26 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       ownerOfCollider.set(collider.handle, i);
     }
     dynamicCount = 0;
+    obstacleBodies = obstacles.map(createObstacle);
+  }
+
+  // Extra kinematic colliders that stand next to the tower (the giant cat and its paw). Their specs
+  // outlive world rebuilds; only released debris collides with them (the standing chain is kinematic).
+  let obstacles: ObstacleSpec[] = [];
+  let obstacleBodies: RAPIER.RigidBody[] = [];
+  function createObstacle(spec: ObstacleSpec) {
+    const [x, y, z] = spec.position, [qx, qy, qz, qw] = spec.rotation ?? [0, 0, 0, 1];
+    const body = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(x, y, z).setRotation({ x: qx, y: qy, z: qz, w: qw }));
+    for (const shape of spec.shapes) {
+      const desc = shape.kind === 'hull'
+        ? RAPIER.ColliderDesc.convexHull(shape.points)
+        : RAPIER.ColliderDesc.capsule(shape.halfHeight, shape.radius);
+      if (!desc) continue;
+      const [ox, oy, oz] = shape.offset ?? [0, 0, 0], [rx, ry, rz, rw] = shape.rotation ?? [0, 0, 0, 1];
+      world.createCollider(desc.setTranslation(ox, oy, oz).setRotation({ x: rx, y: ry, z: rz, w: rw })
+        .setFriction(tune.friction).setRestitution(tune.restitution), body);
+    }
+    return body;
   }
 
   /** Standing member pose (physics frame, scene units) from the chain. */
@@ -1265,6 +1296,21 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     hydroMaterial: { bodyDensity: meanDensityReal, friction: 0.6, cohesion: 0.3 } as HydroMaterial,
     densityOf(id: string) { const i = partIndex.get(id); return i === undefined ? meanDensityReal : massReal[i] / (volume[i] * mpu ** 3); },
     setLoadHook(hook: ((dt: number) => void) | null) { loadHook = hook; },
+    /** Kinematic colliders beside the tower (physics frame); null removes them. */
+    setObstacles(list: readonly ObstacleSpec[] | null) {
+      if (world) for (const body of obstacleBodies) world.removeRigidBody(body);
+      obstacles = list ? list.map((spec) => ({ ...spec })) : [];
+      obstacleBodies = world ? obstacles.map(createObstacle) : [];
+    },
+    /** Moves obstacle `index`; it sweeps through debris only while Rapier is stepping. */
+    poseObstacle(index: number, position: readonly [number, number, number], rotation: readonly [number, number, number, number]) {
+      const body = obstacleBodies[index], spec = obstacles[index];
+      if (!body || !spec) return;
+      spec.position = position; spec.rotation = rotation;
+      const t = { x: position[0], y: position[1], z: position[2] }, r = { x: rotation[0], y: rotation[1], z: rotation[2], w: rotation[3] };
+      if (dynamicCount === 0) { body.setTranslation(t, false); body.setRotation(r, false); }
+      body.setNextKinematicTranslation(t); body.setNextKinematicRotation(r);
+    },
     setHydroLoads(loads: Map<string, HydroLoad> | null) { hydroLoads = loads; },
     setStrength(value: number) { strength = Number.isFinite(value) ? Math.max(0, value) : sliderStrength(); },
     /** Diagnostics for tests and the docs. */
