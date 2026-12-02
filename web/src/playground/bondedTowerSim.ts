@@ -109,6 +109,8 @@ export const bondedTowerTuning = {
   steelGradePower: 1,
   /** Calibrated (2): the lower shaft outlasts the belfry, so failure starts at the top like the DEM. */
   hingeGradePower: 2,
+  /** Assumed out-of-plane anchorage capacity of the granite facing (Pa). Not calibrated. */
+  veneerAnchoragePa: 60000,
 };
 
 /** Bond laws in strain form (also used by tests). */
@@ -531,6 +533,27 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     return true;
   }
 
+  /**
+   * Standing members follow the kinematic chain, which does not collide with the ground.
+   * When a toppling section reaches the ground, the members that strike it break off on
+   * impact; settleTopology then hands them (and anything hanging only from them) to Rapier,
+   * where they collide with the ground as debris instead of sinking through it.
+   */
+  const groundStrikeTolerance = 0.1; // metres of penetration before a member counts as striking
+  function strikeGround() {
+    let tilted = false;
+    for (let j = 0; j < active; j++) if (Math.abs(phiX[j]) + Math.abs(phiY[j]) > 1e-3) { tilted = true; break; }
+    if (!tilted) return;
+    for (let i = 0; i < n; i++) {
+      if (!standing[i]) continue;
+      const { position, rotation: [x, y, z, w] } = standingPose(i);
+      const reach = Math.abs(2 * (x * z - y * w)) * half[i][0] + Math.abs(2 * (y * z + x * w)) * half[i][1]
+        + Math.abs(1 - 2 * (x * x + y * y)) * half[i][2];
+      if ((position[2] - reach) * mpu > -groundStrikeTolerance) continue;
+      for (const bond of bondsOf[i]) breakBond(bond, 'ground impact');
+    }
+  }
+
   // ---------------------------------------------------------------- chain step
   const QX = new Float64Array(L + 1), QY = new Float64Array(L + 1), RX = new Float64Array(L + 1), RY = new Float64Array(L + 1);
   function chainSubsteps(agx: number, agy: number) {
@@ -659,6 +682,10 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     if (hydroLoads) for (const [id, load] of hydroLoads) {
       const i = partIndex.get(id);
       if (i === undefined || !standing[i]) continue;
+      if (parts[i].role === 'cladding' && (load.surfacePressurePa ?? 0) >= tune.veneerAnchoragePa) {
+        for (const bond of bondsOf[i]) if (!bond.broken) breakBond(bond, 'flood: facing anchorage fails');
+        continue;
+      }
       const F = Math.hypot(load.drag[0], load.drag[1]) * massReal[i] * G;
       if (F <= 0) continue;
       const own = bondsOf[i].filter((b) => !b.broken);
@@ -699,7 +726,9 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   const parked = new Uint8Array(n);
   let dynamicCount = 0;
   const ghz = Math.max(0.25 * height, 0.15);
-  const slab = Math.max(4 * height, 2);
+  // Half-width of the ground slab: wide enough that tsunami debris carried up to ~10 tower
+  // heights inland stays on the ground (and comes back with the backwash) instead of parking.
+  const slab = Math.max(10 * height, 2);
   const maxLinear = 4 * Math.sqrt(2 * gravity * height), maxAngular = 25;
   const toScene = lambda / mpu; // real m/s -> scene units/s
 
@@ -968,6 +997,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     }
   }
 
+  const groundRestTolerance = 0.05; // metres a landed cluster may sit in the ground slab
   function limitDebris() {
     const upCap = tune.upwardCap * toScene, upNear = tune.upwardCapNearGround * toScene;
     for (const cluster of clusters) {
@@ -982,6 +1012,19 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
         continue;
       }
       let vx = v.x, vy = v.y, vz = v.z;
+      // The ground is rigid: a heavy section that lands hard is pushed back out at once rather
+      // than left to depenetrate under the upward-speed cap below (which reads as sinking).
+      let lowest = Infinity;
+      for (const i of cluster.members) {
+        const { p, q: [x, y, z, qw] } = memberWorld(i);
+        const reach = Math.abs(2 * (x * z - y * qw)) * half[i][0] + Math.abs(2 * (y * z + x * qw)) * half[i][1]
+          + Math.abs(1 - 2 * (x * x + y * y)) * half[i][2];
+        lowest = Math.min(lowest, p[2] - reach);
+      }
+      if (lowest * mpu < -groundRestTolerance) {
+        body.setTranslation({ x: t.x, y: t.y, z: t.z - lowest }, true);
+        if (vz < 0) vz = 0;
+      }
       const near = t.z < 0.08 * height;
       const cap = near ? upNear : upCap;
       if (vz > cap) vz = cap;
@@ -1066,6 +1109,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       }
       chainSubsteps(groundAccel[0], groundAccel[1]);
       checkBonds(groundAccel[0], groundAccel[1]);
+      strikeGround();
       settleTopology();
       const c1 = performance.now();
       chainMs += c1 - c0;

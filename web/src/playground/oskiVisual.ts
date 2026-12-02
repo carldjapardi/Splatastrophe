@@ -1,4 +1,4 @@
-import { Color, Entity, Quat, StandardMaterial, Vec3 } from 'playcanvas';
+import { calculateNormals, Color, Entity, Mesh, MeshInstance, Quat, StandardMaterial, Vec3 } from 'playcanvas';
 import type { Application } from 'playcanvas';
 
 export function createOskiVisual(app: Application, options: {
@@ -17,31 +17,34 @@ export function createOskiVisual(app: Application, options: {
   app.root.addChild(root);
   const materials: StandardMaterial[] = [];
 
-  function material(name: string, color: [number, number, number], gloss = 12) {
+  function material(name: string, color: [number, number, number], gloss = 4) {
     const result = new StandardMaterial();
     result.name = name;
     result.diffuse.set(...color);
     result.emissive.set(color[0] * .16, color[1] * .16, color[2] * .16);
-    result.specular.set(.15, .13, .1);
+    result.specular.set(.025, .025, .025);
     result.shininess = gloss;
     result.update();
     materials.push(result);
     return result;
   }
 
-  const fur = material('Honey golden fur', [.73, .40, .115]);
-  const muzzle = material('Golden cream muzzle', [.95, .69, .32]);
-  const earInner = material('Velvet brown inner ears', [.36, .17, .065]);
-  const dark = material('Chocolate nose and grin', [.12, .055, .027], 30);
-  const navy = material('Berkeley navy wool', [.045, .10, .23]);
-  const ribbing = material('Navy cardigan ribbing', [.06, .14, .28]);
-  const gold = material('California gold trim', [1, .69, .12], 20);
-  const khaki = material('Warm khaki trousers', [.59, .46, .29]);
-  const seam = material('Khaki seams', [.40, .30, .18]);
+  const fur = material('Dark chestnut costume fur', [.265, .137, .065]);
+  const muzzle = material('Sand colored face mask', [.76, .60, .39]);
+  const earInner = material('Soft brown inner ears', [.17, .075, .032]);
+  const dark = material('Black embroidered eyes and smile', [.019, .014, .011]);
+  const nose = material('Black rounded costume nose', [.012, .011, .01], 18);
+  nose.specular.set(.085, .085, .085);
+  nose.update();
+  const navy = material('Berkeley navy wool', [.055, .085, .17]);
+  const ribbing = material('Navy cardigan ribbing', [.065, .10, .19]);
+  const gold = material('California gold applique', [.97, .70, .14]);
+  const khaki = material('Warm khaki trousers', [.65, .55, .39]);
+  const seam = material('Khaki seams', [.51, .42, .28]);
   const white = material('Ivory cotton gloves', [.98, .95, .84]);
-  const tooth = material('White buck teeth', [1, .99, .94], 35);
+  const eyeCream = material('Cream embroidered eye arches', [.79, .74, .60]);
+  const shoe = material('Golden suede shoes', [.74, .49, .16]);
   const sole = material('Honey rubber soles', [.40, .23, .075]);
-  const pink = material('Warm smile', [.62, .25, .17]);
 
   function part(name: string, parent: Entity, mat: StandardMaterial,
     position: readonly [number, number, number], scale: readonly [number, number, number],
@@ -72,90 +75,197 @@ export function createOskiVisual(app: Application, options: {
     return entity;
   }
 
+  function surface(name: string, parent: Entity, mat: StandardMaterial, positions: number[], indices: number[]) {
+    const mesh = new Mesh(app.graphicsDevice);
+    mesh.setPositions(positions);
+    mesh.setNormals(calculateNormals(positions, indices));
+    mesh.setIndices(indices);
+    mesh.update();
+    const entity = new Entity(name);
+    entity.addComponent('render', {
+      meshInstances: [new MeshInstance(mesh, mat)], castShadows: false, receiveShadows: false,
+    });
+    parent.addChild(entity);
+    return entity;
+  }
+
+  type Ring = readonly [z: number, radiusX: number, radiusY: number, centerX: number];
+  function tailored(name: string, parent: Entity, mat: StandardMaterial, rings: readonly Ring[], alongY = false) {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    const sides = 48;
+    for (const [z, rx, ry, cx] of rings) {
+      for (let i = 0; i < sides; i++) {
+        const theta = i / sides * Math.PI * 2;
+        const x = cx + rx * Math.cos(theta);
+        const y = ry * Math.sin(theta);
+        positions.push(x, alongY ? z : y, alongY ? -y : z);
+      }
+    }
+    for (let j = 0; j < rings.length - 1; j++) {
+      for (let i = 0; i < sides; i++) {
+        const a = j * sides + i;
+        const b = j * sides + (i + 1) % sides;
+        indices.push(a, b, a + sides, b, b + sides, a + sides);
+      }
+    }
+    for (const end of [0, rings.length - 1]) {
+      const [z, , , cx] = rings[end];
+      const center = positions.length / 3;
+      positions.push(cx, alongY ? z : 0, alongY ? 0 : z);
+      for (let i = 0; i < sides; i++) {
+        const a = end * sides + i;
+        const b = end * sides + (i + 1) % sides;
+        indices.push(center, end === 0 ? b : a, end === 0 ? a : b);
+      }
+    }
+    return surface(name, parent, mat, positions, indices);
+  }
+
+  function frontAt(rings: readonly Ring[], y: number, z: number) {
+    let upper = 1;
+    while (upper < rings.length - 1 && rings[upper][0] < z) upper++;
+    const a = rings[upper - 1];
+    const b = rings[upper];
+    const t = Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0])));
+    const rx = a[1] + (b[1] - a[1]) * t;
+    const ry = a[2] + (b[2] - a[2]) * t;
+    return a[3] + (b[3] - a[3]) * t + rx * Math.sqrt(Math.max(0, 1 - (y / ry) ** 2));
+  }
+
+  function stitched(name: string, parent: Entity, mat: StandardMaterial, rings: readonly Ring[],
+    points: readonly (readonly [number, number])[], width: number) {
+    const positions: number[] = [];
+    const indices: number[] = [];
+    for (let i = 0; i < points.length; i++) {
+      const before = points[Math.max(0, i - 1)];
+      const after = points[Math.min(points.length - 1, i + 1)];
+      const dy = after[0] - before[0];
+      const dz = after[1] - before[1];
+      const length = Math.hypot(dy, dz);
+      for (const side of [-1, 1]) {
+        const y = points[i][0] - side * dz / length * width * .5;
+        const z = points[i][1] + side * dy / length * width * .5;
+        positions.push(frontAt(rings, y, z) + .0018, y, z);
+      }
+      if (i > 0) {
+        const a = (i - 1) * 2;
+        indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      }
+    }
+    return surface(name, parent, mat, positions, indices);
+  }
+
+  function sleeve(name: string, mat: StandardMaterial, taper: number) {
+    return tailored(name, root, mat, [
+      [-.56, .34, .34, 0], [-.46, .46, .46, 0], [-.2, .51, .51, 0],
+      [.15, .49, .49, 0], [.45, taper, taper, 0], [.56, taper * .8, taper * .8, 0],
+    ], true);
+  }
+
   const body = new Entity('Oski planted hip pivot');
   root.addChild(body);
   body.setLocalPosition(hipX, 0, .36);
-  part('Generous cardigan belly', body, navy, [.012, 0, .15], [.285, .325, .36]);
-  part('Cardigan shoulders', body, navy, [-.012, 0, .285], [.235, .36, .13]);
-  part('Ribbed cardigan hem', body, ribbing, [.005, 0, .005], [.27, .305, .055]);
-  part('Gold hem piping', body, gold, [.009, 0, .016], [.272, .308, .013]);
-  part('White shirt at neck', body, white, [.061, 0, .292], [.115, .137, .095]);
+  const torso: Ring[] = [
+    [-.035, .105, .15, .005], [-.015, .12, .159, .005], [.05, .126, .163, .008],
+    [.14, .13, .165, .012], [.23, .116, .162, .002], [.275, .099, .151, -.005],
+    [.307, .077, .117, -.008], [.325, .058, .078, -.008],
+  ];
+  tailored('Loose tailored navy cardigan', body, navy, torso);
+  tailored('Soft ribbed cardigan hem', body, ribbing, [
+    [-.038, .108, .152, .005], [-.025, .117, .158, .005], [-.012, .121, .16, .005],
+  ]);
+  part('Cream undershirt at collar', body, white, [.015, 0, .316], [.118, .132, .035]);
   for (const side of [-1, 1]) {
-    trim('Gold V-neck edge', body, gold, [.084, side * .072, .326], [.145, 0, .23], .014);
-    const lapel = part('Folded cardigan lapel', body, ribbing, [.106, side * .05, .292], [.038, .057, .09], 'box');
-    lapel.setLocalEulerAngles(side * -25, 12, 0);
-    trim('Pocket welt', body, gold, [.126, side * .07, .1], [.102, side * .124, .107], .009);
+    stitched('Rounded cardigan neckline', body, ribbing, torso,
+      [[side * .066, .313], [side * .047, .294], [side * .02, .281], [0, .278]], .013);
+    stitched('Soft cardigan pocket welt', body, ribbing, torso,
+      [[side * .058, .065], [side * .087, .062], [side * .121, .066]], .009);
   }
-  trim('Cardigan gold placket', body, gold, [.15, 0, .23], [.127, 0, .025], .016);
-  for (let i = 0; i < 4; i++) {
-    part('Brass cardigan button', body, gold, [.151 - i * .006, -.019, .205 - i * .05], [.014, .014, .014]);
+  stitched('Navy button placket', body, ribbing, torso,
+    [[0, -.029], [0, .05], [0, .14], [0, .23], [0, .28]], .014);
+  for (let i = 0; i < 5; i++) {
+    const z = .25 - i * .06;
+    part('Small cardigan button', body, seam, [frontAt(torso, -.002, z) + .003, -.002, z], [.006, .008, .008]);
   }
-  for (let i = 0; i < 12; i++) {
-    const a = (.22 + i / 12 * 1.56) * Math.PI;
-    const b = (.22 + (i + 1) / 12 * 1.56) * Math.PI;
-    trim('Varsity gold C', body, gold,
-      [.137, -.084 + .027 * Math.cos(a), .222 + .035 * Math.sin(a)],
-      [.137, -.084 + .027 * Math.cos(b), .222 + .035 * Math.sin(b)], .011);
-  }
+  stitched('Large varsity gold C', body, gold, torso, [
+    [.027, .027], [.018, .037], [-.017, .037], [-.03, .025],
+    [-.03, -.025], [-.017, -.037], [.018, -.037], [.027, -.027],
+  ].map(([y, z]) => [y - .079, z + .239] as const), .017);
 
-  part('Bear neck', body, fur, [0, 0, .345], [.16, .18, .11]);
+  part('Brown fur at collar', body, fur, [-.012, 0, .337], [.135, .16, .075]);
   const head = new Entity('Oski expressive head');
   body.addChild(head);
   head.setLocalPosition(-.005, 0, .47);
-  part('Sculpted bear head', head, fur, [0, 0, .005], [.285, .314, .282]);
-  part('Broad bear jaw', head, fur, [.037, 0, -.065], [.25, .275, .16]);
+  tailored('Long brown fur hood', head, fur, [
+    [-.16, .025, .025, .023], [-.145, .066, .073, .008], [-.11, .095, .107, -.006],
+    [-.055, .107, .122, -.013], [.035, .106, .126, -.014], [.1, .089, .115, -.02],
+    [.145, .063, .09, -.025], [.165, .025, .043, -.025], [.168, .004, .008, -.025],
+  ]);
+  const face: Ring[] = [
+    [-.147, .006, .018, .061], [-.133, .026, .056, .069], [-.108, .043, .079, .078],
+    [-.065, .052, .096, .079], [-.015, .052, .103, .081], [.045, .046, .1, .081],
+    [.097, .03, .087, .075], [.123, .014, .061, .066], [.132, .004, .022, .056],
+  ];
+  tailored('Single oval tan face mask', head, muzzle, face);
   for (const side of [-1, 1]) {
-    part('Round bear ear', head, fur, [-.02, side * .135, .115], [.092, .105, .1]);
-    part('Inset brown ear', head, earInner, [.023, side * .143, .117], [.018, .064, .061]);
-    part('Honey cheek', head, muzzle, [.123, side * .075, -.032], [.125, .119, .1]);
-    part('Wide ivory eye', head, tooth, [.121, side * .069, .058], [.046, .067, .079]);
-    part('Chocolate pupil', head, dark, [.144, side * .065, .058], [.023, .032, .044]);
-    part('Eye catchlight', head, tooth, [.155, side * .065 - .007, .071], [.007, .01, .012]);
-    const brow = part('Raised expressive brow', head, earInner, [.119, side * .071, .108], [.042, .075, .022]);
-    brow.setLocalEulerAngles(side * 11, 0, 0);
+    part('Compact ear tucked in fur', head, fur, [-.027, side * .095, .135], [.067, .067, .065]);
+    part('Inset ear velvet', head, earInner, [.002, side * .097, .137], [.009, .034, .033]);
+    for (const [name, mat, radius, tall, offset, shift] of [
+      ['Inset eye outline', dark, .023, .042, .0022, 0],
+      ['Cream eye arch', eyeCream, .019, .036, .0029, 0],
+      ['Small black pupil', dark, .0115, .027, .0036, -.002],
+    ] as const) {
+      const centerY = side * .041 + shift;
+      const baseZ = .027;
+      const positions = [frontAt(face, centerY, baseZ) + offset, centerY, baseZ];
+      const indices: number[] = [];
+      for (let i = 0; i <= 24; i++) {
+        const angle = i / 24 * Math.PI;
+        const y = centerY + Math.cos(angle) * radius;
+        const z = baseZ + Math.sin(angle) * tall;
+        positions.push(frontAt(face, y, z) + offset, y, z);
+        if (i > 0) indices.push(0, i, i + 1);
+      }
+      surface(name, head, mat, positions, indices);
+    }
   }
-  part('Open goofy grin', head, dark, [.145, 0, -.067], [.06, .177, .085]);
-  part('Warm lower lip', head, pink, [.174, 0, -.09], [.015, .092, .019]);
-  part('Protruding golden snout', head, muzzle, [.148, 0, -.006], [.153, .15, .09]);
-  part('Wide velvet nose', head, dark, [.222, 0, .018], [.055, .09, .047]);
-  part('Nose soft highlight', head, earInner, [.247, -.012, .027], [.007, .033, .009]);
-  for (const side of [-1, 1]) {
-    const buck = part('Oski front tooth', head, tooth, [.185, side * .022, -.058], [.025, .039, .049], 'box');
-    buck.setLocalEulerAngles(side * 4, -5, 0);
-    part('Smile dimple', head, dark, [.157, side * .086, -.047], [.016, .018, .021]);
-  }
+  const smile = Array.from({ length: 37 }, (_, i) => {
+    const a = Math.PI + i / 36 * Math.PI;
+    return [Math.cos(a) * .076, -.027 + Math.sin(a) * .087] as const;
+  });
+  stitched('Broad closed stitched U smile', head, dark, face, smile, .0065);
+  part('Large black button nose', head, nose, [.14, 0, -.018], [.066, .062, .076]);
 
   const legs = [-1, 1].map((side) => {
     const footX = hipX + (side < 0 ? .024 : -.043);
     const y = side * .105;
     part('Oversized rubber shoe sole', root, sole, [footX + .049, y, .018], [.26, .145, .036]);
-    part('Enormous golden shoe', root, gold, [footX + .055, y, .052], [.267, .147, .089]);
-    part('Rounded golden shoe toe', root, muzzle, [footX + .137, y, .052], [.11, .132, .074]);
-    part('Shoe tongue', root, fur, [footX + .015, y, .09], [.089, .082, .034]);
+    part('Soft oversized golden shoe', root, shoe, [footX + .055, y, .052], [.257, .143, .089]);
+    part('Shoe tongue', root, shoe, [footX + .015, y, .086], [.089, .082, .03]);
     for (let i = 0; i < 3; i++) {
       trim('Cream shoe lace', root, white, [footX + .023 + i * .016, y - .031, .103 - i * .004],
         [footX + .023 + i * .016, y + .031, .103 - i * .004], .005);
     }
-    const upper = part('Khaki trouser thigh', root, khaki, [0, 0, 0], [1, 1, 1], 'cylinder');
-    const lower = part('Khaki trouser shin', root, khaki, [0, 0, 0], [1, 1, 1], 'cylinder');
-    const knee = part('Rounded trouser knee', root, khaki, [0, 0, 0], [.102, .102, .102]);
-    part('Trouser cuff', root, seam, [footX, y, .112], [.09, .095, .03]);
-    return { side, y, footX, upper, lower, knee };
+    const upper = sleeve('Loose tapered khaki thigh', khaki, .43);
+    const lower = sleeve('Soft straight trouser leg', khaki, .45);
+    part('Trouser cuff', root, seam, [footX, y, .112], [.095, .10, .025]);
+    return { side, y, footX, upper, lower };
   });
 
   const arms = [-1, 1].map((side) => {
-    const upper = part('Navy cardigan upper sleeve', root, navy, [0, 0, 0], [1, 1, 1], 'cylinder');
-    const lower = part('Navy cardigan forearm', root, navy, [0, 0, 0], [1, 1, 1], 'cylinder');
-    const shoulder = part('Soft shoulder seam', root, navy, [0, 0, 0], [.113, .113, .113]);
-    const elbow = part('Rounded sleeve elbow', root, navy, [0, 0, 0], [.087, .087, .087]);
-    const cuff = part('Gold sleeve cuff', root, gold, [0, 0, 0], [1, 1, 1], 'cylinder');
+    const upper = sleeve('Soft tapered cardigan sleeve', navy, .42);
+    const lower = sleeve('Soft tapered cardigan forearm', navy, .39);
+    const shoulder = part('Soft shoulder seam', root, navy, [0, 0, 0], [.102, .11, .095]);
+    const elbow = part('Soft fabric elbow fold', root, navy, [0, 0, 0], [.073, .076, .073]);
+    const cuff = part('Ribbed navy sleeve cuff', root, ribbing, [0, 0, 0], [1, 1, 1], 'cylinder');
     const stripes = [0, 1].map(() => part('Sophomore gold sleeve stripe', root, gold, [0, 0, 0], [1, 1, 1], 'cylinder'));
     const glove = new Entity('White pushing glove');
     root.addChild(glove);
     const radius = options.radius / height;
     part('White glove palm', glove, white, [0, 0, 0], [radius * 2, radius * 2, radius * 2]);
     for (let i = 0; i < 3; i++) {
-      part('Rounded glove finger', glove, tooth, [radius * .18, (i - 1) * radius * .48, radius * .62],
+      part('Rounded glove finger', glove, white, [radius * .18, (i - 1) * radius * .48, radius * .62],
         [radius * 1.15, radius * .49, radius * .9]);
     }
     part('Glove thumb', glove, white, [-radius * .13, -side * radius * .82, -radius * .22],
@@ -201,9 +311,8 @@ export function createOskiVisual(app: Application, options: {
       transform.transformPoint(hipPoint.set(0, leg.side * .085, .015), hipPoint);
       kneePoint.set(leg.footX + .018 + .025 * push, leg.y, .235 - crouch * .45);
       anklePoint.set(leg.footX, leg.y, .105);
-      segment(leg.upper, hipPoint, kneePoint, .112, .105);
-      segment(leg.lower, kneePoint, anklePoint, .09, .095);
-      leg.knee.setLocalPosition(kneePoint);
+      segment(leg.upper, hipPoint, kneePoint, .119, .113);
+      segment(leg.lower, kneePoint, anklePoint, .105, .107);
     }
     for (const arm of arms) {
       transform.transformPoint(shoulderPoint.set(-.006, arm.side * .165, .282), shoulderPoint);
@@ -214,16 +323,16 @@ export function createOskiVisual(app: Application, options: {
       elbowPoint.set(shoulderPoint.x + (wristPoint.x - shoulderPoint.x) * .48 - .025 * (1 - reach),
         shoulderPoint.y + (handY - shoulderPoint.y) * .45 + arm.side * (.042 - .017 * push),
         shoulderPoint.z + (handZ - shoulderPoint.z) * .5 - .09 * (1 - .65 * push));
-      segment(arm.upper, shoulderPoint, elbowPoint, .095);
-      segment(arm.lower, elbowPoint, wristPoint, .077);
+      segment(arm.upper, shoulderPoint, elbowPoint, .105);
+      segment(arm.lower, elbowPoint, wristPoint, .089);
       arm.shoulder.setLocalPosition(shoulderPoint);
       arm.elbow.setLocalPosition(elbowPoint);
       startpoint.lerp(elbowPoint, wristPoint, .85);
-      segment(arm.cuff, startpoint, wristPoint, .082);
+      segment(arm.cuff, startpoint, wristPoint, .072);
       for (let i = 0; i < arm.stripes.length; i++) {
-        startpoint.lerp(shoulderPoint, elbowPoint, .64 + i * .14);
-        endpoint.lerp(shoulderPoint, elbowPoint, .70 + i * .14);
-        segment(arm.stripes[i], startpoint, endpoint, .098);
+        startpoint.lerp(shoulderPoint, elbowPoint, .55 + i * .12);
+        endpoint.lerp(shoulderPoint, elbowPoint, .58 + i * .12);
+        segment(arm.stripes[i], startpoint, endpoint, .103 - i * .004);
       }
       arm.glove.setLocalPosition(handX, handY, handZ);
     }

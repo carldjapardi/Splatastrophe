@@ -35,7 +35,7 @@ export class CoastalFoam {
       const convergence = Math.max(0, this.velocity[left] - this.velocity[right]) / width;
       const froude = Math.abs(speed) / Math.sqrt(gravity * h);
       // An artistic aeration source from a steep, compressing or fast-moving bore.
-      const source = clamp01((crestSlope - .023) * 7 + convergence * 1.4 + (froude - .65) * .62)
+      const source = clamp01(((crestSlope - .035) * 7 + Math.max(0, convergence - .03) * 1.4) * (1 + .25 * Math.max(0, froude - 1)))
         * clamp01(Math.abs(speed) / .9);
       const upstream = Math.min(last, Math.max(0, i - speed * seconds / dx));
       const cell = Math.floor(upstream), fraction = upstream - cell;
