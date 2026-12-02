@@ -25,6 +25,7 @@
         <nav class="sections" aria-label="On this page">
           <a href="#background">Background</a>
           <a href="#approach">Our approach</a>
+          <a href="#featured-videos">Featured videos</a>
           <a href="#solution">Our solution</a>
           <a href="#inside-a-landmark">Inside a landmark</a>
           <a href="#storyline">Our storyline</a>
@@ -72,6 +73,46 @@
 
     <section class="chapter solution" id="solution" aria-labelledby="solution-title">
       <h2 id="solution-title">Our solution</h2>
+      <p class="section-intro" id="featured-videos">Four films are our featured results: a meteor strike, a hypothetical magnitude-10 earthquake, and a giant cat swipe on Berkeley’s Campanile, plus a sand castle collapsing under the same kind of extreme shaking. The Campanile films use an offline 303,709-body model of the tower, rendered as Gaussian splats over the campus at sunset.</p>
+      <div class="featured-videos">
+        <article>
+          <video controls playsinline preload="none" width="1280" height="720" poster="assets/campanile-meteor-sunset.webp" aria-label="Meteor strike on Sather Tower at sunset">
+            <source src="assets/campanile-meteor-sunset.mp4" type="video/mp4">
+          </video>
+          <div class="scene-copy">
+            <h3>Meteor strike</h3>
+            <p>A 6.5 m fireball hits the tower at 120 m/s. 88.9% of the tower falls, and nothing remains taller than 18 m.</p>
+          </div>
+        </article>
+        <article>
+          <video controls playsinline preload="none" width="1280" height="720" poster="assets/campanile-earthquake-sunset.webp" aria-label="Magnitude-10 earthquake collapse of Sather Tower at sunset">
+            <source src="assets/campanile-earthquake-sunset.mp4" type="video/mp4">
+          </video>
+          <div class="scene-copy">
+            <h3>Earthquake</h3>
+            <p>A hypothetical magnitude-10 stress test, stronger than any recorded earthquake, brings the whole tower down, steel core included. 90.7% of the bodies fall and 57.4% of the bonds break, leaving a rubble heap no taller than 14 m.</p>
+          </div>
+        </article>
+        <article>
+          <video controls playsinline preload="none" width="1280" height="720" poster="assets/campanile-cat-sunset.webp" aria-label="Giant cat knocking down Sather Tower at sunset">
+            <source src="assets/campanile-cat-sunset.mp4" type="video/mp4">
+          </video>
+          <div class="scene-copy">
+            <h3>Cat swipe</h3>
+            <p>A giant ginger tabby swats the belfry with its right paw. 84.3% of the tower falls, and the spire drops from 92.4 m to a 17.1 m stub.</p>
+          </div>
+        </article>
+        <article>
+          <video controls playsinline preload="none" width="1280" height="720" poster="assets/sand-castle-earthquake.webp" aria-label="Sand castle collapsing in a hypothetical magnitude-10 earthquake">
+            <source src="assets/sand-castle-earthquake.mp4" type="video/mp4">
+          </video>
+          <div class="scene-copy">
+            <h3>Sand castle</h3>
+            <p>A 1,015,009-grain castle under a hypothetical magnitude-10 quake. The towers tilt and the front wall flows out; it ends as a 3.9 m mound, down from 10.0 m, with 48.8% of the bonds broken.</p>
+          </div>
+        </article>
+      </div>
+      <p class="caption">The Campanile films share one reconstructed tower and campus. All four are offline simulations; the earthquakes use hypothetical loads. You can try related scenarios in the playground below.</p>
       <p class="section-intro">The playground uses one viewer to load landmarks and keep the camera interactive during playback. The three featured buildings show how the same viewer handles different structures and loads.</p>
       <div class="landmarks">
         <article>
@@ -205,6 +246,7 @@
         <div class="reading">
           <h3>Source data and prior work</h3>
           <p>Montréal and Westmount use Heritage3DMtl v3 surveys and photos by Shende, Mudur, Popa, and Mendhurwar under CC BY 4.0. The Parks Canada heritage record informed material choices for the Clock Tower. Individual catalog entries credit their survey and image sources. <a href="https://doi.org/10.5281/zenodo.17063337">Heritage3DMtl v3</a> · <a href="https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=7469">Parks Canada</a> · <a href="../results/#street-view-catalog">Catalog sources and licenses</a></p>
+          <p>The Campanile sunset films use USGS 3DEP lidar and USGS NAIP Plus imagery (public domain), Esri World Imagery (Esri, Maxar, Earthstar Geographics), and map data © OpenStreetMap contributors (ODbL).</p>
           <p>Kerbl et al.’s 3D Gaussian Splatting provides the appearance representation. Differentiable Blocks World informed the grouping experiments and PhysGaussian informed our exploration of splat dynamics. The featured live demos use our own splat-to-part assignments and structural connections with Rapier for rigid-body dynamics. <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting</a> · <a href="https://arxiv.org/abs/2307.05473">Differentiable Blocks World</a> · <a href="https://xpandora.github.io/PhysGaussian/">PhysGaussian</a> · <a href="https://rapier.rs/">Rapier</a></p>
         </div>
       </div>
