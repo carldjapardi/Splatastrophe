@@ -7,6 +7,8 @@ import { createGuide } from './hazardGuide';
 import { createLandmarkWater } from './landmarkWater';
 import { attachFlood, floodFroude, type FloodLoads, type FloodTarget } from './floodPhysics';
 import { createMeteorVisual } from './meteorVisual';
+import { createOskiVisual } from './oskiVisual';
+import { attachOskiPush, oskiDuration, oskiReleaseTime, planOskiPush, sampleOski, type OskiPlan } from './oskiPush';
 import {
   hasMeteorPhysics, meteorDuration, meteorImpactTime, meteorStatus,
   planMeteorFlight,
@@ -39,13 +41,18 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
   const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
   const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
-  let mode: 'quake' | 'water' | 'record' | 'meteor' | null = null;
+  let mode: 'quake' | 'water' | 'record' | 'meteor' | 'oski' | null = null;
   let anchor: Vec3 = roof;
   let water: ReturnType<typeof createLandmarkWater> | undefined;
   // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
   const floodTarget = !bridge && quake.physics && 'setLoadHook' in quake.physics ? quake.physics as unknown as FloodTarget : null;
   let flood: FloodLoads | undefined;
   let floodClock = 0;
+  let oski: ReturnType<typeof attachOskiPush> | undefined;
+  let oskiVisual: ReturnType<typeof createOskiVisual> | undefined;
+  const oskiHeight = quake.physics && 'height' in quake.physics.layout ? quake.physics.layout.height : height;
+  const oskiGround = quake.physics && 'groundTop' in quake.physics.layout ? quake.physics.layout.groundTop : 0;
+  const oskiPlan = floodTarget ? planOskiPush(floodTarget, oskiHeight) : null;
   let meteor = hasMeteorPhysics(quake.physics) ? quake.physics : null;
   let meteorVisual: ReturnType<typeof createMeteorVisual> | undefined;
   let meteorStruck = false;
@@ -97,6 +104,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   function reset() {
     if (mode === 'record') splats.setWorkBufferModifier(null);
     meteorVisual?.reset(); meteorStruck=false;
+    oski?.dispose(); oski=undefined;
+    oskiVisual?.reset();
     flood?.dispose(); flood=undefined; floodClock=0;
     water?.dispose(); water=undefined;
     mode=null; running=false; elapsed=0;
@@ -180,17 +189,45 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     anchor=roof;
     running=elapsed<meteorDuration;
   }
+  function stepOski(delta: number) {
+    if (!oski || !oskiPlan || !quake.physics) return;
+    quake.update(quake.physics.time + Math.min(.05, Math.max(0, delta)));
+    elapsed = oski.time;
+    oskiVisual?.update({...sampleOski(elapsed, oskiPlan), handX: oski.handX});
+    setStatus(elapsed < 1 ? 'Oski is reaching for the building…'
+      : elapsed < oskiReleaseTime ? 'Oski is pushing. The ground stays still.'
+      : elapsed < oskiDuration ? 'Oski lets go. The building and debris settle…'
+      : 'Push complete. Replay with another strength or reset motion.');
+    running = elapsed < oskiDuration;
+  }
   const playback=app.on('update',(dt: number) => {
     if (!mode) return;
     if (running && mode==='record') { elapsed+=dt; stepRecord(elapsed); }
     if (running && mode==='water') stepWater(dt);
+    if (running && mode==='oski') stepOski(dt);
     if (mode==='meteor') {
       // Keep stepping after the official duration so leftover debris can settle.
       if (running || elapsed<meteorDuration+6) stepMeteor(dt);
     }
     guide.aim(anchor);
   });
-  function bind(resetMotion: () => void) {
+  function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void) {
+    const oskiButton = document.querySelector<HTMLButtonElement>('#landmark-oski')!;
+    oskiButton.disabled = !oskiPlan;
+    oskiButton.title = oskiPlan ? '' : 'This building has no supported contact surface.';
+    document.querySelectorAll<HTMLInputElement>('input[name="simulation"]').forEach(tab => {
+      tab.addEventListener('change', () => { if (mode === 'oski' && tab.checked && tab.value !== 'oski') resetMotion(); }, options);
+    });
+    oskiButton.addEventListener('click', () => {
+      resetMotion();
+      if (!floodTarget || !oskiPlan) return;
+      quake.startStill();
+      mode='oski'; running=true; elapsed=0;
+      oski=attachOskiPush(floodTarget, oskiPlan, Number(document.querySelector<HTMLSelectElement>('#oski-strength')!.value));
+      oskiVisual ??= createOskiVisual(app, { ...oskiPlan, base: [spec.base[0], spec.base[1], spec.base[2] + oskiGround] });
+      frameOski(oskiPlan, oskiGround);
+      stepOski(0);
+    }, options);
     document.querySelector('#landmark-recording')!.addEventListener('click',() => {
       resetMotion(); mode='record'; running=true; tension.disabled=true; legend.hidden=true;
       splats.setWorkBufferModifier({glsl:recordedShader}); stepRecord(0);
@@ -218,5 +255,5 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       stepMeteor(0);
     },options);
   }
-  return { motion,bind,dispose() { meteorVisual?.dispose(); meteorVisual=undefined; reset(); playback.off(); } };
+  return { motion,bind,dispose() { reset(); oskiVisual?.dispose(); meteorVisual?.dispose(); playback.off(); } };
 }

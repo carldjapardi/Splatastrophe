@@ -1,4 +1,4 @@
-import { BoundingBox, Mat4, Quat, Vec3 } from 'playcanvas';
+import { BoundingBox, Mat4, Quat, Vec3, WORKBUFFER_UPDATE_ALWAYS } from 'playcanvas';
 import type { GSplatComponent } from 'playcanvas';
 import type { LandmarkMotionSpec } from './catalog';
 import bridgeShader from './bridgeEarthquake.glsl?raw';
@@ -80,6 +80,7 @@ export function createLandmarkEarthquake(
   const physics = options.physics ?? null;
   const poseTexture = options.poseTexture ?? null;
   const clumpIds = options.clumpIds ?? null;
+  const restWorkBufferUpdate = splats.workBufferUpdate;
   const shader = clumpIds ? landmarkShaderDefines({ bodyIds: true, grainScatter: !!options.grainScatter }) + earthquakeShader
     : physics ? '#define RAPIER_CHUNKS\n' + earthquakeShader
     : bridge ? bridgeShader
@@ -309,6 +310,7 @@ export function createLandmarkEarthquake(
     sortStats,
     /** Stops the sort worker and puts the rest centers back. */
     dispose() {
+      splats.workBufferUpdate = restWorkBufferUpdate;
       restoreSortCenters();
       sortWorker?.terminate();
       sortWorker = null;
@@ -318,6 +320,7 @@ export function createLandmarkEarthquake(
      * (a meteor strike, later external loads) move the bodies. Advance with update().
      */
     startStill() {
+      splats.workBufferUpdate = WORKBUFFER_UPDATE_ALWAYS;
       still = true;
       physics?.start(0);
       if (physics && 'setDrive' in physics) (physics as { setDrive(drive: 'quake' | 'still'): void }).setDrive('still');
@@ -331,6 +334,7 @@ export function createLandmarkEarthquake(
       applied = true;
     },
     start() {
+      splats.workBufferUpdate = WORKBUFFER_UPDATE_ALWAYS;
       still = false;
       physics?.start();
       restoreSortCenters();
@@ -352,6 +356,7 @@ export function createLandmarkEarthquake(
       splats.setParameter('uQuakeTime', physics ? elapsed : Math.min(elapsed, quakeDuration));
     },
     reset() {
+      splats.workBufferUpdate = restWorkBufferUpdate;
       still = false;
       physics?.start();
       if (physics && poseTexture) writeChunkPoses(poseTexture, physics);

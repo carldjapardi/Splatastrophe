@@ -22,6 +22,7 @@ export function bindLandmarkCamera(
   const displacedEye = new Vec3();
   let mode: CameraMode = 'orbit';
   let yaw = preset.yaw, pitch = preset.pitch, zoom = 1;
+  let orbitDistance = preset.distance;
   let mapX = 0, mapY = 0;
   const clearance = Math.max(.16 * Math.min(motion.halfDepth, motion.halfWidth), .09 * height);
   const walkHalfWidth = motion.halfWidth + clearance;
@@ -36,7 +37,7 @@ export function bindLandmarkCamera(
     const horizontal = Math.cos(pitch);
     const dx = horizontal * Math.cos(yaw), dy = horizontal * Math.sin(yaw), dz = Math.sin(pitch);
     if (mode === 'orbit') {
-      const distance = zoom * preset.distance * Math.max(1, stage.clientHeight / Math.max(stage.clientWidth, 1));
+      const distance = zoom * orbitDistance * Math.max(1, stage.clientHeight / Math.max(stage.clientWidth, 1));
       camera.setPosition(focus.x + distance * dx, focus.y + distance * dy, focus.z + distance * dz);
       camera.lookAt(focus, up);
       return;
@@ -67,6 +68,8 @@ export function bindLandmarkCamera(
   function select(next: CameraMode) {
     mode = next;
     zoom = 1;
+    orbitDistance = preset.distance;
+    focus.set(...preset.target);
     const pointOfView = mode !== 'orbit';
     for (const key of Object.keys(buttons) as CameraMode[]) buttons[key].setAttribute('aria-pressed', String(key === mode));
     positionControl.hidden = !pointOfView;
@@ -167,6 +170,14 @@ export function bindLandmarkCamera(
   select('orbit');
   return {
     place,
+    frameOski(faceX: number, span: number, groundTop: number) {
+      select('orbit');
+      focus.set(motion.base[0] + faceX * .5 - .15 * span, motion.base[1], motion.base[2] + groundTop + .54 * span);
+      orbitDistance = 2.35 * Math.max(span, Math.abs(faceX) + .55 * span);
+      yaw = -1.05;
+      pitch = .13;
+      place();
+    },
     update() { if (bridge && mode !== 'orbit') place(); },
     dispose() { controls.hidden = true; windshield.hidden = true; },
   };
