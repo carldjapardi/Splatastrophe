@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Splatastrophe reconstructed landmarks, modeled their interiors, and simulated earthquakes, tsunami inundation, and a giant cat swipe in the browser.">
+  <meta name="description" content="How Splatastrophe reconstructed landmarks, modeled their interiors, and simulated earthquakes, tsunami inundation, meteor strikes, and a giant cat swipe in the browser.">
   <title>Project Write-up · Splatastrophe</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,7 +21,7 @@
     <div class="intro">
       <div>
         <h1>From photos to moving landmarks</h1>
-        <p class="lead">We reconstructed landmarks as Gaussian splats, built interiors from available evidence, and brought earthquakes, tsunami inundation, and a giant cat swipe into one browser playground.</p>
+        <p class="lead">We reconstructed landmarks as Gaussian splats, modeled their interiors, and built a browser playground for earthquakes, tsunamis, meteor strikes, and even a giant cat swipe.</p>
         <nav class="sections" aria-label="On this page">
           <a href="#background">Background</a>
           <a href="#approach">Our approach</a>
@@ -94,7 +94,7 @@
           <img src="../models/previews/sather-tower.webp" width="288" height="160" loading="lazy" alt="">
           <div class="scene-copy">
             <h3>Berkeley Campanile</h3>
-            <p>Use the 495-member Campanile to try Earthquake, Tsunami, Cat, or Oski. Choose <strong>Cat</strong> to vary the speed of the paw.</p>
+            <p>Use the 495-member Campanile to try Earthquake, Tsunami, Meteor, Cat, or Oski. Choose <strong>Cat</strong> to vary the speed of the paw.</p>
             <a href="../?building=sather-tower">Explore the Campanile <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -116,6 +116,10 @@
               <p><strong>How the wave moves.</strong> We divide an idealized coast into a line of cells from offshore to inland. The shallow-water equations update the depth and flow in each cell by tracking how much water and momentum move between cells. The incoming surge runs up the slope, gravity pulls it back toward the sea, and bed friction slows the flow. The presets target 2–17 m of peak flow depth at the building.</p>
               <p><strong>What makes pieces break free.</strong> At each step we sample the water depth and flow speed at structural members. Drag scales with the wetted area and the square of the water speed relative to the member. Buoyancy scales with the submerged volume, and the incoming wave front briefly adds extra load. The solver compares those loads with the modeled strength of the connections. At the Campanile, pressure on exposed facing can exceed the assumed strength of its anchors and peel pieces away. Returning water can carry loose pieces seaward. The readout shows depth and speed, plus wet members and broken joints where supported. The coast is simplified and some landmarks use approximate scale. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Water and structural coupling</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/100">Depth presets and loads</a></p>
             </dd>
+          </div>
+          <div id="meteor">
+            <dt>Meteor strike</dt>
+            <dd>The fireball travels at a fixed speed through the building’s center of mass. At impact, a short push spreads outward, losing strength with distance. It breaks nearby joints and sends pieces away from the hit and along the flight path. As the fireball continues through the building, it pushes aside pieces in its way. Rapier handles the falling debris and collisions. The demo models structural breakup and uses the fireball’s path into the ground as a visual effect. <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Meteor implementation</a></dd>
           </div>
           <div>
             <dt>Cat swipe and Oski push</dt>
@@ -187,7 +191,7 @@
           </div>
           <div>
             <dt>Isaac Jones</dt>
-            <dd>Live breakable assemblies, Campanile structural model, splat motion, and the giant cat interaction. <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Structural solver</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat swipe</a></dd>
+            <dd>Live breakable assemblies, Campanile structural model, splat motion, meteor strike, and the giant cat interaction. <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Structural solver and meteor</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat swipe</a></dd>
           </div>
           <div>
             <dt>Yushan Li</dt>
