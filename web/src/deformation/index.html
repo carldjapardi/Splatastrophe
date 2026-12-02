@@ -59,10 +59,10 @@
             <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
           </div>
           <div class="simulation-options" id="tsunami-simulation" hidden>
-            <label for="wave-size">Offshore wave height</label>
-            <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select>
+            <label for="wave-size">Flow depth at the base</label>
+            <select id="wave-size"><option value="5.29">Moderate · 2 m deep</option><option value="15.35" selected>Severe · 5 m (Khao Lak, 2004)</option><option value="33.35">Catastrophic · 10 m (Banda Aceh, 2004)</option><option value="60.88">Extreme · 17 m (Onagawa, 2011)</option></select>
             <button class="primary-action" type="button" id="landmark-tsunami">Play tsunami</button>
-            <p class="hint">An idealized coastal surge, not a wave at this landmark’s real location. Water height at the building differs from the offshore pulse. The view focuses on inundation at the base; reset the view to see the whole building.</p>
+            <p class="hint">An idealized coastal surge, not a wave at this landmark’s real location. Each option is the peak flow depth at the base, matched to surveyed inundation from a real event. Loads follow the ASCE 7 tsunami rules: flow speed √(g·depth), sediment-laden water 10% denser than seawater, and a 1.5× bore impact when the front first hits. The view focuses on inundation at the base; reset the view to see the whole building.</p>
             <p class="hint" id="tsunami-readout" role="status"></p>
             <p class="hint" id="tsunami-scale-note"></p>
           </div>
