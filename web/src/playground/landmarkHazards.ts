@@ -5,6 +5,7 @@ import { earthquakeDuration, earthquakeStatus } from './landmarkEarthquake';
 import type { createLandmarkEarthquake } from './landmarkEarthquake';
 import { createGuide } from './hazardGuide';
 import { createLandmarkWater } from './landmarkWater';
+import { coastalDuration } from './coastalRunup';
 import { attachFlood, floodFroude, type FloodLoads, type FloodTarget } from './floodPhysics';
 import { createMeteorVisual } from './meteorVisual';
 import { createOskiVisual } from './oskiVisual';
@@ -46,8 +47,9 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   let water: ReturnType<typeof createLandmarkWater> | undefined;
   // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
   const floodTarget = !bridge && quake.physics && 'setLoadHook' in quake.physics ? quake.physics as unknown as FloodTarget : null;
+  const metersPerUnit = quake.physics && 'metersPerUnit' in quake.physics.layout ? quake.physics.layout.metersPerUnit : undefined;
   let flood: FloodLoads | undefined;
-  let floodClock = 0;
+  const tsunamiReadout = document.querySelector<HTMLElement>('#tsunami-readout')!;
   let oski: ReturnType<typeof attachOskiPush> | undefined;
   let oskiVisual: ReturnType<typeof createOskiVisual> | undefined;
   const oskiHeight = quake.physics && 'height' in quake.physics.layout ? quake.physics.layout.height : height;
@@ -106,8 +108,9 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     meteorVisual?.reset(); meteorStruck=false;
     oski?.dispose(); oski=undefined;
     oskiVisual?.reset();
-    flood?.dispose(); flood=undefined; floodClock=0;
+    flood?.dispose(); flood=undefined;
     water?.dispose(); water=undefined;
+    tsunamiReadout.textContent='';
     mode=null; running=false; elapsed=0;
     tension.disabled=false;
     legend.hidden=tension.getAttribute('aria-pressed') !== 'true';
@@ -144,24 +147,26 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     anchor=roof;
   }
   function stepWater(delta: number) {
-    const sample=water!.advance(delta);
-    anchor=water!.anchor;
     if (flood && floodTarget) {
-      // Physics follows the water clock, converted to scene seconds by Froude scaling.
-      floodClock+=Math.max(0,delta)*water!.timeScale/floodFroude(floodTarget.gravity,water!.scale);
-      quake.update(floodClock);
-      sample.damaged=flood.broken>0;
+      const froude = floodFroude(floodTarget.gravity,water!.scale);
+      quake.update(quake.physics!.time + Math.min(1 / 15, Math.max(0,delta)*water!.timeScale/froude));
     }
-    const wet=sample.depth > .025;
+    const sample = flood ? water!.draw() : water!.advance(delta);
+    anchor=water!.anchor;
+    sample.damaged = flood ? flood.broken > 0 : sample.damaged;
+    const wet=sample.depth > .025 || (flood?.wetBodies ?? 0) > 0;
     const title=sample.damaged ? 'Floodwater dislodges exposed pieces' : sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
     const body=sample.damaged ? (flood ? 'Drag and buoyancy from the flow exceeded the assumed bond strength of some submerged pieces. Members still pinned by the weight above stay in place; freed pieces are carried inland, tumble, and settle under gravity.'
       : 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.') : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
       : wet ? 'The dry shelf is now wet. The depth is computed along one shoreline transect. Flow around individual walls is outside this model.'
       : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
     guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
-      'Idealized coast · '+sample.time.toFixed(0)+' s · '+sample.depth.toFixed(2)+' m at landmark · 8×');
-    running=sample.time < 150;
-    setStatus(running ? 'Tsunami moving across an idealized coast.' : 'Tsunami playback complete.');
+      'Idealized coast · '+sample.time.toFixed(0)+' s · '+sample.depth.toFixed(2)+' m at landmark · physics-synced');
+    tsunamiReadout.textContent = sample.depth.toFixed(2)+' m at the base · '+Math.abs(sample.velocity).toFixed(1)+' m/s flow'
+      + (flood ? ' · '+flood.wetBodies+' wet members · '+flood.broken+' broken joints' : '');
+    running=sample.time < coastalDuration;
+    setStatus(running ? sample.receding ? 'The surge is receding. Wet ground and debris remain.'
+      : wet ? 'Floodwater is loading the submerged parts of the building.' : 'The surge is approaching the coast.' : 'Tsunami complete. Replay or reset motion.');
   }
   function stepMeteor(delta: number) {
     elapsed+=Math.max(0,delta);
@@ -211,12 +216,17 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     }
     guide.aim(anchor);
   });
-  function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void) {
+  function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void, frameWater: (scale: number, groundTop: number) => void) {
+    document.querySelector<HTMLElement>('#tsunami-scale-note')!.textContent = metersPerUnit
+      ? 'Water uses the structural model’s metre scale.'
+      : bridge ? 'Water uses an approximate bridge scale.' : 'Approximate scale: the widest building footprint is assumed to be 45 m.';
     const oskiButton = document.querySelector<HTMLButtonElement>('#landmark-oski')!;
     oskiButton.disabled = !oskiPlan;
     oskiButton.title = oskiPlan ? '' : 'This building has no supported contact surface.';
     document.querySelectorAll<HTMLInputElement>('input[name="simulation"]').forEach(tab => {
-      tab.addEventListener('change', () => { if (mode === 'oski' && tab.checked && tab.value !== 'oski') resetMotion(); }, options);
+      tab.addEventListener('change', () => {
+        if (tab.checked && (mode === 'oski' && tab.value !== 'oski' || mode === 'water' && tab.value !== 'tsunami')) resetMotion();
+      }, options);
     });
     oskiButton.addEventListener('click', () => {
       resetMotion();
@@ -235,8 +245,13 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     document.querySelector('#landmark-tsunami')!.addEventListener('click',() => {
       resetMotion(); mode='water'; running=true; tension.disabled=true; legend.hidden=true;
       if (floodTarget) quake.startStill();
-      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation,!!floodTarget);
-      if (floodTarget) flood=attachFlood(floodTarget,{field: water.field, scale: water.scale, froude: floodFroude(floodTarget.gravity, water.scale)});
+      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation,{
+        physics: !!floodTarget, groundTop: oskiGround,
+        metersPerUnit,
+      });
+      if (floodTarget) flood=attachFlood(floodTarget,{field: water.field, scale: water.scale,
+        froude: floodFroude(floodTarget.gravity, water.scale), advanceWater: water.advanceModel});
+      frameWater(water.scale, oskiGround);
       stepWater(0);
     },options);
     document.querySelector('#landmark-meteor')!.addEventListener('click',() => {

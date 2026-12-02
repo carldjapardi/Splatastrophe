@@ -62,6 +62,9 @@
             <label for="wave-size">Offshore wave height</label>
             <select id="wave-size"><option value="0.65">Small surge · 0.65 m</option><option value="1.3">Moderate surge · 1.3 m</option><option value="4" selected>Large surge · 4 m</option><option value="7">Extreme surge · 7 m</option></select>
             <button class="primary-action" type="button" id="landmark-tsunami">Play tsunami</button>
+            <p class="hint">An idealized coastal surge, not a wave at this landmark’s real location. Water height at the building differs from the offshore pulse. The view focuses on inundation at the base; reset the view to see the whole building.</p>
+            <p class="hint" id="tsunami-readout" role="status"></p>
+            <p class="hint" id="tsunami-scale-note"></p>
           </div>
           <div class="simulation-options" id="meteor-simulation" hidden>
             <button class="primary-action" type="button" id="landmark-meteor" aria-describedby="landmark-meteor-hint">Play meteor strike</button>

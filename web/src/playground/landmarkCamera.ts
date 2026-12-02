@@ -178,6 +178,14 @@ export function bindLandmarkCamera(
       pitch = .13;
       place();
     },
+    frameWater(scale: number, groundTop: number) {
+      select('orbit');
+      focus.set(motion.base[0], motion.base[1] - 12 * scale, motion.base[2] + groundTop + .08 * height);
+      orbitDistance = Math.max(.95 * height, 65 * scale);
+      yaw = -1.05;
+      pitch = .3;
+      place();
+    },
     update() { if (bridge && mode !== 'orbit') place(); },
     dispose() { controls.hidden = true; windshield.hidden = true; },
   };

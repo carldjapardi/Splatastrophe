@@ -149,6 +149,7 @@ export interface FloodOptions {
   field(y: number): WaterColumn;
   scale: number;
   froude: number;
+  advanceWater?(modelSeconds: number): void;
   /** Substeps between dislodge checks. */
   checkEvery?: number;
 }
@@ -170,6 +171,7 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
   let wetBodies = 0;
 
   function hook(dt: number) {
+    options.advanceWater?.(dt * frame.froude);
     loads.clear();
     const { assembly } = target;
     for (const id of target.bodyIds) {
