@@ -196,6 +196,30 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
   };
   let waterClock = 0;
   const firstWet = new Map<string, number>();
+  const ownBodies = new Set(target.bodyIds);
+  /**
+   * Bodies still tied to the ground through intact joints: the standing building. A joint whose
+   * other end is not a flood body (the ground) anchors its body; anchoring then spreads along
+   * intact body-to-body joints.
+   */
+  function anchoredBodies() {
+    const links = new Map<string, string[]>();
+    const anchored = new Set<string>();
+    for (const joint of target.assembly.getJoints()) {
+      if (!joint.intact) continue;
+      const a = ownBodies.has(joint.bodyA), b = ownBodies.has(joint.bodyB);
+      if (a && b) {
+        if (!links.has(joint.bodyA)) links.set(joint.bodyA, []);
+        if (!links.has(joint.bodyB)) links.set(joint.bodyB, []);
+        links.get(joint.bodyA)!.push(joint.bodyB);
+        links.get(joint.bodyB)!.push(joint.bodyA);
+      } else if (a) anchored.add(joint.bodyA);
+      else if (b) anchored.add(joint.bodyB);
+    }
+    const queue = [...anchored];
+    while (queue.length) for (const next of links.get(queue.pop()!) ?? []) if (!anchored.has(next)) { anchored.add(next); queue.push(next); }
+    return anchored;
+  }
   const material = target.hydroMaterial;
   const checkEvery = Math.max(1, options.checkEvery ?? 4);
   const loads = new Map<string, HydroLoad>();
@@ -232,9 +256,13 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
     // grid approximates by exposing that next face, so facing peels progressively along the
     // flow. Freed debris is itself swept on both legs, since the 1-D column cannot route
     // water around the wall; otherwise a loose stone in the tower's lee would feel no backwash.
-    const bonded = submerged.filter((surface) => !surface.dynamic);
+    // Kinematic members (Sather) are the standing building; jointed dynamic chunks (the grid and
+    // structural models) count while a chain of intact joints still ties them to the ground.
+    const anchored = options.surfaceImpact && submerged.some((surface) => surface.dynamic) ? anchoredBodies() : null;
+    const standing = (surface: {id: string; dynamic: boolean}) => !surface.dynamic || !!anchored?.has(surface.id);
+    const bonded = submerged.filter(standing);
     const shelter = options.surfaceImpact ? exposure.compute(bonded) : null;
-    const exposed = shelter ? submerged.map((surface) => surface.dynamic ? 1 : shelter[bonded.indexOf(surface)]) : null;
+    const exposed = shelter ? submerged.map((surface) => standing(surface) ? shelter[bonded.indexOf(surface)] : 1) : null;
     for (const [i, {id, position, dynamic, load}] of submerged.entries()) {
       if (exposed && design) {
         if (!firstWet.has(id)) firstWet.set(id, waterClock);

@@ -11,6 +11,7 @@ import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
 import { mountStructuralReplayControls } from './structuralReplayControls';
+import { landmarkMetersPerUnit } from './landmarkScale';
 
 export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -131,7 +132,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
       'centers' in resource ? resource.centers : null,
       preset.rotationX, motion, earthquake, options, false,
       undefined,
-      (cell) => physics.releaseForCell(cell));
+      (cell) => physics.releaseForCell(cell), landmarkMetersPerUnit(entry.id, earthquake.height));
     const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
     disposeMotion = () => {
       hazards.dispose(); controller.dispose(); earthquake.dispose(); fractureTimes?.destroy(); poseTexture.destroy();

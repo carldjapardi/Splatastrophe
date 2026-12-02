@@ -48,7 +48,8 @@ export function createLandmarkWater(app: Application, spec: LandmarkMotionSpec, 
   const bz = spec.base[2] + (options.groundTop ?? 0);
   const at = shoreStation / water.dx;
   const shoreBed = water.bed[at];
-  const halfWidth = bridge ? 1350 : 74;
+  // Water strip half-width (metres): wide enough to flank the real-size footprint.
+  const halfWidth = bridge ? 1350 : Math.max(74, 1.6 * Math.max(spec.halfWidth, spec.halfDepth) / scale);
   const ground = createCoastalGround(app, {base: [bx, by, bz], scale, halfWidth,
     bed: water.bed, dx: water.dx, shoreline: shoreStation});
   const spray = createCoastalSpray(app,{...spec, base: [bx, by, bz]},scale,halfWidth);
