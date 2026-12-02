@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Featured landmark interior studies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav class="landmarks" aria-label="Featured landmarks">
+      <a href="./" data-landmark="montreal">Montréal Clock Tower</a>
+      <a href="?landmark=westmount-city-hall" data-landmark="westmount-city-hall">Westmount City Hall</a>
+      <a href="?landmark=sather-tower" data-landmark="sather-tower">Campanile</a>
+    </nav>
+    <h1>Inside Montréal Clock Tower</h1>
+    <p class="intro">Explore the modeled lower shaft and see how solid masonry pieces move.</p>
+    <nav aria-label="Model views">
+      <button type="button" data-view="wall" aria-pressed="true">Wall section</button>
+      <button type="button" data-view="cutaway" aria-pressed="false">Lower-shaft cutaway</button>
+      <button type="button" data-view="exterior" aria-pressed="false">Photographed exterior</button>
+      <button type="button" data-view="block" aria-pressed="false">Masonry block</button>
+    </nav>
+    <div class="stage">
+      <canvas aria-label="Orbitable Gaussian splat view"></canvas>
+      <p id="status" role="status">Loading the models…</p>
+    </div>
+    <div class="controls">
+      <p id="description"></p>
+      <button type="button" id="release" hidden>Release wall section</button>
+      <button type="button" id="drop" hidden>Drop block</button>
+      <button type="button" id="reset">Reset view</button>
+    </div>
+    <p class="credit">Exterior from Heritage3DMtl v3, Shende, Mudur, Popa and Mendhurwar, CC BY 4.0. Interior layout and block dimensions are inferred for this study.</p>
+  </main>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

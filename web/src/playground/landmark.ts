@@ -11,6 +11,7 @@ import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
 import { mountStructuralReplayControls } from './structuralReplayControls';
+import { createWestmountGround } from './westmountGround';
 
 export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -132,10 +133,19 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
       preset.rotationX, motion, earthquake, options, false,
       undefined,
       (cell) => physics.releaseForCell(cell));
-    const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
+    const paving = entry.id === 'westmount-city-hall' && structural && 'groundTop' in physics.layout
+      ? createWestmountGround(app, motion.base, physics.layout.groundTop, physics.layout.height, camera.camera!.clearColor)
+      : null;
+    const earthquakeMotion = paving ? {
+      ...hazards.motion,
+      start() { hazards.motion.start(); paving.update(0); },
+      update(time: number) { hazards.motion.update(time); paving.update(physics.time); },
+      reset() { hazards.motion.reset(); paving.reset(); },
+    } : hazards.motion;
+    const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, earthquakeMotion);
     disposeMotion = () => {
       hazards.dispose(); controller.dispose(); earthquake.dispose(); fractureTimes?.destroy(); poseTexture.destroy();
-      clumpIds?.texture.destroy(); physics.dispose();
+      paving?.dispose(); clumpIds?.texture.destroy(); physics.dispose();
     };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
     hazards.bind(controller.reset, (plan, groundTop) => navigation.frameOski(plan.faceX, plan.height, groundTop),
@@ -147,7 +157,9 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
     const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
     legend.querySelector('p')!.textContent = 'Blue to red shows joint stress up to the assumed break threshold.';
-    document.querySelector('#landmark-earthquake-hint')!.textContent = sandCastle
+    document.querySelector('#landmark-earthquake-hint')!.textContent = paving
+      ? 'City Hall’s interior and connection strengths are inferred. Strong shaking can crack the illustrative paving around the building.'
+      : sandCastle
       ? 'Earthquake shakes the beach under thousands of weak sand clumps. They crumble under shear and tension instead of breaking into large masonry blocks.'
       : structural
         ? 'Earthquake shakes a model built from real structural members. Mortar beds are weak in tension and slide on friction; steel bends into plastic hinges before it breaks. Broken pieces are solid inside. Strengths are assumed.'
