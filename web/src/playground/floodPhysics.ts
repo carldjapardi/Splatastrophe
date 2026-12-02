@@ -194,7 +194,14 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
       submerged.push({id, position: pose.position, half: rotatedHalfExtents(pose.rotation, half), wet: load.wet,
         velocity: load.relative[1], dynamic, load});
     }
-    const exposed = options.surfaceImpact ? exposure.compute(submerged) : null;
+    // Only members still bonded into the building shelter each other. A freed stone pressed
+    // against the next one hands its flow load to it through contact, which the exposure
+    // grid approximates by exposing that next face, so facing peels progressively along the
+    // flow. Freed debris is itself swept on both legs, since the 1-D column cannot route
+    // water around the wall; otherwise a loose stone in the tower's lee would feel no backwash.
+    const bonded = submerged.filter((surface) => !surface.dynamic);
+    const shelter = options.surfaceImpact ? exposure.compute(bonded) : null;
+    const exposed = shelter ? submerged.map((surface) => surface.dynamic ? 1 : shelter[bonded.indexOf(surface)]) : null;
     for (const [i, {id, position, dynamic, load}] of submerged.entries()) {
       if (exposed) {
         load.drag[1] *= exposed[i];
