@@ -52,7 +52,7 @@
         </div>
         <div>
           <dt>Identify parts and supports</dt>
-          <dd>We tested manually labeled parts, automatic detection, and Differentiable Blocks World on Brandenburg Gate. Visible labels helped identify features. For the motion demos, we built structural parts and connections separately. <a href="../results/#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a></dd>
+          <dd>We tried feature labels, fitting shapes to photos, and grouping 3D points. Those experiments helped locate visible features, but produced no verified grouping into structural parts. For the motion demos, we chose parts and connections based on how each building was constructed. <a href="../results/#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a></dd>
         </div>
         <div>
           <dt>Compare ways to animate</dt>
@@ -110,6 +110,7 @@
         </li>
         <li>
           <h3>Move from appearance to structural response</h3>
+          <p>On Brandenburg Gate, giving Differentiable Blocks World the correct calibration for each photo improved how well its shapes covered the outline. Fitting shapes directly to 3D points also fell short on a synthetic building with known parts. The team modeled obvious construction elements such as columns and lintels by hand, with assumed joint strengths. The corrected photo-based method still needs a full training run, and the modeled parts and falling-column timing still need independent checks. <a href="https://github.com/carldjapardi/Splatastrophe/issues/30#issuecomment-7329811125">Structural grouping evidence</a></p>
           <p>The Clock Tower replay let us inspect a modeled interior and the sequence of connection failures. It uses the magnitude 7.4 Tabas recording amplified to 3.2 g at the tower base. For the Campanile, we modeled the frame, cladding, and belfry as separate parts so detached pieces could move under gravity in the browser. <a href="https://github.com/carldjapardi/Splatastrophe/issues/77">Clock Tower evidence</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Campanile implementation</a></p>
         </li>
         <li>
