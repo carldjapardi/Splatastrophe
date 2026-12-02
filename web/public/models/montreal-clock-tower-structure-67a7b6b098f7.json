@@ -1,0 +1,2742 @@
+{
+  "schemaVersion": 1,
+  "id": "montreal-clock-tower",
+  "metersPerUnit": 45,
+  "materials": {
+    "facing": {
+      "density": 1850,
+      "ductile": false,
+      "tensile": 25000,
+      "cohesion": 64000,
+      "friction": 0.65,
+      "compressive": 20000000
+    },
+    "facing-connection": {
+      "density": 1850,
+      "ductile": false,
+      "tensile": 14000,
+      "cohesion": 115000,
+      "friction": 0.4,
+      "compressive": 20000000
+    },
+    "hall-connection": {
+      "density": 1850,
+      "ductile": false,
+      "tensile": 30000,
+      "cohesion": 115000,
+      "friction": 0.4,
+      "compressive": 20000000
+    },
+    "frame": {
+      "density": 2350,
+      "ductile": true,
+      "yield_": 230000000,
+      "hinge_rotation": 0.14
+    }
+  },
+  "parts": [
+    {
+      "id": "frame-0",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.03565645110933938,
+        -0.058647133116617775,
+        0.0075555555555555515
+      ],
+      "max": [
+        0.0630102155573273,
+        0.040019533550048905,
+        0.09
+      ],
+      "mass_kg": 36368.33137056,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-1",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.03565645110933938,
+        -0.058647133116617775,
+        0.08999999999999998
+      ],
+      "max": [
+        0.0630102155573273,
+        0.040019533550048905,
+        0.2088888888888889
+      ],
+      "mass_kg": 52444.89833760001,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-2",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.03565645110933938,
+        -0.058647133116617775,
+        0.2088888888888889
+      ],
+      "max": [
+        0.0630102155573273,
+        0.040019533550048905,
+        0.3288888888888889
+      ],
+      "mass_kg": 52935.037574400005,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-3",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.03565645110933938,
+        -0.058647133116617775,
+        0.3288888888888889
+      ],
+      "max": [
+        0.0630102155573273,
+        0.040019533550048905,
+        0.4488888888888889
+      ],
+      "mass_kg": 52935.03757439999,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-4",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.03565645110933938,
+        -0.058647133116617775,
+        0.4488888888888888
+      ],
+      "max": [
+        0.0630102155573273,
+        0.040019533550048905,
+        0.5688888888888889
+      ],
+      "mass_kg": 52935.03757440003,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-5",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.03565645110933938,
+        -0.058647133116617775,
+        0.568888888888889
+      ],
+      "max": [
+        0.0630102155573273,
+        0.040019533550048905,
+        0.6888888888888889
+      ],
+      "mass_kg": 52935.03757439999,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-6",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.03565645110933938,
+        -0.058647133116617775,
+        0.6888888888888889
+      ],
+      "max": [
+        0.0630102155573273,
+        0.040019533550048905,
+        0.8
+      ],
+      "mass_kg": 49013.92368000001,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-7",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.01585131438935503,
+        -0.03884199639663344,
+        0.7999999999999999
+      ],
+      "max": [
+        0.04320507883734297,
+        0.020214396830064558,
+        0.9055555555555556
+      ],
+      "mass_kg": 16681.534654946572,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "frame-8",
+      "role": "core",
+      "material": "frame",
+      "min": [
+        -0.0061622431843683205,
+        -0.029152925191646726,
+        0.9055555555555554
+      ],
+      "max": [
+        0.03351600763235625,
+        0.01052532562507785,
+        1.007111111111111
+      ],
+      "mass_kg": 7244.856537946999,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.07024120522492715,
+        -0.01466213280240235,
+        0.028305360383522424
+      ],
+      "max": [
+        -0.05904120522492715,
+        -0.0034621328024023517,
+        0.08035191869948374
+      ],
+      "mass_kg": 3431.220669131988,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.034563447575163095,
+        0.052153306245046195,
+        0.0317649633653079
+      ],
+      "max": [
+        -0.023363447575163097,
+        0.06335330624504619,
+        0.0803736346909951
+      ],
+      "mass_kg": 3293.930884330676,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.058526350131207834,
+        -0.08727892799670951,
+        0.03604046626240413
+      ],
+      "max": [
+        0.06972635013120783,
+        -0.07607892799670952,
+        0.08353759231195865
+      ],
+      "mass_kg": 2627.7974506194837,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.09679546710386296,
+        -0.025346900872011757,
+        0.039123113183520755
+      ],
+      "max": [
+        0.10799546710386294,
+        -0.014146900872011755,
+        0.08471523484731364
+      ],
+      "mass_kg": 3332.97613877429,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.05857328064886704,
+        -0.05712307647465175,
+        0.027125700444946266
+      ],
+      "max": [
+        -0.04737328064886704,
+        -0.04592307647465175,
+        0.08038870095803123
+      ],
+      "mass_kg": 3209.9802352463016,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.0031312500488433056,
+        -0.09069769450124418,
+        0.027377298057397085
+      ],
+      "max": [
+        0.014331250048843305,
+        -0.07949769450124419,
+        0.08128120310232685
+      ],
+      "mass_kg": 3461.5806453723153,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.0061837227927929615,
+        0.06319757680917501,
+        0.03078304639998169
+      ],
+      "max": [
+        0.01738372279279296,
+        0.074397576809175,
+        0.08054384092146835
+      ],
+      "mass_kg": 3116.7332470907904,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-0-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.06921358628639042,
+        0.02750578940522,
+        0.031850733397190634
+      ],
+      "max": [
+        0.0804135862863904,
+        0.03870578940522,
+        0.0818049884187956
+      ],
+      "mass_kg": 3260.7381904657573,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.058959861692473706,
+        -0.013624014469603905,
+        0.10342612294892284
+      ],
+      "max": [
+        -0.047759861692473704,
+        -0.002424014469603904,
+        0.19679070048046277
+      ],
+      "mass_kg": 5001.2945561937,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.03079921582932058,
+        0.04088747749858635,
+        0.10283184907731996
+      ],
+      "max": [
+        -0.019599215829320577,
+        0.05208747749858635,
+        0.1962968204774791
+      ],
+      "mass_kg": 5086.533313560417,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.05899197317004196,
+        -0.07658684007070087,
+        0.10227949048443145
+      ],
+      "max": [
+        0.07019197317004196,
+        -0.06538684007070088,
+        0.1964666109162141
+      ],
+      "mass_kg": 6903.096006461333,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.09193319841900177,
+        -0.01333191259418595,
+        0.10245385001194515
+      ],
+      "max": [
+        0.10313319841900176,
+        -0.00213191259418595,
+        0.19343719232194387
+      ],
+      "mass_kg": 4492.460871071521,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.049119057166302625,
+        -0.0558820579576428,
+        0.10260650712356739
+      ],
+      "max": [
+        -0.037919057166302624,
+        -0.044682057957642796,
+        0.19657449142718403
+      ],
+      "mass_kg": 5504.266962923753,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.008416028456839739,
+        -0.08876435503818128,
+        0.10237936606139644
+      ],
+      "max": [
+        0.019616028456839737,
+        -0.07756435503818129,
+        0.19671123016907613
+      ],
+      "mass_kg": 5480.7236261595845,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.01000722112085525,
+        0.05481878646918947,
+        0.10282497283262278
+      ],
+      "max": [
+        0.02120722112085525,
+        0.06601878646918947,
+        0.19684292483271054
+      ],
+      "mass_kg": 5472.8665091095045,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-1-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.06913849779217023,
+        0.022836487390430295,
+        0.10210537127379232
+      ],
+      "max": [
+        0.08033849779217021,
+        0.034036487390430296,
+        0.1961849952782852
+      ],
+      "mass_kg": 5608.310194146026,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.056831172964076,
+        -0.016259054764430833,
+        0.22155347847474455
+      ],
+      "max": [
+        -0.045631172964076,
+        -0.005059054764430834,
+        0.3165981002761304
+      ],
+      "mass_kg": 5314.253788091238,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.026334126263115872,
+        0.03930552686214466,
+        0.2210482387605812
+      ],
+      "max": [
+        -0.01513412626311587,
+        0.05050552686214466,
+        0.31661869502695783
+      ],
+      "mass_kg": 5369.43160909131,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.05108265100642827,
+        -0.07994211229706008,
+        0.2215541514550295
+      ],
+      "max": [
+        0.06228265100642827,
+        -0.06874211229706009,
+        0.31662494587395923
+      ],
+      "mass_kg": 5741.398763538401,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.08363284096479182,
+        -0.017639304513605097,
+        0.22101072681966175
+      ],
+      "max": [
+        0.0948328409647918,
+        -0.006439304513605097,
+        0.31643066693325306
+      ],
+      "mass_kg": 5939.026414248422,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.049407214475640227,
+        -0.05264373293685675,
+        0.2218786220876362
+      ],
+      "max": [
+        -0.038207214475640225,
+        -0.04144373293685675,
+        0.3164991316670215
+      ],
+      "mass_kg": 5622.171653972188,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.010384999164339225,
+        -0.08466383580634104,
+        0.22133413813307268
+      ],
+      "max": [
+        0.021584999164339227,
+        -0.07346383580634105,
+        0.3162595183650809
+      ],
+      "mass_kg": 5647.190061270891,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.008622331010649655,
+        0.055109552982820546,
+        0.22154384009146855
+      ],
+      "max": [
+        0.019822331010649653,
+        0.06630955298282054,
+        0.31592752505168076
+      ],
+      "mass_kg": 5433.284006578732,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-2-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.06735980630172046,
+        0.023003477501761058,
+        0.2217798617697723
+      ],
+      "max": [
+        0.07855980630172045,
+        0.03420347750176106,
+        0.3164416604071133
+      ],
+      "mass_kg": 5653.656618107514,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.05994340967677227,
+        -0.01684755696994246,
+        0.3414640790404052
+      ],
+      "max": [
+        -0.04874340967677227,
+        -0.00564755696994246,
+        0.43650855628703034
+      ],
+      "mass_kg": 5474.870487217147,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.028363701785044,
+        0.041487378945124824,
+        0.34153471754788267
+      ],
+      "max": [
+        -0.017163701785044,
+        0.052687378945124826,
+        0.4368363124220579
+      ],
+      "mass_kg": 5578.3558266749515,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.04650142136234909,
+        -0.07542050700232113,
+        0.34095681703628017
+      ],
+      "max": [
+        0.05770142136234909,
+        -0.06422050700232114,
+        0.43603920815327973
+      ],
+      "mass_kg": 5626.977635530689,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.07854560225333436,
+        -0.015898328656802067,
+        0.3409655556322719
+      ],
+      "max": [
+        0.08974560225333435,
+        -0.004698328656802067,
+        0.43623612374695314
+      ],
+      "mass_kg": 5648.21591349777,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.0511023172142171,
+        -0.052112264939225626,
+        0.3415579948730644
+      ],
+      "max": [
+        -0.039902317214217095,
+        -0.040912264939225625,
+        0.43641349560100506
+      ],
+      "mass_kg": 5553.7763536341845,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.008333392737512626,
+        -0.08413379630050942,
+        0.34108464121116944
+      ],
+      "max": [
+        0.019533392737512627,
+        -0.07293379630050943,
+        0.4363008658677294
+      ],
+      "mass_kg": 5696.002864873662,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.008574708179808464,
+        0.05432798367694786,
+        0.3412557444425668
+      ],
+      "max": [
+        0.019774708179808462,
+        0.06552798367694786,
+        0.436360161391667
+      ],
+      "mass_kg": 5571.8200078762875,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-3-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.0664946730433067,
+        0.022808693088160702,
+        0.3419961346885315
+      ],
+      "max": [
+        0.07769467304330668,
+        0.0340086930881607,
+        0.43653889849155914
+      ],
+      "mass_kg": 5411.429375229447,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.06270132406564662,
+        -0.016668856156758973,
+        0.46163813755718464
+      ],
+      "max": [
+        -0.051501324065646614,
+        -0.005468856156758974,
+        0.5565397656167056
+      ],
+      "mass_kg": 5609.849473859154,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.030504338258784788,
+        0.042816027633290246,
+        0.4612107742428129
+      ],
+      "max": [
+        -0.019304338258784786,
+        0.05401602763329025,
+        0.5561017402199294
+      ],
+      "mass_kg": 5697.8714000203,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.04506571133133934,
+        -0.07317069203985065,
+        0.4611876620252315
+      ],
+      "max": [
+        0.05626571133133934,
+        -0.06197069203985065,
+        0.5565714906926066
+      ],
+      "mass_kg": 5521.142081366843,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.07648009609311886,
+        -0.015196191712970517,
+        0.4613825907547899
+      ],
+      "max": [
+        0.08768009609311885,
+        -0.003996191712970518,
+        0.5560670829553094
+      ],
+      "mass_kg": 5420.883926492919,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.05239123094473596,
+        -0.05204308176275787,
+        0.4616495286601618
+      ],
+      "max": [
+        -0.04119123094473596,
+        -0.04084308176275787,
+        0.5561444663029473
+      ],
+      "mass_kg": 5552.395283118873,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.007290748100295902,
+        -0.08431297729672284,
+        0.4621088725708376
+      ],
+      "max": [
+        0.0184907481002959,
+        -0.07311297729672285,
+        0.5565645411437398
+      ],
+      "mass_kg": 5673.654094484297,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.007465188212761385,
+        0.054070089223328066,
+        0.46106289147791035
+      ],
+      "max": [
+        0.018665188212761384,
+        0.06527008922332807,
+        0.5564448715942841
+      ],
+      "mass_kg": 5484.07792796185,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-4-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.06476235384747195,
+        0.022754752505877426,
+        0.4603917091119345
+      ],
+      "max": [
+        0.07596235384747194,
+        0.03395475250587743,
+        0.5560310811999447
+      ],
+      "mass_kg": 5492.313564018258,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.0648312370138255,
+        -0.01511446967723671,
+        0.5817909428136864
+      ],
+      "max": [
+        -0.053631237013825495,
+        -0.003914469677236711,
+        0.6757295223633545
+      ],
+      "mass_kg": 5654.280553119834,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.03191009482208393,
+        0.04568356932349235,
+        0.5820398056980889
+      ],
+      "max": [
+        -0.020710094822083927,
+        0.05688356932349235,
+        0.6761258653266626
+      ],
+      "mass_kg": 5729.351234742513,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.04227223504786824,
+        -0.07115990331278683,
+        0.5813024268687228
+      ],
+      "max": [
+        0.053472235047868244,
+        -0.05995990331278684,
+        0.6756260821823574
+      ],
+      "mass_kg": 5343.416915701646,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.0728290856320814,
+        -0.014511675528677315,
+        0.5810318282795361
+      ],
+      "max": [
+        0.08402908563208139,
+        -0.0033116755286773164,
+        0.6756466130180501
+      ],
+      "mass_kg": 5338.5144173716035,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.0516799373822632,
+        -0.05239088205308221,
+        0.5813050868813574
+      ],
+      "max": [
+        -0.0404799373822632,
+        -0.04119088205308221,
+        0.675834530290156
+      ],
+      "mass_kg": 5593.719603373091,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.00769926048603524,
+        -0.08478388900727611,
+        0.5815256342246083
+      ],
+      "max": [
+        0.01889926048603524,
+        -0.07358388900727612,
+        0.6760769795652607
+      ],
+      "mass_kg": 5601.8225436791845,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.006341890477423538,
+        0.05400042466863717,
+        0.5813047582629192
+      ],
+      "max": [
+        0.01754189047742354,
+        0.06520042466863717,
+        0.6755246175634058
+      ],
+      "mass_kg": 5447.2133533536025,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-5-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.06420921944722717,
+        0.022480499929163143,
+        0.581766342258338
+      ],
+      "max": [
+        0.07540921944722716,
+        0.033680499929163145,
+        0.6760944222895039
+      ],
+      "mass_kg": 5434.858921032844,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.06489869030794165,
+        -0.012519941910144583,
+        0.7013228918050203
+      ],
+      "max": [
+        -0.05369869030794166,
+        -0.0013199419101445828,
+        0.7896559043922176
+      ],
+      "mass_kg": 5024.160761513956,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.03416321091163798,
+        0.045043190603671485,
+        0.7013350352065422
+      ],
+      "max": [
+        -0.022963210911637978,
+        0.056243190603671486,
+        0.7894028772543289
+      ],
+      "mass_kg": 4928.070172664948,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.04247076234946985,
+        -0.06444637449722983,
+        0.7021850725399411
+      ],
+      "max": [
+        0.05367076234946985,
+        -0.05324637449722983,
+        0.7912597762213333
+      ],
+      "mass_kg": 4353.511012287789,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.06865722255806492,
+        -0.01552798142662102,
+        0.702320995637664
+      ],
+      "max": [
+        0.0798572225580649,
+        -0.004327981426621019,
+        0.7908990258209455
+      ],
+      "mass_kg": 4184.3321585111125,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.048573773252958814,
+        -0.054290673703135804,
+        0.7019165970343159
+      ],
+      "max": [
+        -0.03737377325295881,
+        -0.0430906737031358,
+        0.7910962890151928
+      ],
+      "mass_kg": 4996.112742871844,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.005085747758075948,
+        -0.08310653362434181,
+        0.702035749278421
+      ],
+      "max": [
+        0.01628574775807595,
+        -0.07190653362434182,
+        0.7908293804080435
+      ],
+      "mass_kg": 4657.147546700545,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.011591866073434653,
+        0.050132137419928245,
+        0.7015800886508251
+      ],
+      "max": [
+        0.022791866073434655,
+        0.06133213741992825,
+        0.7922741643305923
+      ],
+      "mass_kg": 5239.4284951268355,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-6-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.0629245285795178,
+        0.020936584582821854,
+        0.7031291021183422
+      ],
+      "max": [
+        0.07412452857951779,
+        0.032136584582821856,
+        0.7902496763635561
+      ],
+      "mass_kg": 4068.6307859867065,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.03748097855662851,
+        -0.011242504542960375,
+        0.8084665289226706
+      ],
+      "max": [
+        -0.02628097855662851,
+        -4.2504542960375945e-05,
+        0.8935797306896042
+      ],
+      "mass_kg": 2847.302117633262,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.019767297663102094,
+        0.021693115755474564,
+        0.8082421794815444
+      ],
+      "max": [
+        -0.008567297663102096,
+        0.032893115755474565,
+        0.8938347535013211
+      ],
+      "mass_kg": 2667.2479349407513,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.029695616294839897,
+        -0.041117938215280384,
+        0.8068512157174839
+      ],
+      "max": [
+        0.038675581180077495,
+        -0.032137973330042785,
+        0.8899853255433332
+      ],
+      "mass_kg": 1864.4871140365299,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.04034134330223099,
+        -0.01772085377296713,
+        0.8077141378620165
+      ],
+      "max": [
+        0.04971121865209252,
+        -0.008350978423105601,
+        0.8907509848247697
+      ],
+      "mass_kg": 1943.167151452598,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.026173007331793344,
+        -0.038434085611436054,
+        0.8071536438015398
+      ],
+      "max": [
+        -0.014973007331793343,
+        -0.027234085611436053,
+        0.8926060891176409
+      ],
+      "mass_kg": 2433.3514024825527,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.0018339256080647385,
+        -0.0525025835409859,
+        0.8073626152149457
+      ],
+      "max": [
+        0.01303392560806474,
+        -0.0413025835409859,
+        0.8931035594633742
+      ],
+      "mass_kg": 2431.4012612792603,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.007703410533684022,
+        0.024407163164831422,
+        0.8082750118235622
+      ],
+      "max": [
+        0.01757651598765427,
+        0.034280268618801665,
+        0.8906359716783012
+      ],
+      "mass_kg": 2030.8632087352821,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-7-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.03290636780147733,
+        0.007995698418174806,
+        0.8083776101259492
+      ],
+      "max": [
+        0.04410636780147733,
+        0.019195698418174808,
+        0.8918902735518945
+      ],
+      "mass_kg": 2484.0028458334486,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-0-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.031671958178852294,
+        -0.012627541183919266,
+        0.9147343312050549
+      ],
+      "max": [
+        -0.020471958178852296,
+        -0.0014275411839192662,
+        0.9912146782800826
+      ],
+      "mass_kg": 2326.5215477337993,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-0-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.013630298884249856,
+        0.015282517027845496,
+        0.9144728173053936
+      ],
+      "max": [
+        -0.0024302988842498574,
+        0.026482517027845497,
+        0.9872324208386781
+      ],
+      "mass_kg": 2192.333886363235,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-0-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.02263301211046516,
+        -0.03370158999945555,
+        0.913305936576191
+      ],
+      "max": [
+        0.03176769965720555,
+        -0.02456690245271515,
+        0.9626763553486389
+      ],
+      "mass_kg": 1126.330915471251,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-0-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.032064565112194215,
+        -0.011851466447114488,
+        0.9135960542832285
+      ],
+      "max": [
+        0.03951251863196793,
+        -0.00440351292734077,
+        0.959352594352174
+      ],
+      "mass_kg": 851.1294776887742,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-1-0-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        -0.023408033988119484,
+        -0.03452068069848976,
+        0.9142458903972951
+      ],
+      "max": [
+        -0.012805737176066673,
+        -0.02391838388643695,
+        0.9721266078571497
+      ],
+      "mass_kg": 1532.6371941443515,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-1-0-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.0051569311111911405,
+        -0.04326697631429137,
+        0.9137153384004333
+      ],
+      "max": [
+        0.015535455116008234,
+        -0.03288845230947428,
+        0.9718390920592039
+      ],
+      "mass_kg": 1506.5888345625708,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-1-2-0",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.006892089683353951,
+        0.01723775141808683,
+        0.9135601163538017
+      ],
+      "max": [
+        0.01709467483031198,
+        0.02744033656504486,
+        0.9660627150825075
+      ],
+      "mass_kg": 1337.8164293305604,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    },
+    {
+      "id": "facing-8-1-2-1",
+      "role": "cladding",
+      "material": "facing",
+      "min": [
+        0.028458121048898097,
+        0.0007181401049266246,
+        0.9143870280931553
+      ],
+      "max": [
+        0.03761674114316027,
+        0.009876760199188796,
+        0.9659700661231571
+      ],
+      "mass_kg": 1179.892547940099,
+      "rationale": "Illustrative member fitted to the photo-derived exterior."
+    }
+  ],
+  "joints": [
+    {
+      "id": "frame-0/__ground__",
+      "bodyA": "frame-0",
+      "bodyB": "__ground__",
+      "kind": "ground",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.007555555555555556
+      ],
+      "area": 19.713600000000003,
+      "b": 4.44,
+      "d": 4.44,
+      "steel_area": 0.24,
+      "steel_depth": 4.44
+    },
+    {
+      "id": "frame-1/frame-0",
+      "bodyA": "frame-1",
+      "bodyB": "frame-0",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.09
+      ],
+      "area": 19.713600000000003,
+      "b": 4.44,
+      "d": 4.44,
+      "steel_area": 0.22679999999999997,
+      "steel_depth": 4.44
+    },
+    {
+      "id": "frame-2/frame-1",
+      "bodyA": "frame-2",
+      "bodyB": "frame-1",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.2088888888888889
+      ],
+      "area": 19.713600000000003,
+      "b": 4.44,
+      "d": 4.44,
+      "steel_area": 0.21359999999999998,
+      "steel_depth": 4.44
+    },
+    {
+      "id": "frame-3/frame-2",
+      "bodyA": "frame-3",
+      "bodyB": "frame-2",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.3288888888888889
+      ],
+      "area": 19.713600000000003,
+      "b": 4.44,
+      "d": 4.44,
+      "steel_area": 0.2004,
+      "steel_depth": 4.44
+    },
+    {
+      "id": "frame-4/frame-3",
+      "bodyA": "frame-4",
+      "bodyB": "frame-3",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.4488888888888889
+      ],
+      "area": 19.713600000000003,
+      "b": 4.44,
+      "d": 4.44,
+      "steel_area": 0.1872,
+      "steel_depth": 4.44
+    },
+    {
+      "id": "frame-5/frame-4",
+      "bodyA": "frame-5",
+      "bodyB": "frame-4",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.5688888888888889
+      ],
+      "area": 19.713600000000003,
+      "b": 4.44,
+      "d": 4.44,
+      "steel_area": 0.174,
+      "steel_depth": 4.44
+    },
+    {
+      "id": "frame-6/frame-5",
+      "bodyA": "frame-6",
+      "bodyB": "frame-5",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.6888888888888889
+      ],
+      "area": 19.713600000000003,
+      "b": 4.44,
+      "d": 4.44,
+      "steel_area": 0.16079999999999997,
+      "steel_depth": 4.44
+    },
+    {
+      "id": "frame-7/frame-6",
+      "bodyA": "frame-7",
+      "bodyB": "frame-6",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.8
+      ],
+      "area": 7.0625066014164215,
+      "b": 2.65753769520141,
+      "d": 2.65753769520141,
+      "steel_area": 0.14759999999999998,
+      "steel_depth": 2.65753769520141
+    },
+    {
+      "id": "frame-8/frame-7",
+      "bodyA": "frame-8",
+      "bodyB": "frame-7",
+      "kind": "bed",
+      "material": "frame",
+      "axis": 2,
+      "center": [
+        0.013676882223993967,
+        -0.009313799783284438,
+        0.9055555555555556
+      ],
+      "area": 3.1880862654466817,
+      "b": 1.785521286752606,
+      "d": 1.785521286752606,
+      "steel_area": 0.13440000000000002,
+      "steel_depth": 1.785521286752606
+    },
+    {
+      "id": "facing-0-0-0-0/frame-0",
+      "bodyA": "facing-0-0-0-0",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.06464120522492715,
+        -0.009062132802402352,
+        0.05432863954150308
+      ],
+      "area": 0.7727974480027,
+      "b": 2.9696390040288345,
+      "d": 0.26023279157980655
+    },
+    {
+      "id": "facing-0-0-0-1/frame-0",
+      "bodyA": "facing-0-0-0-1",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.028963447575163098,
+        0.057753306245046196,
+        0.0560692990281515
+      ],
+      "area": 0.7418763252997019,
+      "b": 3.05244436873821,
+      "d": 0.24304335662843599
+    },
+    {
+      "id": "facing-0-0-2-0/frame-0",
+      "bodyA": "facing-0-0-2-0",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.06412635013120783,
+        -0.08167892799670952,
+        0.05978902928718139
+      ],
+      "area": 0.5918462726620459,
+      "b": 2.4921350906350135,
+      "d": 0.23748563024777256
+    },
+    {
+      "id": "facing-0-0-2-1/frame-0",
+      "bodyA": "facing-0-0-2-1",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.10239546710386295,
+        -0.019746900872011756,
+        0.061919174015417196
+      ],
+      "area": 0.7506703015257411,
+      "b": 3.2929825335234977,
+      "d": 0.2279606083189644
+    },
+    {
+      "id": "facing-0-1-0-0/frame-0",
+      "bodyA": "facing-0-1-0-0",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.05297328064886704,
+        -0.05152307647465175,
+        0.05375720070148875
+      ],
+      "area": 0.7229685214518698,
+      "b": 2.714711955719657,
+      "d": 0.2663150025654248
+    },
+    {
+      "id": "facing-0-1-0-1/frame-0",
+      "bodyA": "facing-0-1-0-1",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.008731250048843306,
+        -0.08509769450124419,
+        0.05432925057986197
+      ],
+      "area": 0.7796352804892602,
+      "b": 2.892685714845416,
+      "d": 0.2695195252246488
+    },
+    {
+      "id": "facing-0-1-2-0/frame-0",
+      "bodyA": "facing-0-1-2-0",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.011783722792792961,
+        0.068797576809175,
+        0.05566344366072502
+      ],
+      "area": 0.7019669475429708,
+      "b": 2.821365511918674,
+      "d": 0.24880397260743334
+    },
+    {
+      "id": "facing-0-1-2-1/frame-0",
+      "bodyA": "facing-0-1-2-1",
+      "bodyB": "frame-0",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.07481358628639041,
+        0.03310578940522,
+        0.05682786090799312
+      ],
+      "area": 0.7344004933481437,
+      "b": 2.940292045314334,
+      "d": 0.24977127510802488
+    },
+    {
+      "id": "facing-1-0-0-0/frame-1",
+      "bodyA": "facing-1-0-0-0",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.053359861692473705,
+        -0.008024014469603904,
+        0.1501084117146928
+      ],
+      "area": 1.1264176928364191,
+      "b": 2.4129444434232,
+      "d": 0.46682288765769964
+    },
+    {
+      "id": "facing-1-0-0-1/frame-1",
+      "bodyA": "facing-1-0-0-1",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.025199215829320578,
+        0.04648747749858635,
+        0.14956433477739953
+      ],
+      "area": 1.1456156111622562,
+      "b": 2.451433074873451,
+      "d": 0.46732485700079557
+    },
+    {
+      "id": "facing-1-0-2-0/frame-1",
+      "bodyA": "facing-1-0-2-0",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.06459197317004196,
+        -0.07098684007070087,
+        0.14937305070032278
+      ],
+      "area": 1.5547513528066066,
+      "b": 3.301409674017317,
+      "d": 0.4709356021589132
+    },
+    {
+      "id": "facing-1-0-2-1/frame-1",
+      "bodyA": "facing-1-0-2-1",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.09753319841900177,
+        -0.00773191259418595,
+        0.1479455211669445
+      ],
+      "area": 1.011815511502595,
+      "b": 2.2241774940628893,
+      "d": 0.4549167115499936
+    },
+    {
+      "id": "facing-1-1-0-0/frame-1",
+      "bodyA": "facing-1-1-0-0",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.043519057166302624,
+        -0.050282057957642796,
+        0.1495904992753757
+      ],
+      "area": 1.239699766424269,
+      "b": 2.638557750517918,
+      "d": 0.4698399215180833
+    },
+    {
+      "id": "facing-1-1-0-1/frame-1",
+      "bodyA": "facing-1-1-0-1",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.014016028456839738,
+        -0.08316435503818129,
+        0.14954529811523629
+      ],
+      "area": 1.2343972130990055,
+      "b": 2.6171373263438173,
+      "d": 0.47165932053839843
+    },
+    {
+      "id": "facing-1-1-2-0/frame-1",
+      "bodyA": "facing-1-1-2-0",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.01560722112085525,
+        0.060418786469189474,
+        0.14983394883266665
+      ],
+      "area": 1.2326275921417804,
+      "b": 2.622111130735181,
+      "d": 0.47008976000043873
+    },
+    {
+      "id": "facing-1-1-2-1/frame-1",
+      "bodyA": "facing-1-1-2-1",
+      "bodyB": "frame-1",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.07473849779217022,
+        0.028436487390430296,
+        0.14914518327603876
+      ],
+      "area": 1.2631329266094655,
+      "b": 2.685242293377242,
+      "d": 0.4703981200224644
+    },
+    {
+      "id": "facing-2-0-0-0/frame-2",
+      "bodyA": "facing-2-0-0-0",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.051231172964076,
+        -0.010659054764430834,
+        0.26907578937543747
+      ],
+      "area": 1.1969040063268555,
+      "b": 2.5186149066446255,
+      "d": 0.4752231090069291
+    },
+    {
+      "id": "facing-2-0-0-1/frame-2",
+      "bodyA": "facing-2-0-0-1",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.02073412626311587,
+        0.04490552686214466,
+        0.2688334668937695
+      ],
+      "area": 1.2093314434890339,
+      "b": 2.5307641937344134,
+      "d": 0.47785228133188334
+    },
+    {
+      "id": "facing-2-0-2-0/frame-2",
+      "bodyA": "facing-2-0-2-0",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.05668265100642827,
+        -0.07434211229706009,
+        0.26908954866449436
+      ],
+      "area": 1.2931078296257663,
+      "b": 2.720305089547654,
+      "d": 0.4753539720946487
+    },
+    {
+      "id": "facing-2-0-2-1/frame-2",
+      "bodyA": "facing-2-0-2-1",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.08923284096479181,
+        -0.012039304513605097,
+        0.2687206968764574
+      ],
+      "area": 1.3376185617676628,
+      "b": 2.8036457792266773,
+      "d": 0.4770997005679565
+    },
+    {
+      "id": "facing-2-1-0-0/frame-2",
+      "bodyA": "facing-2-1-0-0",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.043807214475640226,
+        -0.04704373293685675,
+        0.26918887687732884
+      ],
+      "area": 1.2662548770207631,
+      "b": 2.6764913498133143,
+      "d": 0.4731025478969265
+    },
+    {
+      "id": "facing-2-1-0-1/frame-2",
+      "bodyA": "facing-2-1-0-1",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.015984999164339226,
+        -0.07906383580634105,
+        0.2687968282490768
+      ],
+      "area": 1.27188965343939,
+      "b": 2.6797673084495406,
+      "d": 0.4746269011600413
+    },
+    {
+      "id": "facing-2-1-2-0/frame-2",
+      "bodyA": "facing-2-1-2-0",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.014222331010649654,
+        0.06070955298282055,
+        0.26873568257157465
+      ],
+      "area": 1.2237126140943093,
+      "b": 2.5930596259516028,
+      "d": 0.47191842480106116
+    },
+    {
+      "id": "facing-2-1-2-1/frame-2",
+      "bodyA": "facing-2-1-2-1",
+      "bodyB": "frame-2",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.07295980630172046,
+        0.02860347750176106,
+        0.2691107610884428
+      ],
+      "area": 1.27334608515935,
+      "b": 2.6903061287429555,
+      "d": 0.47330899318670494
+    },
+    {
+      "id": "facing-3-0-0-0/frame-3",
+      "bodyA": "facing-3-0-0-0",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.05434340967677227,
+        -0.01124755696994246,
+        0.3889863176637178
+      ],
+      "area": 1.2330789385624206,
+      "b": 2.5947408503553104,
+      "d": 0.4752223862331258
+    },
+    {
+      "id": "facing-3-0-0-1/frame-3",
+      "bodyA": "facing-3-0-0-1",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.022763701785044,
+        0.047087378945124825,
+        0.3891855149849703
+      ],
+      "area": 1.2563864474493134,
+      "b": 2.636653560956866,
+      "d": 0.47650797437087605
+    },
+    {
+      "id": "facing-3-0-2-0/frame-3",
+      "bodyA": "facing-3-0-2-0",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.05210142136234909,
+        -0.06982050700232113,
+        0.38849801259477995
+      ],
+      "area": 1.267337305299705,
+      "b": 2.66576658498257,
+      "d": 0.4754119555849979
+    },
+    {
+      "id": "facing-3-0-2-1/frame-3",
+      "bodyA": "facing-3-0-2-1",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.08414560225333435,
+        -0.010298328656802067,
+        0.3886008396896125
+      ],
+      "area": 1.2721207012382367,
+      "b": 2.6705429103916556,
+      "d": 0.47635284057340627
+    },
+    {
+      "id": "facing-3-1-0-0/frame-3",
+      "bodyA": "facing-3-1-0-0",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.045502317214217096,
+        -0.046512264939225625,
+        0.3889857452370347
+      ],
+      "area": 1.2508505300977892,
+      "b": 2.6373811123203272,
+      "d": 0.4742775036397035
+    },
+    {
+      "id": "facing-3-1-0-1/frame-3",
+      "bodyA": "facing-3-1-0-1",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.013933392737512627,
+        -0.07853379630050943,
+        0.38869275353944943
+      ],
+      "area": 1.2828835281246986,
+      "b": 2.6946742170297004,
+      "d": 0.4760811232827997
+    },
+    {
+      "id": "facing-3-1-2-0/frame-3",
+      "bodyA": "facing-3-1-2-0",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.014174708179808463,
+        0.05992798367694786,
+        0.3888079529171169
+      ],
+      "area": 1.254914416188353,
+      "b": 2.639024466886711,
+      "d": 0.4755220847455009
+    },
+    {
+      "id": "facing-3-1-2-1/frame-3",
+      "bodyA": "facing-3-1-2-1",
+      "bodyB": "frame-3",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.07209467304330669,
+        0.028408693088160703,
+        0.3892675165900453
+      ],
+      "area": 1.2187903998264522,
+      "b": 2.578283838550999,
+      "d": 0.4727138190151379
+    },
+    {
+      "id": "facing-4-0-0-0/frame-4",
+      "bodyA": "facing-4-0-0-0",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.057101324065646615,
+        -0.011068856156758974,
+        0.5090889515869451
+      ],
+      "area": 1.2634796112295394,
+      "b": 2.662714301249087,
+      "d": 0.47450814029760446
+    },
+    {
+      "id": "facing-4-0-0-1/frame-4",
+      "bodyA": "facing-4-0-0-1",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.024904338258784787,
+        0.04841602763329025,
+        0.5086562572313712
+      ],
+      "area": 1.2833043693739417,
+      "b": 2.7047977774478924,
+      "d": 0.4744548298855826
+    },
+    {
+      "id": "facing-4-0-2-0/frame-4",
+      "bodyA": "facing-4-0-2-0",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.05066571133133934,
+        -0.06757069203985065,
+        0.508879576358919
+      ],
+      "area": 1.2435004687763158,
+      "b": 2.6073611976987894,
+      "d": 0.47691914333687535
+    },
+    {
+      "id": "facing-4-0-2-1/frame-4",
+      "bodyA": "facing-4-0-2-1",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.08208009609311885,
+        -0.009596191712970518,
+        0.5087248368550497
+      ],
+      "area": 1.2209198032641713,
+      "b": 2.578922429405968,
+      "d": 0.4734224610025976
+    },
+    {
+      "id": "facing-4-1-0-0/frame-4",
+      "bodyA": "facing-4-1-0-0",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.04679123094473596,
+        -0.04644308176275787,
+        0.5088969974815546
+      ],
+      "area": 1.2505394781799264,
+      "b": 2.646786186382338,
+      "d": 0.4724746882139279
+    },
+    {
+      "id": "facing-4-1-0-1/frame-4",
+      "bodyA": "facing-4-1-0-1",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.012890748100295902,
+        -0.07871297729672284,
+        0.5093367068572887
+      ],
+      "area": 1.2778500212802473,
+      "b": 2.7057137821092976,
+      "d": 0.47227834286451087
+    },
+    {
+      "id": "facing-4-1-2-0/frame-4",
+      "bodyA": "facing-4-1-2-0",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.013065188212761385,
+        0.05967008922332807,
+        0.5087538815360972
+      ],
+      "area": 1.2351526864778941,
+      "b": 2.589907831586024,
+      "d": 0.4769099005818689
+    },
+    {
+      "id": "facing-4-1-2-1/frame-4",
+      "bodyA": "facing-4-1-2-1",
+      "bodyB": "frame-4",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.07036235384747194,
+        0.028354752505877427,
+        0.5082113951559396
+      ],
+      "area": 1.2370075594635719,
+      "b": 2.586816564051134,
+      "d": 0.4781968604400508
+    },
+    {
+      "id": "facing-5-0-0-0/frame-5",
+      "bodyA": "facing-5-0-0-0",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.059231237013825495,
+        -0.00951446967723671,
+        0.6287602325885204
+      ],
+      "area": 1.2734866110630256,
+      "b": 2.7113175804190126,
+      "d": 0.4696928977483406
+    },
+    {
+      "id": "facing-5-0-0-1/frame-5",
+      "bodyA": "facing-5-0-0-1",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.026310094822083928,
+        0.05128356932349235,
+        0.6290828355123758
+      ],
+      "area": 1.290394422239305,
+      "b": 2.7430087461063484,
+      "d": 0.4704302981428683
+    },
+    {
+      "id": "facing-5-0-2-0/frame-5",
+      "bodyA": "facing-5-0-2-0",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.04787223504786824,
+        -0.06555990331278684,
+        0.6284642545255401
+      ],
+      "area": 1.2034722783111815,
+      "b": 2.5517931303860704,
+      "d": 0.47161827656817296
+    },
+    {
+      "id": "facing-5-0-2-1/frame-5",
+      "bodyA": "facing-5-0-2-1",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.0784290856320814,
+        -0.008911675528677316,
+        0.6283392206487931
+      ],
+      "area": 1.2023681120206315,
+      "b": 2.541607245302321,
+      "d": 0.47307392369256934
+    },
+    {
+      "id": "facing-5-1-0-0/frame-5",
+      "bodyA": "facing-5-1-0-0",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.0460799373822632,
+        -0.04679088205308221,
+        0.6285698085857567
+      ],
+      "area": 1.259846757516462,
+      "b": 2.6655118491879284,
+      "d": 0.47264721704399304
+    },
+    {
+      "id": "facing-5-1-0-1/frame-5",
+      "bodyA": "facing-5-1-0-1",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.01329926048603524,
+        -0.07918388900727612,
+        0.6288013068949345
+      ],
+      "area": 1.2616717440718885,
+      "b": 2.668754716342322,
+      "d": 0.4727567267032619
+    },
+    {
+      "id": "facing-5-1-2-0/frame-5",
+      "bodyA": "facing-5-1-2-0",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.011941890477423538,
+        0.05960042466863717,
+        0.6284146879131625
+      ],
+      "area": 1.22684985435892,
+      "b": 2.604227735994051,
+      "d": 0.4710992965024325
+    },
+    {
+      "id": "facing-5-1-2-1/frame-5",
+      "bodyA": "facing-5-1-2-1",
+      "bodyB": "frame-5",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.06980921944722716,
+        0.028080499929163144,
+        0.628930382273921
+      ],
+      "area": 1.2240673245569471,
+      "b": 2.59534027227633,
+      "d": 0.4716404001558292
+    },
+    {
+      "id": "facing-6-0-0-0/frame-6",
+      "bodyA": "facing-6-0-0-0",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.05929869030794166,
+        -0.006919941910144583,
+        0.7454893980986189
+      ],
+      "area": 1.1315677390797196,
+      "b": 2.562049466982009,
+      "d": 0.44166506293598645
+    },
+    {
+      "id": "facing-6-0-0-1/frame-6",
+      "bodyA": "facing-6-0-0-1",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.02856321091163798,
+        0.050643190603671485,
+        0.7453689562304355
+      ],
+      "area": 1.1099257145641772,
+      "b": 2.520615218349321,
+      "d": 0.44033921023893363
+    },
+    {
+      "id": "facing-6-0-2-0/frame-6",
+      "bodyA": "facing-6-0-2-0",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.04807076234946985,
+        -0.058846374497229834,
+        0.7467224243806372
+      ],
+      "area": 0.9805204982630155,
+      "b": 2.2015689252701893,
+      "d": 0.44537351840696077
+    },
+    {
+      "id": "facing-6-0-2-1/frame-6",
+      "bodyA": "facing-6-0-2-1",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.07425722255806491,
+        -0.009927981426621019,
+        0.7466100107293048
+      ],
+      "area": 0.9424171528178182,
+      "b": 2.1278801320548983,
+      "d": 0.4428901509164071
+    },
+    {
+      "id": "facing-6-1-0-0/frame-6",
+      "bodyA": "facing-6-1-0-0",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.04297377325295881,
+        -0.0486906737031358,
+        0.7465064430247543
+      ],
+      "area": 1.1252506177639288,
+      "b": 2.5235579822482865,
+      "d": 0.4458984599043852
+    },
+    {
+      "id": "facing-6-1-0-1/frame-6",
+      "bodyA": "facing-6-1-0-1",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.010685747758075948,
+        -0.07750653362434182,
+        0.7464325648432323
+      ],
+      "area": 1.0489071051127354,
+      "b": 2.3625728371926202,
+      "d": 0.4439681556481123
+    },
+    {
+      "id": "facing-6-1-2-0/frame-6",
+      "bodyA": "facing-6-1-2-0",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.017191866073434654,
+        0.055732137419928246,
+        0.7469271264907087
+      ],
+      "area": 1.1800514628664045,
+      "b": 2.602268018107519,
+      "d": 0.4534703783988356
+    },
+    {
+      "id": "facing-6-1-2-1/frame-6",
+      "bodyA": "facing-6-1-2-1",
+      "bodyB": "frame-6",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.0685245285795178,
+        0.026536584582821855,
+        0.7466893892409492
+      ],
+      "area": 0.9163582851321413,
+      "b": 2.103655291694735,
+      "d": 0.43560287122606955
+    },
+    {
+      "id": "facing-7-0-0-0/frame-7",
+      "bodyA": "facing-7-0-0-0",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.03188097855662851,
+        -0.005642504542960376,
+        0.8510231298061374
+      ],
+      "area": 0.641284260728212,
+      "b": 1.5068972789538517,
+      "d": 0.425566008834668
+    },
+    {
+      "id": "facing-7-0-0-1/frame-7",
+      "bodyA": "facing-7-0-0-1",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.014167297663102095,
+        0.027293115755474565,
+        0.8510384664914328
+      ],
+      "area": 0.6007315168785475,
+      "b": 1.403700084401587,
+      "d": 0.42796287009888306
+    },
+    {
+      "id": "facing-7-0-2-0/frame-7",
+      "bodyA": "facing-7-0-2-0",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.034185598737458696,
+        -0.036627955772661584,
+        0.8484182706304085
+      ],
+      "area": 0.4199295301884076,
+      "b": 1.0102460495892296,
+      "d": 0.41567054912924706
+    },
+    {
+      "id": "facing-7-0-2-1/frame-7",
+      "bodyA": "facing-7-0-2-1",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.045026280977161756,
+        -0.013035916098036365,
+        0.8492325613433931
+      ],
+      "area": 0.4376502593361708,
+      "b": 1.054110976859422,
+      "d": 0.4151842348137663
+    },
+    {
+      "id": "facing-7-1-0-0/frame-7",
+      "bodyA": "facing-7-1-0-0",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.020573007331793344,
+        -0.032834085611436054,
+        0.8498798664595903
+      ],
+      "area": 0.5480521176762506,
+      "b": 1.2827066929423137,
+      "d": 0.42726222658050617
+    },
+    {
+      "id": "facing-7-1-0-1/frame-7",
+      "bodyA": "facing-7-1-0-1",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.007433925608064738,
+        -0.0469025835409859,
+        0.8502330873391599
+      ],
+      "area": 0.5476128966845182,
+      "b": 1.2773661439926483,
+      "d": 0.42870472124214204
+    },
+    {
+      "id": "facing-7-1-2-0/frame-7",
+      "bodyA": "facing-7-1-2-0",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.012639963260669145,
+        0.029343715891816544,
+        0.8494554917509317
+      ],
+      "area": 0.4574016235890276,
+      "b": 1.1107243635716526,
+      "d": 0.4118047992736955
+    },
+    {
+      "id": "facing-7-1-2-1/frame-7",
+      "bodyA": "facing-7-1-2-1",
+      "bodyB": "frame-7",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.03850636780147733,
+        0.013595698418174807,
+        0.8501339418389219
+      ],
+      "area": 0.5594601004129389,
+      "b": 1.3398209983065341,
+      "d": 0.4175633171297271
+    },
+    {
+      "id": "facing-8-0-0-0/frame-8",
+      "bodyA": "facing-8-0-0-0",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.026071958178852297,
+        -0.007027541183919266,
+        0.9529745047425687
+      ],
+      "area": 0.5239913395796846,
+      "b": 1.370264021071051,
+      "d": 0.382401735375138
+    },
+    {
+      "id": "facing-8-0-0-1/frame-8",
+      "bodyA": "facing-8-0-0-1",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        -0.008030298884249857,
+        0.020882517027845496,
+        0.9508526190720359
+      ],
+      "area": 0.49376889332505297,
+      "b": 1.3572610881508547,
+      "d": 0.3637980176664229
+    },
+    {
+      "id": "facing-8-0-2-0/frame-8",
+      "bodyA": "facing-8-0-2-0",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.027200355883835355,
+        -0.02913424622608535,
+        0.937991145962415
+      ],
+      "area": 0.25367813411514667,
+      "b": 1.0276523490082945,
+      "d": 0.24685209386223975
+    },
+    {
+      "id": "facing-8-0-2-1/frame-8",
+      "bodyA": "facing-8-0-2-1",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 0,
+      "center": [
+        0.035788541872081074,
+        -0.008127489687227629,
+        0.9364743243177013
+      ],
+      "area": 0.1916958283082825,
+      "b": 0.8378947709745431,
+      "d": 0.22878270034472692
+    },
+    {
+      "id": "facing-8-1-0-0/frame-8",
+      "bodyA": "facing-8-1-0-0",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        -0.018106885582093078,
+        -0.029219532292463355,
+        0.9431862491272224
+      ],
+      "area": 0.3451885572397188,
+      "b": 1.192758391355941,
+      "d": 0.2894035872992724
+    },
+    {
+      "id": "facing-8-1-0-1/frame-8",
+      "bodyA": "facing-8-1-0-1",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.010346193113599687,
+        -0.038077714311882824,
+        0.9427772152298186
+      ],
+      "area": 0.3393218095861646,
+      "b": 1.167583950541923,
+      "d": 0.29061876829385297
+    },
+    {
+      "id": "facing-8-1-2-0/frame-8",
+      "bodyA": "facing-8-1-2-0",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.011993382256832965,
+        0.022339043991565846,
+        0.9398114157181546
+      ],
+      "area": 0.30131000660598206,
+      "b": 1.147790829032778,
+      "d": 0.2625129936435286
+    },
+    {
+      "id": "facing-8-1-2-1/frame-8",
+      "bodyA": "facing-8-1-2-1",
+      "bodyB": "frame-8",
+      "kind": "tie",
+      "material": "facing-connection",
+      "axis": 1,
+      "center": [
+        0.033037431096029184,
+        0.00529745015205771,
+        0.9401785471081562
+      ],
+      "area": 0.2657415648513736,
+      "b": 1.0303447606044942,
+      "d": 0.257915190150009
+    }
+  ],
+  "seismic": {
+    "period_s": 0.7,
+    "elf_k": 1.2,
+    "spectral_g": 0.19
+  },
+  "asset": "models/montreal-clock-tower-structure-67a7b6b098f7.sog",
+  "interior": {
+    "count": 175431,
+    "spacing_m": 0.07200000000000001
+  }
+}

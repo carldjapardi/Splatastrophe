@@ -17,6 +17,12 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "experiments/reconstruction/street_towers"))
 from sog import decode
 
+# Pin the photo-only inputs so regenerating from a release catalog never
+# samples the already generated interior or appends it a second time.
+SOURCE_EXTERIORS = {
+    "montreal-clock-tower": "models/montreal-clock-tower-surface-ced8342e7d97.sog",
+    "westmount-city-hall": "models/westmount-city-hall-surface-68bcd099a797.sog",
+}
 LEVELS = (4.05, 6.70, 9.40, 12.10)
 BLOCK = (0.74, 0.24, 0.32)  # assumed width, depth and height in metres
 SH0 = 0.28209479177387814
@@ -198,7 +204,8 @@ def westmount_interior():
 def build_review_landmarks(output, public, catalog):
     for name in ("westmount-city-hall", "sather-tower"):
         entry = next(item for item in catalog["buildings"] if item["id"] == name)
-        source = public / entry["asset"]
+        source_asset = SOURCE_EXTERIORS.get(name, entry["asset"])
+        source = public / source_asset
         archive, points, colors, *_ = decode(source)
         review = output / name
         review.mkdir(exist_ok=True)
@@ -234,7 +241,7 @@ def build_review_landmarks(output, public, catalog):
             write_masked_sog(archive, colors, hidden, review / "cutaway.sog")
         copyfile(source, review / "exterior.sog")
         detail.update(name=entry["name"].removesuffix(" · Preview"), attribution=entry["attribution"],
-                      source_asset=entry["asset"], source_sha256=sha256(source.read_bytes()).hexdigest(),
+                      source_asset=source_asset, source_sha256=sha256(source.read_bytes()).hexdigest(),
                       hidden_for_cutaway=int(hidden.sum()), exterior_splats=len(points))
         (review / "evidence.json").write_text(json.dumps(detail, indent=2) + "\n")
 
@@ -243,7 +250,8 @@ def build(output):
     public = ROOT / "web/public"
     catalog = json.loads((public / "catalog.json").read_text())
     entry = next(item for item in catalog["buildings"] if item["id"] == "montreal-clock-tower")
-    source = public / entry["asset"]
+    source_asset = SOURCE_EXTERIORS[entry["id"]]
+    source = public / source_asset
     alignment = json.loads((public / entry["structuralReplay"]).read_text())["alignment"]
     rotation, origin, height = world_transform(alignment)
     archive, world, colors, _, rgb, _ = decode(source)
@@ -266,7 +274,7 @@ def build(output):
     write_ply(output / "block.ply", block, block_rgb, .008)
     target = (origin @ rotation.T / height).tolist()
     evidence = {
-        "source_asset": entry["asset"],
+        "source_asset": source_asset,
         "source_sha256": sha256(source.read_bytes()).hexdigest(),
         "exterior_splats": len(world),
         "hidden_for_cutaway": int(opening.sum()),

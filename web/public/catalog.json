@@ -5,9 +5,9 @@
       "id": "westmount-city-hall",
       "name": "Westmount City Hall",
       "fixture": "static-sog",
-      "description": "Photo-colored Gaussian splats show the front, rear, and both ends of City Hall. A tree obscures part of one corner. Street View adds detail to the front clock and surrounding stonework.",
+      "description": "Photo-colored Gaussian splats show the front, rear, and both ends of City Hall. A tree obscures part of one corner. Street View adds detail to the front clock and surrounding stonework. The earthquake model includes a modeled interior and thicker facing with assumed connection strengths.",
       "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Westmount City Hall Metashape mesh from drone photographs (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled and cropped the photo-colored surface. Additional surface color from Google Street View.",
-      "asset": "models/westmount-city-hall-surface-68bcd099a797.sog",
+      "asset": "models/westmount-city-hall-structure-b64106f0d612.sog",
       "camera": {
         "target": [
           0,
@@ -28,15 +28,20 @@
         "halfWidth": 2.6,
         "halfDepth": 3.9,
         "bounceHeight": 0.3
+      },
+      "physics": {
+        "kind": "structural-parts",
+        "layout": "models/westmount-city-hall-structure-b64106f0d612.json",
+        "splatIds": "models/westmount-city-hall-structure-b64106f0d612.bin"
       }
     },
     {
       "id": "montreal-clock-tower",
       "name": "Montréal Clock Tower",
       "fixture": "static-sog",
-      "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry. Street View also supplies color around one clock’s numeral ring.",
+      "description": "The drone survey covers the shaft, clock faces and lantern. Extra surface-aligned splats fill small gaps in the masonry. Street View also supplies color around one clock’s numeral ring. The earthquake model includes a modeled interior and thicker facing with assumed connection strengths.",
       "attribution": "Shende, Mudur, Popa and Mendhurwar, Heritage3DMtl v3, Clock Tower drone capture and photogrammetry mesh (CC BY 4.0), doi:10.5281/zenodo.17063337. Splatastrophe sampled the mesh into splats and textured them with 24 original photos. Additional surface color from Google Street View.",
-      "asset": "models/montreal-clock-tower-surface-ced8342e7d97.sog",
+      "asset": "models/montreal-clock-tower-structure-67a7b6b098f7.sog",
       "structuralReplay": "models/replays/clock-tower/v1/manifest.json",
       "camera": {
         "target": [
@@ -48,6 +53,11 @@
         "yaw": 0,
         "pitch": 0.14,
         "rotationX": 0
+      },
+      "physics": {
+        "kind": "structural-parts",
+        "layout": "models/montreal-clock-tower-structure-67a7b6b098f7.json",
+        "splatIds": "models/montreal-clock-tower-structure-67a7b6b098f7.bin"
       }
     },
     {

@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 
-from build import ROOT, SH0, box_surface, decode, lower_shaft, shade_faces, westmount_interior, world_transform
+from build import ROOT, SH0, SOURCE_EXTERIORS, box_surface, decode, lower_shaft, shade_faces, westmount_interior, world_transform
 
 MATERIALS = {
     "facing": dict(density=1850, ductile=False, tensile=25_000, cohesion=64_000, friction=.65, compressive=20_000_000),
@@ -213,10 +213,11 @@ def stage(destination):
     public = ROOT / "web/public"
     catalog = json.loads((destination / "catalog.json").read_text())
     sources = {entry["id"]: entry for entry in json.loads((public / "catalog.json").read_text())["buildings"]}
+    assembly_description = "The earthquake model includes a modeled interior and thicker facing with assumed connection strengths."
     for entry in catalog["buildings"]:
-        if entry["id"] not in {"montreal-clock-tower", "westmount-city-hall"}:
+        if entry["id"] not in SOURCE_EXTERIORS:
             continue
-        source = public / sources[entry["id"]]["asset"]
+        source = public / SOURCE_EXTERIORS[entry["id"]]
         replay = json.loads((public / entry["structuralReplay"]).read_text())["alignment"] if "structuralReplay" in entry else None
         archive, points, _, _, rgb, _ = decode(source)
         with archive:
@@ -227,7 +228,8 @@ def stage(destination):
         packed = target.with_name(f"{target.stem}-{digest}.sog")
         target.replace(packed)
         entry["asset"] = str(packed.relative_to(destination))
-        entry["description"] = sources[entry["id"]]["description"] + " The local assembly preview includes modeled interior and thick facing with illustrative connections."
+        description = sources[entry["id"]]["description"]
+        entry["description"] = description if description.endswith(assembly_description) else f"{description} {assembly_description}"
         stem = f'models/{packed.stem}'
         entry["physics"] = dict(kind="structural-parts", layout=f"{stem}.json", splatIds=f"{stem}.bin")
         layout["asset"] = entry["asset"]

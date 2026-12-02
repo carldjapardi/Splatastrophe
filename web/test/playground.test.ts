@@ -67,7 +67,7 @@ describe('building catalog', () => {
     expect(landmarks.find(value => value.id === 'westmount-city-hall')?.motion?.bounceHeight).toBeGreaterThan(0);
     for (const surface of landmarks.filter(value => value.id !== 'westmount-city-hall')) {
       expect(surface.motion).toBeUndefined();
-      expect(surface.asset).toMatch(/-surface-[0-9a-f]{12}\.sog$/);
+      expect(surface.asset).toMatch(/-(surface|structure)-[0-9a-f]{12}\.sog$/);
     }
     const landmark = catalog.buildings[0];
     const invalid = { ...landmark, motion: { ...landmark.motion, halfWidth: 0 } };

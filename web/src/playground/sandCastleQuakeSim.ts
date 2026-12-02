@@ -2,7 +2,7 @@
  * Playground adapter: run the damp-sand clump assembly through the Rapier
  * earthquake pose-texture path so each splat follows its clump.
  */
-import { ground, quakeDuration } from './quakeProxy';
+import { ground, isUnderSiteStrength, quakeDuration, quakeGravityPerHeight } from './quakeProxy';
 import { quakeFrameLimits, scenarioStrength, type QuakeStepLimits } from './landmarkQuakeSim';
 import { createSandCastleAssembly, sandCastleLayout, type SandCastleAssembly } from './sandCastlePhysics';
 import type { BodyState } from '../physics';
@@ -44,11 +44,12 @@ export async function createSandCastleQuakeSim() {
   const MAX_CATCH_UP_SUBSTEPS = 120 * 60;
   let loadHook: ((dt: number) => void) | null = null;
 
+  function groundMotionScale() { return isUnderSiteStrength(strength) ? 9.81 / quakeGravityPerHeight : height * 2.5; }
+
   function applyGround(at: number) {
     const [gx, gy] = ground(at, strength);
-    // The proxy traces are tiny fractions; scale to ~10 cm of beach motion
-    // at strength 1, enough to snap the weak sand joints.
-    castle.assembly.setGroundTranslation(gx * height * 2.5, gy * height * 2.5, -groundHz);
+    const scale = groundMotionScale();
+    castle.assembly.setGroundTranslation(gx * scale, gy * scale, -groundHz);
   }
 
   function updateStress() {
@@ -123,6 +124,7 @@ export async function createSandCastleQuakeSim() {
       return broken.length;
     },
     get time() { return time; },
+    get groundMotionScale() { return groundMotionScale(); },
     get firstBreak() { return firstBreak; },
     get lastStepMs() { return lastStepMs; },
     get lastSubsteps() { return lastSubsteps; },

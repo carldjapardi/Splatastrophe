@@ -33,7 +33,7 @@
  */
 import { RAPIER, ensureRapier } from '../physics/rapier';
 import type { BodyState, JointState } from '../physics';
-import { ground as groundMotion, magnitudeExcess, scenarioPga, shakingWindow } from './quakeProxy';
+import { ground as groundMotion, isUnderSiteStrength, magnitudeExcess, quakeGravityPerHeight, scenarioPga, shakingWindow, underSiteAccelerationG } from './quakeProxy';
 
 /** The UI's magnitude slider as a strength (PGA / M6.5 PGA), like structuralStrength(). */
 const sliderStrength = () => scenarioPga() / 0.155023;
@@ -785,7 +785,11 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     const vz = -(wx * rest[i][0] + wy * rest[i][1]) * mpu;
     return [vx * toScene, vy * toScene, vz * toScene];
   }
-  function hereGroundScene(): [number, number] { return [hereGround[0] * height, hereGround[1] * height]; }
+  function groundMotionScale() { return isUnderSiteStrength(strength) ? gravity / quakeGravityPerHeight : height; }
+  function hereGroundScene(): [number, number] {
+    const scale = groundMotionScale();
+    return [hereGround[0] * scale, hereGround[1] * scale];
+  }
 
   function syncKinematic(teleport: boolean) {
     if (teleport) {
@@ -1096,11 +1100,9 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       if (hydroLoads) foldHydro();
       const c0 = performance.now();
       if (drive === 'quake') {
-        hereGround = groundMotion(time, strength) as [number, number];
-        const next = groundMotion(time + sub, strength);
-        // Second difference of the proxy record (scene units), as real acceleration scaled to the scenario PGA.
-        void next;
-        const [ax, ay, az] = record(time * lambda, strength);
+        hereGround = groundMotion(time, strength);
+        const scenario = underSiteAccelerationG(time, strength);
+        const [ax, ay, az] = scenario ? [G * scenario[0], G * scenario[1], 0] : record(time * lambda, strength);
         groundAccel = [ax, ay];
         vScale = 1 + az / G;
       } else {
@@ -1250,6 +1252,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     json,
     gravity,
     get time() { return time; },
+    get groundMotionScale() { return groundMotionScale(); },
     get firstBreak() { return firstBreak; },
     get lastStepMs() { return lastStepMs; },
     get lastSubsteps() { return lastSubsteps; },
@@ -1323,7 +1326,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       pgaScale = REFERENCE_PGA / proxyPga;
       buildWorld();
       rebuildChain();
-      hereGround = groundMotion(0, strength) as [number, number];
+      hereGround = groundMotion(0, strength);
     },
     step(dt: number, limits?: QuakeStepLimits) {
       leftover += Number.isFinite(dt) ? Math.max(0, dt) : 0;
