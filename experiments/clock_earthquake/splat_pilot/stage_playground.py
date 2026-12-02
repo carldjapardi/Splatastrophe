@@ -143,6 +143,10 @@ def construct(entry, points, rgb, replay):
         colors.append(np.broadcast_to(colors_, points.shape))
         owners.append(np.full(len(points), owner, dtype="<u2"))
 
+    if not clock:
+        foundation = interior[:, 2] < bands[0]
+        add(interior[foundation], interior_rgb[foundation], 0)
+
     for index, (lo, hi) in enumerate(zip(bands, bands[1:])):
         name = f"frame-{index}"
         band = local[(z >= lo) & (z < hi) & active]

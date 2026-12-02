@@ -158,24 +158,35 @@ def masonry_bay(output, local, rgb, alpha):
 
 
 def westmount_interior():
-    """Exterior-fitted wing section. Interior elevations and framing are provisional."""
+    """Exterior-fitted wings and tower. Interior elevations and framing are provisional."""
     stone = np.array((.52, .50, .47))
     floor = np.array((.66, .60, .49))
     timber = np.array((.36, .26, .19))
-    # The ranges follow the visible south-side wing envelope in the existing splat frame.
-    upper = .80
     boxes = [
-        ((.06, -1.80, .061), (2.12, 2.34, .09), stone),
-        ((.06, -1.80, upper), (2.12, 2.34, .075), floor),
-        ((-.99, -1.80, .63), (.12, 2.34, 1.20), stone),
-        ((.06, -2.95, .63), (2.12, .13, 1.20), stone),
-        ((.06, -.70, .63), (2.12, .13, 1.20), stone),
-        ((-.28, -1.20, .46), (.11, 1.11, .66), stone),
+        ((-.03, .04, .064), (2.68, 1.46, .076), stone),
+        ((-.03, .04, .80), (2.68, 1.46, .075), floor),
+        ((-1.26, .04, .63), (.15, 1.46, 1.18), stone),
+        ((.97, .10, 1.23), (1.12, .95, .08), timber),
+        ((.97, .10, 1.76), (1.12, .95, .08), timber),
     ]
-    for y in (-2.66, -2.12, -1.58, -1.04):
-        boxes.append(((.06, y, .72), (2.12, .085, .11), timber))
-        boxes.append(((.06, y, 1.17), (2.12, .085, .11), timber))
-        boxes.append(((1.07, y, .99), (.12, .23, .41), stone))
+    for x in (.48, 1.45):
+        for y in (-.33, .53):
+            boxes.append(((x, y, 1.39), (.15, .15, .98), stone))
+    for start, end in ((-2.95, -.63), (.72, 3.08)):
+        width = end - start
+        mid = (start + end) / 2
+        boxes.extend([
+            ((.06, mid, .064), (2.12, width, .076), stone),
+            ((.06, mid, .80), (2.12, width, .075), floor),
+            ((-.99, mid, .63), (.12, width, 1.20), stone),
+            ((-.40, mid, .44), (.11, width * .45, .67), stone),
+        ])
+        outside = start if start < 0 else end
+        boxes.append(((.06, outside, .63), (2.12, .13, 1.20), stone))
+        for y in np.linspace(start + .29, end - .29, 4):
+            boxes.append(((.06, y, .72), (2.12, .085, .11), timber))
+            boxes.append(((.06, y, 1.17), (2.12, .085, .11), timber))
+            boxes.append(((1.07, y, .99), (.12, .23, .41), stone))
     points, colors = [], []
     for center, size, material in boxes:
         faces = box_surface(center, size, .026)
@@ -202,7 +213,7 @@ def build_review_landmarks(output, public, catalog):
                 "camera_yaw": -.38,
                 "camera_pitch": .32,
                 "interior_splats": len(model),
-                "description": "A provisional wing section inside the surveyed exterior. The floor elevations and layout are inferred from the exterior, and the framing is illustrative.",
+                "description": "The cutaway opens one wing of the provisional interior. Both wings and the central tower have modeled floors and framing inferred from the exterior.",
             }
         else:
             physics = entry["physics"]
