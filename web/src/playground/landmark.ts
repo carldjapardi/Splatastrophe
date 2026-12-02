@@ -35,6 +35,17 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     canvas.style.removeProperty('height');
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   };
+  // Giant Oski is staged for the Campanile only for now; other landmarks hide the tab.
+  const oskiTab = document.querySelector<HTMLInputElement>('input[name="simulation"][value="oski"]');
+  if (oskiTab) {
+    const oskiAvailable = entry.id === 'sather-tower';
+    oskiTab.closest('label')!.hidden = !oskiAvailable;
+    if (!oskiAvailable && oskiTab.checked) {
+      const quakeTab = document.querySelector<HTMLInputElement>('input[name="simulation"][value="earthquake"]')!;
+      quakeTab.checked = true;
+      quakeTab.dispatchEvent(new Event('change'));
+    }
+  }
 
   try {
     const response = await fetch(`${import.meta.env.BASE_URL}${entry.asset}`, { signal });
