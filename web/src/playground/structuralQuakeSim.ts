@@ -18,7 +18,7 @@
  *    with a stiff motor) that bend before they fracture.
  */
 import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
-import { ground as groundMotion, magnitudeExcess, scenarioPga } from './quakeProxy';
+import { ground as groundMotion, magnitudeExcess, quakeGravityPerHeight, quakeSupportStep, scenarioPga } from './quakeProxy';
 import { quakeFrameLimits, type QuakeStepLimits } from './landmarkQuakeSim';
 import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import { createBondedTowerSim, isBondedTowerLayout } from './bondedTowerSim';
@@ -91,12 +91,12 @@ const oscillator = { frequency: 2.25, damping: 0.05 };
 
 export const structuralMaterial = {
   sceneDensity: 600,
-  gravityFromHeight: (height: number) => 2.2 * height,
+  gravityFromHeight: (height: number) => quakeGravityPerHeight * height,
   linearDamping: 0.05,
   angularDamping: 0.2,
   friction: 0.7,
   restitution: 0.05,
-  fixedTimestep: 1 / 120,
+  fixedTimestep: quakeSupportStep,
   brittleBreakAngle: 0.3,
   /** Rapier pose error that also opens a joint, in meters (real). */
   breakSeparationM: 0.35,

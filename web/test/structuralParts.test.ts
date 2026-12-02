@@ -157,9 +157,17 @@ it('keeps the static ground chunk first and moving with the ground', async () =>
 it('registers the structural-parts assets in the catalog', () => {
   const entries = parseCatalog(catalog);
   const structural = entries.filter((entry) => entry.fixture === 'static-sog' && entry.physics?.kind === 'structural-parts');
-  expect(structural.map((entry) => entry.id).sort()).toEqual(['brandenburg-gate', 'sather-tower']);
+  expect(structural.map((entry) => entry.id).sort()).toEqual([
+    'brandenburg-gate', 'montreal-clock-tower', 'sather-tower', 'westmount-city-hall',
+  ]);
   for (const entry of structural) {
     if (entry.fixture !== 'static-sog') continue;
+    if (entry.id === 'montreal-clock-tower' || entry.id === 'westmount-city-hall') {
+      expect(entry.asset).toMatch(new RegExp(`^models/${entry.id}-structure-[0-9a-f]{12}\\.sog$`));
+      const stem = entry.asset.slice(0, -'.sog'.length);
+      expect(entry.physics).toEqual({ kind: 'structural-parts', layout: `${stem}.json`, splatIds: `${stem}.bin` });
+      continue;
+    }
     expect(entry.asset).toMatch(new RegExp(`^models/${entry.id}-parts-surface-[0-9a-f]{12}\\.sog$`));
     expect(entry.physics).toEqual({ kind: 'structural-parts', layout: `models/${entry.id}-parts.json`, splatIds: `models/${entry.id}-part-ids.bin` });
   }

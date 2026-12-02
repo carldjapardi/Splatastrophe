@@ -1,5 +1,5 @@
 import { createBreakableAssembly, GROUND_ID, type BodyState } from '../physics';
-import { fiberStrain, grid as defaultGrid, ground as groundMotion, scenarioPga } from './quakeProxy';
+import { fiberStrain, grid as defaultGrid, ground as groundMotion, quakeGravityPerHeight, quakeSupportStep, scenarioPga } from './quakeProxy';
 import type { LandmarkMotionSpec } from './catalog';
 import type { HydroLoad, HydroMaterial } from './floodPhysics';
 import {
@@ -19,7 +19,7 @@ const strainLimit = 0.012;
 /** Illustrative masonry in scene units. Landmarks are typically ~1 unit tall. */
 export const quakeMaterial = {
   density: 600,
-  gravityFromHeight: (height: number) => 2.2 * height,
+  gravityFromHeight: (height: number) => quakeGravityPerHeight * height,
   strainLimit,
   unsupportedDelay: 0.12,
   /** Assumed out-of-plumb as a fraction of COM height, for residual stability. */
@@ -29,7 +29,7 @@ export const quakeMaterial = {
   angularDamping: 0.35,
   friction: 0.85,
   restitution: 0.05,
-  fixedTimestep: 1 / 120,
+  fixedTimestep: quakeSupportStep,
 };
 
 /** Caps a single animation-frame catch-up so a tab stall cannot freeze the tab. */

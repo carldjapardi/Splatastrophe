@@ -4,6 +4,7 @@ import { mountLandmark } from '../../../playground/landmark';
 import { mountViewer } from '../../../playground/viewer';
 
 import { scenarioPga, setMagnitude } from '../../../playground/quakeProxy';
+import { maxGroundMotionMagnitude } from '../../../playground/underSiteQuake';
 const picker = required<HTMLDetailsElement>('scene-picker');
 const gallery = required<HTMLElement>('scene-gallery');
 const featuredScenes = required<HTMLElement>('scene-featured');
@@ -132,10 +133,13 @@ for (const tab of simulations) {
 }
 function describeSite() {
   const m = Number(magnitude.value);
-  const note = m > 9.5 ? ' · hypothetical: no known fault can produce Mw 10; extrapolated stress test'
-    : m > 8 ? ' · extrapolated above Mw 8, longer shaking with long-period sway' : '';
-  required<HTMLElement>('quake-site').textContent = '15 km from rupture · reference rock · median peak acceleration '+scenarioPga().toFixed(3)+' g'+note;
+  const estimate = `${scenarioPga().toFixed(3)} g`;
+  const shaking = m > maxGroundMotionMagnitude
+    ? `${m === 10 ? 'Hypothetical Mw 10' : m === 9 ? 'Mw 9 · Tsukidate peak reference' : 'Illustrative stress test'} · ${estimate} target PGA · synthetic horizontal shaking`
+    : `BSSA14 median estimate ${estimate} peak acceleration`;
+  required<HTMLElement>('quake-site').textContent = `Fault beneath site · reference rock · ${shaking}`;
 }
+setMagnitude(Number(magnitude.value), 'under-site');
 describeSite();
 magnitude.addEventListener('input', () => { typedMagnitude.value = magnitude.value; },options);
 for (const field of [magnitude,typedMagnitude]) {
@@ -143,7 +147,7 @@ for (const field of [magnitude,typedMagnitude]) {
     const input = Number.isFinite(field.valueAsNumber) ? field.valueAsNumber : Number(magnitude.value);
     magnitude.value = String(input);
     typedMagnitude.value = magnitude.value;
-    setMagnitude(Number(magnitude.value));
+    setMagnitude(Number(magnitude.value), 'under-site');
     describeSite();
     void load();
   },options);
