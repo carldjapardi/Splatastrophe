@@ -18,7 +18,25 @@ import type { BodyState } from '../physics';
 import { FloodExposure } from './floodExposure';
 
 export const WATER_DENSITY = 1025;
+
+/**
+ * Tsunami design loads after ASCE 7-16 Chapter 6 (Tsunami Loads and Effects):
+ * - flow speed u = Fr·√(g·h) with Fr = 1 at the shoreline (§6.6, energy grade line);
+ *   the 1-D solver's bore runs at Fr 2–4, well above measured onshore flows (≈0.5–1.5 in
+ *   2004 and 2011 video and survey analyses), so it sets depth, timing and direction only;
+ * - sediment-laden fluid density ρs = ks·ρsw with ks = 1.1 (§6.8.4);
+ * - drag coefficient Cd = 2.0: loads land on individual members and facing stones, which the
+ *   standard treats as rectangular components (§6.10.2.2), not the whole-building Cd of Table 6.10-1;
+ * - impulsive bore: 1.5 × the hydrodynamic load while the front first strikes (§6.10.2.3).
+ */
+export const asceTsunami = { froude: 1, densityFactor: 1.1, dragCoefficient: 2, boreFactor: 1.5, boreSeconds: 4 };
 const G = 9.81;
+
+/** The water column with its speed capped at the ASCE 7 design value u = Fr·√(g·h). */
+export function designFlow(column: WaterColumn): WaterColumn {
+  const cap = asceTsunami.froude * Math.sqrt(G * Math.max(0, column.depth));
+  return { depth: column.depth, velocity: Math.sign(column.velocity) * Math.min(Math.abs(column.velocity), cap) };
+}
 
 export interface WaterColumn {
   /** Flow depth above the ground, model metres. */
@@ -28,6 +46,8 @@ export interface WaterColumn {
 }
 
 export interface HydroFrame {
+  /** Fluid density (kg/m³); sediment-laden seawater under the design rules. */
+  fluidDensity?: number;
   /** Scene units per model metre. */
   scale: number;
   /** Model seconds per scene second (Froude time scale). */
@@ -102,10 +122,11 @@ export function hydroLoad(body: HydroBody, water: WaterColumn, frame: HydroFrame
   ];
   const cd = material.dragCoefficient ?? 1.2;
   const area = [ly * wetHeight, lx * wetHeight, lx * ly];
-  const drag = rel.map((r, k) => 0.5 * WATER_DENSITY * cd * area[k] * Math.abs(r) * r / (mass * G)) as [number, number, number];
+  const rho = frame.fluidDensity ?? WATER_DENSITY;
+  const drag = rel.map((r, k) => 0.5 * rho * cd * area[k] * Math.abs(r) * r / (mass * G)) as [number, number, number];
   return {
     drag,
-    buoyancy: WATER_DENSITY * volume * wet / mass,
+    buoyancy: rho * volume * wet / mass,
     wet,
     centerZ: bottom + wet * ez,
     relative: rel.map((r) => r / toModel) as [number, number, number],
@@ -152,6 +173,7 @@ export interface FloodOptions {
   scale: number;
   froude: number;
   advanceWater?(modelSeconds: number): void;
+  /** Exposed-face loading with the ASCE 7 tsunami design rules (asceTsunami). */
   surfaceImpact?: boolean;
   /** Substeps between dislodge checks. */
   checkEvery?: number;
@@ -163,7 +185,17 @@ export function floodFroude(sceneGravity: number, scale: number) {
 }
 
 export function attachFlood(target: FloodTarget, options: FloodOptions) {
-  const frame: HydroFrame = { scale: options.scale, froude: options.froude };
+  const design = options.surfaceImpact ? asceTsunami : null;
+  const frame: HydroFrame = { scale: options.scale, froude: options.froude,
+    fluidDensity: design ? design.densityFactor * WATER_DENSITY : WATER_DENSITY };
+  /** Water column with the design flow speed: the solver's direction, capped at Fr·√(g·h). */
+  const field = (y: number): WaterColumn => {
+    const column = options.field(y);
+    if (!design) return column;
+    return designFlow(column);
+  };
+  let waterClock = 0;
+  const firstWet = new Map<string, number>();
   const material = target.hydroMaterial;
   const checkEvery = Math.max(1, options.checkEvery ?? 4);
   const loads = new Map<string, HydroLoad>();
@@ -176,6 +208,7 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
 
   function hook(dt: number) {
     options.advanceWater?.(dt * frame.froude);
+    waterClock += dt * frame.froude;
     loads.clear();
     const { assembly } = target;
     const submerged: {id: string; position: readonly number[]; half: readonly number[]; wet: number; velocity: number; dynamic: boolean; load: HydroLoad}[] = [];
@@ -187,9 +220,9 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
       const pose = assembly.getBody(id);
       const half = assembly.bodyHalfExtents(id);
       const load = hydroLoad({ position: pose.position, rotation: pose.rotation, halfExtents: half,
-        velocity: dynamic ? assembly.bodyVelocity(id) : [0, 0, 0] }, options.field(pose.position[1]), frame,
+        velocity: dynamic ? assembly.bodyVelocity(id) : [0, 0, 0] }, field(pose.position[1]), frame,
         { ...material, bodyDensity: target.densityOf?.(id) ?? material.bodyDensity,
-          dragCoefficient: options.surfaceImpact ? 2 : material.dragCoefficient });
+          dragCoefficient: design ? design.dragCoefficient : material.dragCoefficient });
       if (load.wet <= 0) continue;
       submerged.push({id, position: pose.position, half: rotatedHalfExtents(pose.rotation, half), wet: load.wet,
         velocity: load.relative[1], dynamic, load});
@@ -203,16 +236,20 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
     const shelter = options.surfaceImpact ? exposure.compute(bonded) : null;
     const exposed = shelter ? submerged.map((surface) => surface.dynamic ? 1 : shelter[bonded.indexOf(surface)]) : null;
     for (const [i, {id, position, dynamic, load}] of submerged.entries()) {
-      if (exposed) {
-        load.drag[1] *= exposed[i];
+      if (exposed && design) {
+        if (!firstWet.has(id)) firstWet.set(id, waterClock);
+        const bore = load.relative[1] > 0 && waterClock - firstWet.get(id)! < design.boreSeconds ? design.boreFactor : 1;
+        load.drag[0] *= bore;
+        load.drag[1] *= exposed[i] * bore;
         // Stagnation against the face uses the undisturbed approach, not the slowed cell
         // where the 1-D column is already reading the flow behind the wall.
         let approach = Math.abs(load.relative[1]);
         for (const offset of [2, 5, 10]) {
-          const column = options.field(position[1] - (load.relative[1] >= 0 ? offset : -offset) * frame.scale);
+          const column = field(position[1] - (load.relative[1] >= 0 ? offset : -offset) * frame.scale);
           approach = Math.max(approach, Math.abs(column.velocity));
         }
-        load.surfacePressurePa = WATER_DENSITY * approach * approach * exposed[i];
+        // Pressure on the exposed face: ½ ρs Cd u², with the bore factor at the front.
+        load.surfacePressurePa = 0.5 * frame.fluidDensity! * design.dragCoefficient * approach * approach * exposed[i] * bore;
       }
       loads.set(id, load);
       peakDrag = Math.max(peakDrag, Math.hypot(load.drag[0], load.drag[1]));

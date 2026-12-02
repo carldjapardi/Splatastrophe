@@ -726,7 +726,9 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
   const parked = new Uint8Array(n);
   let dynamicCount = 0;
   const ghz = Math.max(0.25 * height, 0.15);
-  const slab = Math.max(4 * height, 2);
+  // Half-width of the ground slab: wide enough that tsunami debris carried up to ~10 tower
+  // heights inland stays on the ground (and comes back with the backwash) instead of parking.
+  const slab = Math.max(10 * height, 2);
   const maxLinear = 4 * Math.sqrt(2 * gravity * height), maxAngular = 25;
   const toScene = lambda / mpu; // real m/s -> scene units/s
 

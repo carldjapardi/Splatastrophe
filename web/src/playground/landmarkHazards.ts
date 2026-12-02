@@ -6,7 +6,7 @@ import type { createLandmarkEarthquake } from './landmarkEarthquake';
 import { createGuide } from './hazardGuide';
 import { createLandmarkWater } from './landmarkWater';
 import { coastalDuration } from './coastalRunup';
-import { attachFlood, floodFroude, type FloodLoads, type FloodTarget } from './floodPhysics';
+import { attachFlood, designFlow, floodFroude, type FloodLoads, type FloodTarget } from './floodPhysics';
 import { createMeteorVisual } from './meteorVisual';
 import { createOskiVisual } from './oskiVisual';
 import { attachOskiPush, oskiDuration, oskiReleaseTime, planOskiPush, sampleOski, type OskiPlan } from './oskiPush';
@@ -162,7 +162,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
     guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
       'Idealized coast · '+sample.time.toFixed(0)+' s · '+sample.depth.toFixed(2)+' m at landmark · physics-synced');
-    tsunamiReadout.textContent = sample.depth.toFixed(2)+' m at the base · '+Math.abs(sample.velocity).toFixed(1)+' m/s flow'
+    tsunamiReadout.textContent = sample.depth.toFixed(2)+' m at the base · '+Math.abs(designFlow(sample).velocity).toFixed(1)+' m/s design flow'
       + (flood ? ' · '+flood.wetBodies+' wet members · '+flood.broken+' broken joints' : '');
     running=sample.time < coastalDuration;
     setStatus(running ? sample.receding ? 'The surge is receding. Wet ground and debris remain.'
