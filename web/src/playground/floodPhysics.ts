@@ -15,6 +15,7 @@
  * per scene second, which converts body velocities into model velocities.
  */
 import type { BodyState } from '../physics';
+import { FloodExposure } from './floodExposure';
 
 export const WATER_DENSITY = 1025;
 const G = 9.81;
@@ -52,6 +53,7 @@ export interface HydroBody {
 }
 
 export interface HydroLoad {
+  surfacePressurePa?: number;
   /** Drag per unit body weight (g units), physics frame axes. */
   drag: [number, number, number];
   /** Buoyancy per unit body weight (g units), upward. */
@@ -150,6 +152,7 @@ export interface FloodOptions {
   scale: number;
   froude: number;
   advanceWater?(modelSeconds: number): void;
+  surfaceImpact?: boolean;
   /** Substeps between dislodge checks. */
   checkEvery?: number;
 }
@@ -164,6 +167,7 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
   const material = target.hydroMaterial;
   const checkEvery = Math.max(1, options.checkEvery ?? 4);
   const loads = new Map<string, HydroLoad>();
+  const exposure = new FloodExposure();
   let since = 0;
   const intactNow = () => target.assembly.getJoints().filter((joint) => joint.intact).length;
   const intactAtStart = intactNow();
@@ -174,6 +178,7 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
     options.advanceWater?.(dt * frame.froude);
     loads.clear();
     const { assembly } = target;
+    const submerged: {id: string; position: readonly number[]; half: readonly number[]; wet: number; velocity: number; dynamic: boolean; load: HydroLoad}[] = [];
     for (const id of target.bodyIds) {
       // Kinematic (buried) or parked bodies do not move; bonded ones still feel the
       // load through the joint checks below.
@@ -183,8 +188,25 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
       const half = assembly.bodyHalfExtents(id);
       const load = hydroLoad({ position: pose.position, rotation: pose.rotation, halfExtents: half,
         velocity: dynamic ? assembly.bodyVelocity(id) : [0, 0, 0] }, options.field(pose.position[1]), frame,
-        target.densityOf ? { ...material, bodyDensity: target.densityOf(id) } : material);
+        { ...material, bodyDensity: target.densityOf?.(id) ?? material.bodyDensity,
+          dragCoefficient: options.surfaceImpact ? 2 : material.dragCoefficient });
       if (load.wet <= 0) continue;
+      submerged.push({id, position: pose.position, half: rotatedHalfExtents(pose.rotation, half), wet: load.wet,
+        velocity: load.relative[1], dynamic, load});
+    }
+    const exposed = options.surfaceImpact ? exposure.compute(submerged) : null;
+    for (const [i, {id, position, dynamic, load}] of submerged.entries()) {
+      if (exposed) {
+        load.drag[1] *= exposed[i];
+        // Stagnation against the face uses the undisturbed approach, not the slowed cell
+        // where the 1-D column is already reading the flow behind the wall.
+        let approach = Math.abs(load.relative[1]);
+        for (const offset of [2, 5, 10]) {
+          const column = options.field(position[1] - (load.relative[1] >= 0 ? offset : -offset) * frame.scale);
+          approach = Math.max(approach, Math.abs(column.velocity));
+        }
+        load.surfacePressurePa = WATER_DENSITY * approach * approach * exposed[i];
+      }
       loads.set(id, load);
       peakDrag = Math.max(peakDrag, Math.hypot(load.drag[0], load.drag[1]));
       if (!dynamic) continue;
@@ -197,7 +219,7 @@ export function attachFlood(target: FloodTarget, options: FloodOptions) {
       });
       impulse[2] += load.buoyancy * m;
       assembly.applyImpulse(id, { x: impulse[0], y: impulse[1], z: impulse[2] },
-        { x: pose.position[0], y: pose.position[1], z: load.centerZ });
+        { x: position[0], y: position[1], z: load.centerZ });
     }
     wetBodies = loads.size;
     target.setHydroLoads?.(loads.size ? loads : null);

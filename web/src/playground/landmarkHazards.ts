@@ -250,7 +250,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
         metersPerUnit,
       });
       if (floodTarget) flood=attachFlood(floodTarget,{field: water.field, scale: water.scale,
-        froude: floodFroude(floodTarget.gravity, water.scale), advanceWater: water.advanceModel});
+        froude: floodFroude(floodTarget.gravity, water.scale), advanceWater: water.advanceModel, surfaceImpact: true});
       frameWater(water.scale, oskiGround);
       stepWater(0);
     },options);

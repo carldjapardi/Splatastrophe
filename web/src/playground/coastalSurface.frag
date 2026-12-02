@@ -39,41 +39,47 @@ void main() {
     float opacity = wet*bank*offshore;
     if (opacity < .005) discard;
 
-    vec2 slope = rippleSlope(p,vec2(.37,.929),7.3,2.5,.14,pixelWidth)
-        + rippleSlope(p,vec2(-.72,.694),4.2,1.7,.12,pixelWidth)
-        + rippleSlope(p,vec2(.89,.456),2.1,1.2,.10,pixelWidth)
-        + rippleSlope(p,vec2(-.19,.982),1.13,1.1,.085,pixelWidth)
-        + rippleSlope(p,vec2(.68,-.733),.48,.74,.06,pixelWidth);
+    float phase = fract(waterTime*.20);
+    float other = fract(phase+.5);
+    float blend = abs(phase*2.-1.);
+    vec2 velocity = vec2(.08*sin(coast.y*.13),clamp(flow.y,-12.,12.));
+    vec2 a = p - 5.*phase*velocity;
+    vec2 b = p - 5.*other*velocity;
+    float roughness = mix(noise2(a*.42),noise2(b*.42),blend);
+    vec2 slope = rippleSlope(p,vec2(.37,.929),7.3,1.6+.46*flow.y,.12,pixelWidth)
+        + rippleSlope(p,vec2(-.72,.694),4.2,1.1+.35*flow.y,.105,pixelWidth)
+        + rippleSlope(p,vec2(.89,.456),2.1,.8+.23*flow.y,.08,pixelWidth)
+        + rippleSlope(p,vec2(-.19,.982),1.13,.65+.49*flow.y,.07,pixelWidth)
+        + rippleSlope(p,vec2(.68,-.733),.48,.45-.37*flow.y,.045,pixelWidth);
+    slope *= .7+.6*roughness;
     vec3 normal = normalize(surfaceNormal + vec3(-slope*shallows,0.));
     vec3 eye = normalize(view_position-worldPosition);
     vec3 reflectedEye = reflect(-eye,normal);
     float fresnel = .0204+.9796*pow(1.-clamp(abs(dot(normal,eye)),0.,1.),5.);
     float skyHeight = max(0.,reflectedEye.z);
-    vec3 sky = mix(vec3(.37,.43,.45),vec3(.23,.38,.49),sqrt(skyHeight));
+    vec3 sky = mix(vec3(.26,.29,.33),vec3(.105,.16,.235),sqrt(skyHeight));
     vec3 sunRay = normalize(vec3(-.52,-.34,.78));
     float glint = max(0.,dot(normal,normalize(eye+sunRay)));
-    float sun = pow(glint,mix(90.,32.,smoothstep(.22,.85,pixelWidth)));
-    float transmission = exp(-h * .7 / max(.32,abs(dot(eye,normal))));
-    vec3 bottom = mix(vec3(.36,.31,.22),vec3(.46,.40,.30),noise2(p*.34));
-    vec3 deep = mix(vec3(.064,.23,.235),vec3(.148,.33,.30),aeration.y*.55);
-    vec3 water = mix(mix(deep,bottom,transmission),sky,fresnel) + vec3(.72,.70,.53)*sun*.38;
+    float sun = pow(glint,mix(130.,48.,smoothstep(.22,.85,pixelWidth)));
+    float transmission = exp(-h * 1.1 / max(.22,abs(dot(eye,normal))));
+    vec3 bottom = mix(vec3(.20,.205,.19),vec3(.30,.285,.24),noise2(p*.34));
+    vec3 deep = mix(vec3(.024,.063,.105),vec3(.075,.12,.155),aeration.y*.3);
+    vec3 water = mix(mix(deep,bottom,transmission),sky,fresnel) + vec3(.64,.70,.76)*sun*.32;
 
-    // Advect the foam texture with two cross-faded phases. Its coverage also travels with the solver flow.
-    float phase = fract(waterTime*.20);
-    float other = fract(phase+.5);
-    vec2 velocity = vec2(.17*sin(coast.y*.13),clamp(flow.y,-7.,7.));
-    vec2 a = p - 5.*phase*velocity;
-    vec2 b = p - 5.*other*velocity;
-    vec2 stretch = vec2(1.05,.43);
-    float grain = mix(noise2(a*stretch),noise2(b*stretch),abs(phase*2.-1.));
-    float filament = 1.-abs(2.*noise2((p+vec2(grain,0.))*vec2(.83,.26))-1.);
+    vec2 stretch = vec2(.85,.12);
+    float grain = mix(noise2(a*stretch),noise2(b*stretch),blend);
+    float patches = mix(noise2(a*.16),noise2(b*.16),blend);
     float textureDetail = 1.-smoothstep(.2,1.4,pixelWidth);
-    float lace = mix(.7,smoothstep(.58,.94,grain*.58+filament*.64),textureDetail);
-    vec2 edge = abs(vec2(coast.x,coast.y-shoreline))-footprint;
-    float distanceToWall = length(max(edge,0.))+min(max(edge.x,edge.y),0.);
-    float splash = exp(-abs(distanceToWall)*1.05)*smoothstep(.9,3.,abs(flow.y));
-    float crest = aeration.y * (1.-smoothstep(.15,1.25,h));
-    float foam = clamp((aeration.x*.75 + crest*.77 + splash*.55)*lace,0.,1.);
-    water = mix(water,vec3(.83,.87,.82),foam);
-    gl_FragColor = vec4(water,opacity*clamp(.34+.59*shallows+.14*foam,0.,.98));
+    float streaks = mix(.14,smoothstep(.57,.83,grain)*smoothstep(.28,.72,patches),textureDetail);
+    float impactFace = coast.y-shoreline + sign(flow.y)*footprint.y;
+    float splash = exp(-abs(impactFace)*1.6)
+        * (1.-smoothstep(footprint.x,footprint.x+1.,abs(coast.x)))
+        * smoothstep(1.5,5.,abs(flow.y))*smoothstep(.04,.3,h);
+    float front = aeration.y * (1.-smoothstep(.18,1.1,h))*smoothstep(.015,.09,h);
+    float coverage = pow(clamp(aeration.x,0.,1.),1.5);
+    float foam = clamp(streaks*(coverage*.48+aeration.y*.3)
+        + (front*.32+splash*.2)*smoothstep(.34,.7,grain),0.,.68);
+    water += vec3(.025,.035,.045)*(grain-.5)*smoothstep(.3,3.,abs(flow.y));
+    water = mix(water,vec3(.74,.78,.80),foam);
+    gl_FragColor = vec4(water,opacity*clamp(.38+.57*shallows+.12*foam,0.,.98));
 }
