@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Splatastrophe reconstructed landmarks and brought them into an interactive physics playground.">
+  <title>Results · Splatastrophe</title>
+  <link rel="stylesheet" href="overview.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to results</a>
+  <header class="site-header">
+    <nav class="wrap header-nav" aria-label="Site">
+      <a class="wordmark" href="../">Splatastrophe</a>
+      <a href="./">Technical results</a>
+      <a class="playground-link" href="../">Open playground <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="content">
+    <div class="intro">
+      <div>
+        <h1>From photos to moving landmarks</h1>
+        <p class="lead">We reconstructed real places as Gaussian splats and built a browser playground to explore how they move under modeled forces.</p>
+        <nav class="sections" aria-label="On this page">
+          <a href="#background">Background</a>
+          <a href="#approach">Our approach</a>
+          <a href="#solution">Our solution</a>
+          <a href="#storyline">Our storyline</a>
+        </nav>
+      </div>
+      <figure>
+        <img src="assets/westmount-photo-orbit.webp" width="980" height="550" alt="Front, rear, and both ends of the reconstructed Westmount City Hall">
+        <figcaption>Four views of Westmount City Hall in the playground.</figcaption>
+      </figure>
+    </div>
+
+    <section class="chapter" id="background" aria-labelledby="background-title">
+      <h2 id="background-title">Background</h2>
+      <div class="reading">
+        <p>Our goal was to make a landmark people could inspect from any angle and interact with in a browser. Gaussian splatting uses many small, colored 3D points with soft edges to recreate a scene’s appearance from photographs.</p>
+        <p>Photos capture façades, windows, and rooflines. To model motion, we also need a building’s scale, supports, and assumptions about how its parts connect. We treated appearance and structural response as two separate problems.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="approach" aria-labelledby="approach-title">
+      <h2 id="approach-title">Our approach</h2>
+      <dl class="approaches">
+        <div>
+          <dt>Reconstruct the exterior</dt>
+          <dd>We trained splats from calibrated photos, tried automatic camera estimation, and tested masks to reduce haze and background artifacts. For several featured scenes, sampling splats from photo-colored surfaces gave cleaner outlines around an orbit. <a href="./#full-orbit-pilots">Full-orbit comparisons</a></dd>
+        </div>
+        <div>
+          <dt>Identify parts and supports</dt>
+          <dd>We tested manually labeled parts, automatic detection, and Differentiable Blocks World on Brandenburg Gate. Visible labels helped identify features. For the motion demos, we built structural parts and connections separately. <a href="./#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a></dd>
+        </div>
+        <div>
+          <dt>Compare ways to animate</dt>
+          <dd>Scripted bend and breakup helped prove the viewer. We then used Blender to solve a deformable collapse offline and Rapier to calculate live responses in the browser. The two paths trade off simulation detail and interactive control. <a href="https://github.com/carldjapardi/Splatastrophe/pull/84">Blender replay</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Live physics</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="chapter solution" id="solution" aria-labelledby="solution-title">
+      <h2 id="solution-title">Our solution</h2>
+      <p class="section-intro">The playground uses one viewer to load a catalog of landmarks and keep the camera interactive during playback. These three scenes show the main results.</p>
+      <div class="landmarks">
+        <article>
+          <img src="../models/previews/westmount-city-hall.webp" width="288" height="160" loading="lazy" alt="">
+          <div class="scene-copy">
+            <h3>Westmount City Hall</h3>
+            <p>Orbit the photo-colored reconstruction to see the front, rear, and both ends.</p>
+            <a href="../?building=westmount-city-hall">Explore Westmount <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article>
+          <img src="../models/previews/montreal-clock-tower.webp" width="288" height="160" loading="lazy" alt="">
+          <div class="scene-copy">
+            <h3>Montréal Clock Tower</h3>
+            <p>Compare the splat with a precomputed Blender collapse and an interior cutaway.</p>
+            <a href="../?building=montreal-clock-tower">Explore the Clock Tower <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article>
+          <img src="../models/previews/sather-tower.webp" width="288" height="160" loading="lazy" alt="">
+          <div class="scene-copy">
+            <h3>Berkeley Campanile</h3>
+            <p>Try a live earthquake on Sather Tower’s 495-member structural model.</p>
+            <a href="../?building=sather-tower">Explore the Campanile <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="caption">The collapse and earthquake demos use assumed materials and supports. The strongest scenarios are illustrative stress tests.</p>
+    </section>
+
+    <section class="chapter" id="storyline" aria-labelledby="storyline-title">
+      <h2 id="storyline-title">Our storyline</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Get a real reconstruction into the browser</h3>
+          <p>We built the viewer and motion controls with a synthetic tower, then loaded Brandenburg Gate from PhotoTourism. The first Gate exports worked in the browser but showed haze and gaps from oblique views. Matched camera views gave us a way to compare cleanup and retraining. <a href="./#brandenburg-gate">Brandenburg Gate study</a></p>
+        </li>
+        <li>
+          <h3>Check what the cameras and training could recover</h3>
+          <p>In one calibrated Taj Mahal comparison, the team’s Spirula export scored 13.67 dB PSNR versus 7.85 dB for Astra’s custom workflow on the same 21 held-out views. A separate photo-only registration test exposed large pose errors. We kept supplied calibration where it gave us a dependable reference. <a href="./#astra-benchmark">Benchmark and camera tests</a></p>
+        </li>
+        <li>
+          <h3>Make the whole orbit the test</h3>
+          <p>Because a clean front view could hide flaws on the sides and rear, we compared matched angles. Projecting original photos onto the Clock Tower’s published survey mesh gave a cleaner outline than the earlier trained export. Westmount became our reference for a continuous photo-colored exterior. <a href="compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
+        </li>
+        <li>
+          <h3>Move from appearance to structural response</h3>
+          <p>The Clock Tower replay let us inspect a modeled interior and the sequence of connection failures. It uses the magnitude 7.4 Tabas recording amplified to 3.2 g at the tower base. For the Campanile, we modeled the frame, cladding, and belfry as separate parts so detached pieces could move under gravity in the browser. <a href="https://github.com/carldjapardi/Splatastrophe/issues/77">Clock Tower evidence</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Campanile implementation</a></p>
+        </li>
+        <li>
+          <h3>Test the response against measured motion</h3>
+          <p>We compared a linear model with a measured four-storey shake-table test. The model estimated 0.58 mm peak roof movement versus 0.71 mm measured, and 66.31 kN peak base shear versus 49.55 kN measured. That comparison establishes a baseline for further checks of damage and debris. <a href="./#collapse-methods">Measured benchmark and limitations</a></p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <a href="./#progress">Dated project updates</a>
+    <a href="./#street-view-catalog">Dataset credits and coverage</a>
+    <a href="https://github.com/carldjapardi/Splatastrophe">Source repository</a>
+  </footer>
+</body>
+</html>
