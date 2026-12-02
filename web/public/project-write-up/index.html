@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Splatastrophe reconstructed landmarks, modeled their interiors, and simulated earthquakes, tsunami inundation, and a giant cat swipe in the browser.">
+  <meta name="description" content="How Splatastrophe reconstructed landmarks, modeled their interiors, and simulated earthquakes, tsunami inundation, meteor strikes, and a giant cat swipe in the browser.">
   <title>Project Write-up · Splatastrophe</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,12 +21,14 @@
     <div class="intro">
       <div>
         <h1>From photos to moving landmarks</h1>
-        <p class="lead">We reconstructed landmarks as Gaussian splats, built interiors from available evidence, and brought earthquakes, tsunami inundation, and a giant cat swipe into one browser playground.</p>
+        <p class="lead">We reconstructed landmarks as Gaussian splats, modeled their interiors, and built a browser playground for earthquakes, tsunamis, meteor strikes, and even a giant cat swipe.</p>
         <nav class="sections" aria-label="On this page">
           <a href="#background">Background</a>
           <a href="#approach">Our approach</a>
           <a href="#solution">Our solution</a>
+          <a href="#inside-a-landmark">Inside a landmark</a>
           <a href="#storyline">Our storyline</a>
+          <a href="#credits">Credits</a>
         </nav>
       </div>
       <figure>
@@ -47,16 +49,23 @@
       <h2 id="approach-title">Our approach</h2>
       <dl class="approaches">
         <div>
-          <dt>Reconstruct the exterior</dt>
-          <dd>We trained splats from calibrated photos, tried automatic camera estimation, and tested masks to reduce haze and background artifacts. For several featured scenes, sampling splats from photo-colored surfaces gave cleaner outlines around an orbit. <a href="../results/#full-orbit-pilots">Full-orbit comparisons</a></dd>
+          <dt>Start with overlapping photos</dt>
+          <dd>For Brandenburg Gate, we used tourist photos from PhotoTourism and the dataset’s COLMAP camera estimates, which tell us where each photo was taken and which way it was pointing. Many views were clustered around the front. For Montréal Clock Tower and Westmount City Hall, the Heritage3DMtl drone surveys offered coverage of the sides and rear. Berkeley’s Campanile combines a USGS lidar survey with photos of its façades. <a href="../results/#full-orbit-pilots">Photo sources and orbit comparisons</a></dd>
         </div>
         <div>
-          <dt>Build parts and supports</dt>
-          <dd>Feature labels and shape fitting helped identify visible elements. We then modeled the structural parts and connections by hand. The updated Montréal and Westmount models keep the original exterior splats and add thicker façade pieces and inferred interiors. Each splat follows its assigned part when the building moves. <a href="../results/#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Structural model release</a></dd>
+          <dt>Turn photos into a viewable exterior</dt>
+          <dd>
+            <p>We start with a rough cloud of 3D points and place a small, soft-edged blob at each point. The trainer renders those splats from a known camera, compares that view with the original photo, and adjusts the splats’ position, shape, color, and opacity to reduce the difference. Masks tell it which pixels belong to the landmark. We tried Nerfstudio Splatfacto first, then Spirula Studio. <a href="https://docs.nerf.studio/nerfology/methods/splat.html">Splatfacto</a> · <a href="https://github.com/harry7557558/spirula-studio">Spirula Studio</a></p>
+            <p>For the featured survey-based models, we use a second route. We place thin splats directly on a 3D survey surface and take their colors from aligned photos or the survey’s photo texture. That gave us a cleaner outline around the building. <a href="../results/compare/?landmark=montreal-clock-tower">Compare the Clock Tower models</a></p>
+          </dd>
         </div>
         <div>
-          <dt>Compare ways to animate</dt>
-          <dd>Scripted bend and breakup helped prove the viewer. We then used Blender to solve a deformable collapse offline and Rapier to calculate live responses in the browser. The two paths trade off simulation detail and interactive control. <a href="https://github.com/carldjapardi/Splatastrophe/pull/84">Blender replay</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Live physics</a></dd>
+          <dt>Model what the camera can’t see</dt>
+          <dd>The exterior gives us the footprint and levels we can see. Heritage records and architectural references help us infer how the building is put together. Montréal’s heritage record describes reinforced concrete with light masonry facing. We fitted a shaft, landings, and switchback stairs to the surveyed envelope. At Westmount we modeled floors and framing in the wings and tower. Hidden dimensions and connection strengths are estimates. <a href="https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=7469">Montréal heritage record</a> · <a href="https://github.com/carldjapardi/Splatastrophe/issues/96">Interior modeling notes</a></dd>
+        </div>
+        <div>
+          <dt>Give the building pieces and connections</dt>
+          <dd>We group the exterior splats into sections by height and wall face, then give the facing depth so it reads as a solid piece when it turns. Interior splats belong to the shaft or floor section that supports them. Each group follows a solid body in the simulation, and joints tie the exterior panels into the core and the core into the foundation. When a load exceeds a joint’s assumed strength, the joint can give way and the attached pieces can fall and collide. The divisions are modeled panels and structural sections, with finer pieces where the model supports them. <a href="#inside-a-landmark">See the Clock Tower assembly</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Structural model release</a></dd>
         </div>
       </dl>
     </section>
@@ -85,7 +94,7 @@
           <img src="../models/previews/sather-tower.webp" width="288" height="160" loading="lazy" alt="">
           <div class="scene-copy">
             <h3>Berkeley Campanile</h3>
-            <p>Use the 495-member Campanile to try Earthquake, Tsunami, Cat, or Oski. Choose <strong>Cat</strong> to vary the speed of the paw.</p>
+            <p>Use the 495-member Campanile to try Earthquake, Tsunami, Meteor, Cat, or Oski. Choose <strong>Cat</strong> to vary the speed of the paw.</p>
             <a href="../?building=sather-tower">Explore the Campanile <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -95,11 +104,22 @@
         <dl class="approaches">
           <div>
             <dt>Earthquake</dt>
-            <dd>The slider runs from Mw 4 to 10 and reports peak ground acceleration (PGA) separately. Through Mw 8.5 we use BSSA14 median estimates for a shallow strike-slip rupture beneath a reference-rock site. Above that range we use synthetic horizontal shaking. Mw 9 targets <strong>2.753 g</strong>, based on the measured north–south peak at Tsukidate during the 2011 Tōhoku earthquake. The hypothetical Mw 10 test targets <strong>3.000 g</strong>. The crack drawn across the ground illustrates the fault trace. Building loads come from the shaking. <a href="https://www.ce.memphis.edu/7137/PDFs/NGA-West2/BSSA%20%282014%29.pdf">Ground-motion model</a> · <a href="https://dil-opac.bosai.go.jp/publication/nied_natural_disaster/pdf/48/48-04.pdf#page=3">Tsukidate measurements</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Implementation</a></dd>
+            <dd>
+              <p><strong>What moves the ground.</strong> The reference scenario assumes a shallow strike-slip fault, where the two sides slide horizontally past each other. The site sits on rock directly over the projected rupture. A drawn crack grows across the pavement to illustrate the fault trace. The entire foundation follows one synthetic horizontal shaking signal.</p>
+              <p><strong>Why the building leans.</strong> When the base accelerates sideways, the mass above it resists that motion. The larger the mass and acceleration, the larger the inertial force. A sideways force higher up has more leverage at the joints below. The structural model checks how those loads pull joints apart, slide them sideways, or crush them. As connections bend or give way, the load shifts to the remaining supports. An off-center stack can tip under its own weight. Rapier handles body motion, gravity, and collisions as pieces fall.</p>
+              <p><strong>What the slider changes.</strong> The slider sets moment magnitude (Mw), a measure of earthquake size. The readout reports peak ground acceleration (PGA) for the selected scenario. Through Mw 8.5 we scale the motion to BSSA14 median estimates. At Mw 9 we use <strong>2.753 g</strong>, based on the measured north–south peak at Tsukidate in 2011. The hypothetical Mw 10 stress test uses <strong>3.000 g</strong>. <a href="https://www.ce.memphis.edu/7137/PDFs/NGA-West2/BSSA%20%282014%29.pdf">Ground-motion model</a> · <a href="https://dil-opac.bosai.go.jp/publication/nied_natural_disaster/pdf/48/48-04.pdf#page=3">Tsukidate measurements</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Implementation</a></p>
+            </dd>
           </div>
           <div>
             <dt>Tsunami</dt>
-            <dd>A shallow-water simulation tracks a surge along an idealized coast, from inundation to drawdown. The presets target 2–17 m of flow depth at the building. On supported assemblies, submerged members experience drag, buoyancy, and an added load when the wave front first hits. The readout shows depth and flow speed and, when available, wet members and broken joints. The coast is illustrative and some landmarks use approximate scale. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Water and structural coupling</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/100">Depth presets and loads</a></dd>
+            <dd>
+              <p><strong>How the wave moves.</strong> We divide an idealized coast into a line of cells from offshore to inland. The shallow-water equations update the depth and flow in each cell by tracking how much water and momentum move between cells. The incoming surge runs up the slope, gravity pulls it back toward the sea, and bed friction slows the flow. The presets target 2–17 m of peak flow depth at the building.</p>
+              <p><strong>What makes pieces break free.</strong> At each step we sample the water depth and flow speed at structural members. Drag scales with the wetted area and the square of the water speed relative to the member. Buoyancy scales with the submerged volume, and the incoming wave front briefly adds extra load. The solver compares those loads with the modeled strength of the connections. At the Campanile, pressure on exposed facing can exceed the assumed strength of its anchors and peel pieces away. Returning water can carry loose pieces seaward. The readout shows depth and speed, plus wet members and broken joints where supported. The coast is simplified and some landmarks use approximate scale. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Water and structural coupling</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/100">Depth presets and loads</a></p>
+            </dd>
+          </div>
+          <div id="meteor">
+            <dt>Meteor strike</dt>
+            <dd>The fireball travels at a fixed speed through the building’s center of mass. At impact, a short push spreads outward, losing strength with distance. It breaks nearby joints and sends pieces away from the hit and along the flight path. As the fireball continues through the building, it pushes aside pieces in its way. Rapier handles the falling debris and collisions. The demo models structural breakup and uses the fireball’s path into the ground as a visual effect. <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Meteor implementation</a></dd>
           </div>
           <div>
             <dt>Cat swipe and Oski push</dt>
@@ -110,41 +130,89 @@
       <p class="caption">These demos use inferred construction, assumed material strengths, and simplified loads. They illustrate possible responses under the selected scenarios.</p>
     </section>
 
+    <section class="chapter assembly" id="inside-a-landmark" aria-labelledby="assembly-title">
+      <h2 id="assembly-title">Inside a landmark</h2>
+      <p class="section-intro">To make Montréal’s Clock Tower move, we kept the photo-derived exterior and assigned its splats to moving parts. We modeled the hidden shaft and the connections that let the facing detach under load.</p>
+      <figure class="assembly-figure" id="evidence">
+        <div class="assembly-panels">
+          <div>
+            <img src="../results/assets/clock-surface-rear.webp" width="400" height="896" loading="lazy" alt="An oblique render of the Montréal Clock Tower from the photo-colored surface splats">
+            <p><strong>Photo-derived exterior.</strong> Drone photos color a surveyed surface sampled into Gaussian splats.</p>
+          </div>
+          <div>
+            <img src="assets/montreal-lower-shaft.webp" width="720" height="840" loading="lazy" alt="Isometric cutaway showing four columns, open landings, and switchback stairs in the modeled lower shaft">
+            <p><strong>Inferred interior.</strong> Columns, landings, and stairs become visible when the facing comes away.</p>
+          </div>
+          <div>
+            <img src="assets/montreal-joint-layout.webp" width="720" height="840" loading="lazy" alt="Three stacked shaft segments tied to the ground and two facing panels, with diamonds marking selected joint anchors">
+            <p><strong>Structural joints.</strong> The solver connects shaft segments and ties facing panels to the shaft. Released parts carry their splats into the debris field.</p>
+          </div>
+        </div>
+        <figcaption>Montréal Clock Tower. The cutaway uses the modeled lower shaft. The joint diagram projects selected collision bounds and anchors from the shipped assembly. Locations and strengths are modeling assumptions. <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Assembly and release checks</a></figcaption>
+      </figure>
+    </section>
+
     <section class="chapter" id="storyline" aria-labelledby="storyline-title">
       <h2 id="storyline-title">Our storyline</h2>
       <ol class="timeline">
         <li>
-          <h3>Get a real reconstruction into the browser</h3>
-          <p>We built the viewer and motion controls with a synthetic tower, then loaded Brandenburg Gate from PhotoTourism. The first Gate exports worked in the browser but showed haze and gaps from oblique views. Matched camera views gave us a way to compare cleanup and retraining. <a href="../results/#brandenburg-gate">Brandenburg Gate study</a></p>
-        </li>
-        <li>
-          <h3>Check what the cameras and training could recover</h3>
-          <p>In one calibrated Taj Mahal comparison, the team’s Spirula export scored 13.67 dB PSNR versus 7.85 dB for Astra’s custom workflow on the same 21 held-out views. A separate photo-only registration test exposed large pose errors. We kept supplied calibration where it gave us a dependable reference. <a href="../results/#astra-benchmark">Benchmark and camera tests</a></p>
+          <h3>Train our first landmark</h3>
+          <p>We started with Brandenburg Gate and trained Gaussian splats directly from PhotoTourism images using Nerfstudio Splatfacto. The result loaded in the browser, but haze and stray splats showed up around the stonework. A Spirula Studio run with masks gave a clearer view and less haze. <a href="https://github.com/carldjapardi/Splatastrophe/issues/11">Brandenburg Gate runs</a> · <a href="../results/#brandenburg-gate">Visual comparisons</a></p>
         </li>
         <li>
           <h3>Make the whole orbit the test</h3>
-          <p>Because a clean front view could hide flaws on the sides and rear, we compared matched angles. Projecting original photos onto the Clock Tower’s published survey mesh gave a cleaner outline than the earlier trained export. Westmount became our reference for a continuous photo-colored exterior. <a href="../results/compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
+          <p>Switching trainers helped the detail we could see, but the tourist photos gave us much less evidence around the sides and back. We turned to captures that covered more of the building. For Montréal we projected the drone photographs onto the survey mesh and sampled it as splats. Westmount’s photo-textured survey gave us another exterior we could orbit all the way around. <a href="../results/compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a> · <a href="../results/#westmount">Westmount orbit</a></p>
         </li>
         <li>
-          <h3>Move from appearance to structural response</h3>
-          <p>On Brandenburg Gate, giving Differentiable Blocks World the correct calibration for each photo improved how well its shapes covered the outline. Fitting shapes directly to 3D points also fell short on a synthetic building with known parts. The team modeled obvious construction elements such as columns and lintels by hand, with assumed joint strengths. The corrected photo-based method still needs a full training run, and the modeled parts and falling-column timing still need independent checks. <a href="https://github.com/carldjapardi/Splatastrophe/issues/30#issuecomment-7329811125">Structural grouping evidence</a></p>
-          <p>The Clock Tower replay let us inspect a modeled interior and the sequence of connection failures. It uses the magnitude 7.4 Tabas recording amplified to 3.2 g at the tower base. In the live viewer, the Campanile’s frame, cladding, and belfry already moved as separate parts. We used the same viewer interface to bring the thicker Montréal and Westmount assemblies into the playground. <a href="https://github.com/carldjapardi/Splatastrophe/issues/77">Clock Tower evidence</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Campanile implementation</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Featured model release</a></p>
+          <h3>Try finding parts automatically, then stage a breakup</h3>
+          <p>We tested Differentiable Blocks World (DBW) to recover simple parts from photos. On Brandenburg Gate the first run kept only one block, which fit poorly. Correcting the camera calibration improved the outline, but we still lacked reliable pieces and connections for collapse. In parallel, a scripted breakup grouped splats by location and made them fall. It proved we could keep the camera live during a collapse, but thin fragments peeling away from a hollow shell looked like paper. <a href="https://github.com/carldjapardi/Splatastrophe/issues/30">DBW experiments</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/37">First landmark breakup</a></p>
         </li>
         <li>
-          <h3>Test the response against measured motion</h3>
-          <p>We compared a linear model with a measured four-storey shake-table test. The model estimated 0.58 mm peak roof movement versus 0.71 mm measured, and 66.31 kN peak base shear versus 49.55 kN measured. That comparison establishes a baseline for further checks of damage and debris. For the featured model release, we also verified the peak acceleration of the simulated support motion and tested the strongest cases for playback, debris bounds, and reset. <a href="../results/#collapse-methods">Measured benchmark and limitations</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Release checks</a></p>
+          <h3>Compare a deformable collapse in Blender</h3>
+          <p>While the first tsunami demo was taking shape, we built a separate Clock Tower model in Blender. It let us inspect how the modeled tower deformed and how its connections failed. The playground still offers that recorded comparison in the same camera. It uses the Mw 7.4 Tabas recording amplified to 3.2 g at the model’s base. <a href="https://github.com/carldjapardi/Splatastrophe/pull/74">Early tsunami demo</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/84">Blender replay</a></p>
         </li>
         <li>
-          <h3>Extend the playground to water and contact</h3>
-          <p>Early tsunami work focused on how water advanced and receded around the building. We then coupled the water to forces on structural members and synchronized both to the simulation clock. The Campanile’s contact model also let us use an animated cat paw to test where a localized shove sends debris. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Tsunami update</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat development</a></p>
+          <h3>Make the pieces solid and run the physics live</h3>
+          <p>The live Campanile divided the tower into 495 members and gave the pieces mass, connections, and interior splats. That release also introduced a meteor that collides with the building. We used the same approach for Montréal and Westmount, adding inferred interior structure and depth behind the photo-colored facing. When a panel breaks free, it can tumble as a solid piece and expose the structure behind it. <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Campanile physics and meteor</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Featured structural models</a></p>
+        </li>
+        <li>
+          <h3>Make water load the structure</h3>
+          <p>As the live assembly work progressed, we revisited the tsunami. The updated wave and building advance together. We changed the presets to describe depth at the building and used the water’s depth and speed to load the connections, so strong surges can strip facing and backwash can move the debris. We also reused the Campanile’s live structure for two kinds of contact, a cat swipe and Oski’s push. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Coupled simulation</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/100">Updated tsunami loads</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat development</a></p>
         </li>
       </ol>
+    </section>
+    <section class="chapter" id="credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Credits</h2>
+      <div class="credits">
+        <dl class="approaches">
+          <div>
+            <dt>Sriya Kantipudi</dt>
+            <dd>Landmark reconstruction, photo and survey integration, held-out visual evaluation, and the initial shallow-water viewer. <a href="https://github.com/carldjapardi/Splatastrophe/pull/81">Reconstruction release</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/74">Initial water demo</a></dd>
+          </div>
+          <div>
+            <dt>Isaac Jones</dt>
+            <dd>Live breakable assemblies, Campanile structural model, splat motion, meteor strike, and the giant cat interaction. <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Structural solver and meteor</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat swipe</a></dd>
+          </div>
+          <div>
+            <dt>Yushan Li</dt>
+            <dd>Automatic shape-grouping experiments, water-to-structure loads, and Oski’s contact-driven push. <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">Grouping study</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/100">Tsunami loads</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/94">Oski</a></dd>
+          </div>
+          <div>
+            <dt>Carl Eagan Djapardi</dt>
+            <dd>Playground and controls, Montréal and Westmount structural assemblies, Blender collapse replay, and earthquake scenario inputs. <a href="https://github.com/carldjapardi/Splatastrophe/pull/84">Blender replay</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Featured models and shaking</a></dd>
+          </div>
+        </dl>
+        <div class="reading">
+          <h3>Source data and prior work</h3>
+          <p>Montréal and Westmount use Heritage3DMtl v3 surveys and photos by Shende, Mudur, Popa, and Mendhurwar under CC BY 4.0. The Parks Canada heritage record informed material choices for the Clock Tower. Individual catalog entries credit their survey and image sources. <a href="https://doi.org/10.5281/zenodo.17063337">Heritage3DMtl v3</a> · <a href="https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=7469">Parks Canada</a> · <a href="../results/#street-view-catalog">Catalog sources and licenses</a></p>
+          <p>Kerbl et al.’s 3D Gaussian Splatting provides the appearance representation. Differentiable Blocks World informed the grouping experiments and PhysGaussian informed our exploration of splat dynamics. The featured live demos use our own splat-to-part assignments and structural connections with Rapier for rigid-body dynamics. <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting</a> · <a href="https://arxiv.org/abs/2307.05473">Differentiable Blocks World</a> · <a href="https://xpandora.github.io/PhysGaussian/">PhysGaussian</a> · <a href="https://rapier.rs/">Rapier</a></p>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="wrap site-footer">
-    <a href="../results/#progress">Dated project updates</a>
-    <a href="../results/#street-view-catalog">Dataset credits and coverage</a>
+    <a href="../results/">Results and experiment records</a>
     <a href="https://github.com/carldjapardi/Splatastrophe">Source repository</a>
   </footer>
 </body>
