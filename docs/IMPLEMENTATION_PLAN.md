@@ -165,7 +165,7 @@ Include a lighting mode with draggable light/target handles and shadow controls 
 
 Add the project explanation, pipeline illustration, dataset credits, experiment comparisons, metrics, limitations, and repository link. Deploy an early preview, then test the final Vercel site with its actual asset URLs, CORS settings, caching, and deep links. Measure loading from a cold cache as well as steady playback.
 
-The playground navigation links to **Project Write-up** and **Results**. The write-up presents **Background**, **Our approach**, **Our solution**, and **Our storyline**, with the three featured landmarks and links to the benchmarks, comparisons, and source credits on the Results page. [Issue #91](https://github.com/carldjapardi/Splatastrophe/issues/91).
+The playground navigation links to **Project Write-up** and **Results**. The write-up presents **Background**, **Our approach**, **Our solution**, and **Our storyline**, with three featured landmarks and links to the benchmarks, comparisons, and source credits on the Results page. The December 2 update describes the inferred Montréal and Westmount interiors, the live Earthquake inputs, the coupled tsunami loads, and Sather Tower’s Cat and Oski contact modes. [Original write-up #91](https://github.com/carldjapardi/Splatastrophe/issues/91) · [December 2 update #106](https://github.com/carldjapardi/Splatastrophe/issues/106).
 
 Checkpoint: a visitor can open the published link, switch between buildings, apply both supported actions to each, see bending, move the camera during the response, drag the light to change shading/shadows, and reset successfully. Switching buildings repeatedly must not retain stale actions or leak model memory. Retain a recorded demo as backup evidence.
 

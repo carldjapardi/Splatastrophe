@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Splatastrophe reconstructed landmarks and brought them into an interactive physics playground.">
+  <meta name="description" content="How Splatastrophe reconstructed landmarks, modeled their interiors, and simulated earthquakes, tsunami inundation, and a giant cat swipe in the browser.">
   <title>Project Write-up · Splatastrophe</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,7 +21,7 @@
     <div class="intro">
       <div>
         <h1>From photos to moving landmarks</h1>
-        <p class="lead">We reconstructed real places as Gaussian splats and built a browser playground to explore how they move under modeled forces.</p>
+        <p class="lead">We reconstructed landmarks as Gaussian splats, built interiors from available evidence, and brought earthquakes, tsunami inundation, and a giant cat swipe into one browser playground.</p>
         <nav class="sections" aria-label="On this page">
           <a href="#background">Background</a>
           <a href="#approach">Our approach</a>
@@ -39,7 +39,7 @@
       <h2 id="background-title">Background</h2>
       <div class="reading">
         <p>Our goal was to make a landmark people could inspect from any angle and interact with in a browser. Gaussian splatting uses many small, colored 3D points with soft edges to recreate a scene’s appearance from photographs.</p>
-        <p>Photos capture façades, windows, and rooflines. To model motion, we also need a building’s scale, supports, and assumptions about how its parts connect. We treated appearance and structural response as two separate problems.</p>
+        <p>Photos capture façades, windows, and rooflines. To model motion, we also need a building’s scale, supports, and assumptions about how its parts connect. Where photos only show the outside, we fit plausible floors, framing, and stairs inside the surveyed exterior.</p>
       </div>
     </section>
 
@@ -51,8 +51,8 @@
           <dd>We trained splats from calibrated photos, tried automatic camera estimation, and tested masks to reduce haze and background artifacts. For several featured scenes, sampling splats from photo-colored surfaces gave cleaner outlines around an orbit. <a href="../results/#full-orbit-pilots">Full-orbit comparisons</a></dd>
         </div>
         <div>
-          <dt>Identify parts and supports</dt>
-          <dd>We tried feature labels, fitting shapes to photos, and grouping 3D points. Those experiments helped locate visible features, but produced no verified grouping into structural parts. For the motion demos, we chose parts and connections based on how each building was constructed. <a href="../results/#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a></dd>
+          <dt>Build parts and supports</dt>
+          <dd>Feature labels and shape fitting helped identify visible elements. We then modeled the structural parts and connections by hand. The updated Montréal and Westmount models keep the original exterior splats and add thicker façade pieces and inferred interiors. Each splat follows its assigned part when the building moves. <a href="../results/#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Structural model release</a></dd>
         </div>
         <div>
           <dt>Compare ways to animate</dt>
@@ -63,13 +63,13 @@
 
     <section class="chapter solution" id="solution" aria-labelledby="solution-title">
       <h2 id="solution-title">Our solution</h2>
-      <p class="section-intro">The playground uses one viewer to load a catalog of landmarks and keep the camera interactive during playback. These three scenes show the main results.</p>
+      <p class="section-intro">The playground uses one viewer to load landmarks and keep the camera interactive during playback. The three featured buildings show how the same viewer handles different structures and loads.</p>
       <div class="landmarks">
         <article>
           <img src="../models/previews/westmount-city-hall.webp" width="288" height="160" loading="lazy" alt="">
           <div class="scene-copy">
             <h3>Westmount City Hall</h3>
-            <p>Orbit the photo-colored reconstruction to see the front, rear, and both ends.</p>
+            <p>Play an earthquake to see façade pieces come away and reveal inferred floors and framing in both wings and the central tower.</p>
             <a href="../?building=westmount-city-hall">Explore Westmount <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -77,7 +77,7 @@
           <img src="../models/previews/montreal-clock-tower.webp" width="288" height="160" loading="lazy" alt="">
           <div class="scene-copy">
             <h3>Montréal Clock Tower</h3>
-            <p>Compare the splat with a precomputed Blender collapse and an interior cutaway.</p>
+            <p>Watch thick façade pieces separate from a modeled shaft with stairs and landings. Open the Blender replay for the offline deformable collapse.</p>
             <a href="../?building=montreal-clock-tower">Explore the Clock Tower <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -85,12 +85,29 @@
           <img src="../models/previews/sather-tower.webp" width="288" height="160" loading="lazy" alt="">
           <div class="scene-copy">
             <h3>Berkeley Campanile</h3>
-            <p>Try a live earthquake on Sather Tower’s 495-member structural model.</p>
+            <p>Use the 495-member Campanile to try Earthquake, Tsunami, Cat, or Oski. Choose <strong>Cat</strong> to vary the speed of the paw.</p>
             <a href="../?building=sather-tower">Explore the Campanile <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
-      <p class="caption">The collapse and earthquake demos use assumed materials and supports. The strongest scenarios are illustrative stress tests.</p>
+      <section class="simulation-notes" aria-labelledby="simulations-title">
+        <h3 id="simulations-title">How the simulations work</h3>
+        <dl class="approaches">
+          <div>
+            <dt>Earthquake</dt>
+            <dd>The slider runs from Mw 4 to 10 and reports peak ground acceleration (PGA) separately. Through Mw 8.5 we use BSSA14 median estimates for a shallow strike-slip rupture beneath a reference-rock site. Above that range we use synthetic horizontal shaking. Mw 9 targets <strong>2.753 g</strong>, based on the measured north–south peak at Tsukidate during the 2011 Tōhoku earthquake. The hypothetical Mw 10 test targets <strong>3.000 g</strong>. The crack drawn across the ground illustrates the fault trace. Building loads come from the shaking. <a href="https://www.ce.memphis.edu/7137/PDFs/NGA-West2/BSSA%20%282014%29.pdf">Ground-motion model</a> · <a href="https://dil-opac.bosai.go.jp/publication/nied_natural_disaster/pdf/48/48-04.pdf#page=3">Tsukidate measurements</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Implementation</a></dd>
+          </div>
+          <div>
+            <dt>Tsunami</dt>
+            <dd>A shallow-water simulation tracks a surge along an idealized coast, from inundation to drawdown. The presets target 2–17 m of flow depth at the building. On supported assemblies, submerged members experience drag, buoyancy, and an added load when the wave front first hits. The readout shows depth and flow speed and, when available, wet members and broken joints. The coast is illustrative and some landmarks use approximate scale. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Water and structural coupling</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/100">Depth presets and loads</a></dd>
+          </div>
+          <div>
+            <dt>Cat swipe and Oski push</dt>
+            <dd>On Sather Tower, a giant ginger tabby raises its right paw and swats the belfry. The paw follows an animated path at one of three speeds. Contact loads the tower’s joints, and loose debris can collide with the paw and body. Oski uses a similar contact approach for a two-handed shove. <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat swipe</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/94">Oski push</a></dd>
+          </div>
+        </dl>
+      </section>
+      <p class="caption">These demos use inferred construction, assumed material strengths, and simplified loads. They illustrate possible responses under the selected scenarios.</p>
     </section>
 
     <section class="chapter" id="storyline" aria-labelledby="storyline-title">
@@ -111,11 +128,15 @@
         <li>
           <h3>Move from appearance to structural response</h3>
           <p>On Brandenburg Gate, giving Differentiable Blocks World the correct calibration for each photo improved how well its shapes covered the outline. Fitting shapes directly to 3D points also fell short on a synthetic building with known parts. The team modeled obvious construction elements such as columns and lintels by hand, with assumed joint strengths. The corrected photo-based method still needs a full training run, and the modeled parts and falling-column timing still need independent checks. <a href="https://github.com/carldjapardi/Splatastrophe/issues/30#issuecomment-7329811125">Structural grouping evidence</a></p>
-          <p>The Clock Tower replay let us inspect a modeled interior and the sequence of connection failures. It uses the magnitude 7.4 Tabas recording amplified to 3.2 g at the tower base. For the Campanile, we modeled the frame, cladding, and belfry as separate parts so detached pieces could move under gravity in the browser. <a href="https://github.com/carldjapardi/Splatastrophe/issues/77">Clock Tower evidence</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Campanile implementation</a></p>
+          <p>The Clock Tower replay let us inspect a modeled interior and the sequence of connection failures. It uses the magnitude 7.4 Tabas recording amplified to 3.2 g at the tower base. In the live viewer, the Campanile’s frame, cladding, and belfry already moved as separate parts. We used the same viewer interface to bring the thicker Montréal and Westmount assemblies into the playground. <a href="https://github.com/carldjapardi/Splatastrophe/issues/77">Clock Tower evidence</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Campanile implementation</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Featured model release</a></p>
         </li>
         <li>
           <h3>Test the response against measured motion</h3>
-          <p>We compared a linear model with a measured four-storey shake-table test. The model estimated 0.58 mm peak roof movement versus 0.71 mm measured, and 66.31 kN peak base shear versus 49.55 kN measured. That comparison establishes a baseline for further checks of damage and debris. <a href="../results/#collapse-methods">Measured benchmark and limitations</a></p>
+          <p>We compared a linear model with a measured four-storey shake-table test. The model estimated 0.58 mm peak roof movement versus 0.71 mm measured, and 66.31 kN peak base shear versus 49.55 kN measured. That comparison establishes a baseline for further checks of damage and debris. For the featured model release, we also verified the peak acceleration of the simulated support motion and tested the strongest cases for playback, debris bounds, and reset. <a href="../results/#collapse-methods">Measured benchmark and limitations</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Release checks</a></p>
+        </li>
+        <li>
+          <h3>Extend the playground to water and contact</h3>
+          <p>Early tsunami work focused on how water advanced and receded around the building. We then coupled the water to forces on structural members and synchronized both to the simulation clock. The Campanile’s contact model also let us use an animated cat paw to test where a localized shove sends debris. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Tsunami update</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat development</a></p>
         </li>
       </ol>
     </section>
