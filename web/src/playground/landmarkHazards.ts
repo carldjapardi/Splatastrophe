@@ -10,6 +10,8 @@ import { attachFlood, designFlow, floodFroude, type FloodLoads, type FloodTarget
 import { createMeteorVisual } from './meteorVisual';
 import { createOskiVisual } from './oskiVisual';
 import { attachOskiPush, oskiDuration, oskiReleaseTime, planOskiPush, sampleOski, type OskiPlan } from './oskiPush';
+import { attachCatSwipe, catDefaultSwipe, catDuration, catPawPose, catSwipeStart, planCatSwipe, type CatPlan, type GiantCatModel } from './catSwipe';
+import { createCatVisual, loadGiantCatModel } from './catVisual';
 import {
   hasMeteorPhysics, meteorDuration, meteorImpactTime, meteorStatus,
   planMeteorFlight,
@@ -42,7 +44,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   const status = document.querySelector<HTMLElement>('#landmark-motion-status')!;
   const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
   const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
-  let mode: 'quake' | 'water' | 'record' | 'meteor' | 'oski' | null = null;
+  let mode: 'quake' | 'water' | 'record' | 'meteor' | 'oski' | 'cat' | null = null;
   let anchor: Vec3 = roof;
   let water: ReturnType<typeof createLandmarkWater> | undefined;
   // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
@@ -55,6 +57,13 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   const oskiHeight = quake.physics && 'height' in quake.physics.layout ? quake.physics.layout.height : height;
   const oskiGround = quake.physics && 'groundTop' in quake.physics.layout ? quake.physics.layout.groundTop : 0;
   const oskiPlan = floodTarget ? planOskiPush(floodTarget, oskiHeight) : null;
+  let cat: ReturnType<typeof attachCatSwipe> | undefined;
+  let catPlan: CatPlan | null = null;
+  let catModel: Promise<GiantCatModel> | undefined;
+  let catVisual: Promise<Awaited<ReturnType<typeof createCatVisual>>> | undefined;
+  /** Bumped on every reset so a cat that finishes loading late does not start a stale swipe. */
+  let catRun = 0;
+  let disposed = false;
   let meteor = hasMeteorPhysics(quake.physics) ? quake.physics : null;
   let meteorVisual: ReturnType<typeof createMeteorVisual> | undefined;
   let meteorStruck = false;
@@ -108,6 +117,9 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     meteorVisual?.reset(); meteorStruck=false;
     oski?.dispose(); oski=undefined;
     oskiVisual?.reset();
+    catRun += 1;
+    cat?.dispose(); cat=undefined; catPlan=null;
+    void catVisual?.then(visual => visual.reset(), () => {});
     flood?.dispose(); flood=undefined;
     water?.dispose(); water=undefined;
     tsunamiReadout.textContent='';
@@ -205,18 +217,32 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       : 'Push complete. Replay with another strength or reset motion.');
     running = elapsed < oskiDuration;
   }
+  function stepCat(delta: number) {
+    if (!cat || !catPlan || !quake.physics) return;
+    quake.update(quake.physics.time + Math.min(.05, Math.max(0, delta)));
+    elapsed = cat.time;
+    const pose = catPawPose(catPlan, elapsed);
+    void catVisual?.then(visual => { if (cat) visual.update(pose.rotation); });
+    setStatus(elapsed < catSwipeStart ? 'The cat raises its right paw…'
+      : !pose.done ? 'The cat swats the building. The ground stays still.'
+      : elapsed < catDuration ? 'The paw comes down. Debris settles…'
+      : 'Swipe complete. Replay with another speed or reset motion.');
+    running = elapsed < catDuration;
+  }
   const playback=app.on('update',(dt: number) => {
     if (!mode) return;
     if (running && mode==='record') { elapsed+=dt; stepRecord(elapsed); }
     if (running && mode==='water') stepWater(dt);
     if (running && mode==='oski') stepOski(dt);
+    if (running && mode==='cat') stepCat(dt);
     if (mode==='meteor') {
       // Keep stepping after the official duration so leftover debris can settle.
       if (running || elapsed<meteorDuration+6) stepMeteor(dt);
     }
     guide.aim(anchor);
   });
-  function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void, frameWater: (scale: number, groundTop: number) => void) {
+  function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void, frameWater: (scale: number, groundTop: number) => void,
+    frameCat: (plan: CatPlan, groundTop: number) => void) {
     document.querySelector<HTMLElement>('#tsunami-scale-note')!.textContent = metersPerUnit
       ? 'Water uses the structural model’s metre scale.'
       : bridge ? 'Water uses an approximate bridge scale.' : 'Approximate scale: the widest building footprint is assumed to be 45 m.';
@@ -225,7 +251,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     oskiButton.title = oskiPlan ? '' : 'This building has no supported contact surface.';
     document.querySelectorAll<HTMLInputElement>('input[name="simulation"]').forEach(tab => {
       tab.addEventListener('change', () => {
-        if (tab.checked && (mode === 'oski' && tab.value !== 'oski' || mode === 'water' && tab.value !== 'tsunami')) resetMotion();
+        if (tab.checked && (mode === 'oski' && tab.value !== 'oski' || mode === 'cat' && tab.value !== 'cat' || mode === 'water' && tab.value !== 'tsunami')) resetMotion();
       }, options);
     });
     oskiButton.addEventListener('click', () => {
@@ -237,6 +263,34 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       oskiVisual ??= createOskiVisual(app, { ...oskiPlan, base: [spec.base[0], spec.base[1], spec.base[2] + oskiGround] });
       frameOski(oskiPlan, oskiGround);
       stepOski(0);
+    }, options);
+    const catButton = document.querySelector<HTMLButtonElement>('#landmark-cat')!;
+    catButton.disabled = !floodTarget;
+    catButton.title = floodTarget ? '' : 'This building has no rigid-body assembly to swat.';
+    catButton.addEventListener('click', async () => {
+      resetMotion();
+      if (!floodTarget) return;
+      const run = catRun;
+      const swipe = Number(document.querySelector<HTMLSelectElement>('#cat-speed')!.value) || catDefaultSwipe;
+      setStatus('The giant cat is on its way…');
+      try {
+        catModel ??= loadGiantCatModel();
+        const model = await catModel;
+        catVisual ??= createCatVisual(app, model, [spec.base[0], spec.base[1], spec.base[2] + oskiGround]);
+        const visual = await catVisual;
+        if (run !== catRun || disposed) return;
+        const plan = planCatSwipe(floodTarget, oskiHeight, model, swipe);
+        if (!plan) { setStatus('This building has no surface the paw can reach.'); return; }
+        quake.startStill();
+        mode='cat'; running=true; elapsed=0; catPlan=plan;
+        cat=attachCatSwipe(floodTarget, plan, model);
+        visual.place(plan);
+        frameCat(plan, oskiGround);
+        stepCat(0);
+      } catch (error) {
+        catModel = undefined; catVisual = undefined;
+        if (run === catRun && !disposed) setStatus(error instanceof Error ? error.message : 'The giant cat failed to load.');
+      }
     }, options);
     document.querySelector('#landmark-recording')!.addEventListener('click',() => {
       resetMotion(); mode='record'; running=true; tension.disabled=true; legend.hidden=true;
@@ -270,5 +324,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       stepMeteor(0);
     },options);
   }
-  return { motion,bind,dispose() { reset(); oskiVisual?.dispose(); meteorVisual?.dispose(); playback.off(); } };
+  return { motion,bind,dispose() {
+    reset(); disposed = true; oskiVisual?.dispose(); meteorVisual?.dispose(); playback.off();
+    void catVisual?.then(visual => visual.dispose(), () => {});
+  } };
 }

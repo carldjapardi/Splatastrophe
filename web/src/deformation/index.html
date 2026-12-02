@@ -43,6 +43,7 @@
             <label><input type="radio" name="simulation" value="tsunami"><span>Tsunami</span></label>
             <label><input type="radio" name="simulation" value="meteor"><span>Meteor</span></label>
             <label><input type="radio" name="simulation" value="oski"><span>Oski</span></label>
+            <label><input type="radio" name="simulation" value="cat"><span>Cat</span></label>
             <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
           </div>
           <div class="simulation-options" id="earthquake-simulation">
@@ -75,6 +76,12 @@
             <select id="oski-strength"><option value="0.1">Gentle nudge</option><option value="0.3" selected>Giant shove</option><option value="1">Go Bears!</option></select>
             <button class="primary-action" type="button" id="landmark-oski" aria-describedby="landmark-oski-hint">Let Oski push</button>
             <p id="landmark-oski-hint" class="hint">A tower-sized Oski plants his feet and pushes with both hands. Contact forces load the building’s existing joints; weakened pieces can fall under gravity. An illustrative model, not an engineering prediction.</p>
+          </div>
+          <div class="simulation-options" id="cat-simulation" hidden>
+            <label for="cat-speed">Paw speed</label>
+            <select id="cat-speed"><option value="2.6">Slow push · 2.6 s</option><option value="1.8" selected>Swat · 1.8 s</option><option value="1.2">Lightning swat · 1.2 s</option></select>
+            <button class="primary-action" type="button" id="landmark-cat" aria-describedby="landmark-cat-hint">Let the cat swipe</button>
+            <p id="landmark-cat-hint" class="hint">A 207 m ginger tabby sits beside the tower, lifts its right paw and bats the belfry sideways. The cat is a Gaussian splat made from a low-poly model and AI-retouched views. Its paw pushes standing members through contact forces; loose debris collides with the paw and the cat’s low-poly convex body. Slower paws stay in contact longer and topple more; fast swats fling debris farther. Illustrative, not an engineering prediction.</p>
           </div>
           <div class="simulation-options" id="motion-simulation" hidden>
             <div class="row">
