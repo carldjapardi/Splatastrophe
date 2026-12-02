@@ -1,4 +1,4 @@
-"""Build the local Clock Tower cutaway and masonry sample from the catalog SOG."""
+"""Build the local Clock Tower cutaway and masonry bay from the catalog SOG."""
 
 import argparse
 from hashlib import sha256
@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from shutil import copyfile
 import sys
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 import numpy as np
 from PIL import Image
@@ -110,8 +110,7 @@ def lower_shaft():
     return np.concatenate(points), np.concatenate(colors)
 
 
-def masonry_sample(local_points, rgb, alpha):
-    center = np.array((.34, -3.24, 6.20))
+def masonry_sample(local_points, rgb, alpha, center):
     x, y, z = (local_points - center).T
     width, depth, height = BLOCK
     keep = (abs(x) < width / 2 + .05) & (abs(z) < height / 2 + .05) & (abs(y) < .13) & (alpha > 150)
@@ -127,6 +126,108 @@ def masonry_sample(local_points, rgb, alpha):
     return np.vstack((front, other)), np.vstack((colors, shade_faces(other, 0, BLOCK, exposed))), len(samples)
 
 
+def write_masked_sog(archive, colors, hidden, path):
+    atlas = colors.copy()
+    atlas.reshape(-1, 4)[:len(hidden), 3][hidden] = 0
+    encoded = BytesIO()
+    Image.fromarray(atlas).save(encoded, "WEBP", lossless=True, exact=True)
+    with ZipFile(path, "w") as destination:
+        for name in archive.namelist():
+            destination.writestr(ZipInfo(name), encoded.getvalue() if name == "sh0.webp" else archive.read(name))
+
+
+def masonry_bay(output, local, rgb, alpha):
+    x, y, z = local.T
+    hidden = np.zeros(len(local), dtype=bool)
+    members = []
+    for row in range(5):
+        for column in range(3):
+            center = np.array((-.48 + .76 * column, -3.13, 5.82 + .33 * row))
+            front = center - (0, BLOCK[1] / 2, 0)
+            file = f"bay-{row}-{column}.ply"
+            points, colors, samples = masonry_sample(local, rgb, alpha, front)
+            write_ply(output / file, points, colors, .008)
+            hidden |= (abs(x - center[0]) <= .38) & (abs(z - center[2]) <= .165) & (abs(y - front[1]) < .19)
+            members.append({
+                "file": file,
+                "center": center.tolist(),
+                "release_at": .17 * row + .083 * column,
+                "source_samples": samples,
+            })
+    return hidden, members
+
+
+def westmount_interior():
+    """Exterior-fitted wing section. Interior elevations and framing are provisional."""
+    stone = np.array((.52, .50, .47))
+    floor = np.array((.66, .60, .49))
+    timber = np.array((.36, .26, .19))
+    # The ranges follow the visible south-side wing envelope in the existing splat frame.
+    upper = .80
+    boxes = [
+        ((.06, -1.80, .061), (2.12, 2.34, .09), stone),
+        ((.06, -1.80, upper), (2.12, 2.34, .075), floor),
+        ((-.99, -1.80, .63), (.12, 2.34, 1.20), stone),
+        ((.06, -2.95, .63), (2.12, .13, 1.20), stone),
+        ((.06, -.70, .63), (2.12, .13, 1.20), stone),
+        ((-.28, -1.20, .46), (.11, 1.11, .66), stone),
+    ]
+    for y in (-2.66, -2.12, -1.58, -1.04):
+        boxes.append(((.06, y, .72), (2.12, .085, .11), timber))
+        boxes.append(((.06, y, 1.17), (2.12, .085, .11), timber))
+        boxes.append(((1.07, y, .99), (.12, .23, .41), stone))
+    points, colors = [], []
+    for center, size, material in boxes:
+        faces = box_surface(center, size, .026)
+        points.append(faces)
+        colors.append(shade_faces(faces, center, size, material))
+    return np.concatenate(points), np.concatenate(colors)
+
+
+def build_review_landmarks(output, public, catalog):
+    for name in ("westmount-city-hall", "sather-tower"):
+        entry = next(item for item in catalog["buildings"] if item["id"] == name)
+        source = public / entry["asset"]
+        archive, points, colors, *_ = decode(source)
+        review = output / name
+        review.mkdir(exist_ok=True)
+        x, y, z = points.T
+        if name == "westmount-city-hall":
+            hidden = (x > .0) & (y < -.60) & (y > -3.2) & (z > .09)
+            model, rgb = westmount_interior()
+            write_ply(review / "interior.ply", model, rgb, .015)
+            detail = {
+                "camera_target": [.15, -1.63, .77],
+                "camera_distance": 4.15,
+                "camera_yaw": -.38,
+                "camera_pitch": .32,
+                "interior_splats": len(model),
+                "description": "A provisional wing section inside the surveyed exterior. The floor elevations and layout are inferred from the exterior, and the framing is illustrative.",
+            }
+        else:
+            physics = entry["physics"]
+            layout = json.loads((public / physics["layout"]).read_text())
+            ids = np.fromfile(public / physics["splatIds"], dtype="<u2")
+            if len(ids) != len(points) or ids.max() > len(layout["parts"]):
+                raise ValueError("The Campanile splat index and member layout disagree")
+            stairs = [i for i, part in enumerate(layout["parts"], 1) if part["role"] == "stair"]
+            hidden = (z > .055) & (z < .48) & (x + y > -.014) & ~np.isin(ids, stairs)
+            detail = {
+                "camera_target": [0, 0, .29],
+                "camera_distance": .78,
+                "camera_yaw": .79,
+                "camera_pitch": .14,
+                "description": "A cutaway of Isaac’s existing structural splat. The opening reveals columns, floors, and stairs already in the shipped model.",
+            }
+        with archive:
+            write_masked_sog(archive, colors, hidden, review / "cutaway.sog")
+        copyfile(source, review / "exterior.sog")
+        detail.update(name=entry["name"].removesuffix(" · Preview"), attribution=entry["attribution"],
+                      source_asset=entry["asset"], source_sha256=sha256(source.read_bytes()).hexdigest(),
+                      hidden_for_cutaway=int(hidden.sum()), exterior_splats=len(points))
+        (review / "evidence.json").write_text(json.dumps(detail, indent=2) + "\n")
+
+
 def build(output):
     public = ROOT / "web/public"
     catalog = json.loads((public / "catalog.json").read_text())
@@ -140,20 +241,17 @@ def build(output):
     x, y, z = local.T
     # Remove only the near wall on two sides and leave the intact SOG available for comparison.
     opening = (z >= LEVELS[0] - .15) & (z <= LEVELS[-1] + .15) & ((x > 1.85) | (y < -1.85))
-    atlas = colors.copy()
-    pixels = atlas.reshape(-1, 4)[:len(world)]
-    pixels[opening, 3] = 0
-    encoded = BytesIO()
-    Image.fromarray(atlas).save(encoded, "WEBP", lossless=True, exact=True)
+    alpha = colors.reshape(-1, 4)[:len(world), 3]
     output.mkdir(parents=True, exist_ok=True)
     copyfile(source, output / "exterior.sog")
-    with archive, ZipFile(output / "cutaway.sog", "w") as cutaway:
-        for item in archive.infolist():
-            cutaway.writestr(item, encoded.getvalue() if item.filename == "sh0.webp" else archive.read(item))
+    with archive:
+        write_masked_sog(archive, colors, opening, output / "cutaway.sog")
+        hidden, members = masonry_bay(output, local, rgb, alpha)
+        write_masked_sog(archive, colors, hidden, output / "bay.sog")
     interior, material = lower_shaft()
     interior[:, :2] = (interior[:, :2] + origin) @ rotation.T
     write_ply(output / "interior.ply", interior / height, material, .029 / height)
-    block, block_rgb, samples = masonry_sample(local, rgb, colors.reshape(-1, 4)[:len(world), 3])
+    block, block_rgb, samples = masonry_sample(local, rgb, alpha, np.array((.34, -3.24, 6.20)))
     write_ply(output / "block.ply", block, block_rgb, .008)
     target = (origin @ rotation.T / height).tolist()
     evidence = {
@@ -166,11 +264,18 @@ def build(output):
         "block_source_samples": samples,
         "block_m": BLOCK,
         "levels_m": LEVELS,
+        "bay": {
+            "blocks": members,
+            "hidden_splats": int(hidden.sum()),
+            "alignment": alignment,
+            "camera_target": [*((np.array((0, -2.3)) + origin) @ rotation.T / height), 3.5 / height],
+        },
         "camera_target": [*target, float(np.mean(LEVELS) / height)],
         "camera_yaw": alignment["yawRadians"] - np.pi / 4,
     }
     (output / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n")
-    for file in ("index.html", "style.css", "viewer.js"):
+    build_review_landmarks(output, public, catalog)
+    for file in ("index.html", "style.css", "viewer.js", "wall.js"):
         copyfile(Path(__file__).with_name(file), output / file)
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)
