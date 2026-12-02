@@ -3,11 +3,11 @@
  "frame": "height 1, ground z 0, faces +y, right side +x",
  "splats": {
   "body": 60000,
-  "paw": 7000
+  "paw": 12000
  },
  "assets": {
-  "body": "models/giant-cat-body-03faa87a68f8.sog",
-  "paw": "models/giant-cat-paw-c0eea8581582.sog"
+  "body": "models/giant-cat-body-8745e9bcb80c.sog",
+  "paw": "models/giant-cat-paw-f9a3263c0ade.sog"
  },
  "albedo": 0.85,
  "elbow": [

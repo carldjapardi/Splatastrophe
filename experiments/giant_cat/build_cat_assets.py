@@ -20,7 +20,7 @@ import numpy as np
 from scipy.spatial import ConvexHull, cKDTree
 
 BODY_SPLATS = 60000
-PAW_SPLATS = 7000
+PAW_SPLATS = 12000
 ALBEDO = 0.85      # the baked colours carry the retouch's studio light; match the tower's exposure
 HULL_POINTS = 40   # vertices per convex collider hull
 SPLAT_TRANSFORM = os.environ.get('SPLAT_TRANSFORM', 'npx -y @playcanvas/splat-transform@3.13.0').split()
@@ -96,15 +96,49 @@ def main(src, out_dir):
     ring &= lum > np.percentile(lum[ring], 40)
     _, j = cKDTree(pos[ring]).query(pos[near], k=12)
     col[near] = col[ring][j].mean(1)
-    # The sole faced the ground in every plate; give it the white sock colour.
-    sole = leg & ((d['nrm'][:, 2] < -0.4) | (pos[:, 2] < 0.012))
-    sock = leg & ~sole & (lum >= np.percentile(lum[leg], 70))
-    col[sole] = 0.35 * col[sole] + 0.65 * col[sock].mean(0)
+    # The sole faced the ground in every plate, so its colours are a flat grey kNN fill. Repaint the
+    # lower paw as cream-white sock fur (ginger above the wrist), with soft pink toe pads on the sole.
+    rng = np.random.default_rng(7)
+    fur = rng.normal(0.0, 1.0, len(pos))
+    streak = np.sin(55 * pos[:, 0] + 31 * pos[:, 1] + 3 * np.sin(40 * pos[:, 2])) * 0.5 + 0.5
+    shade = 1.0 + 0.05 * fur + 0.07 * (streak - 0.5)           # fine fur flecks and streaks
+    cream = np.array([0.97, 0.91, 0.80])
+    ginger = np.array([0.80, 0.52, 0.28])
+    sock = np.clip((0.15 - pos[:, 2]) / 0.08, 0, 1)             # 1 at the paw, 0 above the wrist
+    sock = sock * sock * (3 - 2 * sock)
+    base = cream * (1 - 0.18 * np.clip((pos[:, 2] - 0.06) / 0.1, 0, 1))[:, None]
+    # ginger tabby markings bleed a little into the sock
+    mark = np.clip(0.5 * (1 - sock) + 0.12 * streak, 0, 1)
+    target = base * (1 - mark)[:, None] + ginger * mark[:, None]
+    keep = (1 - sock)[:, None]
+    col[leg] = (col * keep + target * (1 - keep) * shade[:, None])[leg]
+    sole = leg & ((d['nrm'][:, 2] < -0.4) | (pos[:, 2] < 0.05))
+    # Pads: a main pad toward the heel and four toe pads in an arc toward the front (+y), in the sole plane.
+    c0 = pos[sole].mean(0)
+    sx, sy = (pos[:, 0] - c0[0]), (pos[:, 1] - c0[1])
+    rad = max(np.percentile(np.hypot(sx[sole], sy[sole]), 95), 1e-3)
+    sx, sy = sx / rad, sy / rad
+    pads = [(0.0, -0.25, 0.42, 0.34)] + [(x, y, 0.19, 0.19) for x, y in ((-0.58, 0.45), (-0.2, 0.74), (0.2, 0.74), (0.58, 0.45))]
+    pad = np.zeros(len(pos))
+    for x, y, rx, ry in pads:
+        pad = np.maximum(pad, np.clip(1.3 - np.hypot((sx - x) / rx, (sy - y) / ry), 0, 1))
+    pad = np.clip(pad, 0, 1) * (sole & (pos[:, 2] < 0.045))
+    padcol = np.array([0.82, 0.58, 0.55])
+    col[sole] = (cream * 0.95 * shade[:, None])[sole]
+    # darker, fluffier rim so the sole is a pad on a furry foot and not a flat disc
+    rim = np.clip((np.hypot(sx, sy) - 0.7) / 0.5, 0, 1)
+    col[sole] *= (1 - 0.18 * rim[sole])[:, None]
+    col[sole] = (col[sole] * (1 - 0.8 * pad[sole])[:, None] + padcol * (0.8 * pad[sole])[:, None] * (0.95 + 0.1 * streak[sole])[:, None])
+    col = np.clip(col, 0, 1)
+    # Feather the sole's outer ring so the foot ends in soft fur instead of a hard-edged disc.
+    op = op.copy()
+    op[sole] *= np.clip(1.15 - 1.2 * np.clip((np.hypot(sx, sy)[sole] - 0.75) / 0.45, 0, 1), 0.2, 1)
     lum = col @ np.array([0.3, 0.59, 0.11])
-    dark = leg & (lum < 0.7 * np.median(lum[leg]))
+    dark = leg & (lum < 0.5)
     lit = leg & ~dark
-    _, j = cKDTree(pos[lit]).query(pos[dark], k=8)
-    col[dark] = col[lit][j].mean(1)
+    if dark.any():
+        _, j = cKDTree(pos[lit]).query(pos[dark], k=8)
+        col[dark] = col[lit][j].mean(1)
     # The upper end of the forearm also stays on the body, so lifting the paw leaves an elbow, not a hole.
     stub = leg & (pos[:, 2] > top - 0.05)
     body = ~leg | stub
