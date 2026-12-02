@@ -37,6 +37,7 @@
             <label><input type="radio" name="simulation" value="earthquake" checked><span>Earthquake</span></label>
             <label><input type="radio" name="simulation" value="tsunami"><span>Tsunami</span></label>
             <label><input type="radio" name="simulation" value="meteor"><span>Meteor</span></label>
+            <label><input type="radio" name="simulation" value="oski"><span>Oski</span></label>
             <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
           </div>
           <div class="simulation-options" id="earthquake-simulation">
@@ -60,6 +61,12 @@
           <div class="simulation-options" id="meteor-simulation" hidden>
             <button class="primary-action" type="button" id="landmark-meteor" aria-describedby="landmark-meteor-hint">Play meteor strike</button>
             <p id="landmark-meteor-hint" class="hint">An orange, light-emitting meteor slams into the landmark at its center of mass and plows through without slowing. Nearby joints break and pieces are shoved aside, then fall under gravity. The impact is illustrative.</p>
+          </div>
+          <div class="simulation-options" id="oski-simulation" hidden>
+            <label for="oski-strength">Push strength</label>
+            <select id="oski-strength"><option value="0.1">Gentle nudge</option><option value="0.3" selected>Giant shove</option><option value="1">Go Bears!</option></select>
+            <button class="primary-action" type="button" id="landmark-oski" aria-describedby="landmark-oski-hint">Let Oski push</button>
+            <p id="landmark-oski-hint" class="hint">A tower-sized Oski plants his feet and pushes with both hands. Contact forces load the building’s existing joints; weakened pieces can fall under gravity. An illustrative model, not an engineering prediction.</p>
           </div>
           <div class="simulation-options" id="motion-simulation" hidden>
             <div class="row">

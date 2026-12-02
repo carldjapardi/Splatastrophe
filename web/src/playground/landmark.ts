@@ -122,12 +122,12 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
       undefined,
       (cell) => physics.releaseForCell(cell));
     const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
-    hazards.bind(controller.reset);
     disposeMotion = () => {
       hazards.dispose(); controller.dispose(); earthquake.dispose(); fractureTimes?.destroy(); poseTexture.destroy();
       clumpIds?.texture.destroy(); physics.dispose();
     };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
+    hazards.bind(controller.reset, (plan, groundTop) => navigation.frameOski(plan.faceX, plan.height, groundTop));
     const cameraFollow = app.on('update', navigation.update);
     disposeCamera = () => { cameraFollow.off(); navigation.dispose(); };
 
