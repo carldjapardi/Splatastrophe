@@ -59,6 +59,7 @@ figcaption { margin-top: .65rem; }
 .approaches > div + div { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--line); }
 .approaches dt { font-weight: 700; line-height: 1.35; }
 .approaches dd { margin: .2rem 0 0; }
+.approaches p + p { margin-top: .65rem; }
 .approaches a, .timeline a { font-size: .92em; }
 
 .solution { row-gap: 1.3rem; }
@@ -71,20 +72,13 @@ figcaption { margin-top: .65rem; }
 .scene-copy p { margin-bottom: .65rem; }
 .scene-copy a { margin-top: auto; font-size: .89rem; font-weight: 650; }
 
-.evidence { row-gap: 1.3rem; }
-.assembly-figure, .benchmarks { grid-column: 1 / -1; }
+.assembly { row-gap: 1.3rem; }
+.assembly-figure { grid-column: 1 / -1; }
 .assembly-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .assembly-panels img { aspect-ratio: 6 / 7; object-fit: contain; background: #ebece4; }
 .assembly-panels > div:first-child img { background: #000; }
 .assembly-panels p { margin-top: .55rem; font-size: .9rem; }
 .assembly-figure figcaption { max-width: 94ch; }
-.benchmarks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
-.benchmarks section { padding-top: 1rem; border-top: 1px solid var(--line); }
-.measurements { width: 100%; margin-block: .85rem; border-collapse: collapse; font-size: .89rem; }
-.measurements caption { text-align: left; color: var(--muted); }
-.measurements th, .measurements td { padding: .35rem .45rem; border-bottom: 1px solid var(--line); text-align: right; }
-.measurements th:first-child { text-align: left; padding-inline-start: 0; }
-.measurements td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .credits { display: grid; gap: 1.5rem; }
 
 .timeline { margin: 0; padding-left: 1.35rem; }
@@ -95,7 +89,7 @@ figcaption { margin-top: .65rem; }
 .site-footer { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; padding-block: 1.15rem 2rem; border-top: 1px solid var(--line); font-size: .88rem; }
 
 @media (max-width: 760px) {
-  .intro, .chapter, .benchmarks { grid-template-columns: minmax(0, 1fr); }
+  .intro, .chapter { grid-template-columns: minmax(0, 1fr); }
   .wrap { width: min(100% - 32px, 620px); }
 }
 
