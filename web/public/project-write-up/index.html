@@ -26,7 +26,9 @@
           <a href="#background">Background</a>
           <a href="#approach">Our approach</a>
           <a href="#solution">Our solution</a>
+          <a href="#evidence">Evidence</a>
           <a href="#storyline">Our storyline</a>
+          <a href="#credits">Credits</a>
         </nav>
       </div>
       <figure>
@@ -110,6 +112,56 @@
       <p class="caption">These demos use inferred construction, assumed material strengths, and simplified loads. They illustrate possible responses under the selected scenarios.</p>
     </section>
 
+    <section class="chapter evidence" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Evidence</h2>
+      <p class="section-intro">To make Montréal’s Clock Tower move, we kept the photo-derived exterior and assigned its splats to moving parts. We modeled the hidden shaft and the connections that let the facing detach under load.</p>
+      <figure class="assembly-figure">
+        <div class="assembly-panels">
+          <div>
+            <img src="../results/assets/clock-surface-rear.webp" width="400" height="896" loading="lazy" alt="An oblique render of the Montréal Clock Tower from the photo-colored surface splats">
+            <p><strong>Photo-derived exterior.</strong> Drone photos color a surveyed surface sampled into Gaussian splats.</p>
+          </div>
+          <div>
+            <img src="assets/montreal-lower-shaft.webp" width="720" height="840" loading="lazy" alt="Isometric cutaway showing four columns, open landings, and switchback stairs in the modeled lower shaft">
+            <p><strong>Inferred interior.</strong> Columns, landings, and stairs become visible when the facing comes away.</p>
+          </div>
+          <div>
+            <img src="assets/montreal-joint-layout.webp" width="720" height="840" loading="lazy" alt="Three stacked shaft segments tied to the ground and two facing panels, with diamonds marking selected joint anchors">
+            <p><strong>Structural joints.</strong> The solver connects shaft segments and ties facing panels to the shaft. Released parts carry their splats into the debris field.</p>
+          </div>
+        </div>
+        <figcaption>Montréal Clock Tower. The cutaway uses the modeled lower shaft. The joint diagram projects selected collision bounds and anchors from the shipped assembly. Locations and strengths are modeling assumptions. <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Assembly and release checks</a></figcaption>
+      </figure>
+      <div class="benchmarks">
+        <section>
+          <h3>Appearance on held-out views</h3>
+          <p>We compared two Taj Mahal reconstructions against the same 21 reserved photos. Both used the same training images, supplied COLMAP camera calibration, and sparse seed. The reserved image pixels were used for scoring. Higher PSNR and SSIM indicate closer image agreement.</p>
+          <table class="measurements">
+            <caption>Mean scores on the 21 reserved photos</caption>
+            <thead><tr><th scope="col">Workflow</th><th scope="col">PSNR</th><th scope="col">SSIM</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Team’s Spirula workflow</th><td>13.67 dB</td><td>0.606</td></tr>
+              <tr><th scope="row">Astra’s custom workflow</th><td>7.85 dB</td><td>0.329</td></tr>
+            </tbody>
+          </table>
+          <p>These scores measure exterior image agreement for this pilot. <a href="../results/#astra-benchmark">Matched orbit and run details</a></p>
+        </section>
+        <section>
+          <h3>Motion on a shake table</h3>
+          <p>We drove a linear four-storey model with the recorded table acceleration from the mild first run of a half-scale concrete-and-masonry specimen. We compared the largest roof displacement relative to the base and the peak horizontal force at the base.</p>
+          <table class="measurements">
+            <caption>Peak response during the first run</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Measured</th><th scope="col">Modeled</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Roof displacement</th><td>0.71 mm</td><td>0.58 mm</td></tr>
+              <tr><th scope="row">Base shear</th><td>49.55 kN</td><td>66.31 kN</td></tr>
+            </tbody>
+          </table>
+          <p>The model underestimated roof motion by 19% and overestimated base shear by 34%. This test covers small, elastic motion in the lab specimen. Collapse and debris in the landmark demos remain illustrative. <a href="https://github.com/carldjapardi/Splatastrophe/blob/main/experiments/structural_response/2026-11-28-four-story-elastic-test1.json">Settings and measured channels</a></p>
+        </section>
+      </div>
+    </section>
+
     <section class="chapter" id="storyline" aria-labelledby="storyline-title">
       <h2 id="storyline-title">Our storyline</h2>
       <ol class="timeline">
@@ -119,7 +171,7 @@
         </li>
         <li>
           <h3>Check what the cameras and training could recover</h3>
-          <p>In one calibrated Taj Mahal comparison, the team’s Spirula export scored 13.67 dB PSNR versus 7.85 dB for Astra’s custom workflow on the same 21 held-out views. A separate photo-only registration test exposed large pose errors. We kept supplied calibration where it gave us a dependable reference. <a href="../results/#astra-benchmark">Benchmark and camera tests</a></p>
+          <p>The team’s Spirula export performed better on the held-out Taj Mahal photos. A separate photo-only registration test exposed large pose errors. We kept supplied calibration where it gave us a dependable reference. <a href="../results/#astra-benchmark">Benchmark and camera tests</a></p>
         </li>
         <li>
           <h3>Make the whole orbit the test</h3>
@@ -132,13 +184,42 @@
         </li>
         <li>
           <h3>Test the response against measured motion</h3>
-          <p>We compared a linear model with a measured four-storey shake-table test. The model estimated 0.58 mm peak roof movement versus 0.71 mm measured, and 66.31 kN peak base shear versus 49.55 kN measured. That comparison establishes a baseline for further checks of damage and debris. For the featured model release, we also verified the peak acceleration of the simulated support motion and tested the strongest cases for playback, debris bounds, and reset. <a href="../results/#collapse-methods">Measured benchmark and limitations</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Release checks</a></p>
+          <p>The shake-table comparison gave us a baseline for motion under mild shaking. For the featured model release, we separately verified the peak acceleration of the simulated support motion and tested the strongest cases for playback, debris bounds, and reset. <a href="../results/#collapse-methods">Benchmark discussion</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Release checks</a></p>
         </li>
         <li>
           <h3>Extend the playground to water and contact</h3>
           <p>Early tsunami work focused on how water advanced and receded around the building. We then coupled the water to forces on structural members and synchronized both to the simulation clock. The Campanile’s contact model also let us use an animated cat paw to test where a localized shove sends debris. <a href="https://github.com/carldjapardi/Splatastrophe/pull/97">Tsunami update</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat development</a></p>
         </li>
       </ol>
+    </section>
+    <section class="chapter" id="credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Credits</h2>
+      <div class="credits">
+        <dl class="approaches">
+          <div>
+            <dt>Sriya Kantipudi</dt>
+            <dd>Landmark reconstruction, photo and survey integration, held-out visual evaluation, and the initial shallow-water viewer. <a href="https://github.com/carldjapardi/Splatastrophe/pull/81">Reconstruction release</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/74">Initial water demo</a></dd>
+          </div>
+          <div>
+            <dt>Isaac Jones</dt>
+            <dd>Live breakable assemblies, Campanile structural model, splat motion, and the giant cat interaction. <a href="https://github.com/carldjapardi/Splatastrophe/pull/88">Structural solver</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/103">Cat swipe</a></dd>
+          </div>
+          <div>
+            <dt>Yushan Li</dt>
+            <dd>Automatic shape-grouping experiments, water-to-structure loads, and Oski’s contact-driven push. <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">Grouping study</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/100">Tsunami loads</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/94">Oski</a></dd>
+          </div>
+          <div>
+            <dt>Carl Eagan Djapardi</dt>
+            <dd>Playground and controls, Montréal and Westmount structural assemblies, Blender collapse replay, and earthquake scenario inputs. <a href="https://github.com/carldjapardi/Splatastrophe/pull/84">Blender replay</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/105">Featured models and shaking</a></dd>
+          </div>
+        </dl>
+        <div class="reading">
+          <h3>Source data and prior work</h3>
+          <p>Montréal’s exterior uses the Heritage3DMtl v3 survey and photos by Shende, Mudur, Popa, and Mendhurwar under CC BY 4.0. The Parks Canada heritage record informed material choices. The Taj Mahal pilot used MegaScenes. <a href="https://doi.org/10.5281/zenodo.17063337">Heritage3DMtl v3</a> · <a href="https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=7469">Parks Canada</a> · <a href="https://megascenes.github.io/">MegaScenes</a></p>
+          <p>The lab comparison uses the experiment of Beyer et al. (2015) and Tondelli et al.’s dataset, available through the Built Environment Data service. <a href="https://doi.org/10.1007/s10518-015-9752-z">Study</a> · <a href="https://doi.org/10.5281/zenodo.11578">Measurements</a> · <a href="https://experiments.builtenvdata.eu/datasets/54/">Built Environment Data</a></p>
+          <p>Kerbl et al.’s 3D Gaussian Splatting provides the appearance representation. Differentiable Blocks World informed the grouping experiments and PhysGaussian informed our exploration of splat dynamics. The featured live demos use our own splat-to-part assignments and structural connections with Rapier for rigid-body dynamics. <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting</a> · <a href="https://arxiv.org/abs/2307.05473">Differentiable Blocks World</a> · <a href="https://xpandora.github.io/PhysGaussian/">PhysGaussian</a> · <a href="https://rapier.rs/">Rapier</a></p>
+        </div>
+      </div>
     </section>
   </main>
 
