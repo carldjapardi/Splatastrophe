@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+  --page: #f6f5ee;
+  --text: #202a25;
+  --muted: #526059;
+  --green: #2f5647;
+  --line: #c8ccc1;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--page);
+  line-height: 1.65;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--green); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.7rem, 6.2vw, 5.6rem); max-width: 12ch; margin: 0; }
+h2 { font-size: clamp(2rem, 3.3vw, 3rem); margin: 0; }
+h3 { font-size: 1.12rem; line-height: 1.3; margin: 0 0 .45rem; }
+p, figure { margin: 0; }
+img { display: block; width: 100%; height: auto; }
+figcaption, .caption { color: var(--muted); font-size: .84rem; }
+figcaption { margin-top: .65rem; }
+
+.wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+.skip-link { position: absolute; left: 1rem; top: 1rem; padding: .45rem .7rem; background: var(--page); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.25rem; padding-block: 1rem; font-size: .88rem; }
+.wordmark { margin-inline-end: auto; color: var(--text); text-decoration: none; font: 1.55rem/1.1 var(--serif); }
+.playground-link { padding: .35rem .7rem; border: 1px solid var(--green); text-decoration: none; }
+.playground-link:hover { background: #e4e9dd; }
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 6vw, 4.7rem);
+}
+.intro img { background: #151b22; }
+.lead { max-width: 37ch; margin-top: 1rem; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.22rem); }
+.sections { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: 1.3rem; font-size: .88rem; }
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, .36fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4.5vw, 3.4rem);
+  padding-block: clamp(1.65rem, 4.7vw, 3.4rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.reading, .section-intro, .timeline { max-width: 68ch; }
+.reading p + p { margin-top: .7rem; }
+.approaches { margin: 0; }
+.approaches > div + div { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.approaches dt { font-weight: 700; line-height: 1.35; }
+.approaches dd { margin: .2rem 0 0; }
+.approaches a, .timeline a { font-size: .92em; }
+
+.solution { row-gap: 1.3rem; }
+.landmarks, .solution .caption { grid-column: 1 / -1; }
+.landmarks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.landmarks article { display: flex; flex-direction: column; border: 1px solid var(--line); background: #fffefa; }
+.landmarks img { background: #151b22; }
+.scene-copy { display: flex; flex: 1; flex-direction: column; align-items: start; padding: .85rem 1rem 1rem; }
+.scene-copy p { margin-bottom: .65rem; }
+.scene-copy a { margin-top: auto; font-size: .89rem; font-weight: 650; }
+
+.timeline { margin: 0; padding-left: 1.35rem; }
+.timeline li { padding-left: .45rem; }
+.timeline li::marker { color: var(--green); font-weight: 700; }
+.timeline li + li { margin-top: 1.1rem; }
+.timeline p + p { margin-top: .65rem; }
+.site-footer { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; padding-block: 1.15rem 2rem; border-top: 1px solid var(--line); font-size: .88rem; }
+
+@media (max-width: 760px) {
+  .intro, .chapter { grid-template-columns: minmax(0, 1fr); }
+  .wrap { width: min(100% - 32px, 620px); }
+}
+
+@media (max-width: 560px) {
+  .landmarks { grid-template-columns: minmax(0, 1fr); }
+  .landmarks article { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
+  .landmarks img { height: 100%; object-fit: cover; }
+  .scene-copy { padding: .7rem; }
+  .scene-copy h3 { font-size: 1rem; }
+  .scene-copy p { font-size: .88rem; }
+}

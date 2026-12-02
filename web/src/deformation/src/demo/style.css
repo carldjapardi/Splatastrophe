@@ -7,6 +7,9 @@ header { height: 68px; display: flex; align-items: center; justify-content: spac
 .subtitle { margin-left: 20px; color: #717871; font-size: 12px; }
 .header-nav { display: flex; align-items: center; gap: 14px; }
 .header-link { color: #425047; font-size: 12px; }
+@media (max-width: 480px) {
+  header { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
+}
 .badge { color: #5c665c; font: 10px ui-monospace, monospace; letter-spacing: 1.3px; text-transform: uppercase; }
 .workspace { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: calc(100dvh - 68px); }
 #panel { background: #fafbf8; border-right: 1px solid #d9ddd6; overflow-y: auto; padding: 0 20px 20px; }
