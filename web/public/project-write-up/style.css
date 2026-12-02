@@ -62,7 +62,8 @@ figcaption { margin-top: .65rem; }
 .approaches a, .timeline a { font-size: .92em; }
 
 .solution { row-gap: 1.3rem; }
-.landmarks, .solution .caption { grid-column: 1 / -1; }
+.landmarks, .simulation-notes, .solution .caption { grid-column: 1 / -1; }
+.simulation-notes { max-width: 75ch; }
 .landmarks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .landmarks article { display: flex; flex-direction: column; border: 1px solid var(--line); background: #fffefa; }
 .landmarks img { background: #151b22; }
