@@ -4,6 +4,17 @@ import type { WaterColumn } from './floodPhysics';
 
 export const coastalDuration = 150;
 export const coastalPlaybackRate = 4;
+/** Model seconds of approach shown before water first reaches the landmark (about 2 s on screen). */
+export const coastalArrivalLead = 8;
+
+/** Model seconds until water first wets the landmark's base (shore station). */
+export function coastalArrivalTime(amplitude: number) {
+  const water = coastalWave(amplitude);
+  const at = shoreStation / water.dx;
+  let time = 0;
+  while (time < coastalDuration && water.depth[at] <= .025) { water.advance(.2); time += .2; }
+  return time;
+}
 
 export function coastalScale(halfWidth: number, halfDepth: number, metersPerUnit?: number, bridge = false) {
   if (metersPerUnit !== undefined && Number.isFinite(metersPerUnit) && metersPerUnit > 0) return 1 / metersPerUnit;
@@ -26,11 +37,14 @@ export class CoastalRunup {
   readonly foam;
   time = 0;
   peakDepth = 0;
+  /** Model time playback starts at: a short, visible approach before the water arrives, for every surge size. */
+  readonly start: number;
 
   constructor(amplitude: number, readonly scale: number) {
     this.water = coastalWave(amplitude);
     this.foam = new CoastalFoam(this.water.depth.length);
-    this.advance(18);
+    this.start = Math.max(0, coastalArrivalTime(amplitude) - coastalArrivalLead);
+    this.advance(this.start);
   }
 
   advance(seconds: number) {
