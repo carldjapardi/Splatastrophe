@@ -165,7 +165,7 @@ Include a lighting mode with draggable light/target handles and shadow controls 
 
 Add the project explanation, pipeline illustration, dataset credits, experiment comparisons, metrics, limitations, and repository link. Deploy an early preview, then test the final Vercel site with its actual asset URLs, CORS settings, caching, and deep links. Measure loading from a cold cache as well as steady playback.
 
-The Results redesign draft presents **Background**, **Our approach**, **Our solution**, and **Our storyline**. The overview uses the three featured landmarks and links to the existing benchmarks, comparisons, and source credits. The current Results landing page remains the entry point while the draft is reviewed and existing section links are checked for the cutover. [Issue #91](https://github.com/carldjapardi/Splatastrophe/issues/91).
+The playground navigation links to **Project Write-up** and **Results**. The write-up presents **Background**, **Our approach**, **Our solution**, and **Our storyline**, with the three featured landmarks and links to the benchmarks, comparisons, and source credits on the Results page. [Issue #91](https://github.com/carldjapardi/Splatastrophe/issues/91).
 
 Checkpoint: a visitor can open the published link, switch between buildings, apply both supported actions to each, see bending, move the camera during the response, drag the light to change shading/shadows, and reset successfully. Switching buildings repeatedly must not retain stale actions or leak model memory. Retain a recorded demo as backup evidence.
 

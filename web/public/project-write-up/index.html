@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How Splatastrophe reconstructed landmarks and brought them into an interactive physics playground.">
-  <title>Results · Splatastrophe</title>
-  <link rel="stylesheet" href="overview.css">
+  <title>Project Write-up · Splatastrophe</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to results</a>
+  <a class="skip-link" href="#content">Skip to write-up</a>
   <header class="site-header">
     <nav class="wrap header-nav" aria-label="Site">
       <a class="wordmark" href="../">Splatastrophe</a>
-      <a href="./">Technical results</a>
+      <a href="../results/">Results</a>
       <a class="playground-link" href="../">Open playground <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -30,7 +30,7 @@
         </nav>
       </div>
       <figure>
-        <img src="assets/westmount-photo-orbit.webp" width="980" height="550" alt="Front, rear, and both ends of the reconstructed Westmount City Hall">
+        <img src="../results/assets/westmount-photo-orbit.webp" width="980" height="550" alt="Front, rear, and both ends of the reconstructed Westmount City Hall">
         <figcaption>Four views of Westmount City Hall in the playground.</figcaption>
       </figure>
     </div>
@@ -48,11 +48,11 @@
       <dl class="approaches">
         <div>
           <dt>Reconstruct the exterior</dt>
-          <dd>We trained splats from calibrated photos, tried automatic camera estimation, and tested masks to reduce haze and background artifacts. For several featured scenes, sampling splats from photo-colored surfaces gave cleaner outlines around an orbit. <a href="./#full-orbit-pilots">Full-orbit comparisons</a></dd>
+          <dd>We trained splats from calibrated photos, tried automatic camera estimation, and tested masks to reduce haze and background artifacts. For several featured scenes, sampling splats from photo-colored surfaces gave cleaner outlines around an orbit. <a href="../results/#full-orbit-pilots">Full-orbit comparisons</a></dd>
         </div>
         <div>
           <dt>Identify parts and supports</dt>
-          <dd>We tested manually labeled parts, automatic detection, and Differentiable Blocks World on Brandenburg Gate. Visible labels helped identify features. For the motion demos, we built structural parts and connections separately. <a href="./#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a></dd>
+          <dd>We tested manually labeled parts, automatic detection, and Differentiable Blocks World on Brandenburg Gate. Visible labels helped identify features. For the motion demos, we built structural parts and connections separately. <a href="../results/#part-label-pilot">Part-label experiment</a> · <a href="https://github.com/carldjapardi/Splatastrophe/pull/31">DBW experiments</a></dd>
         </div>
         <div>
           <dt>Compare ways to animate</dt>
@@ -98,15 +98,15 @@
       <ol class="timeline">
         <li>
           <h3>Get a real reconstruction into the browser</h3>
-          <p>We built the viewer and motion controls with a synthetic tower, then loaded Brandenburg Gate from PhotoTourism. The first Gate exports worked in the browser but showed haze and gaps from oblique views. Matched camera views gave us a way to compare cleanup and retraining. <a href="./#brandenburg-gate">Brandenburg Gate study</a></p>
+          <p>We built the viewer and motion controls with a synthetic tower, then loaded Brandenburg Gate from PhotoTourism. The first Gate exports worked in the browser but showed haze and gaps from oblique views. Matched camera views gave us a way to compare cleanup and retraining. <a href="../results/#brandenburg-gate">Brandenburg Gate study</a></p>
         </li>
         <li>
           <h3>Check what the cameras and training could recover</h3>
-          <p>In one calibrated Taj Mahal comparison, the team’s Spirula export scored 13.67 dB PSNR versus 7.85 dB for Astra’s custom workflow on the same 21 held-out views. A separate photo-only registration test exposed large pose errors. We kept supplied calibration where it gave us a dependable reference. <a href="./#astra-benchmark">Benchmark and camera tests</a></p>
+          <p>In one calibrated Taj Mahal comparison, the team’s Spirula export scored 13.67 dB PSNR versus 7.85 dB for Astra’s custom workflow on the same 21 held-out views. A separate photo-only registration test exposed large pose errors. We kept supplied calibration where it gave us a dependable reference. <a href="../results/#astra-benchmark">Benchmark and camera tests</a></p>
         </li>
         <li>
           <h3>Make the whole orbit the test</h3>
-          <p>Because a clean front view could hide flaws on the sides and rear, we compared matched angles. Projecting original photos onto the Clock Tower’s published survey mesh gave a cleaner outline than the earlier trained export. Westmount became our reference for a continuous photo-colored exterior. <a href="compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
+          <p>Because a clean front view could hide flaws on the sides and rear, we compared matched angles. Projecting original photos onto the Clock Tower’s published survey mesh gave a cleaner outline than the earlier trained export. Westmount became our reference for a continuous photo-colored exterior. <a href="../results/compare/?landmark=montreal-clock-tower">Compare Clock Tower versions</a></p>
         </li>
         <li>
           <h3>Move from appearance to structural response</h3>
@@ -114,15 +114,15 @@
         </li>
         <li>
           <h3>Test the response against measured motion</h3>
-          <p>We compared a linear model with a measured four-storey shake-table test. The model estimated 0.58 mm peak roof movement versus 0.71 mm measured, and 66.31 kN peak base shear versus 49.55 kN measured. That comparison establishes a baseline for further checks of damage and debris. <a href="./#collapse-methods">Measured benchmark and limitations</a></p>
+          <p>We compared a linear model with a measured four-storey shake-table test. The model estimated 0.58 mm peak roof movement versus 0.71 mm measured, and 66.31 kN peak base shear versus 49.55 kN measured. That comparison establishes a baseline for further checks of damage and debris. <a href="../results/#collapse-methods">Measured benchmark and limitations</a></p>
         </li>
       </ol>
     </section>
   </main>
 
   <footer class="wrap site-footer">
-    <a href="./#progress">Dated project updates</a>
-    <a href="./#street-view-catalog">Dataset credits and coverage</a>
+    <a href="../results/#progress">Dated project updates</a>
+    <a href="../results/#street-view-catalog">Dataset credits and coverage</a>
     <a href="https://github.com/carldjapardi/Splatastrophe">Source repository</a>
   </footer>
 </body>
