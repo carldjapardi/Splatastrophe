@@ -80,9 +80,10 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
       }
       if (heading.textContent !== note.title) {
         heading.textContent=note.title; body.textContent=note.body;
-        link.href=note.url; link.textContent=note.source;
+        link.href=note.url; link.textContent=note.source; link.hidden=!note.source;
       }
       if (output.textContent !== metric) output.textContent=metric;
+      output.hidden=!metric;
     },
     aim(world: Vec3) {
       if (overlay.hidden || content.hidden) return;

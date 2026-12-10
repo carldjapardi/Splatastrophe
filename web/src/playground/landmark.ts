@@ -168,12 +168,6 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const tension = document.querySelector<HTMLButtonElement>('#landmark-tension')!;
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
     const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
-    legend.querySelector('p')!.textContent = 'Blue to red shows joint stress up to the assumed break threshold.';
-    const responseHint = sandCastle ? 'Sand clumps crumble under shear and tension.'
-      : structural ? 'Modeled members separate when their assumed connections fail.'
-        : 'A rigid-body model shows how assumed material strengths affect breakup.';
-    document.querySelector('#landmark-earthquake-hint')!.textContent =
-      `${responseHint} The ground trace illustrates a fault crossing the site. Its offset is visual.`;
     const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
     function setTension(enabled: boolean) {
       tension.setAttribute('aria-pressed', String(enabled));

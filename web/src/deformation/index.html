@@ -47,41 +47,44 @@
             <label><input type="radio" name="simulation" value="motion"><span>Motion</span></label>
           </div>
           <div class="simulation-options" id="earthquake-simulation">
-            <label for="quake-magnitude">Earthquake magnitude (Mw)</label>
+            <label for="quake-magnitude">Magnitude</label>
             <div class="magnitude-control"><input id="quake-magnitude" type="range" min="4" max="10" step="0.1" value="6.5"><input id="quake-number" aria-label="Type earthquake magnitude" type="number" min="4" max="10" step="0.1" value="6.5"></div>
             <p class="hint" id="quake-site"></p>
-            <button class="primary-action" id="landmark-earthquake" type="button" aria-describedby="landmark-earthquake-hint">Play earthquake</button>
+            <button class="primary-action" id="landmark-earthquake" type="button">Play earthquake</button>
             <button id="landmark-tension" type="button" aria-pressed="false" aria-controls="landmark-tension-legend">Tension heat map</button>
             <div id="landmark-tension-legend" hidden>
               <div class="tension-ramp" aria-hidden="true"></div>
               <div class="tension-ends"><span>Low tension</span><span>High tension</span></div>
-              <p class="hint">Blue to red shows tensile strain up to the model’s assumed fracture threshold.</p>
             </div>
-            <p id="landmark-earthquake-hint" class="hint">Earthquake fits a simplified bending model to the landmark. Its material strength and supports are assumed.</p>
           </div>
           <div class="simulation-options" id="tsunami-simulation" hidden>
-            <label for="wave-size">Flow depth at the base</label>
-            <select id="wave-size"><option value="5.29">Moderate · 2 m deep</option><option value="15.35" selected>Severe · 5 m (Khao Lak, 2004)</option><option value="33.35">Catastrophic · 10 m (Banda Aceh, 2004)</option><option value="60.88">Extreme · 17 m (Onagawa, 2011)</option></select>
+            <div class="hazard-switch event-switch" role="radiogroup" aria-label="Tsunami">
+              <label title="3 m at the base"><input type="radio" name="wave-size" value="8.57"><span>Sendai Airport 2011</span></label>
+              <label title="5 m at the base"><input type="radio" name="wave-size" value="15.35" checked><span>Khao Lak 2004</span></label>
+              <label title="10 m at the base"><input type="radio" name="wave-size" value="33.35"><span>Banda Aceh 2004</span></label>
+              <label title="17 m at the base"><input type="radio" name="wave-size" value="60.88"><span>Onagawa 2011</span></label>
+            </div>
             <button class="primary-action" type="button" id="landmark-tsunami">Play tsunami</button>
-            <p class="hint">An idealized coastal surge, not a wave at this landmark’s real location. Each option is the peak flow depth at the base, matched to surveyed inundation from a real event. Loads follow the ASCE 7 tsunami rules: flow speed √(g·depth), sediment-laden water 10% denser than seawater, and a 1.5× bore impact when the front first hits. The view focuses on inundation at the base; reset the view to see the whole building.</p>
             <p class="hint" id="tsunami-readout" role="status"></p>
-            <p class="hint" id="tsunami-scale-note"></p>
           </div>
           <div class="simulation-options" id="meteor-simulation" hidden>
-            <button class="primary-action" type="button" id="landmark-meteor" aria-describedby="landmark-meteor-hint">Play meteor strike</button>
-            <p id="landmark-meteor-hint" class="hint">An orange, light-emitting meteor slams into the landmark at its center of mass and plows through without slowing. Nearby joints break and pieces are shoved aside, then fall under gravity. The impact is illustrative.</p>
+            <button class="primary-action" type="button" id="landmark-meteor">Play meteor strike</button>
           </div>
           <div class="simulation-options" id="oski-simulation" hidden>
-            <label for="oski-strength">Push strength</label>
-            <select id="oski-strength"><option value="0.1">Gentle nudge</option><option value="0.3" selected>Giant shove</option><option value="1">Go Bears!</option></select>
-            <button class="primary-action" type="button" id="landmark-oski" aria-describedby="landmark-oski-hint">Let Oski push</button>
-            <p id="landmark-oski-hint" class="hint">A tower-sized Oski plants his feet and pushes with both hands. Contact forces load the building’s existing joints; weakened pieces can fall under gravity. An illustrative model, not an engineering prediction.</p>
+            <div class="hazard-switch" role="radiogroup" aria-label="Push strength">
+              <label><input type="radio" name="oski-strength" value="0.1"><span>Nudge</span></label>
+              <label><input type="radio" name="oski-strength" value="0.3" checked><span>Shove</span></label>
+              <label><input type="radio" name="oski-strength" value="1"><span>Go Bears!</span></label>
+            </div>
+            <button class="primary-action" type="button" id="landmark-oski">Let Oski push</button>
           </div>
           <div class="simulation-options" id="cat-simulation" hidden>
-            <label for="cat-speed">Paw speed</label>
-            <select id="cat-speed"><option value="2.6">Slow push · 2.6 s</option><option value="1.8" selected>Swat · 1.8 s</option><option value="1.2">Lightning swat · 1.2 s</option></select>
-            <button class="primary-action" type="button" id="landmark-cat" aria-describedby="landmark-cat-hint">Let the cat swipe</button>
-            <p id="landmark-cat-hint" class="hint">A 207 m ginger tabby sits beside the tower, lifts its right paw and bats the belfry sideways. The cat is a Gaussian splat made from a low-poly model and AI-retouched views. Its paw pushes standing members through contact forces; loose debris collides with the paw and the cat’s low-poly convex body. Slower paws stay in contact longer and topple more; fast swats fling debris farther. Illustrative, not an engineering prediction.</p>
+            <div class="hazard-switch" role="radiogroup" aria-label="Paw speed">
+              <label><input type="radio" name="cat-speed" value="2.6"><span>Push</span></label>
+              <label><input type="radio" name="cat-speed" value="1.8" checked><span>Swat</span></label>
+              <label><input type="radio" name="cat-speed" value="1.2"><span>Lightning</span></label>
+            </div>
+            <button class="primary-action" type="button" id="landmark-cat">Let the cat swipe</button>
           </div>
           <div class="simulation-options" id="motion-simulation" hidden>
             <div class="row">
@@ -99,12 +102,11 @@
             <label for="strength">Strength <output id="strength-value" for="strength">0.00</output></label>
             <input id="strength" type="range" min="0" max="1" step="0.01" value="0" />
             <div id="direction-label"><label for="direction">Direction <output id="direction-value" for="direction">25°</output></label><input id="direction" type="range" min="0" max="360" step="1" value="25" /></div>
-            <div id="impact-options" hidden><button id="strike" type="button">Strike upper face</button><p class="hint">Click a block to apply an impulse there. Predefined joints may break.</p></div>
+            <div id="impact-options" hidden><button id="strike" type="button">Strike upper face</button></div>
             <button id="reset" type="button">Reset building</button>
           </section>
           <section>
             <p class="eyebrow">Spotlight</p>
-            <p class="hint"><span class="dot gold"></span>Drag the light <span class="dot teal"></span>Drag its aim<br />Both move on horizontal planes. Drag elsewhere to orbit.</p>
             <label for="light-height">Light height</label><input id="light-height" type="range" min="1" max="10" step="0.1" value="6" />
             <label for="aim-height">Aim height</label><input id="aim-height" type="range" min="0" max="8" step="0.1" value="2.5" />
             <label for="light-intensity">Intensity</label><input id="light-intensity" type="range" min="0" max="12" step="0.1" value="4" />
@@ -134,7 +136,6 @@
         <section class="scene-about" aria-labelledby="scene-about-heading">
           <h2 class="panel-heading" id="scene-about-heading">About this scene</h2>
           <p id="building-description" class="hint"></p>
-          <p id="tower-details" class="hint">Scripted bending and toy rigid-body impact. Approximate proxy lighting. Final reconstruction adapters are deferred.</p>
           <p id="attribution" class="hint"></p>
           <button id="reload" type="button" class="quiet-action">Reload scene</button>
         </section>

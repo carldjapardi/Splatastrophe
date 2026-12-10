@@ -103,6 +103,9 @@ body[data-building="landmark"] :is(#tower-details, #tower-note) { display: none;
 .hazard-switch input:checked + span { background: #fff; color: #254032; box-shadow: 0 1px 2px #26372d26; font-weight: 650; }
 .hazard-switch input:focus-visible + span { outline: 2px solid #547c63; outline-offset: -2px; }
 .simulation-options { margin-top: 14px; }
+.simulation-options > .hazard-switch { margin-bottom: 10px; }
+.event-switch { display: grid; grid-template-columns: 1fr 1fr; }
+.event-switch span { line-height: 1.25; }
 .simulation-options > :is(button:not(.quiet-action), select) { width: 100%; }
 .simulation-options > .primary-action { background: #334b3a; color: #fff; border-color: #334b3a; margin-bottom: 6px; font-weight: 650; }
 .simulation-options > .primary-action:hover { background: #273c2d; }

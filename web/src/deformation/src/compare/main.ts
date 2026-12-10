@@ -2,7 +2,7 @@ import { Application, Asset, Color, Entity, FILLMODE_NONE, RESOLUTION_AUTO, Vec3
 import { palette as clockParts } from '../../../../../experiments/semantic_parts/clock-tower-annotations.json';
 
 type Point = [number, number, number];
-type Variant = { label: string; file: string; description: string; legend?: typeof clockParts };
+type Variant = { label: string; file: string; legend?: typeof clockParts };
 type Scene = {
   focus: Point;
   yaw: number;
@@ -21,22 +21,18 @@ const scenes: Record<string, Scene> = {
       masked: {
         label: 'Depth-assisted + SAM 2.1',
         file: 'results/models/taj-depth-sam.sog',
-        description: '2,000 steps with supplied cameras, a depth-assisted point seed, and foreground masks. Some platform and rear details are missing.',
       },
       astra: {
         label: 'Calibrated Astra baseline',
         file: 'results/models/taj-astra.sog',
-        description: 'Astra’s custom PyTorch optimizer used the same 96 photos and supplied calibration. Broad splats create haze around the silhouette.',
       },
       team: {
         label: 'Calibrated team baseline',
         file: 'results/models/taj-team.sog',
-        description: '2,000 Spirula steps with the shared COLMAP seed and supplied cameras. This export includes the surroundings.',
       },
       longer: {
         label: 'Depth-assisted, longer GPU run',
         file: 'results/models/taj-depth-longer.sog',
-        description: '4,500 Spirula steps on an RTX A6000 followed by a spatial crop. Less exterior haze, with softer or incomplete foreground details in some views.',
       },
     },
   },
@@ -49,28 +45,23 @@ const scenes: Record<string, Scene> = {
       surface: {
         label: 'Photo-textured surface splats',
         file: 'models/clock-photo-surface.sog',
-        description: 'Thin Gaussians follow the dataset’s published photogrammetry mesh. Their color comes from 24 original drone photos. The lantern and base still have rough edges.',
       },
       parts: {
         label: 'Visible part labels',
         file: 'results/models/clock-part-labels.sog',
-        description: 'Five visible parts on the same 3D surface. Gray marks areas with limited or conflicting evidence.',
         legend: clockParts,
       },
       original: {
         label: 'Original playground export',
         file: 'results/models/clock-original.sog',
-        description: '1,500-step masked Spirula run using 24 drone photos and supplied AliceVision cameras.',
       },
       dense: {
         label: 'Dense surface cleanup',
         file: 'results/models/clock-dense.sog',
-        description: '4,500-step run filtered using the capture’s dense photogrammetry points. Useful for seeing the trade-off between less haze and lost detail.',
       },
       silhouette: {
         label: 'Multi-view silhouette cleanup',
         file: 'results/models/clock-silhouette.sog',
-        description: 'The 1,500-step export with long splat axes shortened where several training silhouettes disagree. Edge artifacts and soft areas remain.',
       },
     },
   },
@@ -81,7 +72,6 @@ const variantPicker = document.querySelector<HTMLSelectElement>('#variant')!;
 const stage = document.querySelector<HTMLElement>('#stage')!;
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
 const status = document.querySelector<HTMLElement>('#load-status')!;
-const note = document.querySelector<HTMLElement>('#variant-note')!;
 const legend = document.querySelector<HTMLUListElement>('#part-legend')!;
 const app = new Application(canvas, { graphicsDeviceOptions: { antialias: false } });
 app.graphicsDevice.maxPixelRatio = Math.min(window.devicePixelRatio, 2);
@@ -136,7 +126,6 @@ async function loadVariant() {
   const variant = scene.variants[variantPicker.value];
   stage.setAttribute('aria-busy', 'true');
   status.textContent = `Loading ${variant.label}…`;
-  note.textContent = '';
   legend.hidden = true;
   let dispose: (() => void) | undefined;
   try {
@@ -173,7 +162,6 @@ async function loadVariant() {
     const releaseAsset = dispose;
     disposeDisplayed = () => { model.destroy(); releaseAsset(); };
     dispose = undefined;
-    note.textContent = variant.description;
     if (variant.legend) {
       legend.replaceChildren(...variant.legend.map(part => {
         const item = document.createElement('li');

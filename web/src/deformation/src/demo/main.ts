@@ -4,7 +4,6 @@ import { mountLandmark } from '../../../playground/landmark';
 import { mountViewer } from '../../../playground/viewer';
 
 import { scenarioPga, setMagnitude } from '../../../playground/quakeProxy';
-import { maxGroundMotionMagnitude } from '../../../playground/underSiteQuake';
 const picker = required<HTMLDetailsElement>('scene-picker');
 const gallery = required<HTMLElement>('scene-gallery');
 const featuredScenes = required<HTMLElement>('scene-featured');
@@ -132,12 +131,7 @@ for (const tab of simulations) {
   }, options);
 }
 function describeSite() {
-  const m = Number(magnitude.value);
-  const estimate = `${scenarioPga().toFixed(3)} g`;
-  const shaking = m > maxGroundMotionMagnitude
-    ? `${m === 10 ? 'Hypothetical Mw 10' : m === 9 ? 'Mw 9 · Tsukidate peak reference' : 'Illustrative stress test'} · ${estimate} target PGA · synthetic horizontal shaking`
-    : `BSSA14 median estimate ${estimate} peak acceleration`;
-  required<HTMLElement>('quake-site').textContent = `Fault beneath site · reference rock · ${shaking}`;
+  required<HTMLElement>('quake-site').textContent = `${scenarioPga().toFixed(3)} g peak ground acceleration`;
 }
 setMagnitude(Number(magnitude.value), 'under-site');
 describeSite();

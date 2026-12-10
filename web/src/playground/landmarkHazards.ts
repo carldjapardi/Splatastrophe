@@ -49,8 +49,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   let water: ReturnType<typeof createLandmarkWater> | undefined;
   // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
   const floodTarget = !bridge && quake.physics && 'setLoadHook' in quake.physics ? quake.physics as unknown as FloodTarget : null;
-  const structuralMetersPerUnit = quake.physics && 'metersPerUnit' in quake.physics.layout ? quake.physics.layout.metersPerUnit : undefined;
-  const metersPerUnit = structuralMetersPerUnit ?? realMetersPerUnit;
+  const metersPerUnit = (quake.physics && 'metersPerUnit' in quake.physics.layout ? quake.physics.layout.metersPerUnit : undefined) ?? realMetersPerUnit;
   let flood: FloodLoads | undefined;
   const tsunamiReadout = document.querySelector<HTMLElement>('#tsunami-readout')!;
   let oski: ReturnType<typeof attachOskiPush> | undefined;
@@ -83,9 +82,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
         : phase === 'fall' ? 'The deck section drops'
         : phase === 'settled' ? 'The deck gap remains'
         : time < earthquakeDuration ? 'The suspended span sways' : 'The span remains connected';
-      const body = phase === 'sway' ? 'The deck and suspension system sway together. The heat map shows relative bending across the span.'
-        : 'In this hypothetical sequence, an assumed bending limit releases one roadway section. The marker indicates its starting location. Actual shaking depends on distance and local ground conditions.';
-      guide.show({title,body,source:'USGS · magnitude and local shaking',url:shakingSource}, 'Illustrative bridge response');
+      const body = phase === 'sway' ? 'Deck and cables move as one.' : 'An assumed bending limit releases one roadway section.';
+      guide.show({title,body,source:'USGS · magnitude and local shaking',url:shakingSource}, '');
       return;
     }
     let title: string, body: string;
@@ -93,25 +91,25 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     anchor = event?.point ?? (time < 1 ? roof : base);
     if (time >= earthquakeDuration) {
       title='Shaking complete';
-      body=!Number.isFinite(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'The sway subsided and all fragments remained attached at this magnitude.' : releaseForSplat ? 'Larger pieces have settled. Some split into smaller chips when they hit the ground in this animation.'
-        : 'Detached pieces fall under gravity and settle on the ground. Joints that remain standing still carry their own weight.';
+      body=!Number.isFinite(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'Every fragment stayed attached.' : releaseForSplat ? 'Some pieces chipped on landing.'
+        : 'What still stands carries its own weight.';
     } else if (event?.phase === 'support') {
       title='A fragment loses support';
-      body='The model released the support below this fragment. The marker shows where the fragment started before it fell.';
+      body='It falls from the marked spot.';
     } else if (event?.phase === 'fracture') {
       title='A fragment reaches its strain limit';
-      body='Bending reached the assumed strain limit at this fragment’s support. The marker shows where the fragment started.';
+      body='Its joint snaps and it falls free.';
     } else if (event?.phase === 'strain') {
       title='Bending stretches one face';
-      body='As the base moves, the upper structure lags. Bending stretches one face and compresses the other. The marker follows a stretched surface sample.';
+      body='The top lags the base; the far face compresses.';
     } else if (time < 1) {
       title='The ground starts moving';
-      body='A horizontal pulse drives a damped bending model. The assumed stiffness and mass determine how the upper structure follows the base.';
+      body='Tension builds from the base up.';
     } else {
       title='The response decays';
-      body=time<(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'Damping reduces the sway. The model has kept its connections intact so far.' : 'Detached fragments fall under gravity and collide with the ground and with each other.';
+      body=time<(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'All joints intact so far.' : 'Loose fragments fall and collide.';
     }
-    guide.show({title,body,source:'NIST · how collapse is assessed',url:nist},'Illustrative structural model');
+    guide.show({title,body,source:'NIST · how collapse is assessed',url:nist},'');
   }
   function reset() {
     if (mode === 'record') splats.setWorkBufferModifier(null);
@@ -154,7 +152,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     running=phase < table.samples.length-1;
     setStatus(running ? 'Playing the measured shake-table record.' : 'Recorded shaking complete.');
     guide.show({title:running ? 'Recorded roof response' : 'Shake-table replay complete',
-      body:'Table and roof motion come from a four-storey laboratory specimen. Motion is enlarged on this landmark. Intermediate heights are interpolated.',
+      body:'A four-storey lab specimen, motion enlarged.',
       source:'Tondelli et al. · Test 1 · CC BY-SA 4.0',url:table.source},
       'Table '+ground.toFixed(2)+' mm · Roof drift '+drift.toFixed(2)+' mm');
     anchor=roof;
@@ -169,14 +167,14 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     sample.damaged = flood ? flood.broken > 0 : sample.damaged;
     const wet=sample.depth > .025 || (flood?.wetBodies ?? 0) > 0;
     const title=sample.damaged ? 'Floodwater dislodges exposed pieces' : sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
-    const body=sample.damaged ? (flood ? 'Drag and buoyancy from the flow exceeded the assumed bond strength of some submerged pieces. Members still pinned by the weight above stay in place; freed pieces are carried inland, tumble, and settle under gravity.'
-      : 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.') : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
-      : wet ? 'The dry shelf is now wet. The depth is computed along one shoreline transect. Flow around individual walls is outside this model.'
-      : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
+    const body=sample.damaged ? 'Freed pieces wash inland, then back out.'
+      : sample.receding ? 'Loose debris goes with it.'
+      : wet ? 'The flow loads every submerged face.'
+      : 'Shallowing water slows and steepens it.';
     guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
-      'Idealized coast · '+sample.time.toFixed(0)+' s · '+sample.depth.toFixed(2)+' m at landmark · physics-synced');
-    tsunamiReadout.textContent = sample.depth.toFixed(2)+' m at the base · '+Math.abs(designFlow(sample).velocity).toFixed(1)+' m/s design flow'
-      + (flood ? ' · '+flood.wetBodies+' wet members · '+flood.broken+' broken joints' : '');
+      sample.time.toFixed(0)+' s · '+sample.depth.toFixed(1)+' m');
+    tsunamiReadout.textContent = sample.depth.toFixed(1)+' m · '+Math.abs(designFlow(sample).velocity).toFixed(1)+' m/s'
+      + (flood ? ' · '+flood.broken+' broken' : '');
     running=sample.time < coastalDuration;
     setStatus(running ? sample.receding ? 'The surge is receding. Wet ground and debris remain.'
       : wet ? 'Floodwater is loading the submerged parts of the building.' : 'The surge is approaching the coast.' : 'Tsunami complete. Replay or reset motion.');
@@ -199,11 +197,11 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     const flash=elapsed>=meteorImpactTime && elapsed<meteorImpactTime+0.45;
     guide.show({
       title: incoming ? 'A meteor is incoming' : flash ? 'The meteor hits the landmark' : elapsed<meteorDuration ? 'Debris falls under gravity' : 'The impact is over',
-      body: incoming ? 'An orange fireball is aimed at the building’s center of mass. It will not slow or bounce when it hits. Joints have not yet been released.'
-        : flash ? 'The meteor plows through the mass center at constant speed. A radial blast opens nearby joints; pieces in the path are shoved aside.'
-        : 'The meteor continues into the ground and fades once it is well past the building. Broken pieces lose energy when they hit the ground and settle under gravity. The strike is illustrative, not a cratering model.',
-      source:'Illustrative impact model', url:shakingSource,
-    }, incoming ? 'Approaching the mass center' : flash ? 'Impulse and blast at the mass center' : 'Gravity and contact');
+      body: incoming ? 'Aimed at the center of mass; it will not slow.'
+        : flash ? 'A radial blast opens nearby joints.'
+        : 'The meteor carries on into the ground.',
+      source:'', url:'',
+    }, '');
     anchor=roof;
     running=elapsed<meteorDuration;
   }
@@ -244,10 +242,6 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   });
   function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void, frameWater: (scale: number, groundTop: number) => void,
     frameCat: (plan: CatPlan, groundTop: number) => void) {
-    document.querySelector<HTMLElement>('#tsunami-scale-note')!.textContent = structuralMetersPerUnit
-      ? 'Water uses the structural model’s metre scale.'
-      : metersPerUnit ? `Water is scaled to the landmark’s real height (${Math.round(height * metersPerUnit)} m).`
-      : bridge ? 'Water uses an approximate bridge scale.' : 'Approximate scale: the widest building footprint is assumed to be 45 m.';
     const oskiButton = document.querySelector<HTMLButtonElement>('#landmark-oski')!;
     oskiButton.disabled = !oskiPlan;
     oskiButton.title = oskiPlan ? '' : 'This building has no supported contact surface.';
@@ -261,7 +255,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       if (!floodTarget || !oskiPlan) return;
       quake.startStill();
       mode='oski'; running=true; elapsed=0;
-      oski=attachOskiPush(floodTarget, oskiPlan, Number(document.querySelector<HTMLSelectElement>('#oski-strength')!.value));
+      oski=attachOskiPush(floodTarget, oskiPlan, Number(document.querySelector<HTMLInputElement>('input[name="oski-strength"]:checked')!.value));
       oskiVisual ??= createOskiVisual(app, { ...oskiPlan, base: [spec.base[0], spec.base[1], spec.base[2] + oskiGround] });
       frameOski(oskiPlan, oskiGround);
       stepOski(0);
@@ -273,7 +267,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
       resetMotion();
       if (!floodTarget) return;
       const run = catRun;
-      const swipe = Number(document.querySelector<HTMLSelectElement>('#cat-speed')!.value) || catDefaultSwipe;
+      const swipe = Number(document.querySelector<HTMLInputElement>('input[name="cat-speed"]:checked')!.value) || catDefaultSwipe;
       setStatus('The giant cat is on its way…');
       try {
         catModel ??= loadGiantCatModel();
@@ -301,7 +295,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     document.querySelector('#landmark-tsunami')!.addEventListener('click',() => {
       resetMotion(); mode='water'; running=true; tension.disabled=true; legend.hidden=true;
       if (floodTarget) quake.startStill();
-      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLSelectElement>('#wave-size')!.value),bridge,splats,rotation,{
+      water=createLandmarkWater(app,spec,Number(document.querySelector<HTMLInputElement>('input[name="wave-size"]:checked')!.value),bridge,splats,rotation,{
         physics: !!floodTarget, groundTop: oskiGround,
         metersPerUnit,
       });
