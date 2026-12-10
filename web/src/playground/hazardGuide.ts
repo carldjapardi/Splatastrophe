@@ -79,7 +79,7 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
         content.hidden=false; toggle.setAttribute('aria-expanded','true'); overlay.hidden=false;
       }
       if (heading.textContent !== note.title) {
-        heading.textContent=note.title; body.textContent=note.body;
+        heading.textContent=note.title; body.textContent=note.body; body.hidden=!note.body;
         link.href=note.url; link.textContent=note.source;
       }
       if (output.textContent !== metric) output.textContent=metric;

@@ -49,8 +49,7 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   let water: ReturnType<typeof createLandmarkWater> | undefined;
   // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
   const floodTarget = !bridge && quake.physics && 'setLoadHook' in quake.physics ? quake.physics as unknown as FloodTarget : null;
-  const structuralMetersPerUnit = quake.physics && 'metersPerUnit' in quake.physics.layout ? quake.physics.layout.metersPerUnit : undefined;
-  const metersPerUnit = structuralMetersPerUnit ?? realMetersPerUnit;
+  const metersPerUnit = (quake.physics && 'metersPerUnit' in quake.physics.layout ? quake.physics.layout.metersPerUnit : undefined) ?? realMetersPerUnit;
   let flood: FloodLoads | undefined;
   const tsunamiReadout = document.querySelector<HTMLElement>('#tsunami-readout')!;
   let oski: ReturnType<typeof attachOskiPush> | undefined;
@@ -169,12 +168,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     sample.damaged = flood ? flood.broken > 0 : sample.damaged;
     const wet=sample.depth > .025 || (flood?.wetBodies ?? 0) > 0;
     const title=sample.damaged ? 'Floodwater dislodges exposed pieces' : sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
-    const body=sample.damaged ? (flood ? 'Drag and buoyancy from the flow exceeded the assumed bond strength of some submerged pieces. Members still pinned by the weight above stay in place; freed pieces are carried inland, tumble, and settle under gravity.'
-      : 'Sustained flow exceeded the assumed resistance of some submerged fragment groups. The current carries released pieces inland and they settle as the water withdraws.') : sample.receding ? 'Water drains back down the idealized beach as the wave passes. The marker follows the wet edge.'
-      : wet ? 'The dry shelf is now wet. The depth is computed along one shoreline transect. Flow around individual walls is outside this model.'
-      : 'A long pulse travels from deeper water onto a sloping beach. Shallower water slows the wave. The marker tracks its advancing shoreline.';
-    guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
-      'Idealized coast · '+sample.time.toFixed(0)+' s · '+sample.depth.toFixed(2)+' m at landmark · physics-synced');
+    guide.show({title,body:'',source:'NOAA · tsunami physics',url:noaa},
+      sample.time.toFixed(0)+' s · '+sample.depth.toFixed(2)+' m at the base');
     tsunamiReadout.textContent = sample.depth.toFixed(2)+' m at the base · '+Math.abs(designFlow(sample).velocity).toFixed(1)+' m/s design flow'
       + (flood ? ' · '+flood.wetBodies+' wet members · '+flood.broken+' broken joints' : '');
     running=sample.time < coastalDuration;
@@ -244,10 +239,6 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   });
   function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void, frameWater: (scale: number, groundTop: number) => void,
     frameCat: (plan: CatPlan, groundTop: number) => void) {
-    document.querySelector<HTMLElement>('#tsunami-scale-note')!.textContent = structuralMetersPerUnit
-      ? 'Water uses the structural model’s metre scale.'
-      : metersPerUnit ? `Water is scaled to the landmark’s real height (${Math.round(height * metersPerUnit)} m).`
-      : bridge ? 'Water uses an approximate bridge scale.' : 'Approximate scale: the widest building footprint is assumed to be 45 m.';
     const oskiButton = document.querySelector<HTMLButtonElement>('#landmark-oski')!;
     oskiButton.disabled = !oskiPlan;
     oskiButton.title = oskiPlan ? '' : 'This building has no supported contact surface.';
