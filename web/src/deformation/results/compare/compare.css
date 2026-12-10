@@ -1,6 +1,5 @@
 .compare-page { padding-block: clamp(1.4rem, 4vw, 2.75rem); }
 .compare-page h1 { max-width: none; margin: 0; font-size: clamp(2.5rem, 5vw, 4.5rem); }
-.compare-page .lead { margin: .6rem 0 1.1rem; }
 .compare-controls { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem .8rem; margin-block: .85rem; }
 .compare-controls label { display: grid; gap: .2rem; font-size: .85rem; font-weight: 600; }
 .compare-controls select, .compare-controls button {

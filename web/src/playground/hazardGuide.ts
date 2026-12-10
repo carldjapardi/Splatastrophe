@@ -4,7 +4,7 @@ import type { LandmarkMotionSpec } from './catalog';
 
 import { fiberStrain, proxyCell, proxyScenario } from './quakeProxy';
 
-export interface Note { title: string; body: string; source: string; url: string; }
+
 export function createGuide(camera: CameraComponent, centers: Float32Array | null, rotation: number,
   spec: LandmarkMotionSpec, height: number, options: AddEventListenerOptions, releaseForSplat?: (id: number) => {time: number; supportLost: boolean},
   releaseForCell?: (cell: number) => {time: number; supportLost: boolean}) {
@@ -12,8 +12,8 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
   const card = overlay.querySelector<HTMLElement>('.guide-card')!;
   const toggle = overlay.querySelector<HTMLButtonElement>('button')!;
   const content = overlay.querySelector<HTMLElement>('#guide-content')!;
-  const heading = content.querySelector('h2')!, body = content.querySelector('p')!;
-  const output = content.querySelector('output')!, link = content.querySelector('a')!;
+  const heading = content.querySelector('h2')!;
+  const output = content.querySelector('output')!;
   const line = overlay.querySelector<HTMLElement>('.guide-leader')!;
   const point = overlay.querySelector<HTMLElement>('.guide-point')!;
   const screen = new Vec3();
@@ -74,15 +74,14 @@ export function createGuide(camera: CameraComponent, centers: Float32Array | nul
       }
       return best;
     },
-    show(note: Note, metric: string) {
+    /** Title of the moment, plus an optional live line (numbers only). */
+    show(title: string, metric = '') {
       if (overlay.hidden) {
         content.hidden=false; toggle.setAttribute('aria-expanded','true'); overlay.hidden=false;
       }
-      if (heading.textContent !== note.title) {
-        heading.textContent=note.title; body.textContent=note.body; body.hidden=!note.body;
-        link.href=note.url; link.textContent=note.source;
-      }
+      if (heading.textContent !== title) heading.textContent=title;
       if (output.textContent !== metric) output.textContent=metric;
+      output.hidden=!metric;
     },
     aim(world: Vec3) {
       if (overlay.hidden || content.hidden) return;

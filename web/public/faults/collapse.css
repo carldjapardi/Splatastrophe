@@ -33,7 +33,6 @@ button:disabled { opacity: .57; cursor: default; }
 button.primary { color: #fff; background: #334b3a; border-color: #334b3a; }
 button.primary:hover:enabled { background: #415e49; }
 :focus-visible { outline: 2px solid #649677; outline-offset: 3px; }
-.hint { color: #5a665b; font-size: 12px; }
 .fault-stage {
   position: relative;
   min-width: 0;
@@ -52,7 +51,6 @@ canvas:active { cursor: grabbing; }
 canvas:focus-visible { outline-offset: -5px; }
 .fault-marker { position: absolute; inset: 0 auto auto 0; translate: -50% -50%; min-width: 36px; min-height: 36px; font-weight: 600; box-shadow: 0 2px 6px #15191e60; }
 .fault-marker[aria-pressed='true'] { background: #f3c17e; border-color: #f3c17e; color: #252721; }
-#orbit-help { position: absolute; bottom: 15px; left: 21px; margin: 0; color: #d0dbd5; pointer-events: none; font-size: 12px; }
 @media (pointer: coarse) { .fault-marker { min-width: 44px; min-height: 44px; } }
 @media (max-width: 700px) {
   header { padding: 0 14px; }
