@@ -16,8 +16,12 @@ import {
   hasMeteorPhysics, meteorDuration, meteorImpactTime, meteorStatus,
   planMeteorFlight,
 } from './meteorStrike';
+import { proxyScenario } from './quakeProxy';
 import table from './tableRecording.json';
 
+const nist = 'https://www.nist.gov/programs-projects/collapse-assessment-buildings-under-seismic-loading';
+const noaa = 'https://www.noaa.gov/jetstream/tsunamis/tsunami-inundation';
+const shakingSource = 'https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity';
 const recordedShader = `
 uniform vec4 uRecordedShift;
 void modifySplatCenter(inout vec3 center) {
@@ -78,26 +82,34 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
         : phase === 'fall' ? 'The deck section drops'
         : phase === 'settled' ? 'The deck gap remains'
         : time < earthquakeDuration ? 'The suspended span sways' : 'The span remains connected';
-      guide.show(title);
+      const body = phase === 'sway' ? 'Deck and cables move as one.' : 'An assumed bending limit releases one roadway section.';
+      guide.show({title,body,source:'USGS · magnitude and local shaking',url:shakingSource}, '');
       return;
     }
-    let title: string;
+    let title: string, body: string;
     const event = guide.fracture(time);
     anchor = event?.point ?? (time < 1 ? roof : base);
     if (time >= earthquakeDuration) {
       title='Shaking complete';
+      body=!Number.isFinite(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'Every fragment stayed attached.' : releaseForSplat ? 'Some pieces chipped on landing.'
+        : 'What still stands carries its own weight.';
     } else if (event?.phase === 'support') {
       title='A fragment loses support';
+      body='It falls from the marked spot.';
     } else if (event?.phase === 'fracture') {
       title='A fragment reaches its strain limit';
+      body='Its joint snaps and it falls free.';
     } else if (event?.phase === 'strain') {
       title='Bending stretches one face';
+      body='The top lags the base; the far face compresses.';
     } else if (time < 1) {
       title='The ground starts moving';
+      body='Tension builds from the base up.';
     } else {
       title='The response decays';
+      body=time<(quake.firstBreak?.() ?? proxyScenario().firstBreak) ? 'All joints intact so far.' : 'Loose fragments fall and collide.';
     }
-    guide.show(title);
+    guide.show({title,body,source:'NIST · how collapse is assessed',url:nist},'');
   }
   function reset() {
     if (mode === 'record') splats.setWorkBufferModifier(null);
@@ -139,7 +151,9 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     splats.setParameter('uRecordedShift',shift);
     running=phase < table.samples.length-1;
     setStatus(running ? 'Playing the measured shake-table record.' : 'Recorded shaking complete.');
-    guide.show(running ? 'Recorded roof response' : 'Shake-table replay complete',
+    guide.show({title:running ? 'Recorded roof response' : 'Shake-table replay complete',
+      body:'A four-storey lab specimen, motion enlarged.',
+      source:'Tondelli et al. · Test 1 · CC BY-SA 4.0',url:table.source},
       'Table '+ground.toFixed(2)+' mm · Roof drift '+drift.toFixed(2)+' mm');
     anchor=roof;
   }
@@ -153,12 +167,17 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     sample.damaged = flood ? flood.broken > 0 : sample.damaged;
     const wet=sample.depth > .025 || (flood?.wetBodies ?? 0) > 0;
     const title=sample.damaged ? 'Floodwater dislodges exposed pieces' : sample.receding ? 'Water draws back' : wet ? 'Water reaches the landmark' : 'The wave approaches';
-    guide.show(title,
+    const body=sample.damaged ? 'Freed pieces wash inland, then back out.'
+      : sample.receding ? 'Loose debris goes with it.'
+      : wet ? 'The flow loads every submerged face.'
+      : 'Shallowing water slows and steepens it.';
+    guide.show({title,body,source:'NOAA · tsunami physics',url:noaa},
       sample.time.toFixed(0)+' s · '+sample.depth.toFixed(1)+' m');
     tsunamiReadout.textContent = sample.depth.toFixed(1)+' m · '+Math.abs(designFlow(sample).velocity).toFixed(1)+' m/s'
       + (flood ? ' · '+flood.broken+' broken' : '');
     running=sample.time < coastalDuration;
-    setStatus(running ? '' : 'Tsunami complete.');
+    setStatus(running ? sample.receding ? 'The surge is receding. Wet ground and debris remain.'
+      : wet ? 'Floodwater is loading the submerged parts of the building.' : 'The surge is approaching the coast.' : 'Tsunami complete. Replay or reset motion.');
   }
   function stepMeteor(delta: number) {
     elapsed+=Math.max(0,delta);
@@ -176,7 +195,13 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
     setStatus(phase);
     const incoming=elapsed<meteorImpactTime;
     const flash=elapsed>=meteorImpactTime && elapsed<meteorImpactTime+0.45;
-    guide.show(incoming ? 'A meteor is incoming' : flash ? 'The meteor hits the landmark' : elapsed<meteorDuration ? 'Debris falls under gravity' : 'The impact is over');
+    guide.show({
+      title: incoming ? 'A meteor is incoming' : flash ? 'The meteor hits the landmark' : elapsed<meteorDuration ? 'Debris falls under gravity' : 'The impact is over',
+      body: incoming ? 'Aimed at the center of mass; it will not slow.'
+        : flash ? 'A radial blast opens nearby joints.'
+        : 'The meteor carries on into the ground.',
+      source:'', url:'',
+    }, '');
     anchor=roof;
     running=elapsed<meteorDuration;
   }
