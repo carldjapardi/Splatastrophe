@@ -11,6 +11,7 @@ import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
 import { mountStructuralReplayControls } from './structuralReplayControls';
+import { landmarkMetersPerUnit } from './landmarkScale';
 import { createEarthquakeGround } from './earthquakeGround';
 import { currentMagnitude, scenarioPga } from './quakeProxy';
 
@@ -134,7 +135,7 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
       'centers' in resource ? resource.centers : null,
       preset.rotationX, motion, earthquake, options, false,
       undefined,
-      (cell) => physics.releaseForCell(cell));
+      (cell) => physics.releaseForCell(cell), landmarkMetersPerUnit(entry.id, earthquake.height));
     const groundTop = 'groundTop' in physics.layout ? physics.layout.groundTop : 0;
     const groundHeight = 'height' in physics.layout ? physics.layout.height : height;
     const rupture = createEarthquakeGround(app, {

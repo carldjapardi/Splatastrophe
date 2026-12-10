@@ -35,7 +35,7 @@ void modifySplatColor(vec3 center, inout vec4 color) {}
 export function createLandmarkHazards(app: Application, camera: CameraComponent, splats: GSplatComponent,
   centers: Float32Array | null, rotation: number, spec: LandmarkMotionSpec,
   quake: ReturnType<typeof createLandmarkEarthquake>, options: AddEventListenerOptions, bridge = false, releaseForSplat?: (id: number) => {time: number; supportLost: boolean},
-  releaseForCell?: (cell: number) => {time: number; supportLost: boolean}) {
+  releaseForCell?: (cell: number) => {time: number; supportLost: boolean}, realMetersPerUnit?: number) {
   const { height } = quake;
   const guide = createGuide(camera,centers,rotation,spec,height,options,releaseForSplat,releaseForCell);
   const roof = guide.sample(.8,0);
@@ -49,7 +49,8 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   let water: ReturnType<typeof createLandmarkWater> | undefined;
   // Tsunami on the Rapier assembly (same bodies, pose texture, and depth sort as the earthquake).
   const floodTarget = !bridge && quake.physics && 'setLoadHook' in quake.physics ? quake.physics as unknown as FloodTarget : null;
-  const metersPerUnit = quake.physics && 'metersPerUnit' in quake.physics.layout ? quake.physics.layout.metersPerUnit : undefined;
+  const structuralMetersPerUnit = quake.physics && 'metersPerUnit' in quake.physics.layout ? quake.physics.layout.metersPerUnit : undefined;
+  const metersPerUnit = structuralMetersPerUnit ?? realMetersPerUnit;
   let flood: FloodLoads | undefined;
   const tsunamiReadout = document.querySelector<HTMLElement>('#tsunami-readout')!;
   let oski: ReturnType<typeof attachOskiPush> | undefined;
@@ -243,8 +244,9 @@ export function createLandmarkHazards(app: Application, camera: CameraComponent,
   });
   function bind(resetMotion: () => void, frameOski: (plan: OskiPlan, groundTop: number) => void, frameWater: (scale: number, groundTop: number) => void,
     frameCat: (plan: CatPlan, groundTop: number) => void) {
-    document.querySelector<HTMLElement>('#tsunami-scale-note')!.textContent = metersPerUnit
+    document.querySelector<HTMLElement>('#tsunami-scale-note')!.textContent = structuralMetersPerUnit
       ? 'Water uses the structural model’s metre scale.'
+      : metersPerUnit ? `Water is scaled to the landmark’s real height (${Math.round(height * metersPerUnit)} m).`
       : bridge ? 'Water uses an approximate bridge scale.' : 'Approximate scale: the widest building footprint is assumed to be 45 m.';
     const oskiButton = document.querySelector<HTMLButtonElement>('#landmark-oski')!;
     oskiButton.disabled = !oskiPlan;

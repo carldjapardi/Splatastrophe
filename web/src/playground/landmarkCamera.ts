@@ -189,8 +189,11 @@ export function bindLandmarkCamera(
     },
     frameWater(scale: number, groundTop: number) {
       select('orbit');
-      focus.set(motion.base[0], motion.base[1] - 12 * scale, motion.base[2] + groundTop + .08 * height);
-      orbitDistance = Math.max(.95 * height, 65 * scale);
+      // 12 m seaward and 65 m out frames a building-sized landmark with its approaching water;
+      // a statue a few metres tall would be a speck at that range, so both stay within its height,
+      // while wide, low landmarks (the Colosseum) keep the camera outside their footprint.
+      focus.set(motion.base[0], motion.base[1] - Math.min(12 * scale, .5 * height), motion.base[2] + groundTop + .08 * height);
+      orbitDistance = Math.max(.95 * height, 2.9 * Math.max(motion.halfWidth, motion.halfDepth), Math.min(65 * scale, 3 * height));
       yaw = -1.05;
       pitch = .3;
       place();
