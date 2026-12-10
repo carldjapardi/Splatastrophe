@@ -33,7 +33,7 @@
  */
 import { RAPIER, ensureRapier } from '../physics/rapier';
 import type { BodyState, JointState } from '../physics';
-import { ground as groundMotion, magnitudeExcess, scenarioPga, shakingWindow } from './quakeProxy';
+import { ground as groundMotion, isUnderSiteStrength, magnitudeExcess, quakeGravityPerHeight, scenarioPga, shakingWindow, underSiteAccelerationG } from './quakeProxy';
 
 /** The UI's magnitude slider as a strength (PGA / M6.5 PGA), like structuralStrength(). */
 const sliderStrength = () => scenarioPga() / 0.155023;
@@ -68,6 +68,17 @@ export interface BondedTowerLayoutJson extends StructuralLayoutJson {
   bondLaws: { E: number; weakFactor: number; weakCourses?: number[] };
   materials: Record<string, BondLawMaterial>;
   joints: BondedJoint[];
+}
+
+export type ObstacleShape =
+  | { kind: 'hull'; points: Float32Array; offset?: readonly [number, number, number]; rotation?: readonly [number, number, number, number] }
+  | { kind: 'capsule'; halfHeight: number; radius: number; offset?: readonly [number, number, number]; rotation?: readonly [number, number, number, number] };
+
+/** A kinematic body of convex shapes in the physics frame (scene units from the motion base, z up). */
+export interface ObstacleSpec {
+  position: readonly [number, number, number];
+  rotation?: readonly [number, number, number, number];
+  shapes: readonly ObstacleShape[];
 }
 
 export function isBondedTowerLayout(json: StructuralLayoutJson): json is BondedTowerLayoutJson {
@@ -754,6 +765,26 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       ownerOfCollider.set(collider.handle, i);
     }
     dynamicCount = 0;
+    obstacleBodies = obstacles.map(createObstacle);
+  }
+
+  // Extra kinematic colliders that stand next to the tower (the giant cat and its paw). Their specs
+  // outlive world rebuilds; only released debris collides with them (the standing chain is kinematic).
+  let obstacles: ObstacleSpec[] = [];
+  let obstacleBodies: RAPIER.RigidBody[] = [];
+  function createObstacle(spec: ObstacleSpec) {
+    const [x, y, z] = spec.position, [qx, qy, qz, qw] = spec.rotation ?? [0, 0, 0, 1];
+    const body = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(x, y, z).setRotation({ x: qx, y: qy, z: qz, w: qw }));
+    for (const shape of spec.shapes) {
+      const desc = shape.kind === 'hull'
+        ? RAPIER.ColliderDesc.convexHull(shape.points)
+        : RAPIER.ColliderDesc.capsule(shape.halfHeight, shape.radius);
+      if (!desc) continue;
+      const [ox, oy, oz] = shape.offset ?? [0, 0, 0], [rx, ry, rz, rw] = shape.rotation ?? [0, 0, 0, 1];
+      world.createCollider(desc.setTranslation(ox, oy, oz).setRotation({ x: rx, y: ry, z: rz, w: rw })
+        .setFriction(tune.friction).setRestitution(tune.restitution), body);
+    }
+    return body;
   }
 
   /** Standing member pose (physics frame, scene units) from the chain. */
@@ -785,7 +816,11 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     const vz = -(wx * rest[i][0] + wy * rest[i][1]) * mpu;
     return [vx * toScene, vy * toScene, vz * toScene];
   }
-  function hereGroundScene(): [number, number] { return [hereGround[0] * height, hereGround[1] * height]; }
+  function groundMotionScale() { return isUnderSiteStrength(strength) ? gravity / quakeGravityPerHeight : height; }
+  function hereGroundScene(): [number, number] {
+    const scale = groundMotionScale();
+    return [hereGround[0] * scale, hereGround[1] * scale];
+  }
 
   function syncKinematic(teleport: boolean) {
     if (teleport) {
@@ -1096,11 +1131,9 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       if (hydroLoads) foldHydro();
       const c0 = performance.now();
       if (drive === 'quake') {
-        hereGround = groundMotion(time, strength) as [number, number];
-        const next = groundMotion(time + sub, strength);
-        // Second difference of the proxy record (scene units), as real acceleration scaled to the scenario PGA.
-        void next;
-        const [ax, ay, az] = record(time * lambda, strength);
+        hereGround = groundMotion(time, strength);
+        const scenario = underSiteAccelerationG(time, strength);
+        const [ax, ay, az] = scenario ? [G * scenario[0], G * scenario[1], 0] : record(time * lambda, strength);
         groundAccel = [ax, ay];
         vScale = 1 + az / G;
       } else {
@@ -1250,6 +1283,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     json,
     gravity,
     get time() { return time; },
+    get groundMotionScale() { return groundMotionScale(); },
     get firstBreak() { return firstBreak; },
     get lastStepMs() { return lastStepMs; },
     get lastSubsteps() { return lastSubsteps; },
@@ -1265,6 +1299,21 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
     hydroMaterial: { bodyDensity: meanDensityReal, friction: 0.6, cohesion: 0.3 } as HydroMaterial,
     densityOf(id: string) { const i = partIndex.get(id); return i === undefined ? meanDensityReal : massReal[i] / (volume[i] * mpu ** 3); },
     setLoadHook(hook: ((dt: number) => void) | null) { loadHook = hook; },
+    /** Kinematic colliders beside the tower (physics frame); null removes them. */
+    setObstacles(list: readonly ObstacleSpec[] | null) {
+      if (world) for (const body of obstacleBodies) world.removeRigidBody(body);
+      obstacles = list ? list.map((spec) => ({ ...spec })) : [];
+      obstacleBodies = world ? obstacles.map(createObstacle) : [];
+    },
+    /** Moves obstacle `index`; it sweeps through debris only while Rapier is stepping. */
+    poseObstacle(index: number, position: readonly [number, number, number], rotation: readonly [number, number, number, number]) {
+      const body = obstacleBodies[index], spec = obstacles[index];
+      if (!body || !spec) return;
+      spec.position = position; spec.rotation = rotation;
+      const t = { x: position[0], y: position[1], z: position[2] }, r = { x: rotation[0], y: rotation[1], z: rotation[2], w: rotation[3] };
+      if (dynamicCount === 0) { body.setTranslation(t, false); body.setRotation(r, false); }
+      body.setNextKinematicTranslation(t); body.setNextKinematicRotation(r);
+    },
     setHydroLoads(loads: Map<string, HydroLoad> | null) { hydroLoads = loads; },
     setStrength(value: number) { strength = Number.isFinite(value) ? Math.max(0, value) : sliderStrength(); },
     /** Diagnostics for tests and the docs. */
@@ -1323,7 +1372,7 @@ export async function createBondedTowerSim(json: BondedTowerLayoutJson, options:
       pgaScale = REFERENCE_PGA / proxyPga;
       buildWorld();
       rebuildChain();
-      hereGround = groundMotion(0, strength) as [number, number];
+      hereGround = groundMotion(0, strength);
     },
     step(dt: number, limits?: QuakeStepLimits) {
       leftover += Number.isFinite(dt) ? Math.max(0, dt) : 0;

@@ -178,6 +178,15 @@ export function bindLandmarkCamera(
       pitch = .13;
       place();
     },
+    /** Cat and building together: the cat sits on the -x side and swats toward +y. */
+    frameCat(centerX: number, size: number, groundTop: number) {
+      select('orbit');
+      focus.set(motion.base[0] + centerX, motion.base[1] + .12 * size, motion.base[2] + groundTop + .36 * size);
+      orbitDistance = 1.9 * size;
+      yaw = -1.1;
+      pitch = .3;
+      place();
+    },
     frameWater(scale: number, groundTop: number) {
       select('orbit');
       // 12 m seaward and 65 m out frames a building-sized landmark with its approaching water;

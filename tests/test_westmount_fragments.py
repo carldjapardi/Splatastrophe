@@ -1,7 +1,6 @@
-"""Verify the earthquake membership map against the actual packed landmark."""
+"""Verify Westmount's legacy fragment map against its original surface export."""
 import gzip
 import hashlib
-import json
 from pathlib import Path
 import struct
 import unittest
@@ -10,12 +9,11 @@ import unittest
 class WestmountFragmentsTest(unittest.TestCase):
     def test_packed_memberships(self):
         root = Path(__file__).resolve().parents[1] / "web"
-        entries = json.loads((root / "public/catalog.json").read_text())["buildings"]
-        asset = next(entry["asset"] for entry in entries if entry["id"] == "westmount-city-hall")
-        surface = (root / "public" / asset).read_bytes()
         data = gzip.decompress((root / "src/playground/westmountFragments.wfr").read_bytes())
         magic, count, pieces = struct.unpack_from("<4sII", data)
         self.assertEqual(magic, b"WFR2")
+        asset = f"westmount-city-hall-surface-{data[12:18].hex()}.sog"
+        surface = (root / "public/models" / asset).read_bytes()
         self.assertEqual(data[12:44], hashlib.sha256(surface).digest())
         offset = 44 + 48 * pieces
         self.assertEqual(len(data), offset + 4 * count)

@@ -6,12 +6,14 @@ import { createCellChunkTexture, createChunkPoseTexture, loadClumpIdTexture } fr
 import { createLandmarkQuakeSim } from './landmarkQuakeSim';
 import { profileForLandmark } from './landmarkQuakeProfile';
 import { createSandCastleQuakeSim, sandCastlePoseWidth } from './sandCastleQuakeSim';
-import { createStructuralQuakeSim, loadStructuralLayout } from './structuralQuakeSim';
+import { createStructuralQuakeSim, loadStructuralLayout, structuralStrength } from './structuralQuakeSim';
 import { createLandmarkHazards } from './landmarkHazards';
 import { createLandmarkGapFill } from './landmarkGapFill';
 import { bindLandmarkCamera } from './landmarkCamera';
 import { mountStructuralReplayControls } from './structuralReplayControls';
 import { landmarkMetersPerUnit } from './landmarkScale';
+import { createEarthquakeGround } from './earthquakeGround';
+import { currentMagnitude, scenarioPga } from './quakeProxy';
 
 export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
   const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
@@ -36,12 +38,13 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     canvas.style.removeProperty('height');
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   };
-  // Giant Oski is staged for the Campanile only for now; other landmarks hide the tab.
-  const oskiTab = document.querySelector<HTMLInputElement>('input[name="simulation"][value="oski"]');
-  if (oskiTab) {
-    const oskiAvailable = entry.id === 'sather-tower';
-    oskiTab.closest('label')!.hidden = !oskiAvailable;
-    if (!oskiAvailable && oskiTab.checked) {
+  // Giant Oski and the giant cat are staged for the Campanile only for now; other landmarks hide their tabs.
+  for (const value of ['oski', 'cat']) {
+    const tab = document.querySelector<HTMLInputElement>(`input[name="simulation"][value="${value}"]`);
+    if (!tab) continue;
+    const available = entry.id === 'sather-tower';
+    tab.closest('label')!.hidden = !available;
+    if (!available && tab.checked) {
       const quakeTab = document.querySelector<HTMLInputElement>('input[name="simulation"][value="earthquake"]')!;
       quakeTab.checked = true;
       quakeTab.dispatchEvent(new Event('change'));
@@ -133,14 +136,32 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
       preset.rotationX, motion, earthquake, options, false,
       undefined,
       (cell) => physics.releaseForCell(cell), landmarkMetersPerUnit(entry.id, earthquake.height));
-    const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, hazards.motion);
+    const groundTop = 'groundTop' in physics.layout ? physics.layout.groundTop : 0;
+    const groundHeight = 'height' in physics.layout ? physics.layout.height : height;
+    const rupture = createEarthquakeGround(app, {
+      base: [motion.base[0], motion.base[1], motion.base[2] + groundTop],
+      halfWidth: Math.max(extents.halfWidth, groundHeight * .34),
+      halfDepth: Math.max(extents.halfDepth, groundHeight * .34),
+      height: groundHeight,
+      motionScale: 'groundMotionScale' in physics ? physics.groundMotionScale : groundHeight,
+      strength: structuralStrength(), pga: scenarioPga(), magnitude: currentMagnitude(),
+      background: camera.camera!.clearColor, sand: sandCastle,
+    });
+    const earthquakeMotion = {
+      ...hazards.motion,
+      start() { hazards.motion.start(); rupture.update(0); },
+      update(time: number) { hazards.motion.update(time); rupture.update(physics.time); },
+      reset() { hazards.motion.reset(); rupture.reset(); },
+    };
+    const controller = mountLandmarkMotion(app, landmark, camera.camera!, motion, options, earthquakeMotion);
     disposeMotion = () => {
       hazards.dispose(); controller.dispose(); earthquake.dispose(); fractureTimes?.destroy(); poseTexture.destroy();
-      clumpIds?.texture.destroy(); physics.dispose();
+      rupture.dispose(); clumpIds?.texture.destroy(); physics.dispose();
     };
     const navigation = bindLandmarkCamera(camera, canvas, preset, motion, earthquake.height, bridge, earthquake.followBridge, options);
     hazards.bind(controller.reset, (plan, groundTop) => navigation.frameOski(plan.faceX, plan.height, groundTop),
-      (scale, groundTop) => navigation.frameWater(scale, groundTop));
+      (scale, groundTop) => navigation.frameWater(scale, groundTop),
+      (plan, groundTop) => navigation.frameCat(.35 * plan.origin[0], plan.size, groundTop));
     const cameraFollow = app.on('update', navigation.update);
     disposeCamera = () => { cameraFollow.off(); navigation.dispose(); };
 
@@ -148,11 +169,11 @@ export async function mountLandmark(entry: LandmarkEntry, signal: AbortSignal) {
     const gapToggle = document.querySelector<HTMLButtonElement>('#landmark-gap-fill')!;
     const legend = document.querySelector<HTMLElement>('#landmark-tension-legend')!;
     legend.querySelector('p')!.textContent = 'Blue to red shows joint stress up to the assumed break threshold.';
-    document.querySelector('#landmark-earthquake-hint')!.textContent = sandCastle
-      ? 'Earthquake shakes the beach under thousands of weak sand clumps. They crumble under shear and tension instead of breaking into large masonry blocks.'
-      : structural
-        ? 'Earthquake shakes a model built from real structural members. Mortar beds are weak in tension and slide on friction; steel bends into plastic hinges before it breaks. Broken pieces are solid inside. Strengths are assumed.'
-      : 'Earthquake shakes the ground under a rigid-body model. Gravity always acts. Joints break from strain, moment, or loss of support. Material strength is assumed.';
+    const responseHint = sandCastle ? 'Sand clumps crumble under shear and tension.'
+      : structural ? 'Modeled members separate when their assumed connections fail.'
+        : 'A rigid-body model shows how assumed material strengths affect breakup.';
+    document.querySelector('#landmark-earthquake-hint')!.textContent =
+      `${responseHint} The ground trace illustrates a fault crossing the site. Its offset is visual.`;
     const gapFill = createLandmarkGapFill(app, camera.camera!, canvas);
     function setTension(enabled: boolean) {
       tension.setAttribute('aria-pressed', String(enabled));
