@@ -157,7 +157,7 @@ Acceptance test: on every release building, drag the light left/right/up, vary i
 
 The playground sidebar defaults to **Controls**. **More info** collects the scene description and credits, landmark display settings, and the measured shake-table recording. Both tabs share the selected building and camera. [Issue #85](https://github.com/carldjapardi/Splatastrophe/issues/85).
 
-The **Landmarks** picker features Westmount City Hall, Montréal Clock Tower, and Sather Tower in that order. **See more** reveals the rest of the catalog, including experimental scenes. [Issue #89](https://github.com/carldjapardi/Splatastrophe/issues/89).
+The playground opens on Sather Tower (the Berkeley Campanile) with the earthquake controls set to Mw 10. A valid landmark link opens its requested scene. The **Landmarks** picker features Westmount City Hall, Montréal Clock Tower, and Sather Tower in that order. **See more** reveals the rest of the catalog, including experimental scenes. [Picker #89](https://github.com/carldjapardi/Splatastrophe/issues/89) · [Opening defaults #117](https://github.com/carldjapardi/Splatastrophe/issues/117).
 
 Build the UI around the building catalog and playground: building picker with previews, orbit/zoom/reset, component/target selection, recolor, action tools, supported direction/strength controls, play/pause/scrub for clips, and clear loading/error states. Design the main interaction as choose building → choose action → select target/settings → apply → observe/reset. Offer quality presets if needed. Display playback speed separately from scenario strength.
 
