@@ -10,6 +10,7 @@ const featuredScenes = required<HTMLElement>('scene-featured');
 const moreScenes = required<HTMLElement>('scene-additional');
 const moreToggle = required<HTMLButtonElement>('scene-more');
 const featuredIds = ['westmount-city-hall', 'montreal-clock-tower', 'sather-tower'];
+const defaultSceneId = 'sather-tower';
 const sceneName = required<HTMLElement>('scene-name');
 const reload = required<HTMLButtonElement>('reload');
 const retry = required<HTMLButtonElement>('retry');
@@ -68,7 +69,9 @@ async function load() {
     const viewer = await loader.replace(async (signal) => {
       const entries = await loadCatalog(signal);
       signal.throwIfAborted();
-      const entry = entries.find((entry) => entry.id === requestedId) ?? entries[0];
+      const entry = entries.find((entry) => entry.id === requestedId)
+        ?? entries.find((entry) => entry.id === defaultSceneId)
+        ?? entries[0];
       selectedId = entry.id;
       sceneName.textContent = entry.name;
       const cards = new Map(entries.map(scene => {
